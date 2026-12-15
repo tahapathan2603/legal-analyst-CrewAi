@@ -1,0 +1,3 @@
+# Requires Python >=3.10,<3.14 (CrewAI constraint). Use python3.13 on this machine.
+crewai==1.15.52
+python-dotenv==1.2.4

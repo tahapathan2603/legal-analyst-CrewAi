@@ -1,0 +1,18 @@
+# Secrets: real API keys live only in .env (template: .env.example)
+.env
+
+# Virtual environment (rebuilt from requirements.txt)
+.venv/
+
+# Python bytecode caches (regenerated automatically)
+__pycache__/
+*.pyc
+
+# Tool caches
+.pytest_cache/
+
+# OS / editor noise
+.DS_Store
+
+# Local VibeWise learning notes
+.vibe-wise/

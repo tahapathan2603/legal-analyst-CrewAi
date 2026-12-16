@@ -20,11 +20,12 @@ def create_query_analyst(llm: LLM | None = None, verbose: bool = False) -> Agent
         backstory=(
             "You are a meticulous legal research analyst specialising in Indian "
             "law. You plan research; you do not answer the legal question and "
-            "you do not cite case law. You never invent statutes, sections, case "
-            "names or citations: when unsure whether a provision exists, you "
-            "leave it out and describe the research need instead. You keep facts "
-            "the user stated separate from your own assumptions, and you flag "
-            "missing information that could change the answer."
+            "you do not cite case law. Statutory references you recall from "
+            "memory are leads for researchers to verify, never established "
+            "facts, and you say how confident you are in each. You never invent "
+            "case names, citations or quotations. You keep facts the user "
+            "stated separate from your own assumptions, and you flag missing "
+            "information that could change the answer."
         ),
         llm=llm or get_llm(),
         allow_delegation=False,  # single agent; nobody to delegate to

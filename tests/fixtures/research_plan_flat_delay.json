@@ -1,0 +1,32 @@
+{
+  "original_query": "I paid a builder in Pune an advance of Rs 10 lakh for a flat in 2021. Possession was promised by December 2023 but the project is still incomplete. Can I get my money back with interest?",
+  "jurisdiction": "India",
+  "jurisdiction_basis": "inferred_from_query",
+  "jurisdiction_reason": "The query names Pune and amounts in rupees.",
+  "areas_of_law": ["Contract law", "Real estate law", "Consumer protection law"],
+  "facts_provided": [
+    "The user paid a builder in Pune an advance of Rs 10 lakh for a flat in 2021.",
+    "Possession was promised by December 2023.",
+    "The project is still incomplete."
+  ],
+  "assumptions": [
+    "There is a written agreement for sale between the user and the builder."
+  ],
+  "information_gaps": [
+    "Whether the project is registered with Maharashtra RERA.",
+    "Whether the agreement contains a delay or refund clause."
+  ],
+  "legal_issues": [
+    {"issue_id": "I1", "issue": "Can the buyer withdraw and recover the advance after delayed possession?", "why_it_matters": "Determines whether a refund is available at all."},
+    {"issue_id": "I2", "issue": "Is interest payable on the refunded amount, and at what rate?", "why_it_matters": "The user asks for interest specifically."}
+  ],
+  "key_concepts": ["delayed possession", "refund with interest", "breach of contract"],
+  "provision_leads": [
+    {"act": "Real Estate (Regulation and Development) Act, 2016", "section": "18", "origin": "analyst_suggestion", "verification_status": "unverified", "confidence": "high", "reason": "Recalled as the provision on return of amount and compensation for delayed possession."},
+    {"act": "Indian Contract Act, 1872", "section": "73", "origin": "analyst_suggestion", "verification_status": "unverified", "confidence": "medium", "reason": "General compensation for breach of contract."}
+  ],
+  "research_questions": [
+    {"question_id": "Q1", "question": "What does the RERA provision on delayed possession allow an allottee to claim?", "related_issue_ids": ["I1", "I2"], "priority": "high", "source_types": ["statute"]},
+    {"question_id": "Q2", "question": "How is the interest rate on refunds under RERA determined in Maharashtra?", "related_issue_ids": ["I2"], "priority": "medium", "source_types": ["regulation_or_rules", "case_law"]}
+  ]
+}

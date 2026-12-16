@@ -45,6 +45,6 @@ def get_settings() -> Settings:
 
     return Settings(
         groq_api_key=api_key,
-        groq_model=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
+        groq_model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
         groq_base_url=os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1"),
     )

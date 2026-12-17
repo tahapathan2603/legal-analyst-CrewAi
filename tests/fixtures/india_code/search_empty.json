@@ -1,0 +1,74 @@
+{
+  "id" : null,
+  "scope" : null,
+  "query" : "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_3_20_00035_187209_1523268996428 AND dc.identifier.section_number:9999",
+  "appliedFilters" : null,
+  "sort" : null,
+  "configuration" : null,
+  "type" : "discover",
+  "_links" : {
+    "self" : {
+      "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.identifier.collection%253ASECTION%2520AND%2520dc.identifier.act_id%253AAC_CEN_3_20_00035_187209_1523268996428%2520AND%2520dc.identifier.section_number%253A9999&dsoType=ITEM"
+    }
+  },
+  "_embedded" : {
+    "searchResult" : {
+      "_embedded" : {
+        "objects" : [ ]
+      },
+      "page" : {
+        "number" : 0,
+        "size" : 20,
+        "totalPages" : 0,
+        "totalElements" : 0
+      },
+      "_links" : {
+        "self" : {
+          "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.identifier.collection%3ASECTION%20AND%20dc.identifier.act_id%3AAC_CEN_3_20_00035_187209_1523268996428%20AND%20dc.identifier.section_number%3A9999&dsoType=ITEM"
+        }
+      }
+    },
+    "facets" : [ {
+      "name" : "dateIssued",
+      "facetType" : "date",
+      "facetLimit" : 12,
+      "minValue" : "0002-11-30",
+      "maxValue" : "9668-11-25",
+      "openByDefault" : true,
+      "_links" : {
+        "self" : {
+          "href" : "https://indiacode.gov.in/server/api/discover/facets/dateIssued?query=dc.identifier.collection%3ASECTION%20AND%20dc.identifier.act_id%3AAC_CEN_3_20_00035_187209_1523268996428%20AND%20dc.identifier.section_number%3A9999&dsoType=ITEM"
+        }
+      },
+      "_embedded" : {
+        "values" : [ ]
+      }
+    }, {
+      "name" : "identifier_collection",
+      "facetType" : "text",
+      "facetLimit" : 10,
+      "openByDefault" : true,
+      "_links" : {
+        "self" : {
+          "href" : "https://indiacode.gov.in/server/api/discover/facets/identifier_collection?query=dc.identifier.collection%3ASECTION%20AND%20dc.identifier.act_id%3AAC_CEN_3_20_00035_187209_1523268996428%20AND%20dc.identifier.section_number%3A9999&dsoType=ITEM"
+        }
+      },
+      "_embedded" : {
+        "values" : [ ]
+      }
+    }, {
+      "name" : "itemtype",
+      "facetType" : "text",
+      "facetLimit" : 5,
+      "openByDefault" : true,
+      "_links" : {
+        "self" : {
+          "href" : "https://indiacode.gov.in/server/api/discover/facets/itemtype?query=dc.identifier.collection%3ASECTION%20AND%20dc.identifier.act_id%3AAC_CEN_3_20_00035_187209_1523268996428%20AND%20dc.identifier.section_number%3A9999&dsoType=ITEM"
+        }
+      },
+      "_embedded" : {
+        "values" : [ ]
+      }
+    } ]
+  }
+}

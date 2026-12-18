@@ -34,13 +34,19 @@ class ProvisionResult(BaseModel):
     section: str = Field(description="Section number exactly as passed to statute_retrieval.")
     from_plan: bool = Field(description="True if this was one of the plan's provision leads.")
     retrieval_status: ProvisionStatus = Field(
-        description="Copied from the tool result, or 'not_attempted' if you did not call the tool."
+        description="Copied from the retrieved material, or 'not_attempted' if it was not looked up."
+    )
+    text_complete: bool = Field(
+        description=(
+            "true only if you were shown the whole section text; false if the text was "
+            "marked INCOMPLETE, or if nothing was retrieved."
+        )
     )
     verification_status: Literal["unverified"] = Field(
         description="Always 'unverified': retrieval is not legal verification."
     )
-    source_url: str | None = Field(description="Copied exactly from the tool result; null if none.")
-    section_title: str | None = Field(description="Copied from the tool result; null if none.")
+    source_url: str | None = Field(description="Copied exactly from the retrieved material; null if none.")
+    section_title: str | None = Field(description="Copied from the retrieved material; null if none.")
     note: str = Field(
         description="Why it was retrieved, the tool's failure message, or why it was not attempted."
     )
@@ -53,7 +59,10 @@ class Finding(BaseModel):
     act_name: str = Field(description="Act of the retrieved section being quoted.")
     section: str = Field(description="Section number being quoted.")
     supporting_excerpt: str = Field(
-        description="An exact, verbatim quote (one or two sentences) from that section's retrieved text."
+        description=(
+            "An exact, verbatim quote from that section's retrieved text: the shortest "
+            "unbroken passage that supports the statement (usually one sentence)."
+        )
     )
 
 
@@ -64,7 +73,11 @@ class QuestionResult(BaseModel):
     status: QuestionStatus
     findings: list[Finding] = Field(description="Empty if unanswered.")
     unanswered_reason: str | None = Field(
-        description="Required unless answered: what is missing (e.g. case law, which no tool retrieves)."
+        description=(
+            "REQUIRED when status is partially_answered or unanswered: which part of the "
+            "question the retrieved text does not answer, and why (e.g. needs case law, "
+            "rules or a section that was not retrieved). null only when status is answered."
+        )
     )
 
 

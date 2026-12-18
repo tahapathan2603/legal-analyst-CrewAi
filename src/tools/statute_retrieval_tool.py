@@ -45,5 +45,11 @@ class StatuteRetrievalTool(BaseTool):
     # serialisation and never shown to the agent.
     http_client: httpx.Client | None = Field(default=None, exclude=True)
 
+    # Every result this instance returned, in call order, so code can use the
+    # exact retrieved text and metadata instead of the agent's retelling.
+    results: list[StatuteRetrievalResult] = Field(default_factory=list, exclude=True)
+
     def _run(self, act_name: str, section: str) -> StatuteRetrievalResult:
-        return retrieve_statute(act_name, section, client=self.http_client)
+        result = retrieve_statute(act_name, section, client=self.http_client)
+        self.results.append(result)
+        return result

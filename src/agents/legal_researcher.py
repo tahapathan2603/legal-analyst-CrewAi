@@ -78,5 +78,10 @@ def create_legal_researcher(
         tools=[tool],
         allow_delegation=False,
         max_iter=10,  # up to MAX_RETRIEVALS tool rounds + final answer; bounded
+        # CrewAI's agent-level retry re-sends the identical request after any error
+        # (default 2 retries). For Groq 413 "Request too large" that can never work,
+        # and CrewAI's LLM layer already retries real 429 rate limits itself.
+        # Oversized Task 2 requests are retried with less text in run_legal_research.
+        max_retry_limit=0,
         verbose=verbose,
     )

@@ -5,9 +5,9 @@ Two kinds of test:
   * End-to-end runs of the real CrewAI agent/task loop, where a ScriptedLLM
     plays the model and India Code is replaced by mocked HTTP. Task 1: the
     model "decides" to call statute_retrieval, CrewAI runs our existing
-    StatuteRetrievalTool and feeds the result back, and the model writes a
-    retrieval report. Task 2: the report arrives as context, with no tools,
-    and the model returns the findings JSON.
+    StatuteRetrievalTool and feeds the result back, and the model writes brief
+    notes. Task 2: code builds the retrieved material from the tool's recorded
+    results, there are no tools, and the model returns the findings JSON.
 """
 
 import json
@@ -23,8 +23,13 @@ from src.schemas.research_findings import ResearchFindings
 from src.schemas.research_plan import ResearchPlan
 from src.schemas.statute import StatuteRetrievalResult
 from src.tasks.legal_research import (
+    TEXT_BUDGET_CHARS,
+    allocate_text_budget,
+    build_retrieved_material,
     create_findings_task,
     create_retrieval_task,
+    cut_text,
+    is_request_too_large,
     research_inputs_from_plan,
     run_legal_research,
 )
@@ -62,6 +67,12 @@ def s74_plan(plan_data) -> ResearchPlan:
     return ResearchPlan.model_validate(plan_data)
 
 
+def with_lead_section(plan: ResearchPlan, section: str | None) -> ResearchPlan:
+    """The same plan, but its single lead points at another section (or none)."""
+    lead = plan.provision_leads[0].model_copy(update={"section": section})
+    return plan.model_copy(update={"provision_leads": [lead]})
+
+
 def fake_fetch(act: str, section: str) -> StatuteRetrievalResult:
     """Ground truth for the guardrail, served from the same mocked India Code."""
     if section == "74":
@@ -71,8 +82,10 @@ def fake_fetch(act: str, section: str) -> StatuteRetrievalResult:
     return retrieve_statute(act, section, client=mock_client(status=503))
 
 
-def provision(section="74", status="retrieved", url=S74_URL, title="Compensation for breach of contract where penalty stipulated for."):
+def provision(section="74", status="retrieved", url=S74_URL, title="Compensation for breach of contract where penalty stipulated for.",
+              text_complete=None):
     return {"act_name": ICA, "section": section, "from_plan": True, "retrieval_status": status,
+            "text_complete": status == "retrieved" if text_complete is None else text_complete,
             "verification_status": "unverified", "source_url": url, "section_title": title,
             "note": "test"}
 
@@ -105,7 +118,8 @@ def problems_for(data: dict, plan: ResearchPlan) -> list[str]:
 
 
 class ScriptedLLM(BaseLLM):
-    """Stands in for the model: returns pre-written replies in order.
+    """Stands in for the model: returns pre-written replies in order
+    (an Exception reply is raised instead, like a failed API call).
 
     supports_function_calling() is False, so CrewAI uses its text protocol
     (Action / Action Input / Final Answer), which a script can produce.
@@ -123,7 +137,10 @@ class ScriptedLLM(BaseLLM):
         self.prompts.append(text)
         self.calls.append({"task": getattr(from_task, "name", None), "tools": tools,
                            "response_model": response_model})
-        return self._replies.pop(0)
+        reply = self._replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
 
     def supports_function_calling(self) -> bool:
         return False
@@ -140,12 +157,11 @@ def final(data: dict) -> str:
     return "Thought: I have what I need.\nFinal Answer: " + json.dumps(data)
 
 
-def report(section="74", status="retrieved", url=S74_URL, text=S74_EXCERPT) -> str:
-    """Task 1's final answer: a plain-text retrieval report."""
+def report(section="74", status="retrieved") -> str:
+    """Task 1's final answer: brief notes (code passes the real text on)."""
     return (
-        "Thought: Retrieval done.\nFinal Answer: RETRIEVAL REPORT\n"
-        f"- act_name: {ICA} | section: {section} | retrieval_status: {status} | "
-        f"source_url: {url}\n  text: {text}"
+        "Thought: Retrieval done.\nFinal Answer: RETRIEVAL NOTES\n"
+        f"- {ICA}, s. {section}: looked up, {status}."
     )
 
 
@@ -184,7 +200,7 @@ def test_questions_ordered_by_priority(plan_data):
 
 def test_both_tasks_contain_the_plan(s74_plan):
     agent = create_legal_researcher(llm=ScriptedLLM([]), tool=StatuteRetrievalTool(http_client=mock_client()))
-    for task in (create_retrieval_task(agent, s74_plan), create_findings_task(agent, s74_plan, fake_fetch)):
+    for task in (create_retrieval_task(agent, s74_plan), create_findings_task(agent, s74_plan, [], fetch=fake_fetch)):
         assert "What does the text of section 74 provide?" in task.description
         assert "{research_questions}" not in task.description  # interpolated
 
@@ -199,8 +215,9 @@ def test_retrieval_task_has_tool_but_no_schema(s74_plan):
 
 def test_findings_task_has_schema_but_no_tools(s74_plan):
     agent = create_legal_researcher(llm=ScriptedLLM([]), tool=StatuteRetrievalTool(http_client=mock_client()))
-    task = create_findings_task(agent, s74_plan, fake_fetch)
+    task = create_findings_task(agent, s74_plan, [], fetch=fake_fetch)
     assert task.output_pydantic is ResearchFindings and task.guardrail is not None
+    assert task.response_model is ResearchFindings  # schema sent once, as response_format
     assert task.tools == []
     assert len(agent.tools) == 1  # the agent itself keeps its tool
 
@@ -247,20 +264,23 @@ def test_successful_retrieval_end_to_end(s74_plan):
     assert isinstance(findings, ResearchFindings)
     assert tool.current_usage_count == 1                              # the tool really ran
     assert "When a contract has been broken" in llm.prompts[1]        # and its text reached the model
-    assert "RETRIEVAL REPORT" in run.retrieval.raw                    # task 1 returned the material
+    assert "RETRIEVAL NOTES" in run.retrieval.raw                     # task 1 returned its notes
+    assert [r.retrieval_status for r in tool.results] == ["retrieved"]  # and the tool recorded the result
     p = findings.provisions[0]
     assert (p.retrieval_status, p.source_url, p.verification_status) == ("retrieved", S74_URL, "unverified")
     assert findings.question_results[1].status == "unanswered"        # case-law question
     assert run.findings_task.retry_count == 0
 
 
-def test_report_is_passed_to_findings_task_as_context(s74_plan):
+def test_findings_task_gets_real_tool_results_built_by_code(s74_plan):
     run, llm, tool, agent = run_researcher(
         s74_plan, [tool_call("74"), report(), final(findings_dict())], mock_client()
     )
     task2_prompt = llm.prompts[2]
-    assert "This is the context you're working with" in task2_prompt  # CrewAI's context block
-    assert "RETRIEVAL REPORT" in task2_prompt and S74_URL in task2_prompt
+    assert "RETRIEVED PROVISIONS (exact tool results)" in task2_prompt
+    assert "When a contract has been broken" in task2_prompt and S74_URL in task2_prompt
+    assert "RETRIEVAL NOTES" in task2_prompt                          # task 1 notes, as context only
+    assert "This is the context you're working with" not in task2_prompt  # in the description instead
 
 
 def test_no_request_carries_both_tools_and_a_schema(s74_plan):
@@ -276,7 +296,8 @@ def test_no_request_carries_both_tools_and_a_schema(s74_plan):
     assert task2[0]["response_model"] is ResearchFindings
     assert "You ONLY have access to the following tools" in llm.prompts[0]      # task 1 lists the tool
     assert "You ONLY have access to the following tools" not in llm.prompts[2]  # task 2 lists none
-    assert "Format your final answer according to the following OpenAPI schema" not in llm.prompts[0]
+    for prompt in (llm.prompts[0], llm.prompts[2]):
+        assert "Format your final answer according to the following OpenAPI schema" not in prompt
 
 
 def test_agent_tools_are_restored_after_the_run(s74_plan):
@@ -292,8 +313,8 @@ def test_section_not_found_end_to_end(s74_plan):
         provisions=[provision(section="9999", status="section_not_found", url=None, title=None)],
     )
     run, llm, tool, agent = run_researcher(
-        s74_plan,
-        [tool_call("9999"), report("9999", "section_not_found", None, "none"), final(data)],
+        with_lead_section(s74_plan, "9999"),
+        [tool_call("9999"), report("9999", "section_not_found"), final(data)],
         mock_client(section=EMPTY_SEARCH),
     )
     assert "section_not_found" in llm.prompts[1]
@@ -308,8 +329,8 @@ def test_source_unavailable_end_to_end(s74_plan):
         provisions=[provision(section="75", status="source_unavailable", url=None, title=None)],
     )
     run, llm, tool, agent = run_researcher(
-        s74_plan,
-        [tool_call("75"), report("75", "source_unavailable", None, "none"), final(data)],
+        with_lead_section(s74_plan, "75"),
+        [tool_call("75"), report("75", "source_unavailable"), final(data)],
         mock_client(status=503),
     )
     assert "source_unavailable" in llm.prompts[1]
@@ -328,12 +349,12 @@ def test_invented_text_is_rejected_and_corrected_end_to_end(s74_plan):
     assert run.findings.question_results[0].findings[0].supporting_excerpt == S74_EXCERPT
 
 
-def test_report_that_misstates_a_lookup_is_caught_in_task_2(s74_plan):
-    """If task 1's report garbles metadata, task 2's guardrail still checks India Code."""
+def test_misreported_metadata_is_caught_in_task_2(s74_plan):
+    """Task 2 is shown the real URL; if it still reports a wrong one, the guardrail catches it."""
     wrong = findings_dict(provisions=[provision(url="https://example.com/s74")])
     run, llm, tool, agent = run_researcher(
         s74_plan,
-        [tool_call("74"), report(url="https://example.com/s74"), final(wrong), final(findings_dict())],
+        [tool_call("74"), report(), final(wrong), final(findings_dict())],
         mock_client(),
     )
     assert run.findings_task.retry_count == 1
@@ -349,7 +370,11 @@ def test_valid_findings_pass(s74_plan):
 
 def test_claiming_retrieval_that_failed_is_flagged(s74_plan):
     data = findings_dict(provisions=[provision(section="9999")])
-    assert any("tool returns 'section_not_found'" in p for p in problems_for(data, s74_plan))
+    data["question_results"][0]["findings"] = []
+    data["question_results"][0]["status"] = "unanswered"
+    data["question_results"][0]["unanswered_reason"] = "x"
+    plan = with_lead_section(s74_plan, "9999")
+    assert any("tool returns 'section_not_found'" in p for p in problems_for(data, plan))
 
 
 def test_altered_source_url_is_flagged(s74_plan):
@@ -377,7 +402,7 @@ def test_answered_without_findings_is_flagged(s74_plan):
 def test_unanswered_without_reason_is_flagged(s74_plan):
     data = findings_dict()
     data["question_results"][1]["unanswered_reason"] = None
-    assert any("give unanswered_reason" in p for p in problems_for(data, s74_plan))
+    assert any("unanswered_reason is required" in p for p in problems_for(data, s74_plan))
 
 
 def test_not_attempted_lead_needs_no_lookup(s74_plan):

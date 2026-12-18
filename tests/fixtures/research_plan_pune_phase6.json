@@ -1,0 +1,178 @@
+{
+ "original_query": "I paid a builder in Pune an advance of Rs 10 lakh for a flat in 2021. Possession was promised by December 2023 but the project is still incomplete. Can I get my money back with interest?",
+ "jurisdiction": "India",
+ "jurisdiction_basis": "inferred_from_query",
+ "jurisdiction_reason": "The query mentions Pune and uses Indian rupees, indicating Indian jurisdiction.",
+ "areas_of_law": [
+  "Contract Law",
+  "Real Estate Law",
+  "Consumer Protection Law",
+  "Property Law"
+ ],
+ "facts_provided": [
+  "I paid a builder in Pune an advance of Rs 10 lakh for a flat in 2021.",
+  "Possession was promised by December 2023.",
+  "The project is still incomplete.",
+  "I want to get my money back with interest."
+ ],
+ "assumptions": [
+  "The payment was made under a written sale agreement.",
+  "The builder is a real estate developer subject to the Real Estate (Regulation and Development) Act, 2016.",
+  "The advance is part of the purchase price.",
+  "No prior notice of breach has been given, unless otherwise.",
+  "Interest, if any, would be governed by statutory provisions or contract terms.",
+  "The buyer seeks a refund rather than specific performance."
+ ],
+ "information_gaps": [
+  "Exact terms of the agreement regarding possession date, refund, and interest.",
+  "Whether the builder is registered under RERA and the project is covered by RERA.",
+  "Any notices or demands sent to the builder.",
+  "Whether any part of the advance has been utilized for construction.",
+  "Whether the buyer has initiated any legal or arbitration proceedings.",
+  "Applicable interest rate stipulated in the contract or under law.",
+  "Exact date when the advance was paid."
+ ],
+ "legal_issues": [
+  {
+   "issue_id": "I1",
+   "issue": "Can the buyer claim a refund of the advance paid due to the builder's failure to deliver possession by the promised date?",
+   "why_it_matters": "Determines the primary remedy sought."
+  },
+  {
+   "issue_id": "I2",
+   "issue": "Is the buyer entitled to interest on the refunded amount, and what rate applies?",
+   "why_it_matters": "Quantifies the monetary recovery."
+  },
+  {
+   "issue_id": "I3",
+   "issue": "What remedies does the Real Estate (Regulation and Development) Act, 2016 provide for delayed possession and refund of advances?",
+   "why_it_matters": "Statutory specific relief may differ from general contract law."
+  },
+  {
+   "issue_id": "I4",
+   "issue": "Can the Consumer Protection Act, 2019 be invoked for a claim of refund and interest for delayed possession?",
+   "why_it_matters": "Provides alternative consumer forum and possible additional remedies."
+  },
+  {
+   "issue_id": "I5",
+   "issue": "What is the limitation period for filing a claim for refund and interest in this context?",
+   "why_it_matters": "Ensures the claim is filed within permissible time."
+  }
+ ],
+ "key_concepts": [
+  "Breach of contract",
+  "Refund of advance",
+  "Interest on delayed payment",
+  "RERA provisions on project delays",
+  "Consumer rights under CPA",
+  "Limitation Act, 1963",
+  "Specific performance vs restitution"
+ ],
+ "provision_leads": [
+  {
+   "act": "Indian Contract Act, 1872",
+   "section": "73",
+   "origin": "analyst_suggestion",
+   "verification_status": "unverified",
+   "confidence": "high",
+   "reason": "Section 73 deals with compensation for loss caused by breach, which may include interest on refunded amount."
+  },
+  {
+   "act": "Indian Contract Act, 1872",
+   "section": "74",
+   "origin": "analyst_suggestion",
+   "verification_status": "unverified",
+   "confidence": "high",
+   "reason": "Section 74 provides for compensation for loss or damage caused by breach, potentially covering interest."
+  },
+  {
+   "act": "Real Estate (Regulation and Development) Act, 2016",
+   "section": null,
+   "origin": "analyst_suggestion",
+   "verification_status": "unverified",
+   "confidence": "medium",
+   "reason": "RERA contains provisions for refund of amounts with interest for delayed possession."
+  },
+  {
+   "act": "Consumer Protection Act, 2019",
+   "section": null,
+   "origin": "analyst_suggestion",
+   "verification_status": "unverified",
+   "confidence": "medium",
+   "reason": "CPA provides consumer remedies for deficiency in services, which may include refund and interest."
+  },
+  {
+   "act": "Limitation Act, 1963",
+   "section": "5",
+   "origin": "analyst_suggestion",
+   "verification_status": "unverified",
+   "confidence": "medium",
+   "reason": "Section 5 defines limitation periods for suits, relevant to filing a claim."
+  }
+ ],
+ "research_questions": [
+  {
+   "question_id": "Q1",
+   "question": "What legal remedies are available to a buyer for refund of the advance paid when a builder fails to deliver possession by the promised date under Indian contract law?",
+   "related_issue_ids": [
+    "I1"
+   ],
+   "priority": "high",
+   "source_types": [
+    "statute",
+    "case_law",
+    "secondary_commentary"
+   ]
+  },
+  {
+   "question_id": "Q2",
+   "question": "Does the Indian Contract Act, 1872 provide for interest on refunded amounts, and if so, what rate applies?",
+   "related_issue_ids": [
+    "I2"
+   ],
+   "priority": "high",
+   "source_types": [
+    "statute",
+    "case_law",
+    "secondary_commentary"
+   ]
+  },
+  {
+   "question_id": "Q3",
+   "question": "What specific provisions of the Real Estate (Regulation and Development) Act, 2016 govern refund of advance and interest for delayed possession?",
+   "related_issue_ids": [
+    "I3"
+   ],
+   "priority": "high",
+   "source_types": [
+    "statute",
+    "secondary_commentary"
+   ]
+  },
+  {
+   "question_id": "Q4",
+   "question": "Can the Consumer Protection Act, 2019 be invoked for a claim of refund and interest for delayed possession, and what relief does it provide?",
+   "related_issue_ids": [
+    "I4"
+   ],
+   "priority": "medium",
+   "source_types": [
+    "statute",
+    "case_law",
+    "secondary_commentary"
+   ]
+  },
+  {
+   "question_id": "Q5",
+   "question": "What is the limitation period for filing a claim for refund and interest in such real estate disputes under Indian law?",
+   "related_issue_ids": [
+    "I5"
+   ],
+   "priority": "medium",
+   "source_types": [
+    "statute",
+    "secondary_commentary"
+   ]
+  }
+ ]
+}

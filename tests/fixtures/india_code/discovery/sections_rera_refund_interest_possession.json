@@ -1,0 +1,2503 @@
+{
+ "id": null,
+ "scope": null,
+ "query": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_17_19_00033_201616_1517807328405 AND (refund OR interest OR possession)",
+ "appliedFilters": null,
+ "sort": null,
+ "configuration": null,
+ "type": "discover",
+ "_embedded": {
+  "searchResult": {
+   "_embedded": {
+    "objects": [
+     {
+      "hitHighlights": null,
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "985c11f7-a522-437b-81d4-02649e6dce3b",
+        "uuid": "985c11f7-a522-437b-81d4-02649e6dce3b",
+        "name": "Rights and duties of allottees.",
+        "handle": "123456789/545142",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T23:17:03Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2016",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_17_19_00033_201616_1517807328405",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_name": [
+          {
+           "value": "The Real Estate (Regulation and Development) Act, 2016.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "16",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "SECTION",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.id": [
+          {
+           "value": "8643",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "17",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Housing and Urban Affairs",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.next_section": [
+          {
+           "value": "20.Establishment and incorporation of Real Estate Regulatory Authority.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.order_number": [
+          {
+           "value": "19",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_from": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_number": [
+          {
+           "value": "18",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_to": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_id": [
+          {
+           "value": "8643",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_number": [
+          {
+           "value": "19",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_page_note": [
+          {
+           "value": "<span style=\"margin-left: 15px;\"></span>(1) The allottee shall be entitled to obtain the information relating to sanctioned plans, layout plans along with the specifications, approved by the competent authority and such other information as provided in this Act or the rules and regulations made thereunder or the agreement for sale signed with the promoter.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The allottee shall be entitled to know stage-wise time schedule of completion of the project, including the provisions for water, sanitation, electricity and other amenities and services as agreed to between the promoter and the allottee in accordance with the terms and conditions of the agreement for sale.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) The allottee shall be entitled to claim the possession of apartment, plot or building, as the case may be, and the association of allottees shall be entitled to claim the possession of the common areas, as per the declaration given by the promoter under sub-clause <i>(C)</i> of clause <i>(l)</i> of sub-section <i>(2)</i> of section 4.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) The allottee shall be entitled to claim the refund of amount paid along with interest at such rate as may be prescribed and compensation in the manner as provided under this Act, from the promoter, if the promoter fails to comply or is unable to give possession of the apartment, plot or building, as the case may be, in accordance with the terms of agreement for sale or due to discontinuance of his business as a developer on account of suspension or revocation of his registration under the provisions of this Act or the rules or regulations made thereunder.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (5) The allottee shall be entitled to have the necessary documents and plans, including that of common areas, after handing over the physical possession of the apartment or plot or building as the case may be, by the promoter.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (6) Every allottee, who has entered into an agreement for sale to take an apartment, plot or building as the case may be, under section 13, shall be responsible to make necessary payments in the manner and within the time as specified in the said agreement for sale and shall pay at the proper time and place, the share of the registration charges, municipal taxes, water and electricity charges, maintenance charges, ground rent, and other charges, if any.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (7) The allottee shall be liable to pay interest, at such rate as may be prescribed, for any delay in payment towards any amount or charges to be paid under sub-section <i>(6)</i>.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (8) The obligations of the allottee under sub-section <i>(6)</i> and the liability towards interest under sub-section <i>(7)</i> may be reduced when mutually agreed to between the promoter and such allottee.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (9) Every allottee of the apartment, plot or building as the case may be, shall participate towards the formation of an association or society or cooperative society of the allottees, or a federation of the same.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (10) Every allottee shall take physical possession of the apartment, plot or building as the case may be, within a period of two months of the occupancy certificate issued for the said apartment, plot or building, as the case may be.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (11) Every allottee shall participate towards registration of the conveyance deed of the apartment, plot or building, as the case may be, as provided under sub-section <i>(1)</i> of section 17 of this Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/545142",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "Rights and duties of allottees.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-07-10T23:17:03.845689Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     },
+     {
+      "hitHighlights": null,
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "e512e6cf-e0e3-4de1-90d6-5cdbf1aebee5",
+        "uuid": "e512e6cf-e0e3-4de1-90d6-5cdbf1aebee5",
+        "name": "Definitions.",
+        "handle": "123456789/545123",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T23:17:02Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2016",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_17_19_00033_201616_1517807328405",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_name": [
+          {
+           "value": "The Real Estate (Regulation and Development) Act, 2016.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "16",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "SECTION",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.id": [
+          {
+           "value": "8626",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.linked_id": [
+          {
+           "value": "RU_CEN_17_0_00001_1522735431532",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "17",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Housing and Urban Affairs",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.next_section": [
+          {
+           "value": "3.Prior registration of real estate project with Real Estate Regulatory Authority.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.order_number": [
+          {
+           "value": "2",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_from": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_number": [
+          {
+           "value": "4",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_to": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_footnote": [
+          {
+           "value": "<p><u><a href=\"1.https://indiacode.gov.in/items/e512e6cf-e0e3-4de1-90d6-5cdbf1aebee5/footnote/2\" rel=\"noopener noreferrer\" target=\"_blank\">1.</a></u> Subs. by the Jammu and Kashmir Reorganization (Adaptation of Central Laws) Order, 2020, <em>vide</em> notification No. S.O. 1123(E) dated (18-3-2020).</p><hr contenteditable=\"false\">",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          },
+          {
+           "value": "<p></p><p><u><a href=\"1.https://indiacode.gov.in/items/e512e6cf-e0e3-4de1-90d6-5cdbf1aebee5/footnote/2\" rel=\"noopener noreferrer\" target=\"_blank\">1.</a></u> Subs. by the Jammu and Kashmir Reorganization (Adaptation of Central Laws) Order, 2020, <em>vide</em> notification No. S.O. 1123(E) dated (18-3-2020)</p><p></p><p><strong>Old Version:--</strong></p><p>\t\t\t“Puducherry”</p><p></p><p></p><p></p><p></p>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 1
+          }
+         ],
+         "dc.identifier.section_id": [
+          {
+           "value": "8626",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_number": [
+          {
+           "value": "2",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_page_note": [
+          {
+           "value": "<span style=\"margin-left: 15px;\"></span>In this Act, unless the context otherwise requires,---<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) &quot;adjudicating officer&quot; means the adjudicating officer appointed under sub-section <i>(1)</i> of section 71;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) &quot;advertisement&quot; means any document described or issued as advertisement through any medium and includes any notice, circular or other documents or publicity in any form, informing persons about a real estate project, or offering for sale of a plot, building or apartment or inviting persons to purchase in any manner such plot, building or apartment or to make advances or deposits for such purposes;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) &quot;agreement for sale&quot; means an agreement entered into between the promoter and the allottee;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) &quot;allottee&quot; in relation to a real estate project, means the person to whom a plot, apartment or building, as the case may be, has been allotted, sold (whether as freehold or leasehold) or otherwise transferred by the promoter, and includes the person who subsequently acquires the said allotment through sale, transfer or otherwise but does not include a person to whom such plot, apartment or building, as the case may be, is given on rent;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) &quot;apartment&quot; whether called block, chamber, dwelling unit, flat, office, showroom, shop, godown, premises, suit, tenement, unit or by any other name, means a separate and self-contained part of any immovable property, including one or more rooms or enclosed spaces, located on one or more floors or any part thereof, in a building or on a plot of land, used or intended to be used for any residential or commercial use such as residence, office, shop, showroom or godown or for carrying on any business, occupation, profession or trade, or for any other type of use ancillary to the purpose specified;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (f)&quot;Appellate Tribunal&quot; means the Real Estate Appellate Tribunal established under section 43;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (g) &quot;appropriate Government&quot; means in respect of matters relating to,---<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) the Union territory without Legislature, the Central Government;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) the Union territory of <sup>1</sup>[Puducherry and Union territory of Jammu and Kashmir], the Union territory Government;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iii) the Union territory of Delhi, the Central Ministry of Urban Development;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iv) the State, the State Government;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (h) &quot;architect&quot; means a person registered as an architect under the provisions of the Architects Act, 1972 (20 of 1972);<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) &quot;Authority&quot; means the Real Estate Regulatory Authority established under sub-section <i>(1)</i> of section 20;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (j) &quot;building&quot; includes any structure or erection or part of a structure or erection which is intended to be used for residential, commercial or for the purpose of any business, occupation, profession or trade, or for any other related purposes;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (k) &quot;carpet area&quot; means the net usable floor area of an apartment, excluding the area covered by the external walls, areas under services shafts, exclusive balcony or verandah area and exclusive open terrace area, but includes the area covered by the internal partition walls of the apartment.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> <i>Explanation</i>.--- For the purpose of this clause, the expression &quot;exclusive balcony or verandah area&quot; means the area of the balcony or verandah, as the case may be, which is appurtenant to the net usable floor area of an apartment, meant for the exclusive use of the allottee; and &quot;exclusive open terrace area&quot; means the area of open terrace which is appurtenant to the net usable floor area of an apartment, meant for the exclusive use of the allottee;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (l) &quot;Chairperson&quot; means the Chairperson of the Real Estate Regulatory Authority appointed under section 21;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (m) &quot;commencement certificate&quot; means the commencement certificate or the building permit or the construction permit, by whatever name called issued by the competent authority to allow or permit the promoter to begin development works on an immovable property, as per the sanctioned plan;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (n) &quot;common areas&quot; mean--- <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) the entire land for the real estate project or where the project is developed in phases and registration under this Act is sought for a phase, the entire land for that phase;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) the stair cases, lifts, staircase and lift lobbies, fire escapes, and common entrances and exits of buildings;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iii) the common basements, terraces, parks, play areas, open parking areas and common storage spaces;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iv) the premises for the lodging of persons employed for the management of the property including accommodation for watch and ward staffs or for the lodging of community service personnel;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (v) installations of central services such as electricity, gas, water and sanitation, air-conditioning and incinerating, system for water conservation and renewable energy;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (vi) the water tanks, sumps, motors, fans, compressors, ducts and all apparatus connected with installations for common use;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (vii) all community and commercial facilities as provided in the real estate project;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (viii) all other portion of the project necessary or convenient for its maintenance, safety, etc., and in common use;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (o) &quot;company&quot; means a company incorporated and registered under the Companies Act, 2013 (18 of 2013) and includes,--- <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) a corporation established by or under any Central Act or State Act;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) a development authority or any public authority established by the Government in this behalf under any law for the time being in force;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (p) &quot;competent authority&quot; means the local authority or any authority created or established under any law for the time being in force by the appropriate Government which exercises authority over land under its jurisdiction, and has powers to give permission for development of such immovable property;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (q) &quot;completion certificate&quot; means the completion certificate, or such other certificate, by whatever name called, issued by the competent authority certifying that the real estate project has been developed according to the sanctioned plan, layout plan and specifications, as approved by the competent authority under the local laws;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (r) &quot;day&quot; means the working day, in the concerned State or Union territory, as the case may be, notified by the appropriate Government from time to time;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (s) &quot;development&quot; with its grammatical variations and cognate expressions, means carrying out the development of immovable property, engineering or other operations in, on, over or under the land or the making of any material change in any immovable property or land and includes re-development;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (t) &quot;development works&quot; means the external development works and internal development works on immovable property;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (u) &quot;engineer&quot; means a person who possesses a bachelor's degree or equivalent from an institution recognised by the All India Council of Technical Education or any University or any institution recognised under a law or is registered as an engineer under any law for the time being in force;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (v) &quot;estimated cost of real estate project&quot; means the total cost involved in developing the real estate project and includes the land cost, taxes, cess, development and other charges;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (w) &quot;external development works&quot; includes roads and road systems landscaping, water supply, sewerage and drainage systems, electricity supply transformer, sub-station, solid waste management and disposal or any other work which may have to be executed in the periphery of, or outside, a project for its benefit, as may be provided under the local laws;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (x) &quot;family&quot; includes husband, wife, minor son and unmarried daughter wholly dependent on a person;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (y) &quot;garage&quot; means a place within a project having a roof and walls on three sides for parking any vehicle, but does not include an unenclosed or uncovered parking space such as open parking areas;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (z)&quot;immovable property&quot; includes land, buildings, rights of ways, lights or any other benefit arising out of land and things attached to the earth or permanently fastened to anything which is attached to the earth, but not standing timber, standing crops or grass;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (za) &quot;interest&quot; means the rates of interest payable by the promoter or the allottee, as the case may be.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> <i>Explanation</i>.--- For the purpose of this clause--- <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) the rate of interest chargeable from the allottee by the promoter, in case of default, shall be equal to the rate of interest which the promoter shall be liable to pay the allottee, in case of default;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) the interest payable by the promoter to the allottee shall be from the date the promoter received the amount or any part thereof till the date the amount or part thereof and interest thereon is refunded, and the interest payable by the allottee to the promoter shall be from the date the allottee defaults in payment to the promoter till the date it is paid;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (zb) &quot;internal development works&quot; means roads, footpaths, water supply, sewers, drains, parks, tree planting, street lighting, provision for community buildings and for treatment and disposal of sewage and sullage water, solid waste management and disposal, water conservation, energy management, fire protection and fire safety requirements, social infrastructure such as education health and other public amenities or any other work in a project for its benefit, as per sanctioned plans;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (zc) &quot;local authority&quot; means the Municipal Corporation or Municipality or Panchayats or any other Local Body constituted under any law for the time being in force for providing municipal services or basic services, as the case may be, in respect of areas under its jurisdiction;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (zd) &quot;Member&quot; means the member of the Real Estate Regulatory Authority appointed under section 21 and includes the Chairperson;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ze) &quot;notification&quot; means a notification published in the Official Gazette and the expression &quot;notify&quot; shall be construed accordingly;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (zf) &quot;occupancy certificate&quot; means the occupancy certificate, or such other certificate, by whatever name called, issued by the competent authority permitting occupation of any building, as provided under local laws, which has provision for civic infrastructure such as water, sanitation and electricity;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (zg) &quot;Person&quot; includes,---<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) an individual;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) a Hindu undivided family;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iii) a company;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iv) a firm under the Indian Partnership Act, 1932 (9 of 1932) or the Limited Liability Partnership Act, 2008 (6 of 2009), as the case may be;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (v) a competent authority;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (vi) an association of persons or a body of individuals whether incorporated or not;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (vii) a co-operative society registered under any law relating to co-operative societies;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (viii) any such other entity as the appropriate Government may, by notification, specify in this behalf;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (zh) &quot;planning area&quot; means a planning area or a development area or a local planning area or a regional development plan area, by whatever name called, or any other area specified as such by the appropriate Government or any competent authority and includes any area designated by the appropriate Government or the competent authority to be a planning area for future planned development, under the law relating to Town and Country Planning for the time being in force and as revised from time to time;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (zi) &quot;prescribed&quot; means prescribed by rules made under this Act;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (zj) &quot;project&quot; means the real estate project as defined in clause (zn);<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (zk) &quot;promoter&quot; means,--- <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) a person who constructs or causes to be constructed an independent building or a building consisting of apartments, or converts an existing building or a part thereof into apartments, for the purpose of selling all or some of the apartments to other persons and includes his assignees; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) a person who develops land into a project, whether or not the person also constructs structures on any of the plots, for the purpose of selling to other persons all or some of the plots in the said project, whether with or without structures thereon; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iii) any development authority or any other public body in respect of allottees of--- <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) buildings or apartments, as the case may be, constructed by such authority or body on lands owned by them or placed at their disposal by the Government; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) plots owned by such authority or body or placed at their disposal by the Government, for the purpose of selling all or some of the apartments or plots; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (iv) an apex State level co-operative housing finance society and a primary co-operative housing society which constructs apartments or buildings for its Members or in respect of the allottees of such apartments or buildings; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (v) any other person who acts himself as a builder, coloniser, contractor, developer, estate developer or by any other name or claims to be acting as the holder of a power of attorney from the owner of the land on which the building or apartment is constructed or plot is developed for sale; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (vi) such other person who constructs any building or apartment for sale to the general public.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> <i>Explanation</i>.--- For the purposes of this clause, where the person who constructs or converts a building into apartments or develops a plot for sale and the person who sells apartments or plots are different person, both of them shall be deemed to be the promoters and shall be jointly liable as such for the functions and responsibilities specified under this Act or the rules and regulations made thereunder;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (zl) &quot;prospectus&quot; means any document described or issued as a prospectus or any notice, circular, or other document offering for sale of any real estate project or inviting any person to make advances or deposits for such purposes;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (zm) &quot;real estate agent&quot; means any person, who negotiates or acts on behalf of one person in a transaction of transfer of his plot, apartment or building, as the case may be, in a real estate project, by way of sale, with another person or transfer of plot, apartment or building, as the case may be, of any other person to him and receives remuneration or fees or any other charges for his services whether as a commission or otherwise and includes a person who introduces, through any medium, prospective buyers and sellers to each other for negotiation for sale or purchase of plot, apartment or building, as the case may be, and includes property dealers, brokers, middlemen by whatever name called;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (zn) &quot;real estate project&quot; means the development of a building or a building consisting of apartments, or converting an existing building or a part thereof into apartments, or the development of land into plots or apartments, as the case may be, for the purpose of selling all or some of the said apartments or plots or building, as the case may be, and includes the common areas, the development works, all improvements and structures thereon, and all easement, rights and appurtenances belonging thereto;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (zo) &quot;regulations&quot; means the regulations made by the Authority under this Act;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (zp) &quot;rule&quot; means the rules made under this Act by the appropriate Government;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (zq) &quot;sanctioned plan&quot; means the site plan, building plan, service plan, parking and circulation plan, landscape plan, layout plan, zoning plan and such other plan and includes structural designs, if applicable, permissions such as environment permission and such other permissions, which are approved by the competent authority prior to start of a real estate project;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (zr) words and expressions used herein but not defined in this Act and defined in any law for the time being in force or in the municipal laws or such other relevant laws of the appropriate Government shall have the same meanings respectively assigned to them in those laws.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/545123",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "Definitions.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-11-05T10:26:47.127080Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     },
+     {
+      "hitHighlights": null,
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "0b000f69-17c4-465e-a7e0-cad878af1f02",
+        "uuid": "0b000f69-17c4-465e-a7e0-cad878af1f02",
+        "name": "Return of amount and compensation.",
+        "handle": "123456789/545141",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T23:17:03Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2016",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_17_19_00033_201616_1517807328405",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_name": [
+          {
+           "value": "The Real Estate (Regulation and Development) Act, 2016.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "16",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "SECTION",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.id": [
+          {
+           "value": "8642",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "17",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Housing and Urban Affairs",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.next_section": [
+          {
+           "value": "19.Rights and duties of allottees.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.order_number": [
+          {
+           "value": "18",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_from": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_number": [
+          {
+           "value": "17",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_to": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_id": [
+          {
+           "value": "8642",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_number": [
+          {
+           "value": "18",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_page_note": [
+          {
+           "value": "<span style=\"margin-left: 15px;\"></span>(1) If the promoter fails to complete or is unable to give possession of an apartment, plot or building,—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) in accordance with the terms of the agreement for sale or, as the case may be, duly completed by the date specified therein; or<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) due to discontinuance of his business as a developer on account of suspension or revocation of the registration under this Act or for any other reason,<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> he shall be liable on demand to the allottees, in case the allottee wishes to withdraw from the project, without prejudice to any other remedy available, to return the amount received by him in respect of that apartment, plot, building, as the case may be, with interest at such rate as may be prescribed in this behalf including compensation in the manner as provided under this Act:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The promoter shall compensate the allottees in case of any loss caused to him due to defective title of the land, on which the project is being developed or has been developed, in the manner as provided under this Act, and the claim for compensation under this subsection shall not be barred by limitation provided under any law for the time being in force.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) If the promoter fails to discharge any other obligations imposed on him under this Act or the rules or regulations made thereunder or in accordance with the terms and conditions of the agreement for sale, he shall be liable to pay such compensation to the allottees, in the manner as provided under this Act. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/545141",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "Return of amount and compensation.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-07-10T23:17:03.767163Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     },
+     {
+      "hitHighlights": null,
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "b7fcf299-d6f5-4010-898a-6348b478724c",
+        "uuid": "b7fcf299-d6f5-4010-898a-6348b478724c",
+        "name": "No deposit or advance to be taken by promoter without first entering into agreement for sale.",
+        "handle": "123456789/545135",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T23:17:03Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2016",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_17_19_00033_201616_1517807328405",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_name": [
+          {
+           "value": "The Real Estate (Regulation and Development) Act, 2016.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "16",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "SECTION",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.id": [
+          {
+           "value": "8637",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.linked_id": [
+          {
+           "value": "RU_CEN_17_0_00006_1522736935430",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          },
+          {
+           "value": "RU_CEN_17_0_00005_1522736894473",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 1
+          },
+          {
+           "value": "RU_CEN_17_0_00004_1522736843807",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 2
+          },
+          {
+           "value": "RU_CEN_17_0_00003_1522736792969",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 3
+          },
+          {
+           "value": "RU_CEN_17_0_00002_1522736748617",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 4
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "17",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Housing and Urban Affairs",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.next_section": [
+          {
+           "value": "14.Adherence to sanctioned plans and project specifications by the promoter.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.order_number": [
+          {
+           "value": "13",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_from": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_number": [
+          {
+           "value": "15",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_to": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_id": [
+          {
+           "value": "8637",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_number": [
+          {
+           "value": "13",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_page_note": [
+          {
+           "value": "<span style=\"margin-left: 15px;\"></span>(1) A promoter shall not accept a sum more than ten per cent. of the cost of the apartment, plot, or building as the case may be, as an advance payment or an application fee, from a person without first entering into a written agreement for sale with such person and register the said agreement for sale, under any law for the time being in force.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The agreement for sale referred to in sub-section <i>(1)</i> shall be in such form as may be prescribed and shall specify the particulars of development of the project including the construction of building and apartments, along with specifications and internal development works and external development works, the dates and the manner by which payments towards the cost of the apartment, plot, or building, as the case may be, are to be made by the allottees and the date on which the possession of the apartment, plot or building is to be handed over, the rates of interest payable by the promoter to the allottee and the allottee to the promoter in case of default, and such other particulars, as may be prescribed. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/545135",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "No deposit or advance to be taken by promoter without first entering into agreement for sale.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-07-10T23:17:03.352973Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     },
+     {
+      "hitHighlights": null,
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "ab70f36e-ee4c-4633-b59b-708385741992",
+        "uuid": "ab70f36e-ee4c-4633-b59b-708385741992",
+        "name": "Functions and duties of promoter.",
+        "handle": "123456789/545133",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T23:17:03Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2016",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_17_19_00033_201616_1517807328405",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_name": [
+          {
+           "value": "The Real Estate (Regulation and Development) Act, 2016.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "16",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "SECTION",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.id": [
+          {
+           "value": "8635",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "17",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Housing and Urban Affairs",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.next_section": [
+          {
+           "value": "12.Obligations of promoter regarding veracity of the advertisement or prospectus.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.order_number": [
+          {
+           "value": "11",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_from": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_number": [
+          {
+           "value": "13",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_to": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_id": [
+          {
+           "value": "8635",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_number": [
+          {
+           "value": "11",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_page_note": [
+          {
+           "value": "<span style=\"margin-left: 15px;\"></span>(1) The promoter shall, upon receiving his Login Id and password under clause <i>(a)</i> of sub-section <i>(1)</i> or under sub-section <i>(2)</i> of section 5, as the case may be, create his web page on the website of the Authority and enter all details of the proposed project as provided under sub-section <i>(2)</i> of section 4, in all the fields as provided, for public viewing, including--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) details of the registration granted by the Authority;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) quarterly up-to-date the list of number and types of apartments or plots, as the case may be, booked;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) quarterly up-to-date the list of number of garages booked;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) quarterly up-to-date the list of approvals taken and the approvals which are pending subsequent to commencement certificate;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) quarterly up-to-date status of the project; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (f) such other information and documents as may be specified by the regulations made by the Authority.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The advertisement or prospectus issued or published by the promoter shall mention prominently the website address of the Authority, wherein all details of the registered project have been entered and include the registration number obtained from the Authority and such other matters incidental thereto.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) The promoter, at the time of the booking and issue of allotment letter shall be responsible to make available to the allottee, the following information, namely:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) sanctioned plans, layout plans, along with specifications, approved by the competent authority, by display at the site or such other place as may be specified by the regulations made by the Authority;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) the stage wise time schedule of completion of the project, including the provisions for civic infrastructure like water, sanitation and electricity.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (4) The promoter shall--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) be responsible for all obligations, responsibilities and functions under the provisions of this Act or the rules and regulations made thereunder or to the allottees as per the agreement for sale, or to the association of allottees, as the case may be, till the conveyance of all the apartments, plots or buildings, as the case may be, to the allottees, or the common areas to the association of allottees or the competent authority, as the case may be:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> Provided that the responsibility of the promoter, with respect to the structural defect or any other defect for such period as is referred to in sub-section <i>(3)</i> of section 14, shall continue even after the conveyance deed of all the apartments, plots or buildings, as the case may be, to the allottees are executed.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) be responsible to obtain the completion certificate or the occupancy certificate, or both, as applicable, from the relevant competent authority as per local laws or other laws for the time being in force and to make it available to the allottees individually or to the association of allottees, as the case may be;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) be responsible to obtain the lease certificate, where the real estate project is developed on a leasehold land, specifying the period of lease, and certifying that all dues and charges in regard to the leasehold land has been paid, and to make the lease certificate available to the association of allottees;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) be responsible for providing and maintaining the essential services, on reasonable charges, till the taking over of the maintenance of the project by the association of the allottees;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) enable the formation of an association or society or co-operative society, as the case may be, of the allottees, or a federation of the same, under the laws applicable:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> Provided that in the absence of local laws, the association of allottees, by whatever name called, shall be formed within a period of three months of the majority of allottees having booked their plot or apartment or building, as the case may be, in the project;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (f) execute a registered conveyance deed of the apartment, plot or building, as the case may be, in favour of the allottee along with the undivided proportionate title in the common areas to the association of allottees or competent authority, as the case may be, as provided under section 17 of this Act;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (g) pay all outgoings until he transfers the physical possession of the real estate project to the allottee or the associations of allottees, as the case may be, which he has collected from the allottees, for the payment of outgoings (including land cost, ground rent, municipal or other local taxes, charges for water or electricity, maintenance charges, including mortgage loan and interest on mortgages or other encumbrances and such other liabilities payable to competent authorities, banks and financial institutions, which are related to the project):<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> Provided that where any promoter fails to pay all or any of the outgoings collected by him from the allottees or any liability, mortgage loan and interest thereon before transferring the real estate project to such allottees, or the association of the allottees, as the case may be, the promoter shall continue to be liable, even after the transfer of the property, to pay such outgoings and penal charges, if any, to the authority or person to whom they are payable and be liable for the cost of any legal proceedings which may be taken therefor by such authority or person;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (h) after he executes an agreement for sale for any apartment, plot or building, as the case may be, not mortgage or create a charge on such apartment, plot or building, as the case may be, and if any such mortgage or charge is made or created then notwithstanding anything contained in any other law for the time being in force, it shall not affect the right and interest of the allottee who has taken or agreed to take such apartment, plot or building, as the case may be;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (5) The promoter may cancel the allotment only in terms of the agreement for sale:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that the allottee may approach the Authority for relief, if he is aggrieved by such cancellation and such cancellation is not in accordance with the terms of the agreement for sale, unilateral and without any sufficient cause.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (6) The promoter shall prepare and maintain all such other details as may be specified, from time to time, by regulations made by the Authority.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/545133",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "Functions and duties of promoter.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-07-10T23:17:03.218262Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     },
+     {
+      "hitHighlights": null,
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "82d0f78f-5857-43b3-b826-64bbff24a70e",
+        "uuid": "82d0f78f-5857-43b3-b826-64bbff24a70e",
+        "name": "Transfer of title.",
+        "handle": "123456789/545140",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T23:17:03Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2016",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_17_19_00033_201616_1517807328405",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_name": [
+          {
+           "value": "The Real Estate (Regulation and Development) Act, 2016.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "16",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "SECTION",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.id": [
+          {
+           "value": "8641",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "17",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Housing and Urban Affairs",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.next_section": [
+          {
+           "value": "18.Return of amount and compensation.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.order_number": [
+          {
+           "value": "17",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_from": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_number": [
+          {
+           "value": "17",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_to": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_footnote": [
+          {
+           "value": "<p><u><a href=\"https://indiacode.gov.in/items/82d0f78f-5857-43b3-b826-64bbff24a70e/footnote/2\" rel=\"noopener noreferrer\" target=\"_blank\">1.</a></u> Subs. by the Real Estate (Regulation and Development) Removal of Difficulties Order, 2016 S.O. 3347(E), for &quot;occupancy&quot; (w.e.f. 28-10-2016).</p><hr contenteditable=\"false\">",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          },
+          {
+           "value": "<p></p><p>1. Subs. by the Real Estate (Regulation and Development) Removal of Difficulties Order, 2016 S.O. 3347(E), for &quot;occupancy&quot; (w.e.f. 28-10-2016).</p><p></p><p><strong>Old Version:--</strong></p><p class=\"ql-align-justify\">\t\t\t“occupancy”</p><p></p><p></p><p></p><p></p><p></p><p></p><p></p>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 1
+          }
+         ],
+         "dc.identifier.section_id": [
+          {
+           "value": "8641",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_number": [
+          {
+           "value": "17",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_page_note": [
+          {
+           "value": "<p>\t(1) The promoter shall execute a registered conveyance deed in favour of the allottee along with the undivided proportionate title in the common areas to the association of the allottees or the competent authority, as the case may be, and hand over the physical possession of the plot, apartment of building, as the case may be, to the allottees and the common areas to the association of the allottees or the competent authority, as the case may be, in a real estate project, and the other title documents pertaining thereto within specified period as per sanctioned plans as provided under the local laws:</p><p>\tProvided that, in the absence of any local law, conveyance deed in favour of the allottee or the association of the allottees or the competent authority, as the case may be, under this section shall be carried out by the promoter within three months from date of issue of occupancy certificate.</p><p>\t(2) After obtaining the occupancy certificate and handing over physical possession to the allottees in terms of sub-section <em>(1)</em>, it shall be the responsibility of the promoter to handover the necessary documents and plans, including common areas, to the association of the allottees or the competent authority, as the case may be, as per the local laws:</p><p>\tProvided that, in the absence of any local law, the promoter shall handover the necessary documents and plans, including common areas, to the association of the allottees or the competent authority, as the case may be, within thirty days after obtaining the <sup><strong><u><a href=\"https://indiacode.gov.in/items/82d0f78f-5857-43b3-b826-64bbff24a70e/footnote/2\" rel=\"noopener noreferrer\" target=\"_blank\">1</a></u></strong></sup>[completion] certificate. </p><hr contenteditable=\"false\">",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/545140",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "Transfer of title.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-11-05T10:44:41.213672Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     },
+     {
+      "hitHighlights": null,
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "7c077387-f4e8-4706-8c1b-e340b005a6ff",
+        "uuid": "7c077387-f4e8-4706-8c1b-e340b005a6ff",
+        "name": "Qualifications for appointment of Chairperson and Members.",
+        "handle": "123456789/545172",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T23:17:05Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2016",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_17_19_00033_201616_1517807328405",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_name": [
+          {
+           "value": "The Real Estate (Regulation and Development) Act, 2016.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "16",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "SECTION",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.id": [
+          {
+           "value": "8670",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "17",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Housing and Urban Affairs",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.next_section": [
+          {
+           "value": "47.Term of office of Chairperson and Members.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.order_number": [
+          {
+           "value": "46",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_from": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_number": [
+          {
+           "value": "25",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_to": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_id": [
+          {
+           "value": "8670",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_number": [
+          {
+           "value": "46",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_page_note": [
+          {
+           "value": "<span style=\"margin-left: 15px;\"></span>(1) A person shall not be qualified for appointment as the Chairperson or a Member of the Appellate Tribunal unless he,—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) in the case of Chairperson, is or has been a Judge of a High Court; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) in the case of a Judicial Member he has held a judicial office in the territory of India for at least fifteen years or has been a member of the Indian Legal Service and has held the post of Additional Secretary of that service or any equivalent post, or has been an advocate for at least twenty years with experience in dealing with real estate matters; and<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) in the case of a Technical or Administrative Member, he is a person who is well-versed in the field of urban development, housing, real estate development, infrastructure, economics, planning, law, commerce, accountancy, industry, management, public affairs or administration and possesses experience of at least twenty years in the field or who has held the post in the Central Government or a State Government equivalent to the post of Additional Secretary to the Government of India or an equivalent post in the Central Government or an equivalent post in the State Government.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) The Chairperson of the Appellate Tribunal shall be appointed by the appropriate Government in consultation with the Chief Justice of High Court or his nominee.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) The Judicial Members and Technical or Administrative Members of the Appellate Tribunal shall be appointed by the appropriate Government on the recommendations of a Selection Committee consisting of the Chief Justice of the High Court or his nominee, the Secretary of the Department handling Housing and the Law Secretary and in such manner as may be prescribed. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/545172",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "Qualifications for appointment of Chairperson and Members.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-07-10T23:17:05.770972Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     },
+     {
+      "hitHighlights": null,
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "03b0e878-4424-4b0c-9a2f-5d2af464f9b0",
+        "uuid": "03b0e878-4424-4b0c-9a2f-5d2af464f9b0",
+        "name": "Recovery of interest or penalty or compensation and enforcement of order, etc.",
+        "handle": "123456789/545165",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T23:17:05Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2016",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_17_19_00033_201616_1517807328405",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_name": [
+          {
+           "value": "The Real Estate (Regulation and Development) Act, 2016.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "16",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "SECTION",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.id": [
+          {
+           "value": "8664",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "17",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Housing and Urban Affairs",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.next_section": [
+          {
+           "value": "41.Establishment of Central Advisory Council.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.order_number": [
+          {
+           "value": "40",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_from": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_number": [
+          {
+           "value": "23",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_to": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_id": [
+          {
+           "value": "8664",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_number": [
+          {
+           "value": "40",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_page_note": [
+          {
+           "value": "<span style=\"margin-left: 15px;\"></span>(1) If a promoter or an allottee or a real estate agent, as the case may be, fails to pay any interest or penalty or compensation imposed on him, by the adjudicating officer or the Regulatory Authority or the Appellate Authority, as the case may be, under this Act or the rules and regulations made thereunder, it shall be recoverable from such promoter or allottee or real estate agent, in such manner as may be prescribed as an arrears of land revenue.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) If any adjudicating officer or the Regulatory Authority or the Appellate Tribunal, as the case may be, issues any order or directs any person to do any act, or refrain from doing any act, which it is empowered to do under this Act or the rules or regulations made thereunder, then in case of failure by any person to comply with such order or direction, the same shall be enforced, in such manner as may be prescribed.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/545165",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "Recovery of interest or penalty or compensation and enforcement of order, etc.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-07-10T23:17:05.391125Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     },
+     {
+      "hitHighlights": null,
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "a5c8a1a5-4bd0-413a-88c8-23d97ff78332",
+        "uuid": "a5c8a1a5-4bd0-413a-88c8-23d97ff78332",
+        "name": "Functions of real estate agents.",
+        "handle": "123456789/545132",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T23:17:03Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2016",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_17_19_00033_201616_1517807328405",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_name": [
+          {
+           "value": "The Real Estate (Regulation and Development) Act, 2016.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "16",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "SECTION",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.id": [
+          {
+           "value": "8634",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "17",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Housing and Urban Affairs",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.next_section": [
+          {
+           "value": "11.Functions and duties of promoter.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.order_number": [
+          {
+           "value": "10",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_from": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_number": [
+          {
+           "value": "13",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_to": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_id": [
+          {
+           "value": "8634",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_number": [
+          {
+           "value": "10",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_page_note": [
+          {
+           "value": "<span style=\"margin-left: 15px;\"></span>Every real estate agent registered under section 9 shall—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (a) not facilitate the sale or purchase of any plot, apartment or building, as the case may be, in a real estate project or part of it, being sold by the promoter in any planning area, which is not registered with the Authority;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (b) maintain and preserve such books of account, records and documents as may be prescribed;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (c) not involve himself in any unfair trade practices, namely:—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) the practice of making any statement, whether orally or in writing or by visible representation which—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (A) falsely represents that the services are of a particular standard or grade;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (B) represents that the promoter or himself has approval or affiliation which such promoter or himself does not have;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (C) makes a false or misleading representation concerning the services;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) permitting the publication of any advertisement whether in any newspaper or otherwise of services that are not intended to be offered.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (d) facilitate the possession of all the information and documents, as the allottee, is entitled to, at the time of booking of any plot, apartment or building, as the case may be;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (e) discharge such other functions as may be prescribed. <br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/545132",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "Functions of real estate agents.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-07-10T23:17:03.147330Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     },
+     {
+      "hitHighlights": null,
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "4147a3da-0e83-41a5-9048-f9a9cf704848",
+        "uuid": "4147a3da-0e83-41a5-9048-f9a9cf704848",
+        "name": "Adherence to sanctioned plans and project specifications by the promoter.",
+        "handle": "123456789/545136",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T23:17:03Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2016",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_17_19_00033_201616_1517807328405",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_name": [
+          {
+           "value": "The Real Estate (Regulation and Development) Act, 2016.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "16",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "SECTION",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.id": [
+          {
+           "value": "8638",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "17",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Housing and Urban Affairs",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.next_section": [
+          {
+           "value": "15.Obligations of promoter in case of transfer of a real estate project to a third party.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.order_number": [
+          {
+           "value": "14",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_from": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_number": [
+          {
+           "value": "15",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.page_to": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_id": [
+          {
+           "value": "8638",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_number": [
+          {
+           "value": "14",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.section_page_note": [
+          {
+           "value": "<span style=\"margin-left: 15px;\"></span>(1) The proposed project shall be developed and completed by the promoter in accordance with the sanctioned plans, layout plans and specifications as approved by the competent authorities.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (2) Notwithstanding anything contained in any law, contract or agreement, after the sanctioned plans, layout plans and specifications and the nature of the fixtures, fittings, amenities and common areas, of the apartment, plot or building, as the case may be, as approved by the competent authority, are disclosed or furnished to the person who agree to take one or more of the said apartment, plot or building, as the case may be, the promoter shall not make—<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (i) any additions and alterations in the sanctioned plans, layout plans and specifications and the nature of fixtures, fittings and amenities described therein in respect of the apartment, plot or building, as the case may be, which are agreed to be taken, without the previous consent of that person:<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> Provided that the promoter may make such minor additions or alterations as may be required by the allottee, or such minor changes or alterations as may be necessary due to architectural and structural reasons duly recommended and verified by an authorised Architect or Engineer after proper declaration and intimation to the allottee.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <i>Explanation</i>.— For the purpose of this clause, minor additions or alterations excludes structural change including an addition to the area or change in height, or the removal of part of a building, or any change to the structure, such as the construction or removal or cutting into of any wall or a part of a wall, partition, column, beam, joist, floor including a mezzanine floor or other support, or a change to or closing of any required means of access ingress or egress or a change to the fixtures or equipment, etc.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span> (ii) any other alterations or additions in the sanctioned plans, layout plans and specifications of the buildings or the common areas within the project without the previous written consent of at least two-thirds of the allottees, other than the promoter, who have agreed to take apartments in such building.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <i>Explanation</i>.— For the purpose of this clause, the allottee, irrespective of the number of apartments or plots, as the case may be, booked by him or booked in the name of his family, or in the case of other persons such as companies or firms or any association of individuals, etc., by whatever name called, booked in its name or booked in the name of its associated entities or related enterprises, shall be considered as one allottee only.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> (3) In case any structural defect or any other defect in workmanship, quality or provision of services or any other obligations of the promoter as per the agreement for sale relating to such development is brought to the notice of the promoter within a period of five years by the allottee from the date of handing over possession, it shall be the duty of the promoter to rectify such defects without further charge, within thirty days, and in the event of promoter's failure to rectify such defects within such time, the aggrieved allottees shall be entitled to receive appropriate compensation in the manner as provided under this Act.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/545136",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "Adherence to sanctioned plans and project specifications by the promoter.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-07-10T23:17:03.408156Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     }
+    ]
+   },
+   "page": {
+    "number": 0,
+    "size": 10,
+    "totalPages": 3,
+    "totalElements": 29
+   }
+  },
+  "facets": [
+   {
+    "name": "dateIssued",
+    "facetType": "date",
+    "facetLimit": 12,
+    "minValue": "0002-11-30",
+    "maxValue": "9668-11-25",
+    "openByDefault": true,
+    "_embedded": {
+     "values": []
+    }
+   },
+   {
+    "name": "identifier_collection",
+    "facetType": "text",
+    "facetLimit": 10,
+    "openByDefault": true,
+    "page": {
+     "number": 0,
+     "size": 10
+    },
+    "_embedded": {
+     "values": [
+      {
+       "label": "SECTION",
+       "count": 29,
+       "authorityKey": null,
+       "type": "discover"
+      }
+     ]
+    }
+   },
+   {
+    "name": "itemtype",
+    "facetType": "text",
+    "facetLimit": 5,
+    "openByDefault": true,
+    "_embedded": {
+     "values": []
+    }
+   }
+  ]
+ }
+}

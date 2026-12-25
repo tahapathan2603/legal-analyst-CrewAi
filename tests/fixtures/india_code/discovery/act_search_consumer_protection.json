@@ -1,0 +1,395 @@
+{
+ "id": null,
+ "scope": null,
+ "query": "dc.identifier.collection:ACT AND dc.identifier.state_name:CENTRAL AND dc.title:(consumer protection)",
+ "appliedFilters": null,
+ "sort": null,
+ "configuration": null,
+ "type": "discover",
+ "_embedded": {
+  "searchResult": {
+   "_embedded": {
+    "objects": [
+     {
+      "hitHighlights": {
+       "dc.description.abstract": [
+        "The <em>Consumer</em> <em>Protection</em> <em>Act</em>, 2019\nStructure Highlights\n•\tChapters: At least IV (<em>Consumer</em> Disputes Redressal Commission) and mentions of other chapters (I - Preliminary, II - <em>Consumer</em> <em>Protection</em> Councils, III - <em>Central</em> <em>Consumer</em> <em>Protection</em> Authority)\n•\tSections: Snippets provided up to Section 93 (with gaps) and a separate snippet starting from Section 17\nKey Aspects Summarized by Category\n1. <em>Consumer</em> <em>Protection</em> Councils\n•\t<em>Central</em> <em>Consumer</em> <em>Protection</em> Council: Established by the <em>Central</em> Government.\n•\tState <em>Consumer</em> <em>Protection</em> Councils: Established by State Governments.\n•\tDistrict <em>Consumer</em> <em>Protection</em> Council: Established by State Governments for each district.\n2. "
+       ]
+      },
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "1b6c1754-47b1-411e-9607-1712a9caf368",
+        "uuid": "1b6c1754-47b1-411e-9607-1712a9caf368",
+        "name": "The Consumer Protection Act, 2019",
+        "handle": "123456789/496115",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T20:10:29Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2019",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.enact_date": [
+          {
+           "value": "2019-08-09",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.enforcement_date": [
+          {
+           "value": "24th July, 2020.-- S. 2 clauses (4), (13), (14), (16), (40), s. 10 to 27 (both inclusive), sub-clause (iv) of clause (a) of sub-section (1) of section 58, s. 88, 89, 92 and 93, 94, 96, 97 and 99, clause (f) to (m) of sub-section 2 and clauses (zg), (zh) and (zi) of sub-section 2 of s. 101, 104, vide notification No. S.O. 2421(E), dated 23rd July 2020, see Gazette of India, Extraordinary, Part II, sec. 3(ii).",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.entry_date": [
+          {
+           "value": "2020-08-03",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.issued": [
+          {
+           "value": "2019-08-09",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.description.abstract": [
+          {
+           "value": "The Consumer Protection Act, 2019\nStructure Highlights\n•\tChapters: At least IV (Consumer Disputes Redressal Commission) and mentions of other chapters (I - Preliminary, II - Consumer Protection Councils, III - Central Consumer Protection Authority)\n•\tSections: Snippets provided up to Section 93 (with gaps) and a separate snippet starting from Section 17\nKey Aspects Summarized by Category\n1. Consumer Protection Councils\n•\tCentral Consumer Protection Council: Established by the Central Government.\n•\tState Consumer Protection Councils: Established by State Governments.\n•\tDistrict Consumer Protection Council: Established by State Governments for each district.\n2. Central Consumer Protection Authority\n•\tEstablishment: Under Section 10, with a Chief Commissioner and Commissioners.\n•\tPowers &amp; Functions: Protect consumer rights, prevent unfair trade practices, regulate false/misleading advertisements, and more.\n3. Consumer Disputes Redressal Commission\n•\tDistrict Forum: Handles complaints up to ₹20 lakhs with a President and two members.\n•\tComposition &amp; Procedure: Detailed eligibility and procedural guidelines.\n4. Offences and Penalties\n•\tPenalties: For non-compliance, false advertisements, and adulterated/spurious goods, with varying imprisonment and fines.\n5. Complaint Mechanism\n•\tFiling Complaints: Electronically or in writing with the District Collector, Commissioner, or Central Authority.\nGaps in Summary\n•\tFull Structure: Missing due to snippet context.\n•\tDetailed Provisions: Many sections not included.\n•\tTransition &amp; Miscellaneous: Not covered.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_21_44_00007_201935_1596441164903",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "35",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "ACT",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.department_id": [
+          {
+           "value": "44",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.department_name": [
+          {
+           "value": "Department of Consumer Affairs",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.givenid": [
+          {
+           "value": "201935",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "21",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Consumer Affairs, Food and Public Distribution",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.no_of_chapter": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.no_of_section": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.preamble_description": [
+          {
+           "value": "<center style=\"font-size: 17px;\"> THE CONSUMER PROTECTION ACT, 2019</center> <center style=\"font-size: 16px;\">ACT NO. 35 OF 2019</center> <p style=\"text-align:right;\">[<i>9th August, 2019.</i>]</p> An Act to provide for protection of the interests of consumers and for the said purpose, to establish authorities for timely and effective administration and settlement of consumers' disputes and for matters connected therewith or incidentalthereto.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>BE it enacted by Parliament in the Seventieth Year of the Republic of India as follows:---<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.refact": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.reference_sites": [
+          {
+           "value": "Ministry of Consumer Affairs, Food & Public Distrbution https://consumeraffairs.gov.in/pages/whos-who",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          },
+          {
+           "value": "Department of Consumer Affairs https://consumeraffairs.gov.in/",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 1
+          },
+          {
+           "value": "Concerned Ministry/Department Acts and Rules https://consumeraffairs.gov.in/pages/consumer-protection-acts",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 2
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/496115",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.legislation.history": [
+          {
+           "value": "<p>Legislative History: </p><p>The Consumer Protection Act, 2019</p><p></p><p>Short Title - \tThe Consumer Protection Act, 2019 </p><p>Act Number / Year - Act No. 35 of 2019</p><p>Act ID (India Code) - 201935</p><p>Presidential Assent / Enactment Date - August 9, 2019</p><p>Enforcement Date - Phased enforcement commencing with specific provisions on July 20, 2020. </p><p>Nodal Ministry -\tMinistry of Consumer Affairs, Food and Public Distribution </p><p></p><p>Precedent &amp; Statutory Rationale</p><p></p><p>1.\tModernizing Consumer Rights for the Digital Age:</p><p>o\tPrior to 2019, consumer disputes were adjudicated under the Consumer Protection Act, 1986. However, rapid globalization, a surge in e-commerce transactions, digital marketing, telemarketing, and multi-layered supply chains exposed severe limitations in the old legal framework, particularly regarding swift grievance redressal and digital marketplace accountability.</p><p>o\tComprehensive legislative overhaul was required to safeguard consumers against increasingly complex unfair trade practices, fraudulent online sellers, and sub-standard or hazardous products.</p><p>2.\tEstablishment of Central Regulatory Authorities and Product Liability:</p><p>o\tThe Act was formulated to provide for the protection of the interests of consumers and for that purpose to establish authorities for timely and effective administration and settlement of consumer disputes.</p><p>o\tIt establishes the Central Consumer Protection Authority (CCPA) to regulate unfair trade practices, curb misleading ads, issue class-action safety recalls, and introduce strict Product Liability provisions holding manufacturers and sellers financially liable for harm caused by defective goods or services.</p><p></p><p>Parliamentary Trajectory &amp; Enactment</p><p></p><p>•\tFormulation: Developed by the Department of Consumer Affairs following intensive stakeholder consultations, parliamentary committee scrutiny, and policy reviews of emerging global consumer protection standards.</p><p>•\tParliamentary Passage: Tabled, debated, and successfully passed by both houses of the Parliament of India, receiving the formal assent of the President of India on August 9, 2019.</p><p>•\tEnforcement: Enforced on July 20, 2020.</p><p></p><p>Source: India Code (indiacode.gov.in) and Ministry of Law and Justice Official Records.</p><p></p>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "The Consumer Protection Act, 2019",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title.keyword": [
+          {
+           "value": "CPA Act",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title.long_title": [
+          {
+           "value": "An Act to provide for protection of the interests of consumers and for the said purpose, to establish authorities for timely and effective administration and settlement of consumers' disputes and for matters connected therewith or incidental thereto",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.type": [
+          {
+           "value": "Economic",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-11-13T10:26:41.394230Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     }
+    ]
+   },
+   "page": {
+    "number": 0,
+    "size": 20,
+    "totalPages": 1,
+    "totalElements": 1
+   }
+  },
+  "facets": [
+   {
+    "name": "dateIssued",
+    "facetType": "date",
+    "facetLimit": 12,
+    "minValue": "0002-11-30",
+    "maxValue": "9668-11-25",
+    "openByDefault": true,
+    "page": {
+     "number": 0,
+     "size": 12
+    },
+    "_embedded": {
+     "values": [
+      {
+       "label": "1460 - 2189",
+       "count": 1,
+       "authorityKey": null,
+       "type": "discover"
+      }
+     ]
+    }
+   },
+   {
+    "name": "identifier_collection",
+    "facetType": "text",
+    "facetLimit": 10,
+    "openByDefault": true,
+    "page": {
+     "number": 0,
+     "size": 10
+    },
+    "_embedded": {
+     "values": [
+      {
+       "label": "ACT",
+       "count": 1,
+       "authorityKey": null,
+       "type": "discover"
+      }
+     ]
+    }
+   },
+   {
+    "name": "itemtype",
+    "facetType": "text",
+    "facetLimit": 5,
+    "openByDefault": true,
+    "page": {
+     "number": 0,
+     "size": 5
+    },
+    "_embedded": {
+     "values": [
+      {
+       "label": "Economic",
+       "count": 1,
+       "authorityKey": null,
+       "type": "discover"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

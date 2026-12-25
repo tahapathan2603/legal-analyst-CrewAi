@@ -1,0 +1,2224 @@
+{
+ "id": null,
+ "scope": null,
+ "query": "dc.identifier.collection:ACT AND dc.identifier.state_name:CENTRAL AND dc.title:\"repealing and amending act\"",
+ "appliedFilters": null,
+ "sort": null,
+ "configuration": null,
+ "type": "discover",
+ "_embedded": {
+  "searchResult": {
+   "_embedded": {
+    "objects": [
+     {
+      "hitHighlights": null,
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "fd1a7f72-25b4-48af-82d0-6c3c6509b098",
+        "uuid": "fd1a7f72-25b4-48af-82d0-6c3c6509b098",
+        "name": "The Repealing and Amending Act, 2023",
+        "handle": "123456789/496459",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T20:12:00Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2023",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.enact_date": [
+          {
+           "value": "2023-12-17",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.entry_date": [
+          {
+           "value": "2023-12-22",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.issued": [
+          {
+           "value": "2023-12-17",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.description.abstract": [
+          {
+           "value": "Summary of Repealing and Amendment Act, 2023 \n*The Repealing and Amending Act, 2023 repeals a total of 72 enactments across various domains. *Amends one enactment, The Factoring Regulation Act, 2011, with a minor textual correction. *Saves all previous actions, rights, and proceedings under the repealed acts.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_3_20_00079_202337_1703224004767",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "37",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "ACT",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.department_id": [
+          {
+           "value": "20",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.department_name": [
+          {
+           "value": "Legislative Department",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.givenid": [
+          {
+           "value": "202337",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "3",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Law and Justice",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.no_of_chapter": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.no_of_section": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.preamble_description": [
+          {
+           "value": "<center style=\"font-size: 17px;\">THE REPEALING AND AMENDING ACT, 2023</center> <center style=\"font-size: 16px;\">ACT NO. 37 OF 2023</center> <p style=\"text-align:right;\">[17th December, 2023.]</p> An Act to repeal certain enactments and to amend an enactment.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> BE it enacted by Parliament in the Seventy-fourth Year of the Republic of India as follows:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.refact": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.reference_sites": [
+          {
+           "value": "Ministry Of Law and  Justice https://www.lawmin.gov.in/",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          },
+          {
+           "value": "Legislative Department https://www.legislative.gov.in/",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 1
+          },
+          {
+           "value": "Concerned Ministry/Department Acts and Rules https://www.legislative.gov.in/documents/acts-and-policies/repeal-of-redundant-and-obsolete-laws-gTN1EjMtQWa?pageTitle=Repeal-of-Redundant-and-Obsolete-Laws",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 2
+          },
+          {
+           "value": "Offerings https://www.legislative.gov.in/offerings?page=1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 3
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/496459",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.legislation.history": [
+          {
+           "value": "Legislative History:\n The Repealing and Amending Act, 2023 \n\nSource: Official Record of Parliament, India Code, and Ministry of Law and Justice \n\nAct Title - The Repealing and Amending Act, 2023 \nAct Number - Act No. 37 of 2023 \nAct ID (India Code) - 202337\n Presidential Assent date - December 17, 2023 \n Enforcement Date - December 17, 2023 \nNodal Ministry - Ministry of Law and Justice \n\nPrecedent & Historical Rationale\n\n●\tPurging Obsolete and Redundant Laws: Formally repeals 65 obsolete and redundant enactments—including legacy amending Acts and outdated principal statutes—to clean up the statute book and eliminate statutory congestion.\n●\tCorrection of Minor Drafting and Technical Errors: Introduces minor typographical, formal, and textual corrections in the Factoring Regulation Act, 2011, without altering the substantive legal provisions or intent of the underlying law.\n \nParliamentary Trajectory & Enactment\n●\tFormulation: Introduced by the Union Minister of Law and Justice as part of the government's ongoing initiative to review, streamline, and periodically repeal unnecessary laws to enhance ease of living and administrative clarity.\n●\tParliamentary Passage: Introduced in the Lok Sabha on December 19, 2022; passed by the Lok Sabha on July 27, 2023; and passed by the Rajya Sabha on December 4, 2023.\n●\tPresidential Assent: Received the assent of the President of India on December 17, 2023.\n●\tEnforcement: Enforced on December 17, 2023 .",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "The Repealing and Amending Act, 2023",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title.long_title": [
+          {
+           "value": "An Act to repeal certain enactments and to amend an enactment.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.type": [
+          {
+           "value": "Historical",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-10-19T07:31:14.363681Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     },
+     {
+      "hitHighlights": null,
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "6e5486b4-3f6c-4b92-9bb8-bc233017ee5f",
+        "uuid": "6e5486b4-3f6c-4b92-9bb8-bc233017ee5f",
+        "name": "The Repealing and Amending Act, 2017",
+        "handle": "123456789/496442",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T20:11:54Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2018",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.enact_date": [
+          {
+           "value": "2018-01-05",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.entry_date": [
+          {
+           "value": "2018-04-16",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.issued": [
+          {
+           "value": "2018-01-05",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.last_modified": [
+          {
+           "value": "2019-06-19",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_3_20_00067_201802_1523879770599",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "2",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "ACT",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.department_id": [
+          {
+           "value": "20",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.department_name": [
+          {
+           "value": "Legislative Department",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.givenid": [
+          {
+           "value": "201802",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "3",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Law and Justice",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.no_of_chapter": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.no_of_section": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.preamble_description": [
+          {
+           "value": "<center style=\"font-size: 17px;\">THE REPEALING AND AMENDING ACT, 2017</center> <center style=\"font-size: 16px;\">ACT NO. 2 OF 2018</center> <p style=\"text-align:right;\">[5th January, 2018.]</p> An Act to repeal certain enactments and to amend certain other enactments.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>BE it enacted by Parliament in the Sixty-eighth Year of the Republic of India as follows:--",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.refact": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.reference_sites": [
+          {
+           "value": "Ministry Of Law and Justice https://www.lawmin.gov.in/",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          },
+          {
+           "value": "Legislative Department https://www.legislative.gov.in/",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 1
+          },
+          {
+           "value": "Offerings https://www.legislative.gov.in/offerings?page=1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 2
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/496442",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.legislation.history": [
+          {
+           "value": "<p>Legislative History:</p><p>The Repealing and Amending Act, 2017 </p><p></p><p>Short Title The Repealing and Amending Act, 2017</p><p>Act Number / Year Act No. 2 of 2018</p><p>Act ID (India Code) 201802</p><p>Presidential Assent / Enactment Date January 5, 2018</p><p>Enforcement Date January 5, 2018</p><p>Nodal Ministry Ministry of Law and Justice </p><p></p><p>Precedent &amp; Statutory Rationale</p><p>1.\tCleaning Up Obsolete Legislation and Statute Books:</p><p>o\tTo repeal obsolete, redundant, and dead laws that no longer serve any practical purpose, thereby streamlining the Indian legislative framework and reducing statutory clutter.</p><p>o\tGrounded in continuous administrative reviews aimed at removing archaic central acts that impede legal clarity and administration.</p><p>2.\tCorrecting Typographical Errors and Minor Amendments: </p><p>o\tTo execute minor technical corrections, update cross-references, and fix editorial or typographical errors in active statutes without altering substantive policy.</p><p>o\tIncorporates robust savings provisions to ensure that past actions, rights, obligations, or legal proceedings established under the affected statutes remain fully protected and unaffected.</p><p>Parliamentary Trajectory &amp; Enactment</p><p>Formulation: Initiated by the Legislative Department of the Ministry of Law and Justice as part of a systematic legislative clean-up initiative to purge redundant central laws from the statute books.</p><p>Parliamentary Passage: Passed by the Lok Sabha on December 19, 2017, and the Rajya Sabha on December 28, 2017, receiving formal presidential assent on January 5, 2018. </p><p>Enforcement: Enforced on January 5, 2018. </p><p>Source: India Code (indiacode.gov.in) and Ministry of Law and Justice Official Records</p><p></p>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "The Repealing and Amending Act, 2017",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title.long_title": [
+          {
+           "value": "Act to repeal certain enactments and to amend certain other enactments",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-10-16T10:35:47.035402Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     },
+     {
+      "hitHighlights": null,
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "416c8e6b-a06d-49e4-bda6-76560511baad",
+        "uuid": "416c8e6b-a06d-49e4-bda6-76560511baad",
+        "name": "The Repealing and Amending Act, 2015",
+        "handle": "123456789/496449",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T20:11:56Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2015",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.enact_date": [
+          {
+           "value": "2015-05-13",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.enforcement_date": [
+          {
+           "value": "13-05-2015",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.entry_date": [
+          {
+           "value": "2019-10-18",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.issued": [
+          {
+           "value": "2015-05-13",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.description.abstract": [
+          {
+           "value": "Summary of the Repealing and Amending (Second) Act, 2015\nObjectives of the Act\n•\tTo repeal obsolete, redundant, and spent Central Acts that no longer serve any practical purpose. \n•\tTo make minor consequential amendments to existing laws, including corrections of statutory references, drafting errors, and inconsistencies. \n•\tTo simplify and modernise the corpus of Central legislation. \n•\tTo improve the clarity, accessibility, and efficiency of the legal framework. \nKey Provisions\n•\tRepeal of Enactments: The Act repeals a number of Central Acts and amending Acts that had become obsolete, fully implemented, superseded, or otherwise unnecessary. \n•\tConsequential Amendments: It makes limited amendments to certain existing enactments to update references, rectify drafting errors, and ensure consistency in statutory language. \n•\tSaving Clause: The repeal of any enactment does not affect its previous operation or any rights, obligations, liabilities, penalties, investigations, or legal proceedings arising under it, unless expressly provided otherwise. \n•\tSchedules: The Acts repealed and the amendments made are specified in the Schedules to the Act.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_3_20_00072_201517_1571392199791",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "17",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "ACT",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.department_id": [
+          {
+           "value": "20",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.department_name": [
+          {
+           "value": "Legislative Department",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.givenid": [
+          {
+           "value": "201517",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "3",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Law and Justice",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.no_of_chapter": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.no_of_section": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.preamble_description": [
+          {
+           "value": "<center style=\"font-size: 17px;\"> THE REPEALING AND AMENDING ACT, 2015</center> <center style=\"font-size: 16px;\"> ACT NO. 17 OF 2015</center> <p style=\"text-align:right;\"> [13<i>th May</i>, 2015.]</p> <span style=\"margin-left: 15px;\"></span>An Act to repeal certain enactments and to amend certain other enactments.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span> <span style=\"margin-left: 15px;\"></span>BE it enacted by Parliament in the Sixty-sixth Year of the Republic of India as follows:---<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.refact": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.reference_sites": [
+          {
+           "value": "Ministry Of Law and  Justice https://www.lawmin.gov.in/",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          },
+          {
+           "value": "Legislative Department https://www.legislative.gov.in/",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 1
+          },
+          {
+           "value": "Concerned Ministry/Department Acts and Rules https://www.legislative.gov.in/documents/acts-and-policies/repeal-of-redundant-and-obsolete-laws-gTN1EjMtQWa?pageTitle=Repeal-of-Redundant-and-Obsolete-Laws",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 2
+          },
+          {
+           "value": "Offerings https://www.legislative.gov.in/offerings?page=1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 3
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/496449",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.legislation.history": [
+          {
+           "value": "<p>Legislative History: </p><p>The Repealing and Amending Act, 2015</p><p></p><p>Short Title\tThe Repealing and Amending Act, 2015</p><p>Act Number / Year\tAct No. 17 of 2015</p><p>India Code Act ID\t201517</p><p>Presidential Assent Date\tMay 13, 2015</p><p>Enforcement Date\tMay 13, 2015</p><p>Nodal Ministry\tMinistry of Law and Justice </p><p></p><p></p><p>Precedent &amp; Statutory Rationale</p><p>1.\tClearing Obsolete and Spent Laws from the Statute Book:</p><p>o\tOver decades of lawmaking, India&#39;s legal repositories accumulated thousands of redundant statutes, including colonial-era measures no longer applicable, standalone amendment acts whose core provisions had already been merged into principal acts, and spent temporary measures. This clutter created legal ambiguity for citizens, judiciary, and administrative bodies.</p><p>2.\tEnhancing Legislative Clarity and Ease of Governance:</p><p>o\tGrounded in overarching administrative reform initiatives to reduce regulatory burdens and improve the ease of doing business, the legislation formed part of a systematic central drive launched in 2014 to identify and repeal archaic or dead-letter laws. </p><p>Parliamentary Trajectory &amp; Enactment</p><p>•\tFormulation: Developed and piloted by the Legislative Department under the Ministry of Law and Justice to streamline central enactments.</p><p>•\tParliamentary Passage: Originally introduced in the Lok Sabha as the Repealing and Amending Bill, 2014, on August 11, 2014; reviewed closely by the Parliamentary Standing Committee on Personnel, Public Grievances, Law and Justice; and subsequently passed by the Lok Sabha on March 18, 2015, and the Rajya Sabha on May 5, 2015. </p><p>•\tPresidential Assent: Received formal Presidential Assent on May 13, 2015, entering the statute book as Act No. 17 of 2015. </p><p>•\tEnforcement: Enforced on May 13, 2015. </p><p>•\tSource: India Code Official Repository (indiacode.gov.in) and Ministry of Law and Justice Official Records</p><p></p><p></p>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "The Repealing and Amending Act, 2015",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title.long_title": [
+          {
+           "value": "An Act to repeal certain enactments and to amend certain other enactments.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.type": [
+          {
+           "value": "Historical",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-10-21T08:28:18.613666Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     },
+     {
+      "hitHighlights": null,
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "87958a65-b20e-4a2b-9483-947aa7f6ecf3",
+        "uuid": "87958a65-b20e-4a2b-9483-947aa7f6ecf3",
+        "name": "The Repealing and Amending Act, 2016",
+        "handle": "123456789/496451",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T20:11:57Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2016",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.enact_date": [
+          {
+           "value": "2016-05-06",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.enforcement_date": [
+          {
+           "value": "06-05-2016",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.entry_date": [
+          {
+           "value": "2019-10-18",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.issued": [
+          {
+           "value": "2016-05-06",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.last_modified": [
+          {
+           "value": "2019-10-18",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.description.abstract": [
+          {
+           "value": "Summary of the Repealing and Amending Act, 2016\nKey Details\n•\tAct No.: 23 of 2016\n•\tEnactment Date: 6th May, 2016\nProvisions Summary\n1.\tShort Title: - This Act may be called the Repealing and Amending Act, 2016.\n2.\tRepeal of Certain Enactments: - Enactments Repealed: Specified in The First Schedule. \n3.\tAmendment of Certain Enactments: - Enactments Amended: Specified in The Second Schedule.\n4.\tSavings: - Effect on Other Enactments: Repeal does not affect enactments where the repealed enactment has been applied, incorporated, or referred to.\n•\tRetrospective Effects:\n•\tDoes not affect validity, invalidity, effects, or consequences of past actions.\n•\tDoes not impact existing rights, liabilities, remedies, or proceedings.\n•\tDoes not revive or restore non-existing jurisdictions, offices, etc.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_3_20_00073_201623_1571395848757",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "23",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "ACT",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.department_id": [
+          {
+           "value": "20",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.department_name": [
+          {
+           "value": "Legislative Department",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.givenid": [
+          {
+           "value": "201623",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "3",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Law and Justice",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.no_of_chapter": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.no_of_section": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.preamble_description": [
+          {
+           "value": "<center style=\"font-size: 17px;\"> THE REPEALING AND AMENDING ACT, 2016</center> <center style=\"font-size: 16px;\"> ACT NO. 23 OF 2016</center> <p style=\"text-align:right;\"> [6<i>th May</i>, 2016.]</p> <span style=\"margin-left: 15px;\"></span>An Act to repeal certain enactments and to amend certain other enactments.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>BE it enacted by Parliament in the Sixty-seventh Year of the Republic of India as follows:--<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.refact": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.reference_sites": [
+          {
+           "value": "Ministry Of Law and  Justice https://www.lawmin.gov.in/",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          },
+          {
+           "value": "Legislative Department https://www.legislative.gov.in/",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 1
+          },
+          {
+           "value": "Concerned Ministry/Department Acts and Rules https://www.legislative.gov.in/documents/acts-and-policies/repeal-of-redundant-and-obsolete-laws-gTN1EjMtQWa?pageTitle=Repeal-of-Redundant-and-Obsolete-Laws",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 2
+          },
+          {
+           "value": "Offerings https://www.legislative.gov.in/offerings?page=1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 3
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/496451",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.legislation.history": [
+          {
+           "value": "<p>Legislative History:</p><p>The Repealing and Amending Act, 2016</p><p>Short Title\tThe Repealing and Amending Act, 2016</p><p>Act Number / Year\tAct No. 23 of 2016</p><p>India Code Act ID\t201623</p><p>Presidential Assent Date\tMay 6, 2016</p><p>Enforcement Date\tMay 6, 2016 </p><p>Nodal Ministry\tMinistry of Law and Justice </p><p>Precedent &amp; Statutory Rationale</p><p>1.\tSystemic Statutory Housekeeping &amp; Pruning:</p><p>o\tCentral statutes in India previously retained hundreds of obsolete, redundant, or pre-independence enactments that had lost functional utility but cluttering the statute book. The 2016 Act served as a periodic mechanism to systematically excise dead law.</p><p>2.\tRemoval of Spent Standalone Amending Acts:</p><p>o\tOnce a principal statute (e.g., Companies Act, Merchant Shipping Act) is updated by an amending act, the text of the amendment merges into the main law. Keeping standalone amending acts active creates legal redundancies; this Act formally repealed 295 such spent laws.</p><p>3.\tCorrection of Minor Clerical &amp; Nomenclature Errors:</p><p>o\tProvided a statutory framework to amend minor formal inaccuracies across statutory bodies—notably updating committee terminology in the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013.</p><p>Parliamentary Trajectory &amp; Enactment</p><p>•\tFormulation: Prepared and piloted by the Ministry of Law and Justice (Legislative Department) based on systematic reviews of active statutes.</p><p>•\tParliamentary Passage: Introduced in the Lok Sabha as the Repealing and Amending (Fourth) Bill, 2015 on May 13, 2015; debated and passed by the Lok Sabha on August 6, 2015, and subsequently passed by the Rajya Sabha on April 27, 2016.</p><p>•\tPresidential Assent: Received formal Presidential Assent on May 6, 2016, entering the statute book as Act No. 23 of 2016. </p><p>•\tEnforcement: Enforced on May 6, 2016. </p><p>•\tSource: India Code Official Repository (indiacode.gov.in) and Ministry of Law and Justice (Legislative Department) Official Records</p><p></p><p></p>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "The Repealing and Amending Act, 2016",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title.long_title": [
+          {
+           "value": "An Act to repeal certain enactments and to amend certain other enactments.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.type": [
+          {
+           "value": "Historical",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-11-09T03:03:42.955274Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     },
+     {
+      "hitHighlights": {
+       "dc.description.abstract": [
+        "Summary of the <em>Repealing and Amending Act</em>, 2019\nBrief Summary\nThe <em>Repealing and Amending Act</em>, 2019 was enacted to simplify and streamline India's statute book by repealing obsolete, redundant, and spent laws that had become unnecessary. ",
+        "Key Provisions\n1.\tRepeal of Obsolete <em>Acts</em>\no\tThe <em>Act</em> repeals a number of <em>Central</em> <em>Acts</em> that had become obsolete, spent, or redundant and no longer served any legal purpose.\n2.\tMinor Amendments\no\tIt makes minor textual amendments, corrections, and updates to certain existing laws, including correcting drafting errors and updating statutory references.\n3.\t"
+       ]
+      },
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "1a32f92a-a8fa-4fc8-8d24-54f01e8dcd18",
+        "uuid": "1a32f92a-a8fa-4fc8-8d24-54f01e8dcd18",
+        "name": "The Repealing and Amending Act, 2019",
+        "handle": "123456789/496450",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T20:11:56Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2019",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.enact_date": [
+          {
+           "value": "2019-08-08",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.enforcement_date": [
+          {
+           "value": "08-08-2019",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.entry_date": [
+          {
+           "value": "2019-09-20",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.issued": [
+          {
+           "value": "2019-08-08",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.description.abstract": [
+          {
+           "value": "Summary of the Repealing and Amending Act, 2019\nBrief Summary\nThe Repealing and Amending Act, 2019 was enacted to simplify and streamline India's statute book by repealing obsolete, redundant, and spent laws that had become unnecessary. It also made minor amendments and corrections to certain existing Acts to remove inconsistencies, update references, and improve legislative clarity. The Act did not introduce any major policy changes but was intended to improve the efficiency and accessibility of the legal framework.\nObjective\nThe main objectives of the Act are:\n•\tTo repeal obsolete and redundant laws that are no longer in force or have become unnecessary.\n•\tTo simplify and modernize India's legal framework.\n•\tTo remove inconsistencies, errors, and outdated references in existing legislation.\n•\tTo improve the clarity and accessibility of statutory laws.\n•\tTo facilitate better governance by maintaining an updated and coherent body of laws.\nKey Provisions\n1.\tRepeal of Obsolete Acts\no\tThe Act repeals a number of Central Acts that had become obsolete, spent, or redundant and no longer served any legal purpose.\n2.\tMinor Amendments\no\tIt makes minor textual amendments, corrections, and updates to certain existing laws, including correcting drafting errors and updating statutory references.\n3.\tSavings Clause\no\tThe repeal of an Act does not affect any rights, liabilities, obligations, penalties, investigations, legal proceedings, or actions already taken under the repealed law unless expressly provided otherwise.\n4.\tRemoval of Redundant Provisions\no\tThe Act removes unnecessary legislative provisions that have become ineffective due to the passage of time or subsequent legal developments.\n5.\tNo Substantive Policy Changes\no\tThe amendments made under the Act are technical and consequential in nature and do not alter the substantive rights, duties, or legal effect of the principal Acts.\n6.\tLegislative Housekeeping\no\tThe Act forms part of the Government's ongoing legislative reform initiative to keep the statute book concise, current, and free from outdated enactments.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_3_20_00072_2_1568963149894",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "31",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "ACT",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.department_id": [
+          {
+           "value": "20",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.department_name": [
+          {
+           "value": "Legislative Department",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.egazette_links": [
+          {
+           "value": "The Repealing and Amending Act, 2019 https://egazette.gov.in/WriteReadData/2019/210358.pdf",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.givenid": [
+          {
+           "value": "2",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "3",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Law and Justice",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.no_of_chapter": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.no_of_section": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.preamble_description": [
+          {
+           "value": "<center style=\"font-size: 17px;\"> THE REPEALING AND AMENDING ACT, 2019</center> <center style=\"font-size: 16px;\"> ACT NO. 31 OF 2019</center> <p style=\"text-align:right;\"> [8<i>th August</i>, 2019.]</p> <span style=\"margin-left: 15px;\"></span>An Act to repeal certain enactments and to amend certain other enactments.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span><span style=\"margin-left: 15px;\"></span>BE it enacted by Parliament in the Seventieth Year of the Republic of India as follows:---<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.refact": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.reference_sites": [
+          {
+           "value": "Ministry Of Law and  Justice https://www.lawmin.gov.in/",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          },
+          {
+           "value": "Legislative Department https://www.legislative.gov.in/",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 1
+          },
+          {
+           "value": "Concerned Ministry/Department Acts and Rules https://www.legislative.gov.in/documents/acts-and-policies/repeal-of-redundant-and-obsolete-laws-gTN1EjMtQWa?pageTitle=Repeal-of-Redundant-and-Obsolete-Laws",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 2
+          },
+          {
+           "value": "Offerings https://www.legislative.gov.in/offerings?page=1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 3
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/496450",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.legislation.history": [
+          {
+           "value": "<p>Legislative History: </p><p>The Repealing and Amending Act, 2019</p><p></p><p>Short Title - The Repealing and Amending Act, 2019</p><p>Act Number / Year - Act No. 31 of 2019</p><p>Act ID (India Code) - 201931</p><p>Presidential Assent / Enactment Date - August 8, 2019</p><p>Enforcement Date - August 8, 2019 </p><p>Nodal Ministry -\tMinistry of Law and Justice </p><p></p><p>Precedent &amp; Statutory Rationale</p><p></p><p>1.\tContinuous Legislative Housekeeping and Statute Rationalization:</p><p>o\tOver time, numerous central legislative enactments or specific provisions within them become obsolete, spent, redundant, or superseded by subsequent developments, creating clutter within national statute books.</p><p>o\tPeriodic passing of Repealing and Amending Acts forms an essential part of ongoing legislative maintenance undertaken by the Ministry of Law and Justice to ensure a clean, modern, and legally coherent repository of laws.</p><p>2.\tRemoval of Dead-Wood Laws and Minor Corrections:</p><p>o\tThe Act was formulated to repeal certain enactments that had lost legal relevance or utility over time and to make non-substantive corrections, typographical adjustments, or formal cross-referencing updates in other ongoing legislation without altering their core legal substance.</p><p></p><p>Parliamentary Trajectory &amp; Enactment</p><p></p><p>•\tFormulation: Compiled and prepared by the Legislative Department under the Ministry of Law and Justice after reviewing historical central statutes to identify obsolete provisions and minor drafting errors.</p><p>•\tParliamentary Passage: Introduced as a standard periodic housekeeping measure, thoroughly reviewed, and passed by both houses of the Parliament of India, receiving formal presidential assent on August 8, 2019.</p><p>•\tEnforcement: Enforced on August 8, 2019.</p><p></p><p>Source: India Code (indiacode.gov.in) and Ministry of Law and Justice Official Records.</p><p></p>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "The Repealing and Amending Act, 2019",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title.long_title": [
+          {
+           "value": "An Act to repeal certain enactments and to amend certain other enactments.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.type": [
+          {
+           "value": "Historical",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-11-20T09:13:49.240532Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     },
+     {
+      "hitHighlights": null,
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "df9e8d57-1b22-4300-b88c-a07217e10524",
+        "uuid": "df9e8d57-1b22-4300-b88c-a07217e10524",
+        "name": "The Repealing and Amending Act, 2025",
+        "handle": "123456789/496453",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T20:11:58Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2025",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.enact_date": [
+          {
+           "value": "2025-12-20",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.enforcement_date": [
+          {
+           "value": "20-12-2025",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.entry_date": [
+          {
+           "value": "2026-01-12",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.issued": [
+          {
+           "value": "2025-12-20",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.description.abstract": [
+          {
+           "value": "Summary of Repealing and Amending Act,2025\n\nThe Act aims to simplify the statute book, improve legal clarity, and remove enactments that have become unnecessary without affecting accrued rights, liabilities, or pending proceedings. \nIt repeals 71 obsolete Acts and amends 4 existing Acts. \nKey Provisions\n1. Repeal of Obsolete Laws\n•\tRepeal of 71 Acts: Removes enactments that have become obsolete, spent, or whose purpose has already been fulfilled. \n•\tRemoval of Amendment Acts: Repeals several amending Acts whose amendments have already been incorporated into the principal legislation. \n2. Amendment of Existing Laws\n•\tFour Acts Amended: Makes technical and consequential amendments to the General Clauses Act, 1897, Code of Civil Procedure, 1908, Indian Succession Act, 1925, and Disaster Management Act, 2005. \n•\tLegislative Clarity: Updates terminology, corrects drafting errors, and removes obsolete provisions. \n3. Savings Clause\n•\tProtection of Existing Rights: The repeal does not affect accrued rights, liabilities, obligations, penalties, or pending legal proceedings. \n•\tContinuity of Law: Ensures that actions taken under the repealed enactments remain legally valid. \n4. Simplification of the Statute Book\n•\tRemoval of Redundant Laws: Eliminates unnecessary legislation to reduce complexity and improve accessibility. \n•\tEase of Governance: Facilitates efficient legal administration by maintaining a cleaner and more coherent body of laws. \n5. Modernisation of the Legal Framework\n•\tImproved Legislative Drafting: Promotes consistency and modern legal terminology across statutes. \n•\tNo Substantive Policy Change: The Act primarily performs legislative housekeeping without introducing major policy reforms.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_3_20_00074_2025-37_1768215915280",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "37",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "ACT",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.department_id": [
+          {
+           "value": "20",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.department_name": [
+          {
+           "value": "Legislative Department",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.givenid": [
+          {
+           "value": "2025-37",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "3",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Law and Justice",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.no_of_chapter": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.no_of_section": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.pagecontent": [
+          {
+           "value": "<p></p><p>1</p><p class=\"ql-align-center\"><strong>The Repealing and Amending Act, 2025</strong></p><p class=\"ql-align-center\"><strong>(ACT NO. 37 OF 2025)</strong></p><p class=\"ql-align-right\">[As on the 1st January IndiaCode, 2026]</p><p>2</p><p>LIST OF ABBREVIATIONS USED</p><p>G.S.R. . . . . for General Statutory Rules.</p><p>S.O. . . . . ,, Statutory Order.</p><p>Notifn. . . . . ,, Notification.</p><p></p><p>3</p><p>THE REPEALING AND AMENDING ACT, 2025</p><p>_______</p><p>ARRANGEMENT OF SECTIONS</p><p>______</p><p>SECTIONS</p><p>1. Short title.</p><p>2. Repeal of certain enactments.</p><p>3. Amendment of certain enactments.</p><p>4. Savings.</p><p> THE FIRST SCHEDULE</p><p> THE SECOND SCHEDULE</p><p></p><p>4</p><p class=\"ql-align-center\">THE REPEALING AND AMENDING ACT, 2025</p><p class=\"ql-align-center\">ACT NO. 37 OF 2025</p><p class=\"ql-align-right\">[20th December, 2025.]</p><p>An Act to repeal certain enactments and to amend certain other enactments.</p><p>BE it enacted by Parliament in the Seventy-sixth Year of the Republic of India as follows:–</p><p>1. Short title.—This Act may be called the Repealing and Amending Act, 2025.</p><p>2. Repeal of certain enactments.—The enactments specified in the First Schedule are hereby</p><p>repealed.</p><p>3. Amendment of certain enactments.—The enactments specified in the Second Schedule are</p><p>hereby amended to the extent and in the manner mentioned in the fourth column thereof.</p><p>4. Savings.—The repeal by this Act of any enactment shall not affect any other enactment in which</p><p>the repealed enactment has been applied, incorporated or referred to;</p><p>and this Act shall not affect the validity, invalidity, effect or consequences of anything already done</p><p>or suffered, or any right, title, obligation or liability already acquired, accrued or incurred, or any remedy</p><p>or proceeding in respect thereof, or any release or discharge of or from any debt, penalty, obligation,</p><p>liability, claim or demand, or any indemnity already granted, or the proof of any past act or thing;</p><p>nor shall this Act affect any principle or rule of law, or established jurisdiction, form or course of</p><p>pleading, practice or procedure, or existing usage, custom, privilege, restriction, exemption, office or</p><p>appointment, notwithstanding that the same respectively may have been in any manner affirmed or</p><p>recognised or derived by, in or from any enactment hereby repealed;</p><p>nor shall the repeal by this Act of any enactment revive or restore any jurisdiction, office, custom,</p><p>liability, right, title, privilege, restriction, exemption, usage, practice, procedure or other thing not now</p><p>existing or in force.</p><p></p><p>5</p><p>THE FIRST SCHEDULE</p><p>(See section 2)</p><p>REPEALS</p><p>Year Act No. Short Title</p><p>1 2 3</p><p>1886 XI The Indian Tramways Act, 1886.</p><p>1976 31 The Levy Sugar Price Equalisation Fund Act, 1976.</p><p>1978 41 The Britannia Engineering Company Limited (Mokameh Unit) and</p><p>the Arthur Butler and Company (Muzaffarpore) Limited</p><p>(Acquisition and Transfer of Undertakings) Act, 1978.</p><p>1982 36 The Chaparmukh-Silghat Railway Line and the Katakhal-Lalabazar</p><p>Railway Line (Nationalisation) Act, 1982.</p><p>1984 55 The Hooghly Docking and Engineering Company Limited</p><p>(Acquisition and Transfer of Undertakings) Act, 1984.</p><p>1988 44 The Bharat Petroleum Corporation Limited (Determination of</p><p>Conditions of Service of Employees) Act, 1988.</p><p>2016 3 The Arbitration and Conciliation (Amendment) Act, 2015.</p><p>2017 1 The Payment of Wages (Amendment) Act, 2017.</p><p>2017 3 The Enemy Property (Amendment and Validation) Act, 2017.</p><p>2017 6 The Maternity Benefit (Amendment) Act, 2017.</p><p>2017 11 The Employee’s Compensation (Amendment) Act, 2017.</p><p>2017 30 The Banking Regulation (Amendment) Act, 2017.</p><p>2018 7 The National Bank for Agriculture and Rural Development</p><p>(Amendment) Act, 2018.</p><p>2018 10 The High Court and Supreme Court Judges (Salaries and Conditions</p><p>of Service) Amendment Act, 2018.</p><p>2018 12 The Payment of Gratuity (Amendment) Act, 2018.</p><p>2018 18 The Specific Relief (Amendment) Act, 2018.</p><p>2018 19 The State Banks (Repeal and Amendment) Act, 2018.</p><p>2018 20 The Negotiable Instruments (Amendment) Act, 2018.</p><p>2018 28 The Commercial Courts, Commercial Division and Commercial</p><p>Appellate Division of High Courts (Amendment) Act, 2018.</p><p>2019 15 The Central Universities (Amendment) Act, 2019.</p><p>2019 19 The Protection of Human Rights (Amendment) Act, 2019.</p><p></p><p>6</p><p>1 2 3</p><p>2019 27 The Airports Economic Regulatory Authority of India (Amendment)</p><p>Act, 2019.</p><p>2019 32 The Motor Vehicles (Amendment) Act, 2019.</p><p>2019 38 The National Institute of Design (Amendment) Act, 2019.</p><p>2019 41 The Chit Funds (Amendment) Act, 2019.</p><p>2019 43 The Special Protection Group (Amendment) Act, 2019.</p><p>2019 48 The Arms (Amendment) Act, 2019.</p><p>2020 1 The Insolvency and Bankruptcy Code (Amendment) Act, 2020.</p><p>2020 4 The Constitution (Scheduled Tribes) Order (Amendment) Act, 2020.</p><p>2020 13 The Aircraft (Amendment) Act, 2020.</p><p>2020 17 The Insolvency and Bankruptcy Code (Second Amendment) Act,</p><p>2020.</p><p>2020 18 The Salaries and Allowances of Ministers (Amendment) Act, 2020.</p><p>2020 24 The Homoeopathy Central Council (Amendment) Act, 2020.</p><p>2020 25 The Indian Medicine Central Council (Amendment) Act, 2020.</p><p>2020 39 The Banking Regulation (Amendment) Act, 2020.</p><p>2021 3 The Arbitration and Conciliation (Amendment) Act, 2021.</p><p>2021 6 The Insurance (Amendment) Act, 2021.</p><p>2021 8 The Medical Termination of Pregnancy (Amendment)Act, 2021.</p><p>2021 15 The Government of National Capital Territory of Delhi</p><p>(Amendment) Act, 2021.</p><p>2021 21 The Factoring Regulation (Amendment) Act, 2021.</p><p>2021 22 The Coconut Development Board (Amendment) Act, 2021.</p><p>2021 26 The Insolvency and Bankruptcy Code (Amendment) Act, 2021.</p><p>2021 27 The Central Universities (Amendment) Act, 2021.</p><p>2021 28 The Airports Economic Regulatory Authority of India (Amendment)</p><p>Act, 2021.</p><p>2021 30 The Deposit Insurance and Credit Guarantee Corporation</p><p>(Amendment) Act, 2021.</p><p>2021 32 The Constitution (Scheduled Tribes) Order (Amendment) Act, 2021.</p><p>2021 37 The General Insurance Business (Nationalisation) Amendment Act,</p><p>2021.</p><p>2021 38 The National Commission for Indian System of Medicine</p><p>(Amendment) Act, 2021.</p><p></p><p>7</p><p>1 2 3</p><p>2021 39 The National Commission for Homoeopathy (Amendment) Act,</p><p>2021.</p><p>2021 43 The National Institute of Pharmaceutical Education and Research</p><p>(Amendment) Act, 2021.</p><p>2021 44 The High Court and Supreme Court Judges (Salaries and Conditions</p><p>of Service) Amendment Act, 2021.</p><p>2021 49 The Election Laws (Amendment) Act, 2021.</p><p>2022 8 The Constitution (Scheduled Castes and Scheduled Tribes) Orders</p><p>(Amendment) Act, 2022.</p><p>2022 9 The Constitution (Scheduled Tribes) Order (Amendment)Act, 2022.</p><p>2022 10 The Delhi Municipal Corporation (Amendment) Act, 2022.</p><p>2022 14 The Weapons of Mass Destruction and their Delivery Systems</p><p>(Prohibition of Unlawful Activities) Amendment Act, 2022.</p><p>2022 19 The Energy Conservation (Amendment) Act, 2022.</p><p>2022 20 The Constitution (Scheduled Castes and Scheduled Tribes) Orders</p><p>(Second Amendment) Act, 2022.</p><p>2022 23 The New Delhi International Arbitration Centre (Amendment) Act,</p><p>2022.</p><p>2023 1 The Constitution (Scheduled Tribes) Order (Second Amendment)</p><p>Act, 2022.</p><p>2023 2 The Constitution (Scheduled Tribes) Order (Fourth Amendment)</p><p>Act, 2022.</p><p>2023 9 The Competition (Amendment) Act, 2023.</p><p>2023 11 The Multi-State Co-operative Societies (Amendment) Act, 2023.</p><p>2023 12 The Cinematograph (Amendment) Act, 2023.</p><p>2023 13 The Constitution (Scheduled Tribes) Order (Amendment) Act, 2023.</p><p>2023 14 The Constitution (Scheduled Tribes) Order (Second Amendment)</p><p>Act, 2023.</p><p>2023 16 The Mines and Minerals (Development and Regulation) Amendment</p><p>Act, 2023.</p><p>2023 17 The Offshore Areas Mineral (Development and Regulation)</p><p>Amendment Act, 2023.</p><p>2023 19 The Government of National Capital Territory of Delhi</p><p>(Amendment) Act, 2023.</p><p>2023 27 The Coastal Aquaculture Authority (Amendment) Act, 2023.</p><p>2023 36 The Central Universities (Amendment) Act, 2023.</p><p></p><p>8</p><p class=\"ql-align-center\">THE SECOND SCHEDULE</p><p class=\"ql-align-center\">(See section 3)</p><p>AMENDMENTS</p><p>Year Act No. Short Title Amendments</p><p>1 2 3 4</p><p>1897 10 The General Clauses Act,</p><p>1897.</p><p>In section 27, for the words “registered</p><p>post”, the words “speed post with</p><p>registration” shall be substituted.</p><p>1908 5 The Code of Civil</p><p>Procedure, 1908.</p><p>(i) In section 148A, in sub-section (2), for</p><p>the words “registered post,</p><p>acknowledgement due”, the words “speed</p><p>post with registration and proof of delivery”</p><p>shall be substituted;</p><p>(ii) In the First Schedule,—</p><p>(a) in Order V, in rule 9,—</p><p>(I) in sub-rule (3), for the words</p><p>“registered post acknowledgement</p><p>due, addressed to the defendant or his</p><p>agent empowered to accept the service</p><p>or by speed post”, the words “speed</p><p>post with registration and proof of</p><p>delivery addressed to the defendant or</p><p>his agent empowered to accept the</p><p>service” shall be substituted;</p><p>(II) in sub-rule (4), the brackets</p><p>and words “(except by registered post</p><p>acknowledgment due)” shall be</p><p>omitted;</p><p>(III) in sub-rule (5), in the proviso,</p><p>for the words “registered post</p><p>acknowledgement due, the declaration</p><p>referred to in this sub-rule shall be</p><p>made notwithstanding the fact that the</p><p>acknowledgement”, the words “speed</p><p>post with registration and proof of</p><p>delivery, the declaration referred to in</p><p>this sub-rule shall be made</p><p>notwithstanding the fact that the proof</p><p>of delivery” shall be substituted;</p><p>(b) in Order XXI, in rule 1, in sub-rule</p><p>(2), for the words “registered post,</p><p>acknowledgement due”, the words “speed</p><p>post with registration and proof of</p><p>delivery” shall be substituted; and</p><p>(c) in Order XXXIX, in rule 3, in the</p><p>proviso, in clause (a), for the words</p><p>“registered post”, the words “speed post</p><p>with registration” shall be substituted.</p><p></p><p>9</p><p>1 2 3 4</p><p>1925 39 The Indian Succession</p><p>Act, 1925</p><p>(i) In section 3, in sub-section (1), the</p><p>figure “, 213” shall be omitted;</p><p>(ii) section 213 shall be omitted;</p><p>(iii) in section 370,</p><p>(a) in sub-section (1), for the words</p><p>and figures “or section 213 to be</p><p>established by letters of administration or</p><p>probate”, the words “to be established by</p><p>letters of administration” shall be</p><p>substituted;</p><p>(b) in sub-section (2), clause (b) shall</p><p>be omitted.</p><p>2005 53 The Disaster Management</p><p>Act, 2005</p><p>In section 30, in sub-section (2), in clause</p><p>(vi), for the word “prevention”, the word</p><p>“preparation” shall be substituted.</p><p></p><p>10</p><p>STATEMENT OF OBJECTS AND REASONS</p><p>This Bill is one of those periodical measures by which enactments, which have ceased to be in force</p><p>or have become obsolete or the retention whereof as separate Acts is unnecessary are repealed and by</p><p>which certain amendments and formal defects detected in enactments are amended and corrected.</p><p>2. The note on the Second Schedule explains the reasons for the amendments suggested in the Bill</p><p>in respect whereof some detailed explanation is necessary.</p><p>3. Clause 4 of the Bill contains a precautionary provision which it is usual to include in the Bill of</p><p>this kind.</p><p> NEW DELHI;</p><p>The 12th December, 2025. </p><p class=\"ql-align-right\">ARJUN RAM MEGHWAL.</p><p></p><p></p>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.preamble_description": [
+          {
+           "value": "<center style=\"font-size: 17px;\">THE REPEALING AND AMENDING ACT, 2025<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> ACT NO. 37 OF 2025</center><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <p style=\"text-align:right;\">[20<i>th December,</i> 2025.]</p><br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> An Act to repeal certain enactments and to amend certain other enactments.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>BE it enacted by Parliament in the Seventy-sixth Year of the Republic of India as follows:---<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.refact": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.reference_sites": [
+          {
+           "value": "Ministry Of Law and  Justice https://www.lawmin.gov.in/",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          },
+          {
+           "value": "Legislative Department https://www.legislative.gov.in/",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 1
+          },
+          {
+           "value": "Offerings https://www.legislative.gov.in/offerings?page=1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 2
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/496453",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.legislation.history": [
+          {
+           "value": "Legislative History: \nThe Repealing and Amending Act, 2025\n\nSource: Official Record of Parliament, India Code, and Ministry of Law and Justice \n \nAct Title - The Repealing and Amending Act, 2025\nAct Number - Act No. 37 of 2025\nAct ID (India Code)-  202537\n Presidential Assent date -  December 20, 2025 \n Enforcement Date - December 20, 2025 \nNodal Ministry-  Ministry of Law and Justice \n\nPrecedent & Historical Rationale\n\n●\tStatutory Cleanup & Removal of Obsolete Enactments: Formally repeals 71 redundant, spent, and obsolete Acts enacted between 1886 and 2023, continuing periodic legislative exercise to purge outdated laws and reduce statutory congestion.\n●\tAbolition of Mandatory Probate & Core Procedural Reforms: Introduces major procedural amendments across key statutes, most notably omitting Section 213 of the Indian Succession Act, 1925—thereby ending the century-old mandatory requirement to obtain probate for enforcing wills in the former Presidency towns of Mumbai, Kolkata, and Chennai. It also introduces targeted technical updates to the Code of Civil Procedure, 1908, the General Clauses Act, 1897, and the Disaster Management Act, 2005.\n \nParliamentary Trajectory & Enactment\n●\tFormulation: Introduced by the Ministry of Law and Justice to periodically review the statute book, repeal unnecessary amending enactments whose changes have already been absorbed into principal statutes, and resolve procedural friction in civil litigation.\n●\tParliamentary Passage: Introduced in the Lok Sabha on December 15, 2025; passed by the Lok Sabha on December 16, 2025; and passed by the Rajya Sabha on December 17, 2025.\n●\tPresidential Assent: Received the assent of the President of India on December 20, 2025.\n●\tEnforcement: Enforced on December 20, 2025.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "The Repealing and Amending Act, 2025",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title.long_title": [
+          {
+           "value": "An Act to repeal certain enactments and to amend certain other enactments.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.type": [
+          {
+           "value": "Historical",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-11-11T09:28:21.065053Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     },
+     {
+      "hitHighlights": null,
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "2a153dbd-85ae-45df-8253-515431ec1eb7",
+        "uuid": "2a153dbd-85ae-45df-8253-515431ec1eb7",
+        "name": "The Repealing and Amending Act, 2019.",
+        "handle": "123456789/620626",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-11-04T11:26:02Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2017",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.issued": [
+          {
+           "value": "2019",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_9_30_00040_201733_1528448470711",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_name": [
+          {
+           "value": "The Indian Institute of Management Act, 2017",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "ACT_AMENDMENT",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.department_id": [
+          {
+           "value": "30",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.department_name": [
+          {
+           "value": "Department of Higher Education",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.givenid": [
+          {
+           "value": "2017",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "9",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Education",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "https://indiacode.gov.in/handle/123456789/620626",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "The Repealing and Amending Act, 2019.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-11-09T02:58:46.334660Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     },
+     {
+      "hitHighlights": null,
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "3dd5daf8-dce9-4b23-9d34-d7a951a44284",
+        "uuid": "3dd5daf8-dce9-4b23-9d34-d7a951a44284",
+        "name": "The Repealing and Amending Act, 2001",
+        "handle": "123456789/620941",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-12-11T06:51:43Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "1988",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.issued": [
+          {
+           "value": "2001",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_2_2_00002_198846_1517807317905",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_name": [
+          {
+           "value": "The Prevention of Illicit Traffic in Narcotic Drugs and Psychotropic Substances Act, 1988",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "ACT_AMENDMENT",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.department_id": [
+          {
+           "value": "2",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.department_name": [
+          {
+           "value": "Department of Revenue",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.givenid": [
+          {
+           "value": "1988",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "2",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Finance",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "https://indiacode.gov.in/handle/123456789/620941",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "The Repealing and Amending Act, 2001",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-12-21T17:38:06.008709Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     }
+    ]
+   },
+   "page": {
+    "number": 0,
+    "size": 20,
+    "totalPages": 1,
+    "totalElements": 19
+   }
+  },
+  "facets": [
+   {
+    "name": "dateIssued",
+    "facetType": "date",
+    "facetLimit": 12,
+    "minValue": "0002-11-30",
+    "maxValue": "9668-11-25",
+    "openByDefault": true,
+    "page": {
+     "number": 0,
+     "size": 12
+    },
+    "_embedded": {
+     "values": [
+      {
+       "label": "1460 - 2189",
+       "count": 19,
+       "authorityKey": null,
+       "type": "discover"
+      }
+     ]
+    }
+   },
+   {
+    "name": "identifier_collection",
+    "facetType": "text",
+    "facetLimit": 10,
+    "openByDefault": true,
+    "page": {
+     "number": 0,
+     "size": 10
+    },
+    "_embedded": {
+     "values": [
+      {
+       "label": "ACT_AMENDMENT",
+       "count": 12,
+       "authorityKey": null,
+       "type": "discover"
+      },
+      {
+       "label": "ACT",
+       "count": 7,
+       "authorityKey": null,
+       "type": "discover"
+      }
+     ]
+    }
+   },
+   {
+    "name": "itemtype",
+    "facetType": "text",
+    "facetLimit": 5,
+    "openByDefault": true,
+    "page": {
+     "number": 0,
+     "size": 5
+    },
+    "_embedded": {
+     "values": [
+      {
+       "label": "Historical",
+       "count": 5,
+       "authorityKey": null,
+       "type": "discover"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

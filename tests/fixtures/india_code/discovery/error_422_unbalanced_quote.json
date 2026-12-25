@@ -1,0 +1,7 @@
+{
+ "timestamp": "2026-12-25T05:56:46.302+00:00",
+ "status": 422,
+ "error": "Unprocessable Entity",
+ "message": "Unprocessable or invalid entity",
+ "path": "/server/api/discover/search/objects"
+}

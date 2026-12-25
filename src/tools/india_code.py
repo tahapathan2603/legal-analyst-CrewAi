@@ -91,8 +91,9 @@ def _meta(item: dict, key: str) -> str | None:
     return values[0].get("value") if values else None
 
 
-def _search(client: httpx.Client, query: str) -> list[dict]:
-    response = client.get(SEARCH_URL, params={"query": query, "dsoType": "ITEM", "size": 50})
+def _search(client: httpx.Client, query: str, size: int = 50) -> list[dict]:
+    """Items matching `query`, in India Code's relevance order (at most `size`, max 100)."""
+    response = client.get(SEARCH_URL, params={"query": query, "dsoType": "ITEM", "size": size})
     response.raise_for_status()
     try:
         objects = response.json()["_embedded"]["searchResult"]["_embedded"]["objects"]

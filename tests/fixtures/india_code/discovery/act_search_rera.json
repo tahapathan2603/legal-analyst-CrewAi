@@ -1,0 +1,357 @@
+{
+ "id": null,
+ "scope": null,
+ "query": "dc.identifier.collection:ACT AND dc.identifier.state_name:CENTRAL AND dc.title:\"real estate regulation and development act\"",
+ "appliedFilters": null,
+ "sort": null,
+ "configuration": null,
+ "type": "discover",
+ "_embedded": {
+  "searchResult": {
+   "_embedded": {
+    "objects": [
+     {
+      "hitHighlights": null,
+      "type": "discover",
+      "_embedded": {
+       "indexableObject": {
+        "id": "769e081c-f8d1-4987-ab07-b93a11ae53ad",
+        "uuid": "769e081c-f8d1-4987-ab07-b93a11ae53ad",
+        "name": "The Real Estate (Regulation and Development) Act, 2016.",
+        "handle": "123456789/496051",
+        "metadata": {
+         "dc.date.accessioned": [
+          {
+           "value": "2026-07-10T20:10:19Z",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.act_year": [
+          {
+           "value": "2016",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.enact_date": [
+          {
+           "value": "2016-03-25",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.enforcement_date": [
+          {
+           "value": "01-05-2016",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.issued": [
+          {
+           "value": "2016-03-25",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.date.last_modified": [
+          {
+           "value": "2019-12-02",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.description.abstract": [
+          {
+           "value": "Summary of the Real Estate (Regulation and Development) Act, 2016 \nKey Provisions \n1.\tRegulatory Oversight and Enforcement: - Suspension of Real Estate Agents: Registrations may be suspended for a fitting period after providing an opportunity to be heard.\n•\tPenalties for Non-Compliance (Emphasized from New Context):\n•\tPromoters:\n•\tUp to 10% of the project's estimated cost for non-registration.\n•\tUp to 3 years imprisonment or an additional 10% for continued violation.\n•\tDaily penalties for non-compliance with orders, calculated based on the project's cost as determined by the Authority.\n•\tReal Estate Agents:\n•\tDaily penalties up to 5% of the plot/apartment/building cost for the facilitated sale/purchase.\n•\tUp to 1 year imprisonment for non-compliance with orders.\n•\tAllottees:\n•\tDaily penalties for non-compliance with orders, cumulatively up to 5% of the cost as determined by the Authority.\n2.\tFunctions and Responsibilities: - Real Estate Agents:\n•\tProhibited Practices: Misrepresentation, unauthorized advertisements.\n•\tMandatory Practices: Transparency, record-keeping.\n•\tSector Development Recommendations:\n•\tProtection of stakeholders' interests.\n•\tStreamlined, time-bound project approvals.\n•\tRobust grievance mechanisms.\n•\tEncouragement of sustainable, affordable housing.\n•\tDigitization of land records for conclusive titles.\n3.\tGovernance and Oversight\n•\tDue Process for Regulatory Actions: Emphasis on providing a hearing before suspension/revocation of registrations.\n•\tAuthority and Appellate Tribunal Powers: Issuing binding directions, imposing penalties, and ensuring compliance.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_id": [
+          {
+           "value": "AC_CEN_17_19_00033_201616_1517807328405",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.act_number": [
+          {
+           "value": "16",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.collection": [
+          {
+           "value": "ACT",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.givenid": [
+          {
+           "value": "201616",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_id": [
+          {
+           "value": "17",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.ministry_name": [
+          {
+           "value": "Ministry of Housing and Urban Affairs",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.notification_no": [
+          {
+           "value": "1st May, 2016, vide notification No. S.O. 1544(E), (Except ss. 3 to 19, 40, 59 to 70, 79 & 80) dated 26th April, 2016, see Gazette of India, Extraordinary, Part II, sec. 3(ii).",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.preamble_description": [
+          {
+           "value": "<center style=\"font-size: 17px;\">THE REAL ESTATE (REGULATION AND DEVELOPMENT) ACT, 2016</center> <center style=\"font-size: 16px;\">ACT NO. 16 OF 2016</center> <p style=\"text-align:right;\">[25<i>th March,</i> 2016.]</p> An Act to establish the Real Estate Regulatory Authority for regulation and promotion of the real estate sector and to ensure sale of plot, apartment or building, as the case may be, or sale of real estate project, in an efficient and transparent manner and to protect the interest of consumers in the real estate sector and to establish an adjudicating mechanism for speedy dispute redressal and also to establish the Appellate Tribunal to hear appeals from the decisions, directions or orders of the Real Estate Regulatory Authority and the adjudicating officer and for matters connected therewith or incidental thereto.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>BE it enacted by Parliament in the Sixty-seventh Year of the Republic of India as follows:---",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.refact": [
+          {
+           "value": "0",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.reference_sites": [
+          {
+           "value": "Ministry of Housing and Urban Affairs https://www.mohua.gov.in/",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          },
+          {
+           "value": "Offerings https://www.mohua.gov.in/offerings?page=1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 1
+          }
+         ],
+         "dc.identifier.repealed": [
+          {
+           "value": "false",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_id": [
+          {
+           "value": "1",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.state_name": [
+          {
+           "value": "CENTRAL",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "http://test1.indiacode.nic.in/handle/123456789/496051",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.legislation.history": [
+          {
+           "value": "<p>Legislative History: </p><p>The Real Estate (Regulation and Development) Act, 2016</p><p></p><p>Short Title\tThe Real Estate (Regulation and Development) Act, 2016 </p><p>Act Number / Year\tAct No. 16 of 2016</p><p>India Code Act ID\t201616</p><p>Presidential Assent Date\tMarch 25, 2016</p><p>Enforcement Date\tPhased enforcement: May 1, 2016 (61 sections notified) and May 1, 2017 (remaining provisions fully operationalized)</p><p>Nodal Ministry\tMinistry of Housing and Urban Affairs </p><p></p><p>Precedent &amp; Statutory Rationale</p><p>1.\tRampant Consumer Exploitation and Systemic Delays:</p><p>o\tPrior to 2016, India&#39;s real estate sector was largely unregulated and heavily tilted in favor of developers. Homebuyers faced chronic, unpenalized project delays, arbitrary changes to building plans, unilateral builder-buyer agreement terms, and a total lack of transparency regarding project approvals.</p><p>2.\tDiversion of Funds and Financial Vulnerability:</p><p>o\tDevelopers frequently diverted capital collected from advance bookings of one project to acquire land banks or finance other projects, leaving thousands of residential projects stalled. The legislation was enacted to establish financial discipline, accountability, and a robust consumer grievance redressal mechanism.</p><p>Parliamentary Trajectory &amp; Enactment</p><p>•\tFormulation: Developed and piloted by the Ministry of Housing and Urban Poverty Alleviation to bring uniformity and consumer protection to the national property market. </p><p>•\tParliamentary Passage: Originally introduced as the Real Estate (Regulation and Development) Bill in the Rajya Sabha on August 14, 2013, scrutinized extensively by a Parliamentary Standing Committee, and ultimately passed by the Rajya Sabha on March 10, 2016, and the Lok Sabha on March 15, 2016. </p><p>•\tPresidential Assent: Received formal Presidential Assent from President Pranab Mukherjee on March 25, 2016, entering the statute book as Act No. 16 of 2016. </p><p>•\tEnforcement: Enforced in two phases—initially bringing 61 sections into effect on May 1, 2016, and fully operationalizing the remaining provisions (including mandatory project registration) on May 1, 2017</p><p>•\tSource: India Code Official Repository (indiacode.gov.in) and Ministry of Housing and Urban Affairs Official Records</p><p></p><p></p>",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "The Real Estate (Regulation and Development) Act, 2016.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title.keyword": [
+          {
+           "value": "RERA",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title.long_title": [
+          {
+           "value": "An Act to establish the Real Estate Regulatory Authority for regulation and promotion of the real estate sector and to ensure sale of plot, apartment or building, as the case may be, or sale of real estate project, in an efficient and transparent manner and to protect the interest of consumers in the real estate sector and to establish an adjudicating mechanism for speedy dispute redressal and also to establish the Appellate Tribunal to hear appeals from the decisions, directions or orders of the Real Estate Regulatory Authority and the adjudicating officer and for matters connected therewith or incidental thereto.",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.type": [
+          {
+           "value": "Economic",
+           "language": null,
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "keyword_count": [
+          {
+           "value": "1",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "inArchive": true,
+        "discoverable": true,
+        "withdrawn": false,
+        "lastModified": "2026-11-13T10:10:38.758573Z",
+        "entityType": null,
+        "type": "item"
+       }
+      }
+     }
+    ]
+   },
+   "page": {
+    "number": 0,
+    "size": 5,
+    "totalPages": 1,
+    "totalElements": 1
+   }
+  },
+  "facets": [
+   {
+    "name": "dateIssued",
+    "facetType": "date",
+    "facetLimit": 12,
+    "minValue": "0002-11-30",
+    "maxValue": "9668-11-25",
+    "openByDefault": true,
+    "page": {
+     "number": 0,
+     "size": 12
+    },
+    "_embedded": {
+     "values": [
+      {
+       "label": "1460 - 2189",
+       "count": 1,
+       "authorityKey": null,
+       "type": "discover"
+      }
+     ]
+    }
+   },
+   {
+    "name": "identifier_collection",
+    "facetType": "text",
+    "facetLimit": 10,
+    "openByDefault": true,
+    "page": {
+     "number": 0,
+     "size": 10
+    },
+    "_embedded": {
+     "values": [
+      {
+       "label": "ACT",
+       "count": 1,
+       "authorityKey": null,
+       "type": "discover"
+      }
+     ]
+    }
+   },
+   {
+    "name": "itemtype",
+    "facetType": "text",
+    "facetLimit": 5,
+    "openByDefault": true,
+    "page": {
+     "number": 0,
+     "size": 5
+    },
+    "_embedded": {
+     "values": [
+      {
+       "label": "Economic",
+       "count": 1,
+       "authorityKey": null,
+       "type": "discover"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

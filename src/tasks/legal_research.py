@@ -315,6 +315,7 @@ def run_legal_research(agent: Agent, plan: ResearchPlan, fetch: Fetch | None = N
     statutory text (clearly marked INCOMPLETE) instead of being re-sent unchanged.
     """
     tool = next(t for t in agent.tools if isinstance(t, StatuteRetrievalTool))
+    tool.start_run()  # a reused tool must not carry results or lookups between runs
     retrieval_task = create_retrieval_task(agent, plan)
     retrieval = retrieval_task.execute_sync()
 

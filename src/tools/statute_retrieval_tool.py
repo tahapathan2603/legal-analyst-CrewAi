@@ -45,9 +45,22 @@ class StatuteRetrievalTool(BaseTool):
     # serialisation and never shown to the agent.
     http_client: httpx.Client | None = Field(default=None, exclude=True)
 
-    # Every result this instance returned, in call order, so code can use the
-    # exact retrieved text and metadata instead of the agent's retelling.
+    # Every result returned during the current research run, in call order, so
+    # code can use the exact retrieved text and metadata instead of the agent's
+    # retelling. Per-run state: call start_run() before each run.
     results: list[StatuteRetrievalResult] = Field(default_factory=list, exclude=True)
+
+    def start_run(self) -> None:
+        """Begin a new research run: forget recorded results and spent lookups.
+
+        The instance may be reused (e.g. one tool injected into the Flow), so
+        without this a run could see the previous run's results. CrewAI also
+        zeroes current_usage_count when it prepares tools for a task; resetting
+        it here keeps the run boundary explicit rather than relying on that.
+        max_usage_count (the limit itself) is unchanged.
+        """
+        self.results = []
+        self.reset_usage_count()
 
     def _run(self, act_name: str, section: str) -> StatuteRetrievalResult:
         result = retrieve_statute(act_name, section, client=self.http_client)

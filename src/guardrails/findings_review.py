@@ -1,0 +1,322 @@
+"""Turns the researcher's answer into a report, and reviews it finding by finding.
+
+The model returns statements and passage ids (ResearcherAnswer). Code does the rest:
+
+  A. Integrity     The id exists; the passage it stands for is an unbroken slice of
+                   a retrieved section; a claim that the section lacks something is
+                   not contradicted by a part the model was not shown.
+                   Fails: the finding is WITHHELD, with the reason. The others stay.
+  B. Reasoning     Signs that a statement goes further than its passages: a number or
+                   section that is not in them, a condition or a "prescribed" detail
+                   it does not mention, a question that needs case law.
+                   The finding is kept, with a WARNING.
+  C. Completeness  Every plan question is there once, its status agrees with the
+                   findings that survived, and a gap says what it does and does not
+                   mean ("not found in what was reviewed" is never "no such right").
+                   Code corrects these itself.
+
+What this cannot do: tell whether a statement is a correct reading of the law. A
+finding can quote the right passage, trigger no warning, and still misread it. Every
+report says so (INTERPRETATION_LIMIT), and no outcome here is called "verified".
+"""
+
+import re
+from collections.abc import Iterable
+from typing import NamedTuple
+
+from src.guardrails.absence_claims import absence_claims, stands_in
+from src.guardrails.research_findings import Passage, RecordedLookup, contradiction, lookups_about, quote_problem
+from src.schemas.research_findings import (
+    AnswerFinding,
+    AnswerQuestion,
+    Finding,
+    GapType,
+    ProvisionReport,
+    QuestionResult,
+    QuotedPassage,
+    ResearcherAnswer,
+    ResearchFindingsDraft,
+    ReviewNote,
+    WithheldFinding,
+)
+from src.schemas.research_plan import ResearchPlan, ResearchQuestion
+from src.tasks.statute_structure import compact_labels
+
+SOURCE_LIMIT = (
+    "The statutory text comes from India Code and is not legally verified. Whether it is currently in force, "
+    "and whether it applies to the user's facts, is not established."
+)
+INTERPRETATION_LIMIT = (
+    "Automatic checks confirm that every quoted passage is official text that was retrieved. They cannot confirm "
+    "that a statement interprets it correctly. A lawyer should check each statement against its passage."
+)
+NOT_THE_LAWS_SILENCE = "This describes the text reviewed only. It does not mean that no such right or rule exists."
+
+GAP_MEANINGS: dict[str, str] = {
+    "none": NOT_THE_LAWS_SILENCE,
+    "not_in_text_shown": NOT_THE_LAWS_SILENCE,
+    "section_not_retrieved": "A section that was not retrieved may answer this. " + NOT_THE_LAWS_SILENCE,
+    "needs_case_law": "Court decisions are not searched by this system.",
+    "needs_rules_or_notifications": "Rules and notifications made under the Act are not retrieved by this system.",
+    "needs_facts": "The answer depends on facts that were not given.",
+}
+
+_NUMBER_WORDS = {w: str(n) for n, w in enumerate(
+    "two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
+    "eighteen nineteen twenty".split(), start=2)} | {
+    "thirty": "30", "forty": "40", "forty-five": "45", "fifty": "50", "sixty": "60", "seventy": "70", "eighty": "80",
+    "ninety": "90", "hundred": "100"}
+_DEFERS = re.compile(r"\b(?:prescribed|notified)\b|\bspecified\s+(?:by|in)\s+(?:the\s+)?(?:rules|regulations)", re.IGNORECASE)
+_MENTIONS_RULES = re.compile(r"\bprescrib|\brules?\b|\bregulations?\b|\bnotif", re.IGNORECASE)
+_CONDITION = re.compile(r"\bsubject\s+to\b|\bunless\b|\bprovided\s+that\b|\bnotwithstanding\b", re.IGNORECASE)
+_MENTIONS_CONDITION = re.compile(
+    r"\bsubject\s+to\b|\bunless\b|\bprovided\b|\bnotwithstanding\b|\bexcept|\bif\b|\bonly\b|\bwhere\b|\bwhen\b|"
+    r"\buntil\b|\bcondition|\bbut\b|\bhowever\b|\bdespite\b|\bregardless\b|\bwithout\s+prejudice\b", re.IGNORECASE)
+_EMPTY_GAP = {"", "none", "null", "n/a", "na", "-"}
+
+
+class Review(NamedTuple):
+    draft: ResearchFindingsDraft
+    withheld: list[WithheldFinding]
+    corrections: list[str]  # worth one more answer from the model; [] if not
+    problems: list[str]  # everything refused, for diagnostics
+
+    @property
+    def usable(self) -> bool:
+        """False only when the answer made findings and none survived. An honest
+        "the text does not answer this" is a usable result."""
+        return any(q.findings for q in self.draft.question_results) or not self.withheld
+
+    @property
+    def score(self) -> tuple[int, int, int]:
+        questions = self.draft.question_results
+        return (sum(bool(q.findings) for q in questions), sum(len(q.findings) for q in questions), -len(self.withheld))
+
+
+def passage_index(evidence: Iterable[RecordedLookup]) -> dict[str, tuple[RecordedLookup, Passage]]:
+    return {p.evidence_id: (lookup, p) for lookup in evidence for p in lookup.passages if p.evidence_id}
+
+
+def _warn(layer, code: str, message: str) -> ReviewNote:
+    return ReviewNote(layer=layer, outcome="WARNING", code=code, message=message)
+
+
+# --- B. Reasoning ------------------------------------------------------------------
+
+def _numbers(text: str) -> set[str]:
+    text = re.sub(r"(?<=\d),(?=\d)", "", text)
+    words = {n for w, n in _NUMBER_WORDS.items() if re.search(rf"(?<![\w-]){w}(?![\w-])", text, re.IGNORECASE)}
+    return set(re.findall(r"\d+", text)) | words
+
+
+def _without_references(statement: str, lookups: list[RecordedLookup]) -> str:
+    """The statement without its own citations: Act years, and the numbers of the
+    sections it cites, are not claims about what the passage says."""
+    text = re.sub(r"\b(?:Act|Code|Sanhita|Adhiniyam),?\s*(?:of\s+)?\d{4}", " ", statement)
+    for lookup in lookups:
+        number = re.escape((lookup.result.requested_section or "").strip())
+        if number:
+            text = re.sub(rf"\b(?:sections?|s\.|ss\.|sec\.)\s*{number}\b", " ", text, flags=re.IGNORECASE)
+    return re.sub(r"\bE\d+\b", " ", text)
+
+
+def _unseen(lookup: RecordedLookup) -> str:
+    return f"{lookup.label}: {compact_labels(list(lookup.omitted)) or 'some of its text'}"
+
+
+def _seen_in(claim, lookups: list[RecordedLookup]) -> tuple[str, Passage] | None:
+    """A shown passage that names the thing said to be missing."""
+    for words in claim.missing:
+        for lookup in lookups:
+            for p in lookup.passages:
+                if p.evidence_id and stands_in(words, p.text):
+                    return " ".join(words), p
+    return None
+
+
+def _absence_notes(text: str, lookups: list[RecordedLookup], cited: Iterable[str] = ()) -> list[ReviewNote]:
+    """For an absence claim that nothing contradicts: what the reader should know.
+    (`cited` passages are shown next to the statement anyway.)"""
+    claims = absence_claims(text)
+    if not claims:
+        return []
+    notes = []
+    if partial := [l for l in lookups if not l.text_complete]:
+        notes.append(_warn("reasoning", "absence_partly_shown",
+                           "This says something is missing, but part of the text was not reviewed: "
+                           + "; ".join(_unseen(l) for l in partial) + "."))
+    for claim in claims:
+        if (seen := _seen_in(claim, lookups)) and seen[1].evidence_id not in cited:
+            what, p = seen
+            notes.append(_warn("reasoning", "mentioned_in_shown_text",
+                               f"Passage {p.evidence_id} ({p.part}) does mention \"{what}\". Read it before relying on this."))
+            break
+    return notes
+
+
+def reasoning_notes(statement: str, cited: list[tuple[RecordedLookup, Passage]]) -> list[ReviewNote]:
+    lookups = list({id(l): l for l, _ in cited}.values())
+    quoted = "\n".join(p.text for _, p in cited)
+    own_words = _without_references(statement, lookups)
+    notes = []
+
+    if extra := sorted(_numbers(own_words) - _numbers(quoted), key=int):
+        notes.append(_warn("reasoning", "number_not_in_passage",
+                           f"The statement uses {', '.join(extra)}, which the cited text does not contain."))
+    if _DEFERS.search(quoted) and not _MENTIONS_RULES.search(statement):
+        notes.append(_warn("reasoning", "left_to_rules",
+                           "The cited text leaves a detail to rules or a notification, which were not retrieved."))
+    if (m := _CONDITION.search(quoted)) and not _MENTIONS_CONDITION.search(statement):
+        notes.append(_warn("reasoning", "condition_not_mentioned",
+                           f"The cited text is conditional (\"{' '.join(m.group().split())}\"), and the statement does not say so."))
+    return notes + _absence_notes(statement, lookups, {p.evidence_id for _, p in cited})
+
+
+# --- A. Integrity, per finding ------------------------------------------------------
+
+def _build_finding(answer: AnswerFinding, index: dict[str, tuple[RecordedLookup, Passage]],
+                   ) -> tuple[Finding | None, list[str]]:
+    """The finding with its passages inserted, or the reasons it is withheld."""
+    ids = list(dict.fromkeys(i.strip().strip("[]").upper() for i in answer.evidence_ids if i.strip()))
+    if not answer.statement.strip():
+        return None, ["the statement is empty"]
+    if not ids:
+        return None, ["it cites no passage; every finding needs at least one evidence id"]
+    if unknown := [i for i in ids if i not in index]:
+        # Even if other ids are real: what the statement rests on is not all there.
+        return None, [f"{', '.join(unknown)} is not the id of any passage shown"]
+    cited = [index[i] for i in ids]
+    reasons = [f"{p.evidence_id}: {problem}" for lookup, p in cited if (problem := quote_problem(lookup, p.text))]
+    lookups = list({id(l): l for l, _ in cited}.values())
+    if found := contradiction(answer.statement, lookups):
+        reasons.append("the statement " + found)
+    if reasons:
+        return None, reasons
+    (first, passage), rest = cited[0], cited[1:]
+    return Finding(
+        statement=answer.statement.strip(), act_name=first.result.requested_act, section=first.result.requested_section,
+        supporting_excerpt=passage.text, source_part=passage.part, source_url=first.result.source_url, evidence_ids=ids,
+        further_passages=[QuotedPassage(evidence_id=p.evidence_id, act_name=l.result.requested_act,
+                                        section=l.result.requested_section, part=p.part, text=p.text) for l, p in rest],
+        notes=reasoning_notes(answer.statement, cited),
+    ), []
+
+
+# --- C. Completeness, per question ---------------------------------------------------
+
+def _gap_text(gap: str | None) -> str:
+    gap = (gap or "").strip()
+    return "" if gap.lower().rstrip(".") in _EMPTY_GAP else gap
+
+
+def _review_gap(q: ResearchQuestion, gap: str, gap_type: GapType, withheld: bool,
+                evidence: list[RecordedLookup]) -> tuple[str, list[ReviewNote]]:
+    """The reason a question is not fully answered, in words that do not overclaim."""
+    about = lookups_about(q.question_id, evidence)
+    notes: list[ReviewNote] = []
+    refused = contradiction(gap, about, evidence)
+    if refused is None:
+        for claim in absence_claims(gap):
+            if claim.topic and (seen := _seen_in(claim, evidence if claim.general else about)):
+                what, p = seen
+                refused = (f"says a provision lacks something (\"{claim.sentence[:160]}\"), but passage {p.evidence_id} "
+                           f"({p.part}), which was shown, mentions \"{what}\".")
+                break
+    if refused is not None:
+        notes.append(ReviewNote(layer="integrity", outcome="REJECT", code="absence_contradicted",
+                                message="The researcher's reason was replaced, because it " + refused))
+        gap = "The researcher did not establish an answer from the passages shown."
+    else:
+        notes += _absence_notes(gap, about)
+    if not gap:
+        gap = ("The findings proposed for this question did not pass the integrity checks." if withheld
+               else "The researcher did not say which part is not answered.")
+    return " ".join([gap if gap.endswith((".", "!", "?")) else gap + ".", GAP_MEANINGS[gap_type]]), notes
+
+
+def _review_question(q: ResearchQuestion, entries: list[AnswerQuestion], index, evidence: list[RecordedLookup],
+                     ) -> tuple[QuestionResult, list[WithheldFinding]]:
+    findings, withheld, notes = [], [], []
+    for entry in entries:
+        for item in entry.findings:
+            finding, reasons = _build_finding(item, index)
+            if finding is None:
+                withheld.append(WithheldFinding(question_id=q.question_id, statement=item.statement,
+                                                evidence_ids=item.evidence_ids, reasons=reasons))
+            else:
+                findings.append(finding)
+    if len(entries) > 1:
+        notes.append(_warn("completeness", "duplicate_entries", "The question was answered more than once; the entries were joined."))
+
+    claimed = entries[0].status if entries else "unanswered"
+    gap = " ".join(dict.fromkeys(t for e in entries if (t := _gap_text(e.gap))))
+    gap_type: GapType = next((e.gap_type for e in entries if e.gap_type != "none"), "none")
+    if not findings:
+        status = "unanswered"
+    elif claimed == "answered" and not withheld and not gap and gap_type == "none":
+        status = "answered"
+    else:
+        status = "partially_answered"
+    if entries and status != claimed:
+        why = ("no finding is left" if not findings else "a finding was withheld" if withheld
+               else "the answer itself names a gap" if claimed == "answered" else "it has findings")
+        notes.append(_warn("completeness", "status_corrected", f"Reported as {claimed}; changed because {why}."))
+    if status == "answered" and "case_law" in q.source_types:
+        notes.append(_warn("reasoning", "case_law_not_searched",
+                           "The plan expects this question to need court decisions, which were not searched."))
+    reason = None
+    if status != "answered":
+        if not entries:
+            gap = "The researcher returned no result for this question."
+        reason, gap_notes = _review_gap(q, gap, gap_type, bool(withheld), evidence)
+        notes += gap_notes
+    return QuestionResult(
+        question_id=q.question_id, question=q.question, related_issue_ids=q.related_issue_ids, status=status,
+        findings=findings, unanswered_reason=reason, gap_type=gap_type, notes=notes,
+    ), withheld
+
+
+def review_answer(
+    answer: ResearcherAnswer,
+    plan: ResearchPlan,
+    evidence: Iterable[RecordedLookup],
+    provisions: list[ProvisionReport],
+    limitations: Iterable[str] = (),
+) -> Review:
+    """Assemble and review the report. `provisions` and `limitations` are written by code."""
+    evidence = list(evidence)
+    index = passage_index(evidence)
+    results, withheld, corrections, problems = [], [], [], []
+    for q in plan.research_questions:
+        entries = [e for e in answer.question_results if e.question_id.strip().upper() == q.question_id.upper()]
+        result, refused = _review_question(q, entries, index, evidence)
+        results.append(result)
+        withheld += refused
+        said = [f"{q.question_id}: the finding \"{w.statement[:90]}\" was refused: {'; '.join(w.reasons)}" for w in refused]
+        problems += said
+        if not entries:
+            problems.append(f"{q.question_id}: no result was returned for this question.")
+            corrections.append(f"{q.question_id}: no result was returned. Include every question.")
+        elif refused and not result.findings:
+            corrections += said
+    known = {q.question_id.upper() for q in plan.research_questions}
+    problems += [f"{e.question_id} is not a question of the plan; its entry was ignored."
+                 for e in answer.question_results if e.question_id.strip().upper() not in known]
+    partial = [l for l in evidence if l.shown_text and not l.text_complete]
+    limits = [SOURCE_LIMIT, INTERPRETATION_LIMIT, *limitations]
+    limits += [f"Only part of a section was reviewed. Not reviewed: {_unseen(l)}." for l in partial]
+    if withheld:
+        limits.append(f"{len(withheld)} statement(s) did not pass the integrity checks and are listed separately as withheld.")
+    draft = ResearchFindingsDraft(original_query=plan.original_query, question_results=results,
+                                  provisions=provisions, limitations=limits)
+    return Review(draft, withheld, corrections, problems)
+
+
+def report_outcome(review: Review) -> str:
+    """PASS: every question answered and nothing to note. WARNING: read the notes.
+    REJECT: nothing usable. About these checks only, never about the law."""
+    if not review.usable:
+        return "REJECT"
+    noted = review.withheld or any(q.status != "answered" or q.notes or any(f.notes for f in q.findings)
+                                   for q in review.draft.question_results)
+    return "WARNING" if noted else "PASS"

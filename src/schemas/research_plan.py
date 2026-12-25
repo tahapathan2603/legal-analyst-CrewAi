@@ -15,7 +15,7 @@ Two layers of validation live here:
    (src/guardrails/research_plan.py).
 """
 
-from typing import Annotated, Literal, Self
+from typing import Annotated, Any, Literal, Self
 
 from pydantic import AfterValidator, BaseModel, Field, model_validator
 
@@ -31,6 +31,8 @@ Priority = Literal["high", "medium", "low"]
 JurisdictionBasis = Literal["stated_by_user", "inferred_from_query", "unknown"]
 LeadOrigin = Literal["mentioned_by_user", "analyst_suggestion"]
 Confidence = Literal["high", "medium", "low"]
+FactSufficiency = Literal["sufficient", "partially_sufficient", "insufficient"]
+MAX_CLARIFICATION_QUESTIONS = 3
 
 
 def _not_blank(value: str) -> str:
@@ -127,6 +129,19 @@ class ResearchPlan(BaseModel):
     information_gaps: list[str] = Field(
         description="Missing facts or clarifications that could change the answer."
     )
+    fact_sufficiency: FactSufficiency = Field(
+        description=(
+            "sufficient: the law to research is clear. partially_sufficient: it is clear, but missing facts "
+            "could change the answer. insufficient: so little is stated that you cannot tell which area of "
+            "law or which Acts to research."
+        )
+    )
+    clarification_questions: list[str] = Field(
+        description=(
+            "At most 3 short questions to the user, most important first, whose answers would change what "
+            "to research. Required if insufficient; empty if sufficient."
+        )
+    )
     legal_issues: list[LegalIssue]
     key_concepts: list[str] = Field(
         description="Legal doctrines or concepts to research, e.g. 'liquidated damages'."
@@ -135,6 +150,17 @@ class ResearchPlan(BaseModel):
         description="Unverified statutory leads for the researcher to check."
     )
     research_questions: list[ResearchQuestion]
+
+    @model_validator(mode="before")
+    @classmethod
+    def accept_older_plans(cls, data: Any) -> Any:
+        """Plans saved before these two fields existed still load. The schema sent to
+        the model keeps both required."""
+        if isinstance(data, dict):
+            gaps = data.get("information_gaps")
+            data = {"fact_sufficiency": "partially_sufficient" if gaps else "sufficient",
+                    "clarification_questions": []} | data
+        return data
 
     @model_validator(mode="after")
     def check_structure(self) -> Self:

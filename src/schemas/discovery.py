@@ -12,7 +12,7 @@ incomplete or inconsistent discovery data is rejected rather than passed on.
 """
 
 from datetime import datetime
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 
 from pydantic import AfterValidator, BaseModel, Field, StringConstraints, model_validator
 
@@ -150,3 +150,97 @@ class DiscoveryResult(BaseModel):
             if not set(c.matched_terms) <= allowed_terms:
                 raise ValueError(f"candidate s.{c.section_number} matched terms that were not requested")
         return self
+
+
+# --- One research run's discovery (Phase 7, step 4) -------------------------------
+
+
+class DiscoveredProvision(BaseModel):
+    """A candidate chosen for retrieval, with the plan lead it was found for.
+
+    Built by code from a DiscoveryResult, never by an LLM, so its provenance
+    (India Code search, rank, matched terms, item URL) cannot be invented.
+    """
+
+    lead_act: NonBlankStr = Field(description="The Act-only plan lead this was discovered for.")
+    question_ids: list[NonBlankStr] = Field(default_factory=list)
+    candidate: ProvisionCandidate
+    replaces: str | None = Field(default=None, description="The plan's Act, if this section is from the Act that "
+                                 "repealed it (lead_act is then the newer Act).")
+
+
+class ActReplacement(BaseModel):
+    """A central Act whose "Repeal and savings" section lists an Act of the plan as
+    repealed. Found by code on India Code (src/tools/india_code_index.py)."""
+
+    old_act: str
+    new_act: str
+    new_act_id: str
+    repeal_section: str
+    source_url: str
+
+
+class ScheduleNotice(BaseModel):
+    """An Act has a Schedule on India Code. Its text is not available there."""
+
+    act_name: str
+    act_id: str
+    title: str
+    source_url: str
+
+
+class SuggestedTitle(BaseModel):
+    """An analyst-suggested section compared, before any lookup, with its official title."""
+
+    act_name: str
+    section: str
+    title: str | None = Field(description="None if the Act has no such section.")
+    outcome: Literal["verified", "weak", "mismatch", "no_such_section"] = Field(
+        description="verified: the title agrees with the analyst's reason (words, not law); weak: one shared word, or "
+        "nothing to compare; mismatch: no shared word.")
+
+
+class CandidateDecision(BaseModel):
+    """Why a discovered candidate was offered to the retrieval queue or held back."""
+
+    section_number: str
+    rank: int = Field(ge=1)
+    retained: bool
+    reason: NonBlankStr
+
+
+class LeadDiscovery(BaseModel):
+    """What happened for one Act-only plan lead."""
+
+    lead_act: NonBlankStr
+    terms: list[str] = Field(description="Search terms generated from the plan (may be invalid).")
+    result: DiscoveryResult | None = Field(description="None when discovery was skipped.")
+    skipped_reason: str | None = None
+    selected_sections: list[str] = Field(
+        default_factory=list, description="Candidates offered to the retrieval queue after filtering and deduplication."
+    )
+    decisions: list[CandidateDecision] = Field(
+        default_factory=list, description="The relevance decision for every candidate India Code returned."
+    )
+
+    @model_validator(mode="after")
+    def check_outcome(self) -> Self:
+        if (self.result is None) == (self.skipped_reason is None):
+            raise ValueError("give either a result or a skipped_reason")
+        return self
+
+
+class PlanDiscovery(BaseModel):
+    """Discovery for a whole research plan: per-lead outcomes and the
+    provisions offered to the retrieval queue, in discovery order. The queue
+    (src/tasks/retrieval_queue.py) shares out the lookups and records the rest."""
+
+    leads: list[LeadDiscovery] = Field(default_factory=list)
+    provisions: list[DiscoveredProvision] = Field(default_factory=list)
+    explicit_lookups: int = Field(ge=0, description="Distinct sections the user named (looked up first).")
+    lookup_budget: int = Field(ge=0)
+    suggested_titles: list[SuggestedTitle] = Field(default_factory=list)
+    replacements: list[ActReplacement] = Field(
+        default_factory=list, description="For Acts India Code does not list: every Act that says it repealed them. "
+        "Followed only when there is exactly one.")
+    index_errors: list[str] = Field(default_factory=list, description="India Code checks that could not be made.")

@@ -1,11 +1,14 @@
 """Semantic validation: the task guardrail's checks and its CrewAI contract."""
 
+import pytest
 from crewai.tasks.task_output import TaskOutput
 
 from src.guardrails.research_plan import (
     _has_word,
     find_semantic_problems,
     research_plan_guardrail,
+    sections_cited,
+    user_explicit_leads,
 )
 from src.schemas.research_plan import ResearchPlan
 
@@ -101,3 +104,34 @@ def test_guardrail_returns_feedback_on_problem(plan_data):
 def test_guardrail_rejects_non_plan_output():
     ok, feedback = research_plan_guardrail(TaskOutput(description="t", raw="hello", agent="t"))
     assert ok is False and "not a valid ResearchPlan" in feedback
+
+
+@pytest.mark.parametrize("query,cited", [
+    ("Explain Section 73 of the Contract Act", {"73"}),
+    ("ss. 73 and 74, and u/s 18(1) of RERA", {"73", "74", "18"}),
+    ("Sections 18(1)(a), 19 & sec. 25f", {"18", "19", "25F"}),
+    ("possession is 18 months late and I paid 73 lakh", set()),
+    ("the builder's 18 flats, flat no. 73", set()),
+    ("under section 18 and 24 months of delay", {"18"}),
+])
+def test_only_numbers_cited_as_sections_count(query, cited):
+    assert sections_cited(query) == cited
+
+
+def _explicit(plan_data, query, *leads):
+    plan_data["original_query"], plan_data["provision_leads"] = query, list(leads)
+    plan = ResearchPlan.model_validate(plan_data)
+    return [plan.provision_leads[i].reference for i in sorted(user_explicit_leads(plan))]
+
+
+def test_user_explicit_needs_a_citation_in_the_query(plan_data):
+    ica, rera = "Indian Contract Act, 1872", "Real Estate (Regulation and Development) Act, 2016"
+    # named and labelled; only the Act named; abbreviation + label
+    assert _explicit(plan_data, S74_QUERY, _lead(ica, "74", "mentioned_by_user")) == [f"{ica}, s. 74"]
+    assert _explicit(plan_data, f"Refund under the {rera}?", _lead(rera, "18", "mentioned_by_user")) == []
+    assert _explicit(plan_data, "Refund under RERA section 18?", _lead(rera, "18", "mentioned_by_user")) == [f"{rera}, s. 18"]
+    # the same number suggested for another Act is not the user's
+    both = _lead(ica, "74", "mentioned_by_user"), _lead(rera, "74", "analyst_suggestion")
+    assert _explicit(plan_data, S74_QUERY + f" And the {rera}?", *both) == [f"{ica}, s. 74"]
+    # a mislabelled suggestion the user did name in full still counts
+    assert _explicit(plan_data, S74_QUERY, _lead(ica, "74", "analyst_suggestion")) == [f"{ica}, s. 74"]

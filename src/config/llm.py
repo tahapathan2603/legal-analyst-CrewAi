@@ -38,5 +38,6 @@ def get_llm(
         temperature=temperature,
         max_completion_tokens=max_completion_tokens,
         timeout=120,
+        max_retries=0,  # all retries are made, limited and recorded in src/config/llm_errors.py
         **extra,
     )

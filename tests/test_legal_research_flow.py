@@ -4,8 +4,8 @@ The real flow runs the real CrewAI agents and tasks. One scripted model plays
 both agents in order:
   1. Query Analyst  -> returns a ResearchPlan object (what Groq's structured
                        output gives CrewAI for a task with output_pydantic)
-  2. Researcher T1  -> asks for statute_retrieval, then writes its report
-  3. Researcher T2  -> returns the findings JSON
+  2. Researcher     -> returns the findings JSON
+Between them, code discovers and retrieves the provisions (no LLM).
 India Code is mocked HTTP, as in the Phase 4 and 5 tests.
 """
 
@@ -19,17 +19,14 @@ from src.tools.statute_retrieval_tool import StatuteRetrievalTool
 from tests.test_legal_researcher import (
     S74_URL,
     ScriptedLLM,
-    fake_fetch,
     final,
     findings_dict,
-    report,
     s74_plan,  # noqa: F401  (pytest fixture)
-    tool_call,
 )
 from tests.test_statute_retrieval import mock_client
 
 ANALYST_TASK = "legal_query_analysis"
-RESEARCH_TASKS = {"legal_retrieval", "legal_findings"}
+RESEARCH_TASKS = {"legal_findings"}
 
 
 class FlowLLM(ScriptedLLM):
@@ -46,12 +43,12 @@ class FlowLLM(ScriptedLLM):
 def make_flow(replies, client=None) -> tuple[LegalResearchFlow, FlowLLM, StatuteRetrievalTool]:
     llm = FlowLLM(replies)
     tool = StatuteRetrievalTool(http_client=client or mock_client())
-    flow = LegalResearchFlow(llm=llm, statute_tool=tool, fetch=fake_fetch, suppress_flow_events=True)
+    flow = LegalResearchFlow(llm=llm, statute_tool=tool, suppress_flow_events=True)
     return flow, llm, tool
 
 
 def happy_replies(plan: ResearchPlan) -> list:
-    return [plan, tool_call("74"), report(), final(findings_dict())]
+    return [plan, final(findings_dict())]
 
 
 def tasks_called(llm: FlowLLM) -> list[str]:
@@ -98,7 +95,8 @@ def test_flow_returns_structured_findings_and_keeps_state(s74_plan):
 def test_steps_run_in_order_analyst_then_researcher(s74_plan):
     flow, llm, tool = make_flow(happy_replies(s74_plan))
     flow.kickoff(inputs={"query": s74_plan.original_query})
-    assert tasks_called(llm) == [ANALYST_TASK, "legal_retrieval", "legal_retrieval", "legal_findings"]
+    assert tasks_called(llm) == [ANALYST_TASK, "legal_findings"]  # retrieval needs no LLM
+    assert [o.lookup.section for o in flow.state.retrieval.outcomes] == ["74"]
 
 
 def test_query_is_passed_to_the_query_analyst(s74_plan):
@@ -112,8 +110,8 @@ def test_plan_is_passed_to_the_legal_researcher(s74_plan):
     flow.kickoff(inputs={"query": s74_plan.original_query})
     researcher_prompt = llm.prompts[1]
     assert "What does the text of section 74 provide?" in researcher_prompt   # plan question
-    assert "act_name: Indian Contract Act, 1872 | section: 74" in researcher_prompt  # plan lead
-    assert "When a contract has been broken" in llm.prompts[2]               # tool ran on it
+    assert "Indian Contract Act, 1872, s. 74 (" in researcher_prompt  # plan lead
+    assert "When a contract has been broken" in researcher_prompt            # retrieved by code
 
 
 # --- Failures ---------------------------------------------------------------------

@@ -13,30 +13,30 @@ import pytest
 from openai.lib._pydantic import to_strict_json_schema
 
 from src.agents.legal_researcher import create_legal_researcher
+from src.config.llm_errors import LLMStopped
 from src.guardrails.research_findings import find_evidence_problems, lookup_key
-from src.schemas.research_findings import QuestionResult, ResearchFindings
+from src.schemas.research_findings import QuestionResult, ResearcherAnswer, ResearchFindings
 from src.schemas.research_plan import ResearchPlan
 from src.schemas.statute import StatuteRetrievalResult
+from src.tasks.retrieval_queue import build_retrieval_queue
 from src.tasks.legal_research import (
+    CHARS_PER_TOKEN,
+    PROMPT_TOKEN_LIMIT,
     TEXT_BUDGET_CHARS,
     allocate_text_budget,
     build_retrieved_material,
     create_findings_task,
-    create_retrieval_task,
     cut_text,
-    is_request_too_large,
 )
 from tests.test_legal_researcher import (
     ICA,
     ScriptedLLM,
-    fake_fetch,
     final,
     findings_dict,
     provision,
-    report,
+    recorded,
     run_researcher,
     s74_plan,  # noqa: F401  (pytest fixture)
-    tool_call,
 )
 from tests.test_statute_retrieval import mock_client
 
@@ -82,18 +82,15 @@ def task2_request(plan, results, text_budget=TEXT_BUDGET_CHARS) -> tuple[str, in
     agent = create_legal_researcher(llm=llm)
     agent.tools = []
     with pytest.raises(Exception):
-        create_findings_task(agent, plan, results, "notes", text_budget=text_budget).execute_sync()
+        create_findings_task(agent, plan, results, text_budget=text_budget).execute_sync()
     prompt = "".join(m["content"] for m in llm.messages)
-    schema = json.dumps(to_strict_json_schema(ResearchFindings))
+    schema = json.dumps(to_strict_json_schema(ResearcherAnswer))  # the response_format sent
     return prompt, len(prompt) + len(schema)
 
 
 def block_for(material: str, act: str, section: str) -> str:
-    """One provision's block: from its header to the next block or list."""
-    start = material.index(f"act_name: {act} | section: {section} |")
-    rest = material[start + 1:]
-    ends = [m.start() for m in re.finditer(r"\n\n(\[\d+\] act_name:|PLAN LEADS NOT LOOKED UP)", rest)]
-    return material[start: start + 1 + ends[0]] if ends else material[start:]
+    """One provision's block: from its header to the next section or list."""
+    return next(b for b in material.split("\n\n") if re.match(rf"(RETRIEVED TEXT:\n)?SECTION \d+: {re.escape(act)}, s\. {section} ", b))
 
 
 # --- A. Reduced Task 2 context --------------------------------------------------------
@@ -102,10 +99,9 @@ def test_task2_prompt_contains_only_what_it_needs(pune_plan, live_results):
     prompt, _ = task2_request(pune_plan, live_results)
     for q in pune_plan.research_questions:
         assert q.question in prompt
-    for issue in pune_plan.legal_issues:
-        assert issue.issue in prompt
-    assert "RETRIEVED PROVISIONS (exact tool results)" in prompt
-    assert live_results[0].source_url in prompt
+    assert pune_plan.original_query in prompt and "[E1] " in prompt
+    assert live_results[0].source_url not in prompt  # URLs, footnotes and records are added to the report by code
+    assert not any(f in prompt for r in live_results for f in r.footnotes)
     # Not needed by Task 2, so no longer sent:
     assert "Format your final answer according to the following OpenAPI schema" not in prompt
     assert "JURISDICTION:" not in prompt
@@ -114,15 +110,9 @@ def test_task2_prompt_contains_only_what_it_needs(pune_plan, live_results):
 
 
 def test_task2_request_for_the_failed_live_case_fits_groq(pune_plan, live_results):
-    """Groq counted ~1 token per 3 characters here and rejected 8,132+ tokens."""
+    """Prompt plus answer must stay under 8,000 tokens: the prompt may take 4,500."""
     _, size = task2_request(pune_plan, live_results)
-    assert size / 3 < 6000
-
-
-def test_retry_after_413_sends_less(pune_plan, live_results):
-    _, full = task2_request(pune_plan, live_results, TEXT_BUDGET_CHARS)
-    _, half = task2_request(pune_plan, live_results, TEXT_BUDGET_CHARS // 2)
-    assert half < full - 2000
+    assert size / CHARS_PER_TOKEN < PROMPT_TOKEN_LIMIT
 
 
 # --- B. Long statutory sections -------------------------------------------------------
@@ -142,74 +132,57 @@ def test_long_section_is_cut_at_a_line_break():
     assert cut_text("short", 60) == ("short", True)
 
 
-def test_truncated_text_is_labelled_incomplete(pune_plan, live_results):
-    material, shown_complete = build_retrieved_material(pune_plan, live_results)
+def test_truncated_text_is_labelled(pune_plan, live_results):
+    material, shown_complete = build_retrieved_material(pune_plan, live_results, 6000)
     s73 = block_for(material, ICA, "73")
-    assert "text_complete: false" in s73
-    assert "[INCOMPLETE TEXT: only the first" in s73 and "of 9541 characters" in s73
-    assert "Do not treat this as the complete section" in s73
-    assert live_results[0].source_url in s73
+    assert "PARTLY SHOWN; not shown: Illustrations" in s73 and "[not shown: Illustrations" in s73
     assert shown_complete[lookup_key(ICA, "73")] is False
 
 
-def test_complete_text_has_no_incomplete_label(pune_plan, live_results):
+def test_complete_text_is_labelled_whole(pune_plan, live_results):
     material, shown_complete = build_retrieved_material(pune_plan, live_results)
     s5 = block_for(material, "Limitation Act, 1963", "5")
-    assert "text_complete: true" in s5 and "INCOMPLETE" not in s5
+    assert "| shown whole" in s5 and "not shown" not in s5
     assert live_results[3].text.strip()[-60:] in s5     # the whole text, to the end
     assert shown_complete[lookup_key("Limitation Act, 1963", "5")] is True
 
 
-def test_footnotes_are_kept_when_text_is_cut(pune_plan, live_results):
-    material, _ = build_retrieved_material(pune_plan, live_results)
-    s74 = block_for(material, ICA, "74")
-    assert "INCOMPLETE" in s74
-    for footnote in live_results[2].footnotes:
-        assert footnote in s74
-
-
 def test_guardrail_checks_text_complete(s74_plan):
-    shown = {lookup_key(ICA, "74"): False}
-    claims_complete = ResearchFindings.model_validate(findings_dict(provisions=[provision(text_complete=True)]))
-    problems = find_evidence_problems(claims_complete, s74_plan, fake_fetch, shown)
+    data = findings_dict(provisions=[provision(text_complete=True)])
+    problems = find_evidence_problems(ResearchFindings.model_validate(data), s74_plan, recorded(data, complete=False))
     assert any("text_complete must be false" in p for p in problems)
 
-    shown = {lookup_key(ICA, "74"): True}
-    claims_partial = ResearchFindings.model_validate(findings_dict(provisions=[provision(text_complete=False)]))
-    problems = find_evidence_problems(claims_partial, s74_plan, fake_fetch, shown)
+    data = findings_dict(provisions=[provision(text_complete=False)])
+    problems = find_evidence_problems(ResearchFindings.model_validate(data), s74_plan, recorded(data, complete=True))
     assert any("text_complete must be true" in p for p in problems)
 
 
 # --- C. Act-only leads and invented section numbers ----------------------------------
 
-def test_retrieval_task_forbids_choosing_a_section(pune_plan):
-    task = create_retrieval_task(create_legal_researcher(llm=ScriptedLLM([])), pune_plan)
-    assert "never choose or guess a section number yourself" in task.description
-    assert f"act_name: {RERA} | section: none given" in task.description
+def test_act_only_leads_are_never_queued_for_lookup(pune_plan):
+    """Without discovery, code looks up only leads that name a section."""
+    queue = build_retrieval_queue(pune_plan)
+    assert [(l.act_name, l.section) for l in queue.lookups] == [
+        (ICA, "73"), ("Limitation Act, 1963", "5"), (ICA, "74")  # suggestions: one per Act first
+    ]
 
 
-def test_act_only_leads_are_listed_as_not_attempted(pune_plan, live_results):
+def test_act_only_leads_are_listed_as_not_retrieved(pune_plan, live_results):
     material, _ = build_retrieved_material(pune_plan, live_results)
-    not_looked_up = material.split("PLAN LEADS NOT LOOKED UP")[1]
-    for act in (RERA, CPA):
-        assert f"act_name: {act} | section: none given" in not_looked_up
-    assert "so no search was done" in not_looked_up
+    not_retrieved = material.split("NOT RETRIEVED")[1].split("\n")
+    assert f"- {RERA}" in not_retrieved and f"- {CPA}" in not_retrieved
 
 
-def test_lookups_with_invented_sections_are_ignored(pune_plan, live_results):
+def test_lookups_with_invented_sections_are_left_out(pune_plan, live_results):
     material, shown_complete = build_retrieved_material(pune_plan, live_results)
-    retrieved = material.split("PLAN LEADS NOT LOOKED UP")[0]
-    ignored = material.split("IGNORED LOOKUPS")[1]
-    assert f"act_name: {RERA} | section: 18" not in retrieved
-    assert f"act_name: {CPA} | section: 14" not in retrieved
-    assert f"{RERA}, s. 18" in ignored and f"{CPA}, s. 14" in ignored
+    assert f"{RERA}, s. 18" not in material and f"{CPA}, s. 14" not in material
     assert lookup_key(RERA, "18") not in shown_complete
 
 
 def test_guardrail_rejects_reporting_an_invented_section(s74_plan):
     data = findings_dict()
     data["provisions"].append({**provision(), "act_name": RERA, "section": "18", "from_plan": False})
-    problems = find_evidence_problems(ResearchFindings.model_validate(data), s74_plan, fake_fetch)
+    problems = find_evidence_problems(ResearchFindings.model_validate(data), s74_plan, recorded(data))
     assert any("only plan leads that give both an Act and a section" in p for p in problems)
 
 
@@ -219,9 +192,9 @@ def test_act_name_matching_ignores_india_code_formatting():
 
 # --- D. Explanations for partially answered questions --------------------------------
 
-def test_partially_answered_rule_is_stated_up_front(pune_plan, live_results):
+def test_status_rules_are_stated_up_front(pune_plan, live_results):
     prompt, _ = task2_request(pune_plan, live_results)
-    assert "partially_answered: findings AND unanswered_reason are both required" in prompt
+    assert "partially_answered (findings and a gap)" in prompt
     description = QuestionResult.model_fields["unanswered_reason"].description
     assert description.startswith("REQUIRED when status is partially_answered or unanswered")
 
@@ -229,7 +202,7 @@ def test_partially_answered_rule_is_stated_up_front(pune_plan, live_results):
 def test_partially_answered_without_reason_is_still_rejected(s74_plan):
     data = findings_dict(q1_status="partially_answered")
     data["question_results"][0]["unanswered_reason"] = None
-    problems = find_evidence_problems(ResearchFindings.model_validate(data), s74_plan, fake_fetch)
+    problems = find_evidence_problems(ResearchFindings.model_validate(data), s74_plan, recorded(data))
     assert any("Q1 is 'partially_answered': unanswered_reason is required" in p for p in problems)
 
 
@@ -244,41 +217,20 @@ class RequestTooLarge(Exception):
 TOO_LARGE = RequestTooLarge("Error code: 413 - Request too large for model `openai/gpt-oss-120b`")
 
 
-def test_request_too_large_is_recognised():
-    assert is_request_too_large(TOO_LARGE)
-    try:
-        try:
-            raise TOO_LARGE
-        except RequestTooLarge as inner:
-            raise RuntimeError("Task execution failed") from inner
-    except RuntimeError as wrapped:
-        assert is_request_too_large(wrapped)            # found through the cause chain
-    assert not is_request_too_large(RuntimeError("Error code: 429 - rate limit"))
-
-
 def test_researcher_does_not_resend_identical_requests():
     assert create_legal_researcher(llm=ScriptedLLM([])).max_retry_limit == 0
 
 
-def test_oversized_task2_is_retried_once_with_less_text(s74_plan):
-    smaller = findings_dict(provisions=[provision(text_complete=False)])  # s.74 (3,140 chars) is cut at 3,000
-    run, llm, tool, agent = run_researcher(
-        s74_plan, [tool_call("74"), report(), TOO_LARGE, final(smaller)], mock_client()
-    )
-    task2_calls = [c for c in llm.calls if c["task"] == "legal_findings"]
-    assert len(task2_calls) == 2                       # not re-sent unchanged
-    assert run.text_budget == TEXT_BUDGET_CHARS // 2
-    assert "INCOMPLETE TEXT" not in llm.prompts[2] and "INCOMPLETE TEXT" in llm.prompts[3]
-    assert run.findings.provisions[0].text_complete is False
+def test_repeated_413s_stop_with_the_evidence_kept(s74_plan, waits):
+    with pytest.raises(LLMStopped) as raised:
+        run_researcher(s74_plan, [TOO_LARGE] * 9, mock_client())
+    assert raised.value.failure.kind == "request_too_large"
+    assert len(raised.value.calls) == 3 and waits == [5.0, 15.0]
 
 
-def test_second_413_fails_instead_of_looping(s74_plan):
-    with pytest.raises(Exception) as raised:
-        run_researcher(s74_plan, [tool_call("74"), report(), TOO_LARGE, TOO_LARGE], mock_client())
-    assert is_request_too_large(raised.value)
+def test_errors_retrying_cannot_fix_are_not_retried(s74_plan, waits):
+    with pytest.raises(LLMStopped, match="bad request") as raised:
+        run_researcher(s74_plan, [RuntimeError("Error code: 400 - bad request"), final(findings_dict())], mock_client())
+    assert len(raised.value.calls) == 1 and waits == []
 
 
-def test_other_errors_are_not_retried(s74_plan):
-    llm_error = RuntimeError("Error code: 500 - internal error")
-    with pytest.raises(Exception, match="internal error"):
-        run_researcher(s74_plan, [tool_call("74"), report(), llm_error, final(findings_dict())], mock_client())

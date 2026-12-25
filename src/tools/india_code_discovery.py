@@ -35,7 +35,9 @@ SEARCH_WINDOW = 10  # hits requested from India Code (~11-16 KB each); candidate
 TITLE_WEIGHT = 1  # a term in the title counts once more: titles state the subject (2 let one title word beat India Code's rank 3 with rank 8; see Step 3)
 SNIPPET_LEAD_CHARS = 80  # text kept before the first match, for context
 QUERY_REJECTED_STATUSES = (400, 422)
-_SAFE_ACT_ID = re.compile(r"^[A-Za-z0-9_]+$")
+# Newer Acts have a hyphen in the id (AC_CEN_6_0_00038_2020-35_...). Only letters, digits,
+# "_" and "-" inside: nothing that means something in the query syntax.
+_SAFE_ACT_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
 
 GENERIC_TITLES = [
     re.compile(p, re.IGNORECASE)

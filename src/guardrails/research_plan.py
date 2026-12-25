@@ -66,6 +66,78 @@ def clearly_not_in_query(lead: ProvisionLead, query: str) -> bool:
     )
 
 
+# A section cited as a section: "Section 73", "sec. 73", "s.73(1)", "ss. 73 and 74",
+# "u/s 18". A bare number ("18 months", "flat 73", "builder's 18") is not a citation.
+_NUMBER = (r"\d+[a-z]{0,3}(?![a-z0-9])(?:\s*\(\w+\))*"
+           r"(?!\s*(?:%|(?:months?|years?|days?|weeks?|lakhs?|crores?|percent|rupees)\b))")
+_CITATION = re.compile(
+    rf"(?:(?<![\w'’])(?:sections?|secs?|ss?|u/ss?)\.?|§+)\s*"
+    rf"({_NUMBER}(?:(?:\s*(?:,|&|/|-|\band\b|\bor\b|\bto\b)\s*)+(?:(?:sections?|secs?|ss?)\.?\s*)?{_NUMBER})*)",
+    re.IGNORECASE,
+)
+
+
+def sections_cited(query: str) -> set[str]:
+    """Section numbers the text cites as sections, without subsections: {'73', '25F'}."""
+    cited = set()
+    for match in _CITATION.finditer(query):
+        cited.update(n.upper() for n in re.findall(r"\d+[A-Za-z]{0,3}", re.sub(r"\(\w+\)", "", match.group(1))))
+    return cited
+
+
+def act_key(act: str) -> str:
+    """An Act name normalised for comparison: case, punctuation and a leading
+    'The' ignored (the same as lookup_key's Act part in research_findings)."""
+    act = re.sub(r"[^a-z0-9 ]", " ", act.lower())
+    act = re.sub(r"\s+", " ", act).strip()
+    return re.sub(r"^the ", "", act)
+
+
+def names_act(text: str, act: str) -> bool:
+    """The text names the Act in full (year optional) or by its acronym (RERA, ICA)."""
+    name = act_key(re.sub(r",?\s*\d{4}\.?$", "", act))
+    if name and name in act_key(text):
+        return True
+    # An acronym keeps the Act's initials in order and may drop one: "Real Estate
+    # (Regulation and Development) Act" has R-E-R-D-A, and is called RERA.
+    initials = "".join(w[0] for w in name.split() if w not in ("and", "of", "the", "for")).upper()
+    for token in re.findall(r"\b[A-Z]{3,}\b", text):
+        letters = iter(initials)
+        if token[0] == initials[:1] and len(token) >= len(initials) - 1 and all(c in letters for c in token):
+            return True
+    return False
+
+
+def user_named_acts(plan: ResearchPlan) -> set[str]:
+    """act_key of every plan Act the USER's query names (in full or by acronym).
+    Decided by code from the query, not from the leads' origin labels. An Act
+    the analyst added on its own is not in this set."""
+    return {act_key(lead.act) for lead in plan.provision_leads if names_act(plan.original_query, lead.act)}
+
+
+def user_explicit_leads(plan: ResearchPlan) -> set[int]:
+    """Positions in plan.provision_leads of the sections the USER named.
+
+    Decided by code from the query, because `origin` is written by the model:
+      * the query must cite that number as a section, and
+      * the lead must be labelled mentioned_by_user, or (if no lead with that
+        number is) the query must name its Act in full.
+    Anything else with a section number is only the analyst's suggestion.
+    """
+    cited = sections_cited(plan.original_query)
+    numbers = {}
+    for i, lead in enumerate(plan.provision_leads):
+        match = re.search(r"\d+[A-Za-z]{0,3}", lead.section or "")
+        if match and match.group(0).upper() in cited:
+            numbers[i] = match.group(0).upper()
+    labelled = {i for i in numbers if plan.provision_leads[i].origin == "mentioned_by_user"}
+    labelled_numbers = {numbers[i] for i in labelled}
+    return labelled | {
+        i for i, number in numbers.items()
+        if number not in labelled_numbers and clearly_in_query(plan.provision_leads[i], plan.original_query)
+    }
+
+
 def find_semantic_problems(plan: ResearchPlan) -> list[str]:
     problems = []
 

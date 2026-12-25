@@ -40,7 +40,12 @@ def create_query_analysis_task(agent: Agent) -> Task:
             "for Acts/sections the query itself names.\n"
             "6. Break the issues into specific research questions, link each to "
             "its issue ids, prioritise them, and name the source types needed.\n"
-            "7. List information gaps that could change the answer."
+            "7. List information gaps that could change the answer.\n"
+            "8. fact_sufficiency. Almost every query leaves something out; that alone "
+            "is partially_sufficient, and research goes ahead. Use insufficient only "
+            "when you cannot tell which area of law or which Acts to research, for "
+            "example when neither the relationship between the parties nor what "
+            "happened is stated. Ask only about facts, never about the law."
         ),
         expected_output=(
             "A research plan with jurisdiction and its basis, user-stated facts "
@@ -52,5 +57,5 @@ def create_query_analysis_task(agent: Agent) -> Task:
         agent=agent,
         output_pydantic=ResearchPlan,
         guardrail=research_plan_guardrail,
-        guardrail_max_retries=2,
+        guardrail_max_retries=1,
     )

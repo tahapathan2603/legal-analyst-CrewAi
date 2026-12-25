@@ -30,5 +30,6 @@ def create_query_analyst(llm: LLM | None = None, verbose: bool = False) -> Agent
         llm=llm or get_llm(),
         allow_delegation=False,  # single agent; nobody to delegate to
         max_iter=3,  # no tools, so it should finish in one step; cap retries
+        max_retry_limit=0,  # failed requests are retried by src/config/llm_errors.py, not by CrewAI
         verbose=verbose,
     )

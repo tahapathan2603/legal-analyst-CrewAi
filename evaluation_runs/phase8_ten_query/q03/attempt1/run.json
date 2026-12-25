@@ -1,0 +1,187 @@
+{
+ "id": "q03",
+ "category": "CONSUMER PROTECTION",
+ "query": "I purchased a new refrigerator that stopped working shortly after delivery. The seller refuses to replace it or refund my money. What legal remedies and complaint procedures may be available?",
+ "attempt": 1,
+ "started": "2026-12-25T17:27:20.097614",
+ "source_sha256": "fd127c91ce9371f153514d7d5a0792db09c05c18ef46f75c98aec48c32d15ca7",
+ "status": "failed",
+ "error": "LegalResearchFlowError: research_plan: Legal Researcher failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9094, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+ "total_seconds": 99.15,
+ "india_code_requests": 16,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 3.78,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 3451,
+   "completion_tokens": 2421,
+   "total_tokens": 5872
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.19,
+   "error": null,
+   "retry_after": "45",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.18,
+   "error": null,
+   "retry_after": "38",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.11,
+   "error": null,
+   "retry_after": "10",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 7.39,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 4525,
+   "completion_tokens": 4958,
+   "total_tokens": 9483
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.06,
+   "error": null,
+   "retry_after": "38",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.12,
+   "error": null,
+   "retry_after": "34",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.05,
+   "error": null,
+   "retry_after": "33",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.11,
+   "error": null,
+   "retry_after": "28",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.05,
+   "error": null,
+   "retry_after": "27",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.06,
+   "error": null,
+   "retry_after": "22",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.12,
+   "error": null,
+   "retry_after": "14",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 7.03,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 4059,
+   "completion_tokens": 4312,
+   "total_tokens": 8371
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.05,
+   "error": null,
+   "retry_after": "54",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.05,
+   "error": null,
+   "retry_after": "53",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.08,
+   "error": null,
+   "retry_after": "50",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  }
+ ],
+ "guardrail_checks": [
+  {
+   "at": 29.56,
+   "passed": false,
+   "feedback": "Fix these problems in your findings:\n- Q2 unanswered_reason says a provision lacks something (\"The retrieved provisions do not specify the monetary jurisdictional thresholds\"), but you were shown only part of The Consumer Protection Act, 2019, s. 39 (not shown: clause (c) of sub-section (1); clause (f) of sub-section (1); clause (g) of sub-section (1); clause (i) of sub-section (1); clause (j) of sub-section (1); clause (l) of sub-section (1); clause (m) of sub-section (1); clause (n) of sub-section (1); sub-section (2); sub-section (3); sub-section (4)); The Consumer Protection Act, 2019, s. 38 (not shown: sub-section (1); sub-section (2); sub-section (4); sub-section (5); sub-section (6); sub-section (7); sub-section (8); sub-section (9); sub-section (10); sub-section (11); sub-section (12)). The part not shown may contain it. Say instead that the parts shown do not establish it, name the parts not shown, and do not conclude that the provision lacks it."
+  },
+  {
+   "at": 95.54,
+   "passed": false,
+   "feedback": "Fix these problems in your findings:\n- Q2 unanswered_reason says a provision lacks something (\"The retrieved provisions do not include sections specifying the monetary jurisd\"), but you were shown only part of The Consumer Protection Act, 2019, s. 39 (not shown: clause (b) of sub-section (1); clause (c) of sub-section (1); clause (d) of sub-section (1); clause (e) of sub-section (1); clause (g) of sub-section (1); clause (h) of sub-section (1); clause (i) of sub-section (1); clause (j) of sub-section (1); clause (k) of sub-section (1); clause (l) of sub-section (1); clause (m) of sub-section (1); clause (n) of sub-section (1); sub-section (2); sub-section (3); sub-section (4)); The Consumer Protection Act, 2019, s. 38 (not shown: sub-section (1); sub-section (2); clause (b) of sub-section (3); sub-section (4); sub-section (5); sub-section (6); sub-section (7); sub-section (8); sub-section (9); sub-section (10); sub-section (11); sub-section (12)). The part not shown may contain it. Say instead that the parts shown do not establish it, name the parts not shown, and do not conclude that the provision lacks it.\n- Q3 finding citing The Sale of Goods Act, 1930, s. 13: supporting_excerpt does not appear in the retrieved text (it begins \"(2) Where a contract of sale is not severable and the buyer has accepted the goo\"). Quote one unbroken passage exactly as shown, with no '...', no joined passages, nothing across a '[not shown: ...]' gap and nothing from text that was not shown; put your own wording in statement."
+  }
+ ]
+}

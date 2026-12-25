@@ -1,0 +1,86 @@
+{
+ "id": "q06",
+ "category": "SPECIFIC PERFORMANCE",
+ "query": "A seller signed an agreement to sell land, accepted an advance payment, and subsequently refused to complete the transaction. Can the buyer seek specific performance or compensation?",
+ "attempt": 1,
+ "started": "2026-12-25T17:33:42.231147",
+ "source_sha256": "fd127c91ce9371f153514d7d5a0792db09c05c18ef46f75c98aec48c32d15ca7",
+ "status": "failed",
+ "error": "LegalResearchFlowError: research_plan: Legal Researcher failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9163, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+ "total_seconds": 16.18,
+ "india_code_requests": 18,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 3.24,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 3449,
+   "completion_tokens": 2257,
+   "total_tokens": 5706
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.12,
+   "error": null,
+   "retry_after": "37",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.13,
+   "error": null,
+   "retry_after": "36",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.04,
+   "error": null,
+   "retry_after": "33",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.1,
+   "error": null,
+   "retry_after": "30",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.1,
+   "error": null,
+   "retry_after": "29",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.04,
+   "error": null,
+   "retry_after": "28",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  }
+ ],
+ "guardrail_checks": []
+}

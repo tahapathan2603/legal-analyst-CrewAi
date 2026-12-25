@@ -1,0 +1,72 @@
+{
+ "id": "q02",
+ "category": "RERA",
+ "query": "A homebuyer paid for an apartment, but the developer has delayed possession beyond the promised date. What statutory remedies may be available, including refund and interest?",
+ "attempt": 2,
+ "started": "2026-12-25T17:24:55.597108",
+ "source_sha256": "fd127c91ce9371f153514d7d5a0792db09c05c18ef46f75c98aec48c32d15ca7",
+ "status": "completed",
+ "error": null,
+ "total_seconds": 38.82,
+ "india_code_requests": 20,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 5.25,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 3449,
+   "completion_tokens": 3444,
+   "total_tokens": 6893
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.13,
+   "error": null,
+   "retry_after": "51",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.06,
+   "error": null,
+   "retry_after": "45",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.06,
+   "error": null,
+   "retry_after": "18",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 6.48,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 4769,
+   "completion_tokens": 4509,
+   "total_tokens": 9278
+  }
+ ],
+ "guardrail_checks": [
+  {
+   "at": 38.79,
+   "passed": true,
+   "feedback": null
+  }
+ ]
+}

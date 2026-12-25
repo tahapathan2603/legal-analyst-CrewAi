@@ -1,0 +1,72 @@
+"""Phase 8 ten-query evaluation: observe ONE live Flow run. Records; changes no behaviour.
+Usage: run_query.py q01   -> saves q01/attemptN/ (never overwrites). Exit 1 if the flow did not complete.
+Request headers are never recorded; API keys and Groq organisation ids are redacted before writing."""
+import os, sys, time, json, contextlib, datetime, hashlib, io, re
+os.environ.update(CREWAI_DISABLE_TELEMETRY="true", OTEL_SDK_DISABLED="true", CREWAI_TRACING_ENABLED="false")
+from pathlib import Path
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.path.insert(0, str(ROOT))
+import httpx
+import src.tasks.legal_research as lr
+from src.flows.legal_research_flow import LegalResearchFlow
+from src.tools.statute_retrieval_tool import StatuteRetrievalTool
+
+item = next(q for q in json.loads((HERE / "queries.json").read_text()) if q["id"] == sys.argv[1])
+n = 1
+while (HERE / item["id"] / f"attempt{n}").exists(): n += 1
+OUT = HERE / item["id"] / f"attempt{n}"; OUT.mkdir(parents=True)
+fingerprint = hashlib.sha256(b"".join(p.read_bytes() for p in sorted((ROOT / "src").rglob("*.py")))).hexdigest()
+
+http, checks, in_guardrail = [], [], [False]
+t0 = time.perf_counter(); now = lambda: round(time.perf_counter() - t0, 2)
+tool = StatuteRetrievalTool(); flow = LegalResearchFlow(statute_tool=tool)
+send = httpx.Client.send
+def logged_send(self, request, **kw):
+    e = {"n": len(http) + 1, "start": now(), "stage": flow.state.status, "in_guardrail": in_guardrail[0],
+         "method": request.method, "host": request.url.host, "path": request.url.path, "params": dict(request.url.params)}
+    http.append(e)
+    groq = "groq" in request.url.host
+    if groq: e["request_body"] = json.loads(request.content or b"{}")
+    try: r = send(self, request, **kw)
+    except Exception as x:
+        e.update(error=f"{type(x).__name__}: {x}", seconds=round(now() - e["start"], 2)); raise
+    e.update(status=r.status_code, seconds=round(now() - e["start"], 2))
+    if groq: e["rate_headers"] = {k: v for k, v in r.headers.items() if k.startswith("x-ratelimit") or k == "retry-after"}
+    try: e["response_body"] = r.json()
+    except Exception: e["response_body"] = r.text[:3000] if r.is_stream_consumed or r.is_closed else None
+    return r
+httpx.Client.send = logged_send
+make = lr.make_findings_guardrail
+def observed(*a, **k):
+    inner = make(*a, **k)
+    def guardrail(output):
+        in_guardrail[0] = True; s = now()
+        try: ok, value = inner(output)
+        finally: in_guardrail[0] = False
+        checks.append({"at": s, "passed": ok, "feedback": None if ok else value}); return ok, value
+    return guardrail
+lr.make_findings_guardrail = observed
+
+import signal
+class WatchdogTimeout(BaseException): pass
+def _alarm(*_): raise WatchdogTimeout("run exceeded 600 s; stopped by the evaluation recorder")
+signal.signal(signal.SIGALRM, _alarm); signal.alarm(600)  # q09 attempt1 hung for hours in is_request_too_large
+error, log, started = None, io.StringIO(), datetime.datetime.now().isoformat()
+with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
+    try: flow.kickoff(inputs={"query": item["query"]})
+    except BaseException as x: error = f"{type(x).__name__}: {x}"
+signal.alarm(0); total = now(); key = os.environ.get("GROQ_API_KEY") or "\0"
+def clean(t): return re.sub(r"\borg_[A-Za-z0-9]+", "[ORG REDACTED]", re.sub(r"gsk_[A-Za-z0-9]+", "[KEY REDACTED]", t.replace(key, "[KEY REDACTED]")))
+def save(name, text): (OUT / name).write_text(clean(text))
+save("state.json", flow.state.model_dump_json(indent=1))
+save("http.json", json.dumps(http, indent=1, ensure_ascii=False))
+save("console.log", log.getvalue())
+groq = [e for e in http if "groq" in e["host"]]; ic = [e for e in http if "indiacode" in e["host"]]
+def usage(e): return (e["response_body"].get("usage") or {}) if isinstance(e.get("response_body"), dict) else {}
+summary = {**item, "attempt": n, "started": started, "source_sha256": fingerprint, "status": flow.state.status, "error": error,
+  "total_seconds": total, "india_code_requests": len(ic), "india_code_errors": [[e["n"], e.get("status"), e.get("error")] for e in ic if e.get("status") != 200],
+  "groq_requests": [{"stage": e["stage"], "status": e.get("status"), "seconds": e.get("seconds"), "error": e.get("error"), "retry_after": e.get("rate_headers", {}).get("retry-after"),
+      **{k: usage(e).get(k) for k in ("prompt_tokens", "completion_tokens", "total_tokens")}} for e in groq],
+  "guardrail_checks": checks}
+save("run.json", json.dumps(summary, indent=1, ensure_ascii=False))
+print(clean(f"{item['id']} attempt{n} {total}s status={flow.state.status} india={len(ic)} groq={[(g['stage'], g['status'], g['total_tokens']) for g in summary['groq_requests']]} checks={[c['passed'] for c in checks]} error={(error or '')[:300]}"), flush=True)
+sys.exit(0 if flow.state.status == "completed" else 1)

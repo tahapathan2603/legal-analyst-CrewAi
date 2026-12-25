@@ -1,0 +1,104 @@
+{
+ "original_query": "A contractor failed to complete work as agreed, and the customer wants compensation under Section 73 of the Indian Contract Act, 1872. Separately, a homebuyer faces delayed possession of an apartment and wants to know their rights to a refund and interest under the Real Estate (Regulation and Development) Act, 2016, and whether they can file a complaint for deficiency in service under the Consumer Protection Act, 2019.",
+ "jurisdiction": "India",
+ "jurisdiction_basis": "inferred_from_query",
+ "jurisdiction_reason": "The query names Indian statutes.",
+ "areas_of_law": [
+  "Contract law",
+  "Real estate law",
+  "Consumer law"
+ ],
+ "facts_provided": [
+  "A contractor failed to complete work as agreed.",
+  "A homebuyer faces delayed possession of an apartment."
+ ],
+ "assumptions": [],
+ "information_gaps": [
+  "The promised possession date.",
+  "The contract terms."
+ ],
+ "legal_issues": [
+  {
+   "issue_id": "I1",
+   "issue": "What compensation can the customer claim for breach of contract?",
+   "why_it_matters": "Determines the claim."
+  },
+  {
+   "issue_id": "I2",
+   "issue": "What refund and interest can the homebuyer claim for delayed possession?",
+   "why_it_matters": "Determines the remedy."
+  },
+  {
+   "issue_id": "I3",
+   "issue": "Can the homebuyer file a consumer complaint for deficiency in service?",
+   "why_it_matters": "An alternative forum."
+  }
+ ],
+ "key_concepts": [
+  "breach of contract",
+  "delayed possession",
+  "refund with interest",
+  "deficiency in service"
+ ],
+ "provision_leads": [
+  {
+   "act": "Real Estate (Regulation and Development) Act, 2016",
+   "section": null,
+   "origin": "mentioned_by_user",
+   "verification_status": "unverified",
+   "confidence": "high",
+   "reason": "Refund and interest when possession of an apartment is delayed."
+  },
+  {
+   "act": "Consumer Protection Act, 2019",
+   "section": null,
+   "origin": "mentioned_by_user",
+   "verification_status": "unverified",
+   "confidence": "high",
+   "reason": "Complaint about deficiency in service and compensation."
+  },
+  {
+   "act": "Indian Contract Act, 1872",
+   "section": "73",
+   "origin": "mentioned_by_user",
+   "verification_status": "unverified",
+   "confidence": "high",
+   "reason": "Compensation for loss caused by breach of contract."
+  }
+ ],
+ "research_questions": [
+  {
+   "question_id": "Q1",
+   "question": "What compensation does section 73 of the Indian Contract Act provide for breach of contract?",
+   "related_issue_ids": [
+    "I1"
+   ],
+   "priority": "high",
+   "source_types": [
+    "statute"
+   ]
+  },
+  {
+   "question_id": "Q2",
+   "question": "What does the Real Estate (Regulation and Development) Act provide on refund and interest when possession is delayed?",
+   "related_issue_ids": [
+    "I2"
+   ],
+   "priority": "high",
+   "source_types": [
+    "statute"
+   ]
+  },
+  {
+   "question_id": "Q3",
+   "question": "How does the Consumer Protection Act allow a complaint for deficiency in service?",
+   "related_issue_ids": [
+    "I3"
+   ],
+   "priority": "medium",
+   "source_types": [
+    "statute"
+   ]
+  }
+ ]
+}

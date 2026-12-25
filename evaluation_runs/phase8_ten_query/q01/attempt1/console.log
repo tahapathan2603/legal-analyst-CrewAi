@@ -1,0 +1,426 @@
+╭───────────────────────────── 🌊 Flow Execution ──────────────────────────────╮
+│                                                                              │
+│  Starting Flow Execution                                                     │
+│  Name: LegalResearchFlow                                                     │
+│  ID: 5f1e572b-ddaa-4f21-b47b-b58a733adfbf                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── ✨ Update Available ✨ ───────────────────────────╮
+│                                                                              │
+│  A new version of CrewAI is available!                                       │
+│                                                                              │
+│  Current version: 1.15.52                                                    │
+│  Latest version:  1.15.54                                                    │
+│                                                                              │
+│  To update, run: uv sync --upgrade-package crewai                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 🌊 Flow Started ───────────────────────────────╮
+│                                                                              │
+│  Flow Started                                                                │
+│  Name: LegalResearchFlow                                                     │
+│  ID: 5f1e572b-ddaa-4f21-b47b-b58a733adfbf                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: analyse_query                                                       │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 📋 Task Started ───────────────────────────────╮
+│                                                                              │
+│  Task Started                                                                │
+│  Name: legal_query_analysis                                                  │
+│  ID: 0a9d18db-a7a8-4a4a-b8ae-dda4ede594a2                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Using an approximate input token count for model 'openai/gpt-oss-120b': assuming one token per four characters because a native token count is unavailable.
+╭───────────────────────────── 🛡️ Guardrail Check ─────────────────────────────╮
+│                                                                              │
+│  Guardrail Evaluation Started                                                │
+│  Name: def research_plan_guardrail(output: TaskOutput) ->...                 │
+│  Status: 🔄 Evaluating                                                       │
+│  Attempt: 1                                                                  │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────── 🛡️ Guardrail Success ────────────────────────────╮
+│                                                                              │
+│  Guardrail Passed                                                            │
+│  Name: Validation Successful                                                 │
+│  Status: ✅ Validated                                                        │
+│  Attempts: 1                                                                 │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── 📋 Task Completion ─────────────────────────────╮
+│                                                                              │
+│  Task Completed                                                              │
+│  Name: legal_query_analysis                                                  │
+│  Agent: Legal Query Analyst                                                  │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: analyse_query                                                       │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: discover_provisions                                                 │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: discover_provisions                                                 │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: retrieve_provisions                                                 │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: retrieve_provisions                                                 │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: research_plan                                                       │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 📋 Task Started ───────────────────────────────╮
+│                                                                              │
+│  Task Started                                                                │
+│  Name: legal_findings                                                        │
+│  ID: 9e7313c6-07bb-4b3d-b19d-58e62738eca1                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Using an approximate input token count for model 'openai/gpt-oss-120b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────────── 📋 Task Failure ───────────────────────────────╮
+│                                                                              │
+│  Task Failed                                                                 │
+│  Name: legal_findings                                                        │
+│  Agent: Legal Researcher                                                     │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── 🛡️ Guardrail Check ─────────────────────────────╮
+│                                                                              │
+│  Guardrail Evaluation Started                                                │
+│  Name: def guardrail(output):                                                │
+│          in_guardrail[0] = T...                                              │
+│  Status: 🔄 Evaluating                                                       │
+│  Attempt: 1                                                                  │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────── 🛡️ Guardrail Failed ─────────────────────────────╮
+│                                                                              │
+│  Guardrail Failed                                                            │
+│  Name: Validation Error                                                      │
+│  Error: Fix these problems in your findings:                                 │
+│  - Q4 finding citing The Real Estate (Regulation and Development) Act,       │
+│  2016, s. 18: supporting_excerpt does not appear in the retrieved text (it   │
+│  begins "he shall be liable on demand to the allottees, in case the          │
+│  allottee wishes to wi"). Quote one unbroken passage exactly as shown, with  │
+│  no '...', no joined passages, nothing across a '[not shown: ...]' gap and   │
+│  nothing from text that was not shown; put your own wording in statement.    │
+│  - Q4 finding citing The Real Estate (Regulation and Development) Act,       │
+│  2016, s. 19: supporting_excerpt does not appear in the retrieved text (it   │
+│  begins "The allottee shall be entitled to claim the refund of amount paid   │
+│  along with int"). Quote one unbroken passage exactly as shown, with no      │
+│  '...', no joined passages, nothing across a '[not shown: ...]' gap and      │
+│  nothing from text that was not shown; put your own wording in statement.    │
+│  Attempts: 1                                                                 │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 📋 Task Started ───────────────────────────────╮
+│                                                                              │
+│  Task Started                                                                │
+│  Name: legal_findings                                                        │
+│  ID: 2bfe6803-78bc-42bc-957f-41a4629cc383                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Using an approximate input token count for model 'openai/gpt-oss-120b': assuming one token per four characters because a native token count is unavailable.
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8540, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8540, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'flow_started' (expected 'llm_call_started')
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 8540, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 8540, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8540, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8540, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'agent_execution_started' (expected 'llm_call_started')
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 8540, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 8540, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8540, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8540, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'task_started' (expected 'llm_call_started')
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 8540, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 8540, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+ERROR:crewai.flow.runtime:Error executing listener call_llm_and_parse: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8540, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+╭────────────────────────────── 📋 Task Failure ───────────────────────────────╮
+│                                                                              │
+│  Task Failed                                                                 │
+│  Name: legal_findings                                                        │
+│  Agent: Legal Researcher                                                     │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 📋 Task Started ───────────────────────────────╮
+│                                                                              │
+│  Task Started                                                                │
+│  Name: legal_findings                                                        │
+│  ID: 3d5543cc-53df-44f4-b43a-82bdb1255293                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'openai/gpt-oss-120b': assuming one token per four characters because a native token count is unavailable.
+╭───────────────────────────── 🛡️ Guardrail Check ─────────────────────────────╮
+│                                                                              │
+│  Guardrail Evaluation Started                                                │
+│  Name: def guardrail(output):                                                │
+│          in_guardrail[0] = T...                                              │
+│  Status: 🔄 Evaluating                                                       │
+│  Attempt: 1                                                                  │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 📋 Task Failure ───────────────────────────────╮
+│                                                                              │
+│  Task Failed                                                                 │
+│  Name: legal_findings                                                        │
+│  Agent: Legal Researcher                                                     │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────── 🛡️ Guardrail Failed ─────────────────────────────╮
+│                                                                              │
+│  Guardrail Failed                                                            │
+│  Name: Validation Error                                                      │
+│  Error: Fix these problems in your findings:                                 │
+│  - Q1 unanswered_reason says a provision lacks something ("Section 73 and    │
+│  74 do not address specific performance as a remedy."), but you were shown   │
+│  only part of The Indian Contract Act, 1872, s. 73 (not shown: the rest of   │
+│  the operative text after its first 483 characters; Illustration (a);        │
+│  Illustration (b); Illustration (c); Illustration (d); Illustration (e);     │
+│  Illustration (f); Illustration (g); Illustration (h); Illustration (i);     │
+│  Illustration (j); Illustration (k); Illustration (l); Illustration (m);     │
+│  Illustration (n); Illustration (o); Illustration (p); Illustration (q);     │
+│  Illustration (r)); The Indian Contract Act, 1872, s. 74 (not shown: the     │
+│  rest of the operative text after its first 594 characters; Illustration     │
+│  (a); Illustration (b); Illustration (c); Illustration (d); Illustration     │
+│  (e); Illustration (f); Illustration (g)). The part not shown may contain    │
+│  it. Say instead that the parts shown do not establish it, name the parts    │
+│  not shown, and do not conclude that the provision lacks it.                 │
+│  - Q4 unanswered_reason says a provision lacks something ("The provision     │
+│  does not specify the interest rate or the detailed metho"), but you were    │
+│  shown only part of The Real Estate (Regulation and Development) Act,        │
+│  2016., s. 19 (not shown: sub-section (1); sub-section (2); sub-section      │
+│  (3); sub-section (5); sub-section (6); sub-section (7); sub-section (8);    │
+│  sub-section (9); sub-section (10); sub-section (11)). The part not shown    │
+│  may contain it. Say instead that the parts shown do not establish it, name  │
+│  the parts not shown, and do not conclude that the provision lacks it.       │
+│  - Q4 finding citing The Real Estate (Regulation and Development) Act,       │
+│  2016, s. 19: statement says a provision lacks something ("to be             │
+│  prescribed, though the provision does not specify the rate or the method    │
+│  of computation."), but you were shown only part of The Real Estate          │
+│  (Regulation and Development) Act, 2016., s. 19 (not shown: sub-section      │
+│  (1); sub-section (2); sub-section (3); sub-section (5); sub-section (6);    │
+│  sub-section (7); sub-section (8); sub-section (9); sub-section (10);        │
+│  sub-section (11)). The part not shown may contain it. Say instead that the  │
+│  parts shown do not establish it, name the parts not shown, and do not       │
+│  conclude that the provision lacks it.                                       │
+│  Attempts: 1                                                                 │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 📋 Task Started ───────────────────────────────╮
+│                                                                              │
+│  Task Started                                                                │
+│  Name: legal_findings                                                        │
+│  ID: 6afce9c0-0f4b-48ab-89d8-b524f6732730                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'openai/gpt-oss-120b': assuming one token per four characters because a native token count is unavailable.
+╭───────────────────────────── 🛡️ Guardrail Check ─────────────────────────────╮
+│                                                                              │
+│  Guardrail Evaluation Started                                                │
+│  Name: def guardrail(output):                                                │
+│          in_guardrail[0] = T...                                              │
+│  Status: 🔄 Evaluating                                                       │
+│  Attempt: 1                                                                  │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 📋 Task Failure ───────────────────────────────╮
+│                                                                              │
+│  Task Failed                                                                 │
+│  Name: legal_findings                                                        │
+│  Agent: Legal Researcher                                                     │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────── 🛡️ Guardrail Failed ─────────────────────────────╮
+│                                                                              │
+│  Guardrail Failed                                                            │
+│  Name: Validation Error                                                      │
+│  Error: Fix these problems in your findings:                                 │
+│  - Q4 finding citing The Real Estate (Regulation and Development) Act,       │
+│  2016., s. 19: statement says a provision lacks something ("ate to be        │
+│  prescribed, but the provision does not specify the interest rate or the     │
+│  method of its"), but you were shown only part of The Real Estate            │
+│  (Regulation and Development) Act, 2016., s. 19 (not shown: sub-section      │
+│  (1); sub-section (2); sub-section (3); sub-section (5); sub-section (6);    │
+│  sub-section (7); sub-section (8); sub-section (9); sub-section (10);        │
+│  sub-section (11)). The part not shown may contain it. Say instead that the  │
+│  parts shown do not establish it, name the parts not shown, and do not       │
+│  conclude that the provision lacks it.                                       │
+│  Attempts: 1                                                                 │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+ERROR:crewai.flow.runtime:Error executing listener research_plan: research_plan: Legal Researcher failed: Findings were rejected by the evidence check 4 times. Last problems: Q4 finding citing The Real Estate (Regulation and Development) Act, 2016., s. 19: statement says a provision lacks something ("ate to be prescribed, but the provision does not specify the interest rate or the method of its"), but you were shown only part of The Real Estate (Regulation and Development) Act, 2016., s. 19 (not shown: sub-section (1); sub-section (2); sub-section (3); sub-section (5); sub-section (6); sub-section (7); sub-section (8); sub-section (9); sub-section (10); sub-section (11)). The part not shown may contain it. Say instead that the parts shown do not establish it, name 
+╭─────────────────────────── ❌ Flow Method Failed ────────────────────────────╮
+│                                                                              │
+│  Method: research_plan                                                       │
+│  Status: Failed                                                              │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── ❌ Flow Failure ───────────────────────────────╮
+│                                                                              │
+│  Flow Execution Failed                                                       │
+│  Name: LegalResearchFlow                                                     │
+│  ID: 5f1e572b-ddaa-4f21-b47b-b58a733adfbf                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+

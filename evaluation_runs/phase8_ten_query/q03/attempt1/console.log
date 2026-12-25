@@ -1,0 +1,598 @@
+╭───────────────────────────── 🌊 Flow Execution ──────────────────────────────╮
+│                                                                              │
+│  Starting Flow Execution                                                     │
+│  Name: LegalResearchFlow                                                     │
+│  ID: c8fd29d0-3a28-4490-92b3-9da7eaf1cb39                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── ✨ Update Available ✨ ───────────────────────────╮
+│                                                                              │
+│  A new version of CrewAI is available!                                       │
+│                                                                              │
+│  Current version: 1.15.52                                                    │
+│  Latest version:  1.15.54                                                    │
+│                                                                              │
+│  To update, run: uv sync --upgrade-package crewai                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 🌊 Flow Started ───────────────────────────────╮
+│                                                                              │
+│  Flow Started                                                                │
+│  Name: LegalResearchFlow                                                     │
+│  ID: c8fd29d0-3a28-4490-92b3-9da7eaf1cb39                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: analyse_query                                                       │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 📋 Task Started ───────────────────────────────╮
+│                                                                              │
+│  Task Started                                                                │
+│  Name: legal_query_analysis                                                  │
+│  ID: 7bba2a50-5a7f-48c2-8e5b-6628387d5b91                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Using an approximate input token count for model 'openai/gpt-oss-120b': assuming one token per four characters because a native token count is unavailable.
+╭──────────────────────────── 🛡️ Guardrail Success ────────────────────────────╮
+│                                                                              │
+│  Guardrail Passed                                                            │
+│  Name: Validation Successful                                                 │
+│  Status: ✅ Validated                                                        │
+│  Attempts: 1                                                                 │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── 🛡️ Guardrail Check ─────────────────────────────╮
+│                                                                              │
+│  Guardrail Evaluation Started                                                │
+│  Name: def research_plan_guardrail(output: TaskOutput) ->...                 │
+│  Status: 🔄 Evaluating                                                       │
+│  Attempt: 1                                                                  │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── 📋 Task Completion ─────────────────────────────╮
+│                                                                              │
+│  Task Completed                                                              │
+│  Name: legal_query_analysis                                                  │
+│  Agent: Legal Query Analyst                                                  │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: analyse_query                                                       │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: discover_provisions                                                 │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: discover_provisions                                                 │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: retrieve_provisions                                                 │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: retrieve_provisions                                                 │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: research_plan                                                       │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 📋 Task Started ───────────────────────────────╮
+│                                                                              │
+│  Task Started                                                                │
+│  Name: legal_findings                                                        │
+│  ID: 69e5f7c1-956a-452b-b327-1a4c3e3f19c3                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Using an approximate input token count for model 'openai/gpt-oss-120b': assuming one token per four characters because a native token count is unavailable.
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9034, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9034, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'flow_started' (expected 'llm_call_started')
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 9034, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 9034, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8256, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8256, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'agent_execution_started' (expected 'llm_call_started')
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 8256, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 8256, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 📋 Task Failure ───────────────────────────────╮
+│                                                                              │
+│  Task Failed                                                                 │
+│  Name: legal_findings                                                        │
+│  Agent: Legal Researcher                                                     │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── 🛡️ Guardrail Check ─────────────────────────────╮
+│                                                                              │
+│  Guardrail Evaluation Started                                                │
+│  Name: def guardrail(output):                                                │
+│          in_guardrail[0] = T...                                              │
+│  Status: 🔄 Evaluating                                                       │
+│  Attempt: 1                                                                  │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────── 🛡️ Guardrail Failed ─────────────────────────────╮
+│                                                                              │
+│  Guardrail Failed                                                            │
+│  Name: Validation Error                                                      │
+│  Error: Fix these problems in your findings:                                 │
+│  - Q2 unanswered_reason says a provision lacks something ("The retrieved     │
+│  provisions do not specify the monetary jurisdictional thresholds"), but     │
+│  you were shown only part of The Consumer Protection Act, 2019, s. 39 (not   │
+│  shown: clause (c) of sub-section (1); clause (f) of sub-section (1);        │
+│  clause (g) of sub-section (1); clause (i) of sub-section (1); clause (j)    │
+│  of sub-section (1); clause (l) of sub-section (1); clause (m) of            │
+│  sub-section (1); clause (n) of sub-section (1); sub-section (2);            │
+│  sub-section (3); sub-section (4)); The Consumer Protection Act, 2019, s.    │
+│  38 (not shown: sub-section (1); sub-section (2); sub-section (4);           │
+│  sub-section (5); sub-section (6); sub-section (7); sub-section (8);         │
+│  sub-section (9); sub-section (10); sub-section (11); sub-section (12)).     │
+│  The part not shown may contain it. Say instead that the parts shown do not  │
+│  establish it, name the parts not shown, and do not conclude that the        │
+│  provision lacks it.                                                         │
+│  Attempts: 1                                                                 │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 📋 Task Started ───────────────────────────────╮
+│                                                                              │
+│  Task Started                                                                │
+│  Name: legal_findings                                                        │
+│  ID: 1e2f6748-116e-4b44-b6f4-77610413d57d                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'openai/gpt-oss-120b': assuming one token per four characters because a native token count is unavailable.
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9604, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9604, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'flow_started' (expected 'llm_call_started')
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 9604, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 9604, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9604, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9604, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'agent_execution_started' (expected 'llm_call_started')
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 9604, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 9604, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9155, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9155, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'task_started' (expected 'llm_call_started')
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 9155, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 9155, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+ERROR:crewai.flow.runtime:Error executing listener call_llm_and_parse: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9155, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+╭────────────────────────────── 📋 Task Failure ───────────────────────────────╮
+│                                                                              │
+│  Task Failed                                                                 │
+│  Name: legal_findings                                                        │
+│  Agent: Legal Researcher                                                     │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 📋 Task Started ───────────────────────────────╮
+│                                                                              │
+│  Task Started                                                                │
+│  Name: legal_findings                                                        │
+│  ID: 3d9c2000-4ce6-45e0-97a4-74c13fc16efd                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'openai/gpt-oss-120b': assuming one token per four characters because a native token count is unavailable.
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9017, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9017, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'flow_started' (expected 'llm_call_started')
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 9017, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 9017, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8568, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8568, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'agent_execution_started' (expected 'llm_call_started')
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 8568, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 8568, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── 🛡️ Guardrail Check ─────────────────────────────╮
+│                                                                              │
+│  Guardrail Evaluation Started                                                │
+│  Name: def guardrail(output):                                                │
+│          in_guardrail[0] = T...                                              │
+│  Status: 🔄 Evaluating                                                       │
+│  Attempt: 1                                                                  │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 📋 Task Failure ───────────────────────────────╮
+│                                                                              │
+│  Task Failed                                                                 │
+│  Name: legal_findings                                                        │
+│  Agent: Legal Researcher                                                     │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────── 🛡️ Guardrail Failed ─────────────────────────────╮
+│                                                                              │
+│  Guardrail Failed                                                            │
+│  Name: Validation Error                                                      │
+│  Error: Fix these problems in your findings:                                 │
+│  - Q2 unanswered_reason says a provision lacks something ("The retrieved     │
+│  provisions do not include sections specifying the monetary jurisd"), but    │
+│  you were shown only part of The Consumer Protection Act, 2019, s. 39 (not   │
+│  shown: clause (b) of sub-section (1); clause (c) of sub-section (1);        │
+│  clause (d) of sub-section (1); clause (e) of sub-section (1); clause (g)    │
+│  of sub-section (1); clause (h) of sub-section (1); clause (i) of            │
+│  sub-section (1); clause (j) of sub-section (1); clause (k) of sub-section   │
+│  (1); clause (l) of sub-section (1); clause (m) of sub-section (1); clause   │
+│  (n) of sub-section (1); sub-section (2); sub-section (3); sub-section       │
+│  (4)); The Consumer Protection Act, 2019, s. 38 (not shown: sub-section      │
+│  (1); sub-section (2); clause (b) of sub-section (3); sub-section (4);       │
+│  sub-section (5); sub-section (6); sub-section (7); sub-section (8);         │
+│  sub-section (9); sub-section (10); sub-section (11); sub-section (12)).     │
+│  The part not shown may contain it. Say instead that the parts shown do not  │
+│  establish it, name the parts not shown, and do not conclude that the        │
+│  provision lacks it.                                                         │
+│  - Q3 finding citing The Sale of Goods Act, 1930, s. 13: supporting_excerpt  │
+│  does not appear in the retrieved text (it begins "(2) Where a contract of   │
+│  sale is not severable and the buyer has accepted the goo"). Quote one       │
+│  unbroken passage exactly as shown, with no '...', no joined passages,       │
+│  nothing across a '[not shown: ...]' gap and nothing from text that was not  │
+│  shown; put your own wording in statement.                                   │
+│  Attempts: 1                                                                 │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 📋 Task Started ───────────────────────────────╮
+│                                                                              │
+│  Task Started                                                                │
+│  Name: legal_findings                                                        │
+│  ID: 6024f7db-2d6f-4e88-bd29-23d58b32d7cb                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'openai/gpt-oss-120b': assuming one token per four characters because a native token count is unavailable.
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9094, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9094, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'flow_started' (expected 'llm_call_started')
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 9094, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 9094, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9094, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9094, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'agent_execution_started' (expected 'llm_call_started')
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 9094, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 9094, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9094, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9094, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'task_started' (expected 'llm_call_started')
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 9094, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 413 - {'error': {'message':      │
+│  'Request too large for model `openai/gpt-oss-120b` in organization          │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Requested 9094, please reduce your message size   │
+│  and try again. Need more tokens? Upgrade to Dev Tier today at               │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+ERROR:crewai.flow.runtime:Error executing listener call_llm_and_parse: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9094, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+╭────────────────────────────── 📋 Task Failure ───────────────────────────────╮
+│                                                                              │
+│  Task Failed                                                                 │
+│  Name: legal_findings                                                        │
+│  Agent: Legal Researcher                                                     │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+ERROR:crewai.flow.runtime:Error executing listener research_plan: research_plan: Legal Researcher failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9094, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+╭─────────────────────────── ❌ Flow Method Failed ────────────────────────────╮
+│                                                                              │
+│  Method: research_plan                                                       │
+│  Status: Failed                                                              │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── ❌ Flow Failure ───────────────────────────────╮
+│                                                                              │
+│  Flow Execution Failed                                                       │
+│  Name: LegalResearchFlow                                                     │
+│  ID: c8fd29d0-3a28-4490-92b3-9da7eaf1cb39                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+

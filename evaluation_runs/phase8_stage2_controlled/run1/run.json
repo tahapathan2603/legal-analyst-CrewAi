@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-25T16:24:59.659814",
+ "query": "A contractor failed to complete work as agreed, and the customer wants compensation under Section 73 of the Indian Contract Act, 1872. Separately, a homebuyer faces delayed possession of an apartment and wants to know their rights to a refund and interest under the Real Estate (Regulation and Development) Act, 2016, and whether they can file a complaint for deficiency in service under the Consumer Protection Act, 2019.",
+ "total_seconds": 9.47,
+ "error": null,
+ "guardrail_checks": [
+  {
+   "at": 9.47,
+   "passed": true,
+   "feedback": null
+  }
+ ],
+ "tool_calls": [
+  [
+   "Indian Contract Act, 1872",
+   "73",
+   "retrieved"
+  ],
+  [
+   "The Real Estate (Regulation and Development) Act, 2016.",
+   "19",
+   "retrieved"
+  ],
+  [
+   "The Consumer Protection Act, 2019",
+   "38",
+   "retrieved"
+  ],
+  [
+   "The Real Estate (Regulation and Development) Act, 2016.",
+   "18",
+   "retrieved"
+  ]
+ ]
+}

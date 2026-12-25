@@ -1,0 +1,1716 @@
+{
+ "id": "e9b94fe8-cffc-445b-bb3c-283949c322d4",
+ "query": "Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?",
+ "plan": {
+  "original_query": "Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "User did not specify any location, currency, or statutory reference.",
+  "areas_of_law": [
+   "Contract law",
+   "Limitation law",
+   "Civil Procedure"
+  ],
+  "facts_provided": [
+   "Someone borrowed money from me several years ago and has not repaid it."
+  ],
+  "assumptions": [
+   "Assume Indian law applies (India) for limitation periods on debt recovery.",
+   "Assume the loan was created by a simple contract rather than a negotiable instrument.",
+   "Assume no prior legal action has been taken by the lender."
+  ],
+  "information_gaps": [
+   "Exact date when the loan was made.",
+   "Date when the borrower defaulted or failed to repay.",
+   "Whether any written agreement, promissory note, or acknowledgment of debt exists.",
+   "Whether any part payment or acknowledgment of liability was made after default.",
+   "Nature of the loan (commercial, personal, interest rate, secured/unsecured).",
+   "Identity and capacity of the parties (individual, company, etc.).",
+   "Any prior legal notices or demands sent to the borrower."
+  ],
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What is the standard limitation period for filing a suit to recover a loan amount under Indian law?",
+    "why_it_matters": "Determines whether the lender's claim is time‑barred."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Under what circumstances can the limitation period be extended or tolled for a debt recovery claim under the Limitation Act, 1963?",
+    "why_it_matters": "Identifies possible exceptions that could revive a time‑barred claim."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "From what point in time does the limitation period commence for a loan repayment claim under Indian law?",
+    "why_it_matters": "Establishes the start date for calculating the limitation period."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "Are there different limitation periods for commercial versus personal loans, or for loans that accrue interest?",
+    "why_it_matters": "Ensures the correct limitation period is applied based on the loan's character."
+   }
+  ],
+  "key_concepts": [
+   "Limitation period",
+   "Bar of limitation",
+   "Accrual of cause of action",
+   "Acknowledgment of debt",
+   "Part payment",
+   "Extension of limitation",
+   "Simple contract",
+   "Debt recovery",
+   "Presumption of death (if applicable)",
+   "Interest on loan"
+  ],
+  "provision_leads": [
+   {
+    "act": "Limitation Act, 1963",
+    "section": "5",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 5 deals with the commencement of the limitation period."
+   },
+   {
+    "act": "Limitation Act, 1963",
+    "section": "6",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 6 provides for extension of the limitation period by acknowledgment or part payment."
+   },
+   {
+    "act": "Limitation Act, 1963",
+    "section": "24",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 24 relates to limitation for actions to recover a sum of money."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 73 deals with damages for breach of contract, relevant to debt recovery."
+   },
+   {
+    "act": "Code of Civil Procedure, 1908",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Procedural rules for filing a civil suit to recover money."
+   },
+   {
+    "act": "Negotiable Instruments Act, 1881",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "If the loan is evidenced by a promissory note, limitation provisions may differ."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What is the standard limitation period for filing a suit to recover a loan amount under Indian law?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Under what circumstances can the limitation period be extended or tolled for a debt recovery claim under the Limitation Act, 1963?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "From what point in time does the limitation period commence for a loan repayment claim under Indian law?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Are there different limitation periods for commercial versus personal loans, or for loans that accrue interest, under Indian law?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ },
+ "discovery": {
+  "leads": [
+   {
+    "lead_act": "Limitation Act, 1963",
+    "terms": [
+     "period",
+     "extension",
+     "acknowledgment",
+     "part",
+     "payment",
+     "action",
+     "debt",
+     "commencement"
+    ],
+    "result": {
+     "requested_act": "Limitation Act, 1963",
+     "request": {
+      "act_name": "Limitation Act, 1963",
+      "terms": [
+       "period",
+       "extension",
+       "acknowledgment",
+       "part",
+       "payment",
+       "action",
+       "debt",
+       "commencement"
+      ],
+      "question_ids": [
+       "Q2"
+      ],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_3_20_00005_196336_1517807319297 AND (period OR extension OR acknowledgment OR part OR payment OR action OR debt OR commencement)",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "candidates": [
+      {
+       "act_name": "The Limitation Act, 1963",
+       "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+       "section_number": "19",
+       "section_title": "Effect of payment on account of debt or of interest on legacy.",
+       "rank": 1,
+       "matched_terms": [
+        "period",
+        "acknowledgment",
+        "payment",
+        "debt"
+       ],
+       "title_match": true,
+       "snippet": "Where payment on account of a debt or of interest on a legacy is made before the expiration of the prescribed period by the person liable to pay the debt or legacy or by his agent duly authorised in this behalf, a fresh period of limitation shall be computed from the time when the payment was",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/24dbacbb-aad9-466b-bedc-17852aef9524",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Limitation Act, 1963",
+       "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+       "section_number": "18",
+       "section_title": "Effect of acknowledgment in writing.",
+       "rank": 2,
+       "matched_terms": [
+        "period",
+        "acknowledgment",
+        "part",
+        "payment"
+       ],
+       "title_match": true,
+       "snippet": "(1) Where, before the expiration of the prescribed period for a suit or application in respect of any property or right, an acknowledgment of liability in respect of such property or right has been made in writing signed by the party against whom such property or right is claimed, or by any person",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/15909bea-c648-47d9-85b6-21df1f969530",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Limitation Act, 1963: s. 19, s. 18.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T15:55:28.495010Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "19",
+     "18"
+    ],
+    "decisions": [
+     {
+      "section_number": "19",
+      "rank": 1,
+      "retained": true,
+      "reason": "a search term is in the title; matched 4 of 8 terms, India Code rank 1"
+     },
+     {
+      "section_number": "18",
+      "rank": 2,
+      "retained": true,
+      "reason": "a search term is in the title; matched 4 of 8 terms, India Code rank 2"
+     }
+    ]
+   },
+   {
+    "lead_act": "Indian Contract Act, 1872",
+    "terms": [
+     "damage",
+     "breach",
+     "debt",
+     "recovery",
+     "simple"
+    ],
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "request": {
+      "act_name": "Indian Contract Act, 1872",
+      "terms": [
+       "damage",
+       "breach",
+       "debt",
+       "recovery",
+       "simple"
+      ],
+      "question_ids": [],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_3_20_00035_187209_1523268996428 AND (damage OR breach OR debt OR recovery OR simple)",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "candidates": [
+      {
+       "act_name": "The Indian Contract Act, 1872",
+       "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+       "section_number": "73",
+       "section_title": "Compensation for loss or damage caused by breach of contract.",
+       "rank": 1,
+       "matched_terms": [
+        "damage",
+        "breach",
+        "debt"
+       ],
+       "title_match": true,
+       "snippet": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Indian Contract Act, 1872",
+       "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+       "section_number": "60",
+       "section_title": "Application of payment where debt to be discharged is not indicated.",
+       "rank": 2,
+       "matched_terms": [
+        "debt",
+        "recovery"
+       ],
+       "title_match": true,
+       "snippet": "Where the debtor has omitted to intimate and there are no other circumstances indicating to which debt the payment is to be applied, the creditor may apply it at his discretion to any lawful debt actually due and payable to him from the debtor, whether its recovery is or is not barred by the law in",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/6e3575da-5fe7-4cd7-8849-4a8f4c0740f8",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Indian Contract Act, 1872: s. 73, s. 60.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T15:55:29.016083Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "73",
+     "60"
+    ],
+    "decisions": [
+     {
+      "section_number": "73",
+      "rank": 1,
+      "retained": true,
+      "reason": "a search term is in the title; matched 3 of 5 terms, India Code rank 1"
+     },
+     {
+      "section_number": "60",
+      "rank": 2,
+      "retained": true,
+      "reason": "a search term is in the title; matched 2 of 5 terms, India Code rank 2"
+     }
+    ]
+   },
+   {
+    "lead_act": "Code of Civil Procedure, 1908",
+    "terms": [
+     "procedural",
+     "filing",
+     "suit",
+     "recover",
+     "money"
+    ],
+    "result": {
+     "requested_act": "Code of Civil Procedure, 1908",
+     "request": {
+      "act_name": "Code of Civil Procedure, 1908",
+      "terms": [
+       "procedural",
+       "filing",
+       "suit",
+       "recover",
+       "money"
+      ],
+      "question_ids": [],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_3_20_00051_190805_1523340333624 AND (procedural OR filing OR suit OR recover OR money)",
+     "act_name": "The Code of Civil Procedure, 1908",
+     "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+     "candidates": [
+      {
+       "act_name": "The Code of Civil Procedure, 1908",
+       "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+       "section_number": "128",
+       "section_title": "Matters for which rules may provide.",
+       "rank": 1,
+       "matched_terms": [
+        "suit",
+        "recover",
+        "money"
+       ],
+       "title_match": false,
+       "snippet": "such live-stock and property, and the proceeds of such sale;\n(c) procedure in suits by way of counterclaim, and the valuation of such suits for the purposes of jurisdiction;\n(d) procedure in garnishee and charging orders either in addition to, or in substitution for, the attachment and sale of",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/ee93e3c0-6dab-4a17-b415-d3be52cf5337",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Code of Civil Procedure, 1908",
+       "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+       "section_number": "88",
+       "section_title": "Where interpleader-suit may be instituted.",
+       "rank": 2,
+       "matched_terms": [
+        "suit",
+        "money"
+       ],
+       "title_match": true,
+       "snippet": "Where two or more persons claim adversely to one another the same debts, sum of money or other property, movable or immovable, from another person, who claims no interest therein other than for charges or costs and who is ready to pay or deliver it to the rightful claimant, such other person may",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/327bb31b-bff4-4c23-bce7-91869c9b33c3",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Code of Civil Procedure, 1908: s. 128, s. 88.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T15:55:29.555618Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "128",
+     "88"
+    ],
+    "decisions": [
+     {
+      "section_number": "128",
+      "rank": 1,
+      "retained": true,
+      "reason": "matched 3 of 5 terms, India Code rank 1 (at least half)"
+     },
+     {
+      "section_number": "88",
+      "rank": 2,
+      "retained": true,
+      "reason": "a search term is in the title; matched 2 of 5 terms, India Code rank 2"
+     }
+    ]
+   },
+   {
+    "lead_act": "Negotiable Instruments Act, 1881",
+    "terms": [
+     "loan",
+     "evidenc",
+     "promissory",
+     "note",
+     "limitation",
+     "differ",
+     "interest"
+    ],
+    "result": {
+     "requested_act": "Negotiable Instruments Act, 1881",
+     "request": {
+      "act_name": "Negotiable Instruments Act, 1881",
+      "terms": [
+       "loan",
+       "evidenc",
+       "promissory",
+       "note",
+       "limitation",
+       "differ",
+       "interest"
+      ],
+      "question_ids": [],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_2_33_00042_00042_1523271998701 AND (loan OR evidenc OR promissory OR note OR limitation OR differ OR interest)",
+     "act_name": "The Negotiable Instruments Act, 1881",
+     "act_id": "AC_CEN_2_33_00042_00042_1523271998701",
+     "candidates": [
+      {
+       "act_name": "The Negotiable Instruments Act, 1881",
+       "act_id": "AC_CEN_2_33_00042_00042_1523271998701",
+       "section_number": "117",
+       "section_title": "Rules as to compensation.",
+       "rank": 1,
+       "matched_terms": [
+        "promissory",
+        "note",
+        "differ",
+        "interest"
+       ],
+       "title_match": false,
+       "snippet": "The compensation payable in case of dishonour of a promissory note, bill of exchange or cheque, by any party liable to the holder or any indorsee, shall ^1*** be determined by the following rules:--\n(a) the holder is entitled to the amount due upon the instrument together with the expenses properly",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/9798366a-7c03-47e1-b5bb-9b7e2fd12e62",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Negotiable Instruments Act, 1881",
+       "act_id": "AC_CEN_2_33_00042_00042_1523271998701",
+       "section_number": "79",
+       "section_title": "Interest when rate specified.",
+       "rank": 2,
+       "matched_terms": [
+        "promissory",
+        "note",
+        "interest"
+       ],
+       "title_match": true,
+       "snippet": "When interest at a specified rate is expressly made payable on a promissory note or bill of exchange, interest shall be calculated at the rate specified, on the amount of the principal money due thereon, from the date of the instrument, until tender or realization of such amount, or until such date",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/05179a42-2430-40b4-aaa2-a6875a9e8f2d",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Negotiable Instruments Act, 1881: s. 117, s. 79.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T15:55:30.067479Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "117",
+     "79"
+    ],
+    "decisions": [
+     {
+      "section_number": "117",
+      "rank": 1,
+      "retained": true,
+      "reason": "matched 4 of 7 terms, India Code rank 1 (at least half)"
+     },
+     {
+      "section_number": "79",
+      "rank": 2,
+      "retained": true,
+      "reason": "a search term is in the title; matched 3 of 7 terms, India Code rank 2"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "lead_act": "Limitation Act, 1963",
+    "question_ids": [
+     "Q2"
+    ],
+    "candidate": {
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "19",
+     "section_title": "Effect of payment on account of debt or of interest on legacy.",
+     "rank": 1,
+     "matched_terms": [
+      "period",
+      "acknowledgment",
+      "payment",
+      "debt"
+     ],
+     "title_match": true,
+     "snippet": "Where payment on account of a debt or of interest on a legacy is made before the expiration of the prescribed period by the person liable to pay the debt or legacy or by his agent duly authorised in this behalf, a fresh period of limitation shall be computed from the time when the payment was",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/24dbacbb-aad9-466b-bedc-17852aef9524",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Limitation Act, 1963",
+    "question_ids": [
+     "Q2"
+    ],
+    "candidate": {
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "18",
+     "section_title": "Effect of acknowledgment in writing.",
+     "rank": 2,
+     "matched_terms": [
+      "period",
+      "acknowledgment",
+      "part",
+      "payment"
+     ],
+     "title_match": true,
+     "snippet": "(1) Where, before the expiration of the prescribed period for a suit or application in respect of any property or right, an acknowledgment of liability in respect of such property or right has been made in writing signed by the party against whom such property or right is claimed, or by any person",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/15909bea-c648-47d9-85b6-21df1f969530",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Indian Contract Act, 1872",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "73",
+     "section_title": "Compensation for loss or damage caused by breach of contract.",
+     "rank": 1,
+     "matched_terms": [
+      "damage",
+      "breach",
+      "debt"
+     ],
+     "title_match": true,
+     "snippet": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Indian Contract Act, 1872",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "60",
+     "section_title": "Application of payment where debt to be discharged is not indicated.",
+     "rank": 2,
+     "matched_terms": [
+      "debt",
+      "recovery"
+     ],
+     "title_match": true,
+     "snippet": "Where the debtor has omitted to intimate and there are no other circumstances indicating to which debt the payment is to be applied, the creditor may apply it at his discretion to any lawful debt actually due and payable to him from the debtor, whether its recovery is or is not barred by the law in",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/6e3575da-5fe7-4cd7-8849-4a8f4c0740f8",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Code of Civil Procedure, 1908",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Code of Civil Procedure, 1908",
+     "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+     "section_number": "128",
+     "section_title": "Matters for which rules may provide.",
+     "rank": 1,
+     "matched_terms": [
+      "suit",
+      "recover",
+      "money"
+     ],
+     "title_match": false,
+     "snippet": "such live-stock and property, and the proceeds of such sale;\n(c) procedure in suits by way of counterclaim, and the valuation of such suits for the purposes of jurisdiction;\n(d) procedure in garnishee and charging orders either in addition to, or in substitution for, the attachment and sale of",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/ee93e3c0-6dab-4a17-b415-d3be52cf5337",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Code of Civil Procedure, 1908",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Code of Civil Procedure, 1908",
+     "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+     "section_number": "88",
+     "section_title": "Where interpleader-suit may be instituted.",
+     "rank": 2,
+     "matched_terms": [
+      "suit",
+      "money"
+     ],
+     "title_match": true,
+     "snippet": "Where two or more persons claim adversely to one another the same debts, sum of money or other property, movable or immovable, from another person, who claims no interest therein other than for charges or costs and who is ready to pay or deliver it to the rightful claimant, such other person may",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/327bb31b-bff4-4c23-bce7-91869c9b33c3",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Negotiable Instruments Act, 1881",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Negotiable Instruments Act, 1881",
+     "act_id": "AC_CEN_2_33_00042_00042_1523271998701",
+     "section_number": "117",
+     "section_title": "Rules as to compensation.",
+     "rank": 1,
+     "matched_terms": [
+      "promissory",
+      "note",
+      "differ",
+      "interest"
+     ],
+     "title_match": false,
+     "snippet": "The compensation payable in case of dishonour of a promissory note, bill of exchange or cheque, by any party liable to the holder or any indorsee, shall ^1*** be determined by the following rules:--\n(a) the holder is entitled to the amount due upon the instrument together with the expenses properly",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/9798366a-7c03-47e1-b5bb-9b7e2fd12e62",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Negotiable Instruments Act, 1881",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Negotiable Instruments Act, 1881",
+     "act_id": "AC_CEN_2_33_00042_00042_1523271998701",
+     "section_number": "79",
+     "section_title": "Interest when rate specified.",
+     "rank": 2,
+     "matched_terms": [
+      "promissory",
+      "note",
+      "interest"
+     ],
+     "title_match": true,
+     "snippet": "When interest at a specified rate is expressly made payable on a promissory note or bill of exchange, interest shall be calculated at the rate specified, on the amount of the principal money due thereon, from the date of the instrument, until tender or realization of such amount, or until such date",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/05179a42-2430-40b4-aaa2-a6875a9e8f2d",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   }
+  ],
+  "explicit_lookups": 0,
+  "lookup_budget": 5
+ },
+ "discovery_error": null,
+ "retrieval": {
+  "queue": {
+   "lookups": [
+    {
+     "position": 1,
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "india_code_discovery",
+     "lead_act": "Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "discovery_rank": 1,
+     "analyst_suggested": true,
+     "suggestion_check": "consistent",
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered and suggested (consistent)"
+    },
+    {
+     "position": 2,
+     "act_name": "The Limitation Act, 1963",
+     "section": "19",
+     "origin": "india_code_discovery",
+     "lead_act": "Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    {
+     "position": 3,
+     "act_name": "The Code of Civil Procedure, 1908",
+     "section": "128",
+     "origin": "india_code_discovery",
+     "lead_act": "Code of Civil Procedure, 1908",
+     "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    {
+     "position": 4,
+     "act_name": "The Negotiable Instruments Act, 1881",
+     "section": "117",
+     "origin": "india_code_discovery",
+     "lead_act": "Negotiable Instruments Act, 1881",
+     "act_id": "AC_CEN_2_33_00042_00042_1523271998701",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    {
+     "position": 5,
+     "act_name": "The Limitation Act, 1963",
+     "section": "18",
+     "origin": "india_code_discovery",
+     "lead_act": "Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": 2,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    }
+   ],
+   "skipped": [
+    {
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "60",
+     "origin": "india_code_discovery",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "The Code of Civil Procedure, 1908",
+     "section": "88",
+     "origin": "india_code_discovery",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "The Negotiable Instruments Act, 1881",
+     "section": "79",
+     "origin": "india_code_discovery",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "Limitation Act, 1963",
+     "section": "5",
+     "origin": "analyst_suggestion",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "Limitation Act, 1963",
+     "section": "6",
+     "origin": "analyst_suggestion",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "Limitation Act, 1963",
+     "section": "24",
+     "origin": "analyst_suggestion",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "analyst_suggestion",
+     "reason": "duplicate of lookup 1"
+    }
+   ],
+   "max_lookups": 5
+  },
+  "outcomes": [
+   {
+    "lookup": {
+     "position": 1,
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "india_code_discovery",
+     "lead_act": "Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "discovery_rank": 1,
+     "analyst_suggested": true,
+     "suggestion_check": "consistent",
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered and suggested (consistent)"
+    },
+    "result": {
+     "requested_act": "The Indian Contract Act, 1872",
+     "requested_section": "73",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 73 from India Code.",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "73",
+     "section_title": "Compensation for loss or damage caused by breach of contract.",
+     "text": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it.\nSuch compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach.\nCompensation for failure to discharge obligation resembling those created by contract.When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract.\nExplanation.In estimating the loss or damage arising from a breach of contract, the means which existed of remedying the inconvenience caused by the non-performance of the contract must be taken into account.\nIllustrations\n(a) A contracts to sell and deliver 50 maunds of saltpetre to B, at a certain price to be paid on delivery. A breaks his promise. B is entitled to receive from A, by way of compensation, the sum, if any, by which the contract price falls short of the price for which B might have obtained 50 maunds of saltpetre of like quality at the time when the saltpetre ought to have been delivered.\n(b) A hires Bs ship to go to Bombay, and there take on board, on the first of January, a cargo, which A is to provide, and to bring it to Calcutta, the freight to be paid when earned. Bs ship does not go to Bombay, but A has opportunities of procuring suitable conveyance for the cargo upon terms as advantageous as those on which he had chartered the ship. A avails himself of those opportunities, but is put to trouble and expense in doing so. A is entitled to receive compensation from B in respect of such trouble and expense.\n(c) A contracts to buy of B, at a stated price, 50 maunds of rice, no time being fixed for delivery. A afterwards informs B that he will not accept the rice if tendered to him. B is entitled to receive from A, by way of compensation, the amount, if any, by which the contract price exceeds that which B can obtain for the rice at the time when A informs B that he will not accept it.\n(d) A contracts to buy B's ship for 60,000 rupees, but breaks his promise. A must pay to B, by way of compensation, the excess, if any, of the contract price over the price which B can obtain for the ship at the time of the breach of promise.\n(e) A, the owner of a boat, contracts with B to take a cargo of jute to Mirzapur, for sale at that place, starting on a specified day. The boat, owing to some avoidable cause, does not start at the time appointed, whereby the arrival of the cargo at Mirzapur is delayed beyond the time when it would have arrived if the boat had sailed according to the contract. After that date, and before the arrival of the cargo, the price of jute falls. The measure of the compensation payable to B by A is the difference between the price which B could have obtained for the cargo at Mirzapur at the time when it would have arrived if forwarded in due course, and its market price at the time when it actually arrived.\n(f) A contracts to repair B's house in a certain manner, and receives payment in advance. A repairs the house, but not according to contract. B is entitled to recover from A the cost of making the repairs conform to the contract.\n(g) A contracts to let his ship to B for a year, from the first of January, for a certain price. Freights rise, and, on the first of January, the hire obtainable for the ship is higher than the contract price. A breaks his promise. He must pay to B, by way of compensation, a sum equal to the difference between the contract price and the price for which B could hire a similar ship for a year on and from the first of January.\n(h) A contracts to supply B with a certain quantity of iron at a fixed price, being a higher price than that for which A could procure and deliver the iron. B wrongfully refuses to receive the iron. B must pay to A, by way of compensation, the difference between the contract price of the iron and the sum for which A could have obtained and delivered it.\n(i) A delivers to B, a common carrier, a machine, to be conveyed, without delay, to A's mill, informing B that his mill is stopped for want of the machine. B unreasonably delays the delivery of the machine, and A, in consequence, loses a profitable contract with the Government. A is entitled to receive from B, by way of compensation, the average amount of profit which would have been made by the working of the mill during the time that delivery of it was delayed, but not the loss sustained through the loss of the Government contract.\n(j) A, having contracted with B to supply B with 1,000 tons of iron at 100 rupees a ton, to be delivered at a stated time, contracts with C for the purchase of 1,000 tons of iron at 80 rupees a ton, telling C that he does so for the purpose of performing his contract with B. C fails to perform his contract with A, who cannot procure other iron, and B, in consequence, rescinds the contract. C must pay to A 20,000 rupees, being the profit which A would have made by the performance of his contract with B.\n(k) A contracts with B to make and deliver to B, by a fixed day, for a specified price, a certain piece of machinery. A does not deliver the piece of machinery at the time specified, and in consequence of this, B is obliged to procure another at a higher piece than that which he was to have paid to A, and is prevented from performing a contract which B had made with a third person at the time of his contract with A (but which had not been then communicated to A), and is compelled to make compensation for breach of that contract. A must pay to B, by way of compensation, the difference between the contract price of the price of machinery and the sum paid by B for another, but not the sum paid by B to the third person by way of compensation.\n(l) A, a builder, contracts to erect and finish a house by the first of January, in order that B may give possession of it at that time to C, to whom B has contracted to let it. A is informed of the contract between B and C. A builds the house so badly that, before the first of January, it falls down and has to be re-built by B, who, in consequence, loses the rent which he was to have received from C, and is obliged to make compensation to C for the breach of his contract. A must make compensation to B for the cost of rebuilding the house, for the rent lost, and for the compensation made to C.\n(m) A sells certain merchandise to B, warranting it to be of a particular quality, and B, in reliance upon this warranty, sells it to C with a similar warranty. The goods prove to be not according to the warranty, and B becomes liable to pay C a sum of money by way of compensation. B is entitled to be reimbursed this sum by A.\n(n) A contracts to pay a sum of money to B on a day specified. A does not pay the money on that day, B, in consequence of not receiving the money on that day, is unable to pay his debts, and is totally ruined. A is not liable to make good to B anything except the principal sum he contracted to pay, together with interest up to the day of payment.\n(o) A contracts to deliver 50 maunds of saltpetre to B on the first of January, at a certain price. B afterwards, before the first of January, contracts to sell the saltpetre to C at a price higher than the market price of the first of January. A breaks his promise.\nIn estimating the compensation payable by A to B, the market price of the first of January, and not the profit which would have arisen to B from the sale to C, is to be taken into account.\n(p) A contracts to sell and deliver 500 bales of cotton to B on a fixed day. A knows nothing of Bs mode of conducting his business. A breaks his promise, and B, having no cotton, is obliged to close his mill. A is not responsible to B for the loss caused to B by the closing of the mill.\n(q) A contracts to sell and deliver to B, on the first of January, certain cloth which B intends to manufacture into caps of a particular kind, for which there is no demand, except at that season. The cloth is not delivered till after the appointed time, and too late to be used that year in making caps. B is entitled to receive from A, by way of compensation, the difference between the contract price of the cloth and its market price at the time of delivery, but not the profits which he expected to obtain by making caps, nor the expenses which he has been put to in making preparation for the manufacture.\n(r) A, a ship-owner, contracts with B to convey him from Calcutta to Sydney in A's ship, sailing on the first of January, and B pays to A, by way of deposit, one-half of his passage-money. The ship does not sail on the first of January, and B, after being in consequence detained in Calcutta for some time and thereby put to some expense, proceeds to Sydney in another vessel, and, in consequence, arriving too late in Sydney, loses a sum of money. A is liable to repay to B his deposit, with interest, and the expense to which he is put by his detention in Calcutta, and the excess, if any, of the passage-money paid for the second ship over that agreed upon for the first, but not the sum of money which B lost by arriving in Sydney too late.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "web_url": "https://indiacode.gov.in/handle/123456789/531447",
+     "retrieved_at": "2026-12-25T15:55:30.447429Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 2,
+     "act_name": "The Limitation Act, 1963",
+     "section": "19",
+     "origin": "india_code_discovery",
+     "lead_act": "Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Limitation Act, 1963",
+     "requested_section": "19",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 19 from India Code.",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "19",
+     "section_title": "Effect of payment on account of debt or of interest on legacy.",
+     "text": "Where payment on account of a debt or of interest on a legacy is made before the expiration of the prescribed period by the person liable to pay the debt or legacy or by his agent duly authorised in this behalf, a fresh period of limitation shall be computed from the time when the payment was made:\nProvided that, save in the case of payment of interest made before the 1st day of January, 1928, an acknowledgment of the payment appears in the handwriting of, or in a writing signed by, the person making the payment.\nExplanation.—For the purposes of this section,—\n(a) where mortgaged land is in the possession of the mortgagee, the receipt of the rent or produce of such land shall be deemed to be a payment;\n(b) \"debt\" does not include money payable under a decree or order of a court.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/24dbacbb-aad9-466b-bedc-17852aef9524",
+     "web_url": "https://indiacode.gov.in/handle/123456789/524566",
+     "retrieved_at": "2026-12-25T15:55:30.923305Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 3,
+     "act_name": "The Code of Civil Procedure, 1908",
+     "section": "128",
+     "origin": "india_code_discovery",
+     "lead_act": "Code of Civil Procedure, 1908",
+     "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Code of Civil Procedure, 1908",
+     "requested_section": "128",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 128 from India Code.",
+     "act_name": "The Code of Civil Procedure, 1908",
+     "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+     "section_number": "128",
+     "section_title": "Matters for which rules may provide.",
+     "text": "(1) Such rules shall be not inconsistent with the provisions in the body of this code, but, subject thereto, may provide for any matters relating to the procedure of Civil Courts.\n(2) In particular, and without prejudice to the generality of the powers conferred by sub-section (1), such rules may provide for all or any of the following matters, namely:—\n(a) the service of summonses, notices and other processes by post or in any other manner either generally or in any specified areas, and the proof of such service;\n(b) the maintenance and custody, while under attachment, of live-stock and other movable property, the fees payable for such maintenance and custody, the sale of such live-stock and property, and the proceeds of such sale;\n(c) procedure in suits by way of counterclaim, and the valuation of such suits for the purposes of jurisdiction;\n(d) procedure in garnishee and charging orders either in addition to, or in substitution for, the attachment and sale of debts;\n(e) procedure where the defendant claims to be entitled to contribution or indemnity over against any person whether a party to the suit or not;\n(f) summary procedure—\n(i) in suits in which the plaintiff seeks only to recover a debt or liquidated demand in money payable by the defendant, with or without interest, arising—\non a contract express or implied; or\non an enactment where the sum sought to be recovered is a fixed sum of money or in the nature of a debt other than a penalty; or\non a guarantee, where the claim against the principal is in respect of a debt or a liquidated demand only; or\non a trust; or\n(ii) in suits for the recovery of immovable property, with or without a claim for rent or mesne profits, by a landlord against a tenant whose term has expired or has been duly determined by notice to quit, or has become liable to forfeiture for non-payment of rent, or against persons claiming under such tenant;\n(g) procedure by way of originating summons;\n(h) consolidation of suits, appeals and other proceedings;\n(i) delegation to any Registrar, Prothonotary or Master or other official of the Court of any judicial, quasi-judicial and non-judicial duties; and\n(j) all forms, registers, books, entries and accounts which may be necessary or desirable for the transaction of the business of Civil Courts.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/ee93e3c0-6dab-4a17-b415-d3be52cf5337",
+     "web_url": "https://indiacode.gov.in/handle/123456789/527502",
+     "retrieved_at": "2026-12-25T15:55:31.451196Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 4,
+     "act_name": "The Negotiable Instruments Act, 1881",
+     "section": "117",
+     "origin": "india_code_discovery",
+     "lead_act": "Negotiable Instruments Act, 1881",
+     "act_id": "AC_CEN_2_33_00042_00042_1523271998701",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Negotiable Instruments Act, 1881",
+     "requested_section": "117",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 117 from India Code.",
+     "act_name": "The Negotiable Instruments Act, 1881",
+     "act_id": "AC_CEN_2_33_00042_00042_1523271998701",
+     "section_number": "117",
+     "section_title": "Rules as to compensation.",
+     "text": "The compensation payable in case of dishonour of a promissory note, bill of exchange or cheque, by any party liable to the holder or any indorsee, shall ^1*** be determined by the following rules:--\n(a) the holder is entitled to the amount due upon the instrument together with the expenses properly incurred in presenting, noting and protesting it;\n(b) when the person charged resides at a place different from that at which the instrument was payable, the holder is entitled to receive such sum at the current rate of exchange between the two places;\n(c) an indorser who, being liable, has paid the amount due on the same is entitled to the amount so paid with interest at ^2[eighteen per centum] per annum from the date of payment until tender or realization thereof, together with all expenses caused by the dishonour and payment;\n(d) when the person charged and such indorser reside at different places, the indorser is entitled to receive such sum at the current rate of exchange between the two places;\n(e) the party entitled to compensation may draw a bill upon the party liable to compensate him, payable at sight or on demand, for the amount due to him, together with all expenses properly incurred by him. Such bill must be accompanied by the instrument dishonoured and the protest thereof (if any). If such bill is dishonoured, the party dishonouring the same is liable to make compensation thereof in the same manner as in the case of the original bill.",
+     "footnotes": [
+      "^1. The brackets, words and figures \"(except in cases provided for by the Code of Civil Procedure, s. 532,)\" omitted by Act 30 of 1926 , s. . 3.",
+      "^2. Subs. by Act 66 of 1988 , s. 3 , for \"six per centum\" (w.e.f . 30 - 12 - 1988)."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Finance, Department of Financial Services",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/9798366a-7c03-47e1-b5bb-9b7e2fd12e62",
+     "web_url": "https://indiacode.gov.in/handle/123456789/535859",
+     "retrieved_at": "2026-12-25T15:55:32.230381Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 5,
+     "act_name": "The Limitation Act, 1963",
+     "section": "18",
+     "origin": "india_code_discovery",
+     "lead_act": "Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": 2,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Limitation Act, 1963",
+     "requested_section": "18",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 18 from India Code.",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "18",
+     "section_title": "Effect of acknowledgment in writing.",
+     "text": "(1) Where, before the expiration of the prescribed period for a suit or application in respect of any property or right, an acknowledgment of liability in respect of such property or right has been made in writing signed by the party against whom such property or right is claimed, or by any person through whom he derives his title or liability, a fresh period of limitation shall be computed from the time when the acknowledgment was so signed.\n(2) Where the writing containing the acknowledgment is undated, oral evidence may be given of the time when it was signed; but subject to the provisions of the Indian Evidence Act, 1872 (1 of 1872), oral evidence of its contents shall not be received.\nExplanation.—For the purposes of this section,—\n(a) an acknowledgment may be sufficient though it omits to specify the exact nature of the property or right, or avers that the time for payment, delivery, performance or enjoyment has not yet come or is accompanied by a refusal to pay, deliver, perform or permit to enjoy, or is coupled with a claim to set off, or is addressed to a person other than a person entitled to the property or right,\n(b) the word \"signed\" means signed either personally or by an agent duly authorised in this behalf, and\n(c) an application for the execution of a decree or order shall not be deemed to be an application in respect of any property or right.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/15909bea-c648-47d9-85b6-21df1f969530",
+     "web_url": "https://indiacode.gov.in/handle/123456789/524565",
+     "retrieved_at": "2026-12-25T15:55:32.638787Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   }
+  ]
+ },
+ "section_checks": [
+  {
+   "act_name": "Indian Contract Act, 1872",
+   "section": "73",
+   "analyst_reason": "Section 73 deals with damages for breach of contract, relevant to debt recovery.",
+   "section_title": "Compensation for loss or damage caused by breach of contract.",
+   "outcome": "title_matches",
+   "shared_words": [
+    "damage",
+    "breach"
+   ],
+   "message": "The title shares words with the analyst's reason."
+  }
+ ],
+ "findings_diagnostics": [
+  {
+   "attempt": 1,
+   "outcome": "rejected",
+   "estimated_tokens": 6329,
+   "text_budget": 6000,
+   "evidence": [
+    {
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "73",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 9541,
+     "shown_chars": 1081,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [
+      "Illustration (a)",
+      "Illustration (b)",
+      "Illustration (c)",
+      "Illustration (d)",
+      "Illustration (e)",
+      "Illustration (f)",
+      "Illustration (g)",
+      "Illustration (h)",
+      "Illustration (i)",
+      "Illustration (j)",
+      "Illustration (k)",
+      "Illustration (l)",
+      "Illustration (m)",
+      "Illustration (n)",
+      "Illustration (o)",
+      "Illustration (p)",
+      "Illustration (q)",
+      "Illustration (r)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text); terms matched in the text shown: damage, breach",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Limitation Act, 1963",
+     "section": "19",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/24dbacbb-aad9-466b-bedc-17852aef9524",
+     "text_complete": true,
+     "origin": "india_code_discovery",
+     "total_chars": 789,
+     "shown_chars": 789,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q2"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Code of Civil Procedure, 1908",
+     "section": "128",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/ee93e3c0-6dab-4a17-b415-d3be52cf5337",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 2306,
+     "shown_chars": 1707,
+     "shown_units": [
+      "clause (a) of sub-section (2)",
+      "clause (b) of sub-section (2)",
+      "clause (c) of sub-section (2)",
+      "clause (e) of sub-section (2)",
+      "clause (f) of sub-section (2)",
+      "sub-clause (ii) of sub-section (2)",
+      "clause (g) of sub-section (2)",
+      "clause (h) of sub-section (2)",
+      "the opening and closing words of sub-section (2)"
+     ],
+     "omitted_units": [
+      "sub-section (1)",
+      "clause (d) of sub-section (2)",
+      "clause (i) of sub-section (2)",
+      "clause (j) of sub-section (2)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-section (2)); terms matched in the text shown: suit, recover, money",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Negotiable Instruments Act, 1881",
+     "section": "117",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/9798366a-7c03-47e1-b5bb-9b7e2fd12e62",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 1466,
+     "shown_chars": 1009,
+     "shown_units": [
+      "clause (a)",
+      "clause (b)",
+      "clause (c)",
+      "clause (d)",
+      "the opening and closing words of the operative text"
+     ],
+     "omitted_units": [
+      "clause (e)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text); terms matched in the text shown: promissory, note, differ, interest",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Limitation Act, 1963",
+     "section": "18",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/15909bea-c648-47d9-85b6-21df1f969530",
+     "text_complete": true,
+     "origin": "india_code_discovery",
+     "total_chars": 1382,
+     "shown_chars": 1382,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q2"
+     ],
+     "structure_known": true
+    }
+   ],
+   "corrections_sent": [],
+   "feedback": [
+    "Q1 unanswered_reason says a provision lacks something (\"No retrieved provision establishes the standard limitation period for a\"), but you were shown only part of The Indian Contract Act, 1872, s. 73 (not shown: Illustration (a); Illustration (b); Illustration (c); Illustration (d); Illustration (e); Illustration (f); Illustration (g); Illustration (h); Illustration (i); Illustration (j); Illustration (k); Illustration (l); Illustration (m); Illustration (n); Illustration (o); Illustration (p); Illustration (q); Illustration (r)); The Code of Civil Procedure, 1908, s. 128 (not shown: sub-section (1); clause (d) of sub-section (2); clause (i) of sub-section (2); clause (j) of sub-section (2)); The Negotiable Instruments Act, 1881, s. 117 (not shown: clause (e)). The part not shown may contain it. Say instead that the parts shown do not establish it, name the parts not shown, and do not conclude that the provision lacks it.",
+    "Q2 finding citing The Limitation Act, 1963, s. 18: supporting_excerpt does not appear in the retrieved text (it begins \"Where, before the expiration of the prescribed period for a suit or application \"). Quote one unbroken passage exactly as shown, with no '...', no joined passages, nothing across a '[not shown: ...]' gap and nothing from text that was not shown; put your own wording in statement.",
+    "Q3 unanswered_reason says a provision lacks something (\"The retrieved provisions do not state the original commencement point for the\"), but you were shown only part of The Indian Contract Act, 1872, s. 73 (not shown: Illustration (a); Illustration (b); Illustration (c); Illustration (d); Illustration (e); Illustration (f); Illustration (g); Illustration (h); Illustration (i); Illustration (j); Illustration (k); Illustration (l); Illustration (m); Illustration (n); Illustration (o); Illustration (p); Illustration (q); Illustration (r)); The Code of Civil Procedure, 1908, s. 128 (not shown: sub-section (1); clause (d) of sub-section (2); clause (i) of sub-section (2); clause (j) of sub-section (2)); The Negotiable Instruments Act, 1881, s. 117 (not shown: clause (e)). The part not shown may contain it. Say instead that the parts shown do not establish it, name the parts not shown, and do not conclude that the provision lacks it.",
+    "Q3 finding citing The Limitation Act, 1963, s. 18: supporting_excerpt does not appear in the retrieved text (it begins \"Where, before the expiration of the prescribed period for a suit or application \"). Quote one unbroken passage exactly as shown, with no '...', no joined passages, nothing across a '[not shown: ...]' gap and nothing from text that was not shown; put your own wording in statement."
+   ],
+   "rejected_output": {
+    "question_results": [
+     {
+      "question_id": "Q1",
+      "question": "What is the standard limitation period for filing a suit to recover a loan amount under Indian law?",
+      "related_issue_ids": [
+       "I1"
+      ],
+      "status": "unanswered",
+      "findings": [],
+      "unanswered_reason": "No retrieved provision establishes the standard limitation period for a suit to recover a loan; the Limitation Act sections retrieved discuss effect of payment and acknowledgment but do not state the prescribed period."
+     },
+     {
+      "question_id": "Q2",
+      "question": "Under what circumstances can the limitation period be extended or tolled for a debt recovery claim under the Limitation Act, 1963?",
+      "related_issue_ids": [
+       "I2"
+      ],
+      "status": "answered",
+      "findings": [
+       {
+        "statement": "A fresh period of limitation starts when a payment on account of the debt is made before the prescribed period expires.",
+        "act_name": "The Limitation Act, 1963",
+        "section": "19",
+        "supporting_excerpt": "Where payment on account of a debt or of interest on a legacy is made before the expiration of the prescribed period by the person liable to pay the debt or legacy or by his agent duly authorised in this behalf, a fresh period of limitation shall be computed from the time when the payment was made:"
+       },
+       {
+        "statement": "A fresh period of limitation starts when an acknowledgment of liability in writing is made before the prescribed period expires.",
+        "act_name": "The Limitation Act, 1963",
+        "section": "18",
+        "supporting_excerpt": "Where, before the expiration of the prescribed period for a suit or application in respect of any property or right, an acknowledgment of liability in respect of such property or right has been made in writing signed by the party against whom such property or right is claimed, ... a fresh period of limitation shall be computed from the time when the acknowledgment was so signed."
+       }
+      ],
+      "unanswered_reason": null
+     },
+     {
+      "question_id": "Q3",
+      "question": "From what point in time does the limitation period commence for a loan repayment claim under Indian law?",
+      "related_issue_ids": [
+       "I3"
+      ],
+      "status": "partially_answered",
+      "findings": [
+       {
+        "statement": "When a payment on account of the debt is made before the prescribed period expires, a fresh limitation period is computed from the time of that payment.",
+        "act_name": "The Limitation Act, 1963",
+        "section": "19",
+        "supporting_excerpt": "Where payment on account of a debt or of interest on a legacy is made before the expiration of the prescribed period by the person liable to pay the debt or legacy or by his agent duly authorised in this behalf, a fresh period of limitation shall be computed from the time when the payment was made:"
+       },
+       {
+        "statement": "When an acknowledgment in writing is made before the prescribed period expires, a fresh limitation period is computed from the time the acknowledgment is signed.",
+        "act_name": "The Limitation Act, 1963",
+        "section": "18",
+        "supporting_excerpt": "Where, before the expiration of the prescribed period for a suit or application in respect of any property or right, an acknowledgment of liability in respect of such property or right has been made in writing signed by the party against whom such property or right is claimed, ... a fresh period of limitation shall be computed from the time when the acknowledgment was so signed."
+       }
+      ],
+      "unanswered_reason": "The retrieved provisions do not state the original commencement point for the limitation period for a loan repayment claim."
+     },
+     {
+      "question_id": "Q4",
+      "question": "Are there different limitation periods for commercial versus personal loans, or for loans that accrue interest, under Indian law?",
+      "related_issue_ids": [
+       "I4"
+      ],
+      "status": "unanswered",
+      "findings": [],
+      "unanswered_reason": "No retrieved provision distinguishes limitation periods based on the nature of the loan (commercial vs personal) or the presence of interest."
+     }
+    ],
+    "provisions": [
+     {
+      "act_name": "The Indian Contract Act, 1872",
+      "section": "73",
+      "retrieval_status": "retrieved",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+      "section_title": "Compensation for loss or damage caused by breach of contract."
+     },
+     {
+      "act_name": "The Limitation Act, 1963",
+      "section": "19",
+      "retrieval_status": "retrieved",
+      "text_complete": true,
+      "verification_status": "unverified",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/24dbacbb-aad9-466b-bedc-17852aef9524",
+      "section_title": "Effect of payment on account of debt or of interest on legacy."
+     },
+     {
+      "act_name": "The Code of Civil Procedure, 1908",
+      "section": "128",
+      "retrieval_status": "retrieved",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/ee93e3c0-6dab-4a17-b415-d3be52cf5337",
+      "section_title": "Matters for which rules may provide."
+     },
+     {
+      "act_name": "The Negotiable Instruments Act, 1881",
+      "section": "117",
+      "retrieval_status": "retrieved",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/9798366a-7c03-47e1-b5bb-9b7e2fd12e62",
+      "section_title": "Rules as to compensation."
+     },
+     {
+      "act_name": "The Limitation Act, 1963",
+      "section": "18",
+      "retrieval_status": "retrieved",
+      "text_complete": true,
+      "verification_status": "unverified",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/15909bea-c648-47d9-85b6-21df1f969530",
+      "section_title": "Effect of acknowledgment in writing."
+     },
+     {
+      "act_name": "Limitation Act, 1963",
+      "section": "5",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     },
+     {
+      "act_name": "Limitation Act, 1963",
+      "section": "6",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     },
+     {
+      "act_name": "Limitation Act, 1963",
+      "section": "24",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     },
+     {
+      "act_name": "The Indian Contract Act, 1872",
+      "section": "60",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     },
+     {
+      "act_name": "The Code of Civil Procedure, 1908",
+      "section": "88",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     },
+     {
+      "act_name": "The Negotiable Instruments Act, 1881",
+      "section": "79",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     }
+    ],
+    "limitations": [
+     "Only part of sections 73, 128, and 117 were shown; the missing parts were not reviewed.",
+     "The retrieved statutory text is not legally verified."
+    ]
+   },
+   "error": null
+  },
+  {
+   "attempt": 2,
+   "outcome": "rejected",
+   "estimated_tokens": 6840,
+   "text_budget": 6000,
+   "evidence": [
+    {
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "73",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 9541,
+     "shown_chars": 1081,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [
+      "Illustration (a)",
+      "Illustration (b)",
+      "Illustration (c)",
+      "Illustration (d)",
+      "Illustration (e)",
+      "Illustration (f)",
+      "Illustration (g)",
+      "Illustration (h)",
+      "Illustration (i)",
+      "Illustration (j)",
+      "Illustration (k)",
+      "Illustration (l)",
+      "Illustration (m)",
+      "Illustration (n)",
+      "Illustration (o)",
+      "Illustration (p)",
+      "Illustration (q)",
+      "Illustration (r)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text); terms matched in the text shown: damage, breach",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Limitation Act, 1963",
+     "section": "19",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/24dbacbb-aad9-466b-bedc-17852aef9524",
+     "text_complete": true,
+     "origin": "india_code_discovery",
+     "total_chars": 789,
+     "shown_chars": 789,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q2"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Code of Civil Procedure, 1908",
+     "section": "128",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/ee93e3c0-6dab-4a17-b415-d3be52cf5337",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 2306,
+     "shown_chars": 1707,
+     "shown_units": [
+      "clause (a) of sub-section (2)",
+      "clause (b) of sub-section (2)",
+      "clause (c) of sub-section (2)",
+      "clause (e) of sub-section (2)",
+      "clause (f) of sub-section (2)",
+      "sub-clause (ii) of sub-section (2)",
+      "clause (g) of sub-section (2)",
+      "clause (h) of sub-section (2)",
+      "the opening and closing words of sub-section (2)"
+     ],
+     "omitted_units": [
+      "sub-section (1)",
+      "clause (d) of sub-section (2)",
+      "clause (i) of sub-section (2)",
+      "clause (j) of sub-section (2)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-section (2)); terms matched in the text shown: suit, recover, money",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Negotiable Instruments Act, 1881",
+     "section": "117",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/9798366a-7c03-47e1-b5bb-9b7e2fd12e62",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 1466,
+     "shown_chars": 1009,
+     "shown_units": [
+      "clause (a)",
+      "clause (b)",
+      "clause (c)",
+      "clause (d)",
+      "the opening and closing words of the operative text"
+     ],
+     "omitted_units": [
+      "clause (e)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text); terms matched in the text shown: promissory, note, differ, interest",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Limitation Act, 1963",
+     "section": "18",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/15909bea-c648-47d9-85b6-21df1f969530",
+     "text_complete": true,
+     "origin": "india_code_discovery",
+     "total_chars": 1382,
+     "shown_chars": 1382,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q2"
+     ],
+     "structure_known": true
+    }
+   ],
+   "corrections_sent": [
+    "Q1 unanswered_reason says a provision lacks something (\"No retrieved provision establishes the standard limitation period for a\"), but you were shown only part of The Indian Contract Act, 1872, s. 73 (not shown: Illustration (a); Illustration (b); Illustration (c); Illustration (d); Illustration (e); Illustration (f...",
+    "Q2 finding citing The Limitation Act, 1963, s. 18: supporting_excerpt does not appear in the retrieved text (it begins \"Where, before the expiration of the prescribed period for a suit or application \"). Quote one unbroken passage exactly as shown, with no '...', no joined passages, nothing across a '[not shown: ......",
+    "Q3 unanswered_reason says a provision lacks something (\"The retrieved provisions do not state the original commencement point for the\"), but you were shown only part of The Indian Contract Act, 1872, s. 73 (not shown: Illustration (a); Illustration (b); Illustration (c); Illustration (d); Illustration (e); Illustrat...",
+    "Q3 finding citing The Limitation Act, 1963, s. 18: supporting_excerpt does not appear in the retrieved text (it begins \"Where, before the expiration of the prescribed period for a suit or application \"). Quote one unbroken passage exactly as shown, with no '...', no joined passages, nothing across a '[not shown: ......"
+   ],
+   "feedback": [
+    "Q1 unanswered_reason says a provision lacks something (\"No retrieved provision establishes the standard limitation period for fi\"), but you were shown only part of The Indian Contract Act, 1872, s. 73 (not shown: Illustration (a); Illustration (b); Illustration (c); Illustration (d); Illustration (e); Illustration (f); Illustration (g); Illustration (h); Illustration (i); Illustration (j); Illustration (k); Illustration (l); Illustration (m); Illustration (n); Illustration (o); Illustration (p); Illustration (q); Illustration (r)); The Code of Civil Procedure, 1908, s. 128 (not shown: sub-section (1); clause (d) of sub-section (2); clause (i) of sub-section (2); clause (j) of sub-section (2)); The Negotiable Instruments Act, 1881, s. 117 (not shown: clause (e)). The part not shown may contain it. Say instead that the parts shown do not establish it, name the parts not shown, and do not conclude that the provision lacks it.",
+    "Q3 unanswered_reason says a provision lacks something (\"The retrieved provisions do not state when the original limitation period for\"), but you were shown only part of The Indian Contract Act, 1872, s. 73 (not shown: Illustration (a); Illustration (b); Illustration (c); Illustration (d); Illustration (e); Illustration (f); Illustration (g); Illustration (h); Illustration (i); Illustration (j); Illustration (k); Illustration (l); Illustration (m); Illustration (n); Illustration (o); Illustration (p); Illustration (q); Illustration (r)); The Code of Civil Procedure, 1908, s. 128 (not shown: sub-section (1); clause (d) of sub-section (2); clause (i) of sub-section (2); clause (j) of sub-section (2)); The Negotiable Instruments Act, 1881, s. 117 (not shown: clause (e)). The part not shown may contain it. Say instead that the parts shown do not establish it, name the parts not shown, and do not conclude that the provision lacks it.",
+    "Q4 unanswered_reason says a provision lacks something (\"No retrieved provision addresses different limitation periods for comm\"), but you were shown only part of The Indian Contract Act, 1872, s. 73 (not shown: Illustration (a); Illustration (b); Illustration (c); Illustration (d); Illustration (e); Illustration (f); Illustration (g); Illustration (h); Illustration (i); Illustration (j); Illustration (k); Illustration (l); Illustration (m); Illustration (n); Illustration (o); Illustration (p); Illustration (q); Illustration (r)); The Code of Civil Procedure, 1908, s. 128 (not shown: sub-section (1); clause (d) of sub-section (2); clause (i) of sub-section (2); clause (j) of sub-section (2)); The Negotiable Instruments Act, 1881, s. 117 (not shown: clause (e)). The part not shown may contain it. Say instead that the parts shown do not establish it, name the parts not shown, and do not conclude that the provision lacks it."
+   ],
+   "rejected_output": {
+    "question_results": [
+     {
+      "question_id": "Q1",
+      "question": "What is the standard limitation period for filing a suit to recover a loan amount under Indian law?",
+      "related_issue_ids": [
+       "I1"
+      ],
+      "status": "unanswered",
+      "findings": [],
+      "unanswered_reason": "No retrieved provision establishes the standard limitation period for filing a suit to recover a loan amount."
+     },
+     {
+      "question_id": "Q2",
+      "question": "Under what circumstances can the limitation period be extended or tolled for a debt recovery claim under the Limitation Act, 1963?",
+      "related_issue_ids": [
+       "I2"
+      ],
+      "status": "answered",
+      "findings": [
+       {
+        "statement": "An acknowledgment of liability in writing made before the prescribed period expires resets the limitation period, with a fresh period computed from the date of the acknowledgment.",
+        "act_name": "The Limitation Act, 1963",
+        "section": "18",
+        "supporting_excerpt": "Where, before the expiration of the prescribed period for a suit or application in respect of any property or right, an acknowledgment of liability in respect of such property or right has been made in writing signed by the party against whom such property or right is claimed, or by any person through whom he derives his title or liability, a fresh period of limitation shall be computed from the time when the acknowledgment was so signed."
+       },
+       {
+        "statement": "A payment on account of a debt made before the prescribed period expires resets the limitation period, with a fresh period computed from the date of the payment.",
+        "act_name": "The Limitation Act, 1963",
+        "section": "19",
+        "supporting_excerpt": "Where payment on account of a debt or of interest on a legacy is made before the expiration of the prescribed period by the person liable to pay the debt or legacy or by his agent duly authorised in this behalf, a fresh period of limitation shall be computed from the time when the payment was made:"
+       }
+      ],
+      "unanswered_reason": null
+     },
+     {
+      "question_id": "Q3",
+      "question": "From what point in time does the limitation period commence for a loan repayment claim under Indian law?",
+      "related_issue_ids": [
+       "I3"
+      ],
+      "status": "partially_answered",
+      "findings": [
+       {
+        "statement": "A fresh limitation period begins from the date an acknowledgment of liability is signed, if such acknowledgment is made before the original period expires.",
+        "act_name": "The Limitation Act, 1963",
+        "section": "18",
+        "supporting_excerpt": "Where, before the expiration of the prescribed period for a suit or application in respect of any property or right, an acknowledgment of liability in respect of such property or right has been made in writing signed by the party against whom such property or right is claimed, or by any person through whom he derives his title or liability, a fresh period of limitation shall be computed from the time when the acknowledgment was so signed."
+       },
+       {
+        "statement": "A fresh limitation period begins from the date a payment on account of the debt is made, if such payment is made before the original period expires.",
+        "act_name": "The Limitation Act, 1963",
+        "section": "19",
+        "supporting_excerpt": "Where payment on account of a debt or of interest on a legacy is made before the expiration of the prescribed period by the person liable to pay the debt or legacy or by his agent duly authorised in this behalf, a fresh period of limitation shall be computed from the time when the payment was made:"
+       }
+      ],
+      "unanswered_reason": "The retrieved provisions do not state when the original limitation period for a loan repayment claim begins; they only describe the effect of acknowledgment or payment on the period."
+     },
+     {
+      "question_id": "Q4",
+      "question": "Are there different limitation periods for commercial versus personal loans, or for loans that accrue interest, under Indian law?",
+      "related_issue_ids": [
+       "I4"
+      ],
+      "status": "unanswered",
+      "findings": [],
+      "unanswered_reason": "No retrieved provision addresses different limitation periods for commercial versus personal loans or for loans that accrue interest."
+     }
+    ],
+    "provisions": [
+     {
+      "act_name": "The Indian Contract Act, 1872",
+      "section": "73",
+      "retrieval_status": "retrieved",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+      "section_title": "Compensation for loss or damage caused by breach of contract."
+     },
+     {
+      "act_name": "The Limitation Act, 1963",
+      "section": "19",
+      "retrieval_status": "retrieved",
+      "text_complete": true,
+      "verification_status": "unverified",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/24dbacbb-aad9-466b-bedc-17852aef9524",
+      "section_title": "Effect of payment on account of debt or of interest on legacy."
+     },
+     {
+      "act_name": "The Code of Civil Procedure, 1908",
+      "section": "128",
+      "retrieval_status": "retrieved",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/ee93e3c0-6dab-4a17-b415-d3be52cf5337",
+      "section_title": "Matters for which rules may provide."
+     },
+     {
+      "act_name": "The Negotiable Instruments Act, 1881",
+      "section": "117",
+      "retrieval_status": "retrieved",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/9798366a-7c03-47e1-b5bb-9b7e2fd12e62",
+      "section_title": "Rules as to compensation."
+     },
+     {
+      "act_name": "The Limitation Act, 1963",
+      "section": "18",
+      "retrieval_status": "retrieved",
+      "text_complete": true,
+      "verification_status": "unverified",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/15909bea-c648-47d9-85b6-21df1f969530",
+      "section_title": "Effect of acknowledgment in writing."
+     },
+     {
+      "act_name": "Limitation Act, 1963",
+      "section": "5",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     },
+     {
+      "act_name": "Limitation Act, 1963",
+      "section": "6",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     },
+     {
+      "act_name": "Limitation Act, 1963",
+      "section": "24",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     },
+     {
+      "act_name": "The Indian Contract Act, 1872",
+      "section": "60",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     },
+     {
+      "act_name": "The Code of Civil Procedure, 1908",
+      "section": "88",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     },
+     {
+      "act_name": "The Negotiable Instruments Act, 1881",
+      "section": "79",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     }
+    ],
+    "limitations": [
+     "The retrieved text is not legally verified and its current validity or applicability is not established."
+    ]
+   },
+   "error": null
+  }
+ ],
+ "findings": null,
+ "status": "researching",
+ "failed_step": null,
+ "error": null,
+ "statute_lookups": 5
+}

@@ -1,0 +1,142 @@
+{
+ "id": "q01",
+ "category": "CONTRACT BREACH",
+ "query": "A contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach. Separately, a homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.",
+ "attempt": 1,
+ "started": "2026-12-25T17:17:21.912516",
+ "source_sha256": "fd127c91ce9371f153514d7d5a0792db09c05c18ef46f75c98aec48c32d15ca7",
+ "status": "failed",
+ "error": "LegalResearchFlowError: research_plan: Legal Researcher failed: Findings were rejected by the evidence check 4 times. Last problems: Q4 finding citing The Real Estate (Regulation and Development) Act, 2016., s. 19: statement says a provision lacks something (\"ate to be prescribed, but the provision does not specify the interest rate or the method of its\"), but you were shown only part of The Real Estate (Regulation and Development) Act, 2016., s. 19 (not shown: sub-section (1); sub-section (2); sub-section (3); sub-section (5); sub-section (6); sub-section (7); sub-section (8); sub-section (9); sub-section (10); sub-section (11)). The part not shown may contain it. Say instead that the parts shown do not establish it, name ",
+ "total_seconds": 159.38,
+ "india_code_requests": 16,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 4.16,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 3471,
+   "completion_tokens": 2816,
+   "total_tokens": 6287
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.22,
+   "error": null,
+   "retry_after": "17",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 5.97,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 4614,
+   "completion_tokens": 3731,
+   "total_tokens": 8345
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.05,
+   "error": null,
+   "retry_after": "39",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.2,
+   "error": null,
+   "retry_after": "25",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.06,
+   "error": null,
+   "retry_after": "17",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.2,
+   "error": null,
+   "retry_after": "7",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.05,
+   "error": null,
+   "retry_after": "5",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 6.07,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 4110,
+   "completion_tokens": 4117,
+   "total_tokens": 8227
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.06,
+   "error": null,
+   "retry_after": "55",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 6.34,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 4190,
+   "completion_tokens": 4330,
+   "total_tokens": 8520
+  }
+ ],
+ "guardrail_checks": [
+  {
+   "at": 31.79,
+   "passed": false,
+   "feedback": "Fix these problems in your findings:\n- Q4 finding citing The Real Estate (Regulation and Development) Act, 2016, s. 18: supporting_excerpt does not appear in the retrieved text (it begins \"he shall be liable on demand to the allottees, in case the allottee wishes to wi\"). Quote one unbroken passage exactly as shown, with no '...', no joined passages, nothing across a '[not shown: ...]' gap and nothing from text that was not shown; put your own wording in statement.\n- Q4 finding citing The Real Estate (Regulation and Development) Act, 2016, s. 19: supporting_excerpt does not appear in the retrieved text (it begins \"The allottee shall be entitled to claim the refund of amount paid along with int\"). Quote one unbroken passage exactly as shown, with no '...', no joined passages, nothing across a '[not shown: ...]' gap and nothing from text that was not shown; put your own wording in statement."
+  },
+  {
+   "at": 97.88,
+   "passed": false,
+   "feedback": "Fix these problems in your findings:\n- Q1 unanswered_reason says a provision lacks something (\"Section 73 and 74 do not address specific performance as a remedy.\"), but you were shown only part of The Indian Contract Act, 1872, s. 73 (not shown: the rest of the operative text after its first 483 characters; Illustration (a); Illustration (b); Illustration (c); Illustration (d); Illustration (e); Illustration (f); Illustration (g); Illustration (h); Illustration (i); Illustration (j); Illustration (k); Illustration (l); Illustration (m); Illustration (n); Illustration (o); Illustration (p); Illustration (q); Illustration (r)); The Indian Contract Act, 1872, s. 74 (not shown: the rest of the operative text after its first 594 characters; Illustration (a); Illustration (b); Illustration (c); Illustration (d); Illustration (e); Illustration (f); Illustration (g)). The part not shown may contain it. Say instead that the parts shown do not establish it, name the parts not shown, and do not conclude that the provision lacks it.\n- Q4 unanswered_reason says a provision lacks something (\"The provision does not specify the interest rate or the detailed metho\"), but you were shown only part of The Real Estate (Regulation and Development) Act, 2016., s. 19 (not shown: sub-section (1); sub-section (2); sub-section (3); sub-section (5); sub-section (6); sub-section (7); sub-section (8); sub-section (9); sub-section (10); sub-section (11)). The part not shown may contain it. Say instead that the parts shown do not establish it, name the parts not shown, and do not conclude that the provision lacks it.\n- Q4 finding citing The Real Estate (Regulation and Development) Act, 2016, s. 19: statement says a provision lacks something (\"to be prescribed, though the provision does not specify the rate or the method of computation.\"), but you were shown only part of The Real Estate (Regulation and Development) Act, 2016., s. 19 (not shown: sub-section (1); sub-section (2); sub-section (3); sub-section (5); sub-section (6); sub-section (7); sub-section (8); sub-section (9); sub-section (10); sub-section (11)). The part not shown may contain it. Say instead that the parts shown do not establish it, name the parts not shown, and do not conclude that the provision lacks it."
+  },
+  {
+   "at": 159.37,
+   "passed": false,
+   "feedback": "Fix these problems in your findings:\n- Q4 finding citing The Real Estate (Regulation and Development) Act, 2016., s. 19: statement says a provision lacks something (\"ate to be prescribed, but the provision does not specify the interest rate or the method of its\"), but you were shown only part of The Real Estate (Regulation and Development) Act, 2016., s. 19 (not shown: sub-section (1); sub-section (2); sub-section (3); sub-section (5); sub-section (6); sub-section (7); sub-section (8); sub-section (9); sub-section (10); sub-section (11)). The part not shown may contain it. Say instead that the parts shown do not establish it, name the parts not shown, and do not conclude that the provision lacks it."
+  }
+ ]
+}

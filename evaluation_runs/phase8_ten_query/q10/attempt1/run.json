@@ -1,0 +1,52 @@
+{
+ "id": "q10",
+ "category": "AMBIGUOUS EMPLOYMENT CONTEXT",
+ "query": "I was removed from my job without notice. I worked for an organisation for several years, but I am unsure which employment laws apply to my position.",
+ "attempt": 1,
+ "started": "2026-12-25T21:23:53.477142",
+ "source_sha256": "fd127c91ce9371f153514d7d5a0792db09c05c18ef46f75c98aec48c32d15ca7",
+ "status": "completed",
+ "error": null,
+ "total_seconds": 18.68,
+ "india_code_requests": 9,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 3.59,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 3448,
+   "completion_tokens": 2216,
+   "total_tokens": 5664
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.16,
+   "error": null,
+   "retry_after": "8",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 3.37,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 3721,
+   "completion_tokens": 2128,
+   "total_tokens": 5849
+  }
+ ],
+ "guardrail_checks": [
+  {
+   "at": 18.67,
+   "passed": true,
+   "feedback": null
+  }
+ ]
+}

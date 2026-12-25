@@ -1,0 +1,1037 @@
+{
+ "id": "5535c084-13a4-48a0-bc45-09042855d7dd",
+ "query": "Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?",
+ "plan": {
+  "original_query": "Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query does not mention any jurisdiction, place, currency, or statute that would indicate a specific jurisdiction.",
+  "areas_of_law": [
+   "Contract law",
+   "Debt recovery",
+   "Limitation law"
+  ],
+  "facts_provided": [
+   "Someone borrowed money from me several years ago and has not repaid it."
+  ],
+  "assumptions": [
+   "Assume the dispute is governed by Indian law (e.g., Limitation Act, 1963 and Indian Contract Act, 1872).",
+   "Assume the loan is a simple unsecured loan governed by contract law.",
+   "Assume no written acknowledgment, part payment, or demand has been made to the lender."
+  ],
+  "information_gaps": [
+   "Exact date when the loan was made.",
+   "Date when the borrower defaulted or failed to repay.",
+   "Whether any demand for repayment was made and when.",
+   "Whether the borrower ever acknowledged the debt or made any part payment.",
+   "Whether there is a written loan agreement or any other documentary evidence.",
+   "Whether interest is payable and if so, its rate and accrual terms.",
+   "Any applicable state-specific amendments to the Limitation Act, if the jurisdiction is not India."
+  ],
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What is the applicable limitation period for a claim to recover a sum of money based on a loan agreement under the Limitation Act, 1963?",
+    "why_it_matters": "Determines whether the recovery claim is time‑barred."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "When does the limitation period commence for a money‑loan claim – from the date of default, from the date of demand, or from another triggering event?",
+    "why_it_matters": "The start date affects the calculation of the limitation period."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What actions (e.g., acknowledgment of debt, part payment) can interrupt, reset, or extend the limitation period for a money‑loan claim?",
+    "why_it_matters": "Identifies possible ways to revive a claim that may otherwise be barred."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What are the legal consequences if the limitation period has expired for a loan recovery claim?",
+    "why_it_matters": "Clarifies whether the claim is completely barred or if any equitable relief is available."
+   }
+  ],
+  "key_concepts": [
+   "Statute of limitations",
+   "Limitation period for recovery of money",
+   "Commencement of limitation period",
+   "Acknowledgment of debt",
+   "Part payment",
+   "Extension of limitation period",
+   "Bar of limitation",
+   "Limitation Act, 1963",
+   "Indian Contract Act, 1872"
+  ],
+  "provision_leads": [
+   {
+    "act": "Limitation Act, 1963",
+    "section": "5",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 5 provides a three‑year limitation period for suits to recover money payable under a contract."
+   },
+   {
+    "act": "Limitation Act, 1963",
+    "section": "18",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 18 deals with acknowledgment of liability, which can reset the limitation period."
+   },
+   {
+    "act": "Limitation Act, 1963",
+    "section": "14",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 14 outlines circumstances where the limitation period may be extended."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Defines the nature of loan contracts and the enforceability of repayment obligations."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What is the limitation period for recovering a sum of money based on a loan agreement under Indian law?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary",
+     "case_law"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "When does the limitation period begin for a money‑loan claim under the Limitation Act, 1963?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "Which actions (such as acknowledgment of debt or part payment) can interrupt or reset the limitation period for a loan recovery claim?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What are the legal consequences if the limitation period has expired for a loan recovery claim under Indian law?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ },
+ "discovery": {
+  "leads": [
+   {
+    "lead_act": "Limitation Act, 1963",
+    "terms": [
+     "period",
+     "money",
+     "loan",
+     "acknowledgment",
+     "claim",
+     "recovery",
+     "reset",
+     "debt"
+    ],
+    "result": {
+     "requested_act": "Limitation Act, 1963",
+     "request": {
+      "act_name": "Limitation Act, 1963",
+      "terms": [
+       "period",
+       "money",
+       "loan",
+       "acknowledgment",
+       "claim",
+       "recovery",
+       "reset",
+       "debt"
+      ],
+      "question_ids": [
+       "Q1",
+       "Q2",
+       "Q3",
+       "Q4"
+      ],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_3_20_00005_196336_1517807319297 AND (period OR money OR loan OR acknowledgment OR claim OR recovery OR reset OR debt)",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "candidates": [
+      {
+       "act_name": "The Limitation Act, 1963",
+       "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+       "section_number": "19",
+       "section_title": "Effect of payment on account of debt or of interest on legacy.",
+       "rank": 1,
+       "matched_terms": [
+        "period",
+        "money",
+        "acknowledgment",
+        "debt"
+       ],
+       "title_match": true,
+       "snippet": "Where payment on account of a debt or of interest on a legacy is made before the expiration of the prescribed period by the person liable to pay the debt or legacy or by his agent duly authorised in this behalf, a fresh period of limitation shall be computed from the time when the payment was",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/24dbacbb-aad9-466b-bedc-17852aef9524",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Limitation Act, 1963",
+       "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+       "section_number": "18",
+       "section_title": "Effect of acknowledgment in writing.",
+       "rank": 2,
+       "matched_terms": [
+        "period",
+        "acknowledgment",
+        "claim"
+       ],
+       "title_match": true,
+       "snippet": "(1) Where, before the expiration of the prescribed period for a suit or application in respect of any property or right, an acknowledgment of liability in respect of such property or right has been made in writing signed by the party against whom such property or right is claimed, or by any person",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/15909bea-c648-47d9-85b6-21df1f969530",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Limitation Act, 1963: s. 19, s. 18.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T12:02:38.649628Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "19",
+     "18"
+    ],
+    "decisions": [
+     {
+      "section_number": "19",
+      "rank": 1,
+      "retained": true,
+      "reason": "a search term is in the title; matched 4 of 8 terms, India Code rank 1"
+     },
+     {
+      "section_number": "18",
+      "rank": 2,
+      "retained": true,
+      "reason": "a search term is in the title; matched 3 of 8 terms, India Code rank 2"
+     }
+    ]
+   },
+   {
+    "lead_act": "Indian Contract Act, 1872",
+    "terms": [
+     "define",
+     "nature",
+     "loan",
+     "enforceability",
+     "repayment",
+     "obligation"
+    ],
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "request": {
+      "act_name": "Indian Contract Act, 1872",
+      "terms": [
+       "define",
+       "nature",
+       "loan",
+       "enforceability",
+       "repayment",
+       "obligation"
+      ],
+      "question_ids": [],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_3_20_00035_187209_1523268996428 AND (define OR nature OR loan OR enforceability OR repayment OR obligation)",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "candidates": [
+      {
+       "act_name": "The Indian Contract Act, 1872",
+       "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+       "section_number": "74",
+       "section_title": "Compensation for breach of contract where penalty stipulated for.",
+       "rank": 1,
+       "matched_terms": [
+        "nature",
+        "loan",
+        "repayment"
+       ],
+       "title_match": false,
+       "snippet": "person enters into any bail-bond, recognizance or other instrument of the same nature, or, under the provisions of any law, or under the orders of the ^2 [Central Government] or of any ^3[State Government], gives any bond for the performance of any public duty or act in which the public are",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/457aacbc-644b-4202-a3cb-1bc539e60bdd",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Indian Contract Act, 1872",
+       "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+       "section_number": "133",
+       "section_title": "Discharge of surety by variance in terms of contract.",
+       "rank": 2,
+       "matched_terms": [
+        "define",
+        "nature",
+        "repayment"
+       ],
+       "title_match": false,
+       "snippet": "of B in an office to which B is appointed by C, and of which the duties are defined by an Act of the Legislature. By a subsequent Act, the nature of the office is materially altered. Afterwards, B misconducts himself. A is discharged by the change from future liability under his guarantee, though",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/c38e0200-e548-4d56-bee8-737d029736cd",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Indian Contract Act, 1872: s. 74, s. 133.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T12:02:39.226555Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "74",
+     "133"
+    ],
+    "decisions": [
+     {
+      "section_number": "74",
+      "rank": 1,
+      "retained": true,
+      "reason": "matched 3 of 6 terms, India Code rank 1 (at least half)"
+     },
+     {
+      "section_number": "133",
+      "rank": 2,
+      "retained": true,
+      "reason": "matched 3 of 6 terms, India Code rank 2 (at least half)"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "lead_act": "Limitation Act, 1963",
+    "question_ids": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "candidate": {
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "19",
+     "section_title": "Effect of payment on account of debt or of interest on legacy.",
+     "rank": 1,
+     "matched_terms": [
+      "period",
+      "money",
+      "acknowledgment",
+      "debt"
+     ],
+     "title_match": true,
+     "snippet": "Where payment on account of a debt or of interest on a legacy is made before the expiration of the prescribed period by the person liable to pay the debt or legacy or by his agent duly authorised in this behalf, a fresh period of limitation shall be computed from the time when the payment was",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/24dbacbb-aad9-466b-bedc-17852aef9524",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Limitation Act, 1963",
+    "question_ids": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "candidate": {
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "18",
+     "section_title": "Effect of acknowledgment in writing.",
+     "rank": 2,
+     "matched_terms": [
+      "period",
+      "acknowledgment",
+      "claim"
+     ],
+     "title_match": true,
+     "snippet": "(1) Where, before the expiration of the prescribed period for a suit or application in respect of any property or right, an acknowledgment of liability in respect of such property or right has been made in writing signed by the party against whom such property or right is claimed, or by any person",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/15909bea-c648-47d9-85b6-21df1f969530",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Indian Contract Act, 1872",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "74",
+     "section_title": "Compensation for breach of contract where penalty stipulated for.",
+     "rank": 1,
+     "matched_terms": [
+      "nature",
+      "loan",
+      "repayment"
+     ],
+     "title_match": false,
+     "snippet": "person enters into any bail-bond, recognizance or other instrument of the same nature, or, under the provisions of any law, or under the orders of the ^2 [Central Government] or of any ^3[State Government], gives any bond for the performance of any public duty or act in which the public are",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/457aacbc-644b-4202-a3cb-1bc539e60bdd",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Indian Contract Act, 1872",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "133",
+     "section_title": "Discharge of surety by variance in terms of contract.",
+     "rank": 2,
+     "matched_terms": [
+      "define",
+      "nature",
+      "repayment"
+     ],
+     "title_match": false,
+     "snippet": "of B in an office to which B is appointed by C, and of which the duties are defined by an Act of the Legislature. By a subsequent Act, the nature of the office is materially altered. Afterwards, B misconducts himself. A is discharged by the change from future liability under his guarantee, though",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c38e0200-e548-4d56-bee8-737d029736cd",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   }
+  ],
+  "explicit_lookups": 0,
+  "lookup_budget": 5
+ },
+ "discovery_error": null,
+ "retrieval": {
+  "queue": {
+   "lookups": [
+    {
+     "position": 1,
+     "act_name": "The Limitation Act, 1963",
+     "section": "18",
+     "origin": "india_code_discovery",
+     "lead_act": "Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": 2,
+     "analyst_suggested": true,
+     "suggestion_check": "consistent",
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered and suggested (consistent)"
+    },
+    {
+     "position": 2,
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "74",
+     "origin": "india_code_discovery",
+     "lead_act": "Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    {
+     "position": 3,
+     "act_name": "The Limitation Act, 1963",
+     "section": "19",
+     "origin": "india_code_discovery",
+     "lead_act": "Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    {
+     "position": 4,
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "133",
+     "origin": "india_code_discovery",
+     "lead_act": "Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "discovery_rank": 2,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    {
+     "position": 5,
+     "act_name": "Limitation Act, 1963",
+     "section": "5",
+     "origin": "analyst_suggestion",
+     "lead_act": null,
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": null,
+     "analyst_suggested": true,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; only suggested by the analyst"
+    }
+   ],
+   "skipped": [
+    {
+     "act_name": "Limitation Act, 1963",
+     "section": "18",
+     "origin": "analyst_suggestion",
+     "reason": "duplicate of lookup 1"
+    },
+    {
+     "act_name": "Limitation Act, 1963",
+     "section": "14",
+     "origin": "analyst_suggestion",
+     "reason": "over the 5-lookup limit"
+    }
+   ],
+   "max_lookups": 5
+  },
+  "outcomes": [
+   {
+    "lookup": {
+     "position": 1,
+     "act_name": "The Limitation Act, 1963",
+     "section": "18",
+     "origin": "india_code_discovery",
+     "lead_act": "Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": 2,
+     "analyst_suggested": true,
+     "suggestion_check": "consistent",
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered and suggested (consistent)"
+    },
+    "result": {
+     "requested_act": "The Limitation Act, 1963",
+     "requested_section": "18",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 18 from India Code.",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "18",
+     "section_title": "Effect of acknowledgment in writing.",
+     "text": "(1) Where, before the expiration of the prescribed period for a suit or application in respect of any property or right, an acknowledgment of liability in respect of such property or right has been made in writing signed by the party against whom such property or right is claimed, or by any person through whom he derives his title or liability, a fresh period of limitation shall be computed from the time when the acknowledgment was so signed.\n(2) Where the writing containing the acknowledgment is undated, oral evidence may be given of the time when it was signed; but subject to the provisions of the Indian Evidence Act, 1872 (1 of 1872), oral evidence of its contents shall not be received.\nExplanation.—For the purposes of this section,—\n(a) an acknowledgment may be sufficient though it omits to specify the exact nature of the property or right, or avers that the time for payment, delivery, performance or enjoyment has not yet come or is accompanied by a refusal to pay, deliver, perform or permit to enjoy, or is coupled with a claim to set off, or is addressed to a person other than a person entitled to the property or right,\n(b) the word \"signed\" means signed either personally or by an agent duly authorised in this behalf, and\n(c) an application for the execution of a decree or order shall not be deemed to be an application in respect of any property or right.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/15909bea-c648-47d9-85b6-21df1f969530",
+     "web_url": "https://indiacode.gov.in/handle/123456789/524565",
+     "retrieved_at": "2026-12-25T12:02:39.688312Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 2,
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "74",
+     "origin": "india_code_discovery",
+     "lead_act": "Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Indian Contract Act, 1872",
+     "requested_section": "74",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 74 from India Code.",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "74",
+     "section_title": "Compensation for breach of contract where penalty stipulated for.",
+     "text": "^1[When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.\nExplanation.-- A stipulation for increased interest from the date of default may be a stipulation by way of penalty.]\nException.-- When any person enters into any bail-bond, recognizance or other instrument of the same nature, or, under the provisions of any law, or under the orders of the ^2 [Central Government] or of any ^3[State Government], gives any bond for the performance of any public duty or act in which the public are interested, he shall be liable, upon breach of the condition of any such instrument, to pay the whole sum mentioned therein.\nExplanation.-- A person who enters into a contract with Government does not necessarily thereby undertake any public duty, or promise to do an act in which the public are interested.\nIllustrations\n(a) A contracts with B to pay B Rs. 1,000, if he fails to pay B Rs. 500 on a given day. A fails to pay B Rs. 500 on that day. B is entitled to recover from A such compensation, not exceeding Rs. 1,000, as the Court considers reasonable.\n(b) A contracts with B that, if A practises as a surgeon within Calcutta, he will pay B Rs. 5,000. A practises as a surgeon in Calcutta. B is entitled to such compensation; not exceeding Rs. 5,000, as the Court considers reasonable.\n(c) A gives a recognizance binding him in a penalty of Rs. 500 to appear in Court on a certain day. He forfeits his recognizance. He is liable to pay the whole penalty.\n^4 [(d) A gives B a bond for the repayment of Rs. 1,000 with interest at 12 per cent. at the end of six months, with a stipulation that, in case of default, interest shall be payable at the rate of 75 per cent. from the date of default. This is a stipulation by way of penalty, and B is only entitled to recover from A such compensation as the Court considers reasonable.\n(e) A, who owes money to B a money-lender, undertakes to repay him by delivering to him 10 maunds of grain on a certain date, and stipulates that, in the event of his not delivering the stipulated amount by the stipulated date, he shall be liable to deliver 20 maunds. This is a stipulation by way of penalty, and B is only entitled to reasonable compensation in case of breach.\n(f) A undertakes to repay B a loan of Rs. 1,000 by five equal monthly instalments, with a stipulation that in default of payment of any instalment, the whole shall become due. This stipulation is not by way of penalty, and the contract may be enforced according to its terms.\n(g) A borrows Rs. 100 from B and gives him a bond for Rs. 200 payable by five yearly instalments of Rs. 40, with a stipulation that, in default of payment of any instalment, the whole shall become due. This is a stipulation by way of penalty.]",
+     "footnotes": [
+      "^1. Subs. by Act 6 of 1899, s. 4, for the first paragraph of s. 74.",
+      "^2. Subs. by the A.O. 1937, for \"Government of India\".",
+      "^3. Subs. by the A.O. 1950, for \"Provincial Government\".",
+      "^4. Added by Act 6 of 1899, s. 4."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/457aacbc-644b-4202-a3cb-1bc539e60bdd",
+     "web_url": "https://indiacode.gov.in/handle/123456789/531448",
+     "retrieved_at": "2026-12-25T12:02:40.158546Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 3,
+     "act_name": "The Limitation Act, 1963",
+     "section": "19",
+     "origin": "india_code_discovery",
+     "lead_act": "Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Limitation Act, 1963",
+     "requested_section": "19",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 19 from India Code.",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "19",
+     "section_title": "Effect of payment on account of debt or of interest on legacy.",
+     "text": "Where payment on account of a debt or of interest on a legacy is made before the expiration of the prescribed period by the person liable to pay the debt or legacy or by his agent duly authorised in this behalf, a fresh period of limitation shall be computed from the time when the payment was made:\nProvided that, save in the case of payment of interest made before the 1st day of January, 1928, an acknowledgment of the payment appears in the handwriting of, or in a writing signed by, the person making the payment.\nExplanation.—For the purposes of this section,—\n(a) where mortgaged land is in the possession of the mortgagee, the receipt of the rent or produce of such land shall be deemed to be a payment;\n(b) \"debt\" does not include money payable under a decree or order of a court.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/24dbacbb-aad9-466b-bedc-17852aef9524",
+     "web_url": "https://indiacode.gov.in/handle/123456789/524566",
+     "retrieved_at": "2026-12-25T12:02:40.619177Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 4,
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "133",
+     "origin": "india_code_discovery",
+     "lead_act": "Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "discovery_rank": 2,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Indian Contract Act, 1872",
+     "requested_section": "133",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 133 from India Code.",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "133",
+     "section_title": "Discharge of surety by variance in terms of contract.",
+     "text": "Any variance, made without the suretys consent, in the terms of the contract between the principal ^1 [debtor] and the creditor, discharges the surety as to transactions subsequent to the variance.\nIllustrations\n(a) A becomes surety to C for B's conduct as a manager in C's bank. Afterwards, B and C contract, without A's consent, that B's salary shall be raised, and that he shall become liable for one-fourth of the losses on overdrafts. B allows a customer to overdraw, and the bank loses a sum of money. A is discharged from his suretyship by the variance made without his consent, and is not liable to make good this loss.\n(b) A guarantees C against the misconduct of B in an office to which B is appointed by C, and of which the duties are defined by an Act of the Legislature. By a subsequent Act, the nature of the office is materially altered. Afterwards, B misconducts himself. A is discharged by the change from future liability under his guarantee, though the misconduct of B is in respect of a duty not affected by the later Act.\n(c) C agrees to appoint B as his clerk to sell goods at a yearly salary, upon A's becoming surety to C for B's duly accounting for moneys received by him as such clerk. Afterwards, without As knowledge or consent, C and B agree that B should be paid by a commission on the goods sold by him and not by a fixed salary. A is not liable for subsequent misconduct of B.\n(d) A gives to C a continuing guarantee to the extent of 3,000 rupees for any oil supplied by C to B on credit. Afterwards B becomes embarrassed, and, without the knowledge of A, B and C contract that C shall continue to supply B with oil for ready money, and that the payments shall be applied to the then, existing debts between B and C. A is not liable on his guarantee for any goods supplied after: this new arrangement.\n(e) C contracts to lend B 5,000 rupees on the 1st March. A guarantees repayment. C pays the 5,000 rupees to B on the 1st January. A is discharged from his liability, as the contract has been varied, inasmuch as C might sue B for the money before the 1st of March.",
+     "footnotes": [
+      "^1. Ins. by Act 24 of 1917, s. 2 and the first Schedule."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c38e0200-e548-4d56-bee8-737d029736cd",
+     "web_url": "https://indiacode.gov.in/handle/123456789/531457",
+     "retrieved_at": "2026-12-25T12:02:41.007580Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 5,
+     "act_name": "Limitation Act, 1963",
+     "section": "5",
+     "origin": "analyst_suggestion",
+     "lead_act": null,
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": null,
+     "analyst_suggested": true,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; only suggested by the analyst"
+    },
+    "result": {
+     "requested_act": "Limitation Act, 1963",
+     "requested_section": "5",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 5 from India Code.",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "5",
+     "section_title": "Extension of prescribed period in certain cases.",
+     "text": "Any appeal or any application, other than an application under any of the provisions of Order XXI of the Code of Civil Procedure, 1908 (5 of 1908), may be admitted after the prescribed period if the appellant or the applicant satisfies the court that he had sufficient cause for not preferring the appeal or making the application within such period.\nExplanation.--The fact that the appellant or the applicant was misled by any order, practice or judgment of the High Court in ascertaining or computing the prescribed period may be sufficient cause within the meaning of this section.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/2fb1edaa-985e-4815-a969-229ebe69a3d9",
+     "web_url": "https://indiacode.gov.in/handle/123456789/524550",
+     "retrieved_at": "2026-12-25T12:02:41.440002Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   }
+  ]
+ },
+ "section_checks": [
+  {
+   "act_name": "Limitation Act, 1963",
+   "section": "5",
+   "analyst_reason": "Section 5 provides a three‑year limitation period for suits to recover money payable under a contract.",
+   "section_title": "Extension of prescribed period in certain cases.",
+   "outcome": "title_matches",
+   "shared_words": [
+    "period"
+   ],
+   "message": "The title shares words with the analyst's reason."
+  },
+  {
+   "act_name": "Limitation Act, 1963",
+   "section": "18",
+   "analyst_reason": "Section 18 deals with acknowledgment of liability, which can reset the limitation period.",
+   "section_title": "Effect of acknowledgment in writing.",
+   "outcome": "title_matches",
+   "shared_words": [
+    "acknowledgment"
+   ],
+   "message": "The title shares words with the analyst's reason."
+  }
+ ],
+ "findings_diagnostics": [
+  {
+   "attempt": 1,
+   "outcome": "request_too_large",
+   "estimated_tokens": 5992,
+   "text_budget": 6000,
+   "evidence": [
+    {
+     "act_name": "The Limitation Act, 1963",
+     "section": "18",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/15909bea-c648-47d9-85b6-21df1f969530",
+     "text_complete": true,
+     "origin": "india_code_discovery",
+     "total_chars": 1382,
+     "shown_chars": 1382,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "74",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/457aacbc-644b-4202-a3cb-1bc539e60bdd",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 3140,
+     "shown_chars": 1869,
+     "shown_units": [
+      "the operative text",
+      "Illustration (a)",
+      "Illustration (b)",
+      "Illustration (c)"
+     ],
+     "omitted_units": [
+      "Illustration (d)",
+      "Illustration (e)",
+      "Illustration (f)",
+      "Illustration (g)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text); terms matched in the text shown: nature",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Limitation Act, 1963",
+     "section": "19",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/24dbacbb-aad9-466b-bedc-17852aef9524",
+     "text_complete": true,
+     "origin": "india_code_discovery",
+     "total_chars": 789,
+     "shown_chars": 789,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "133",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c38e0200-e548-4d56-bee8-737d029736cd",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 2097,
+     "shown_chars": 1306,
+     "shown_units": [
+      "the operative text",
+      "Illustration (a)",
+      "Illustration (b)",
+      "Illustration (e)"
+     ],
+     "omitted_units": [
+      "Illustration (c)",
+      "Illustration (d)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (Illustrations (b), (e)); terms matched in the text shown: define, nature, repayment",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "Limitation Act, 1963",
+     "section": "5",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/2fb1edaa-985e-4815-a969-229ebe69a3d9",
+     "text_complete": true,
+     "origin": "analyst_suggestion",
+     "total_chars": 584,
+     "shown_chars": 584,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+     ],
+     "structure_known": true
+    }
+   ],
+   "corrections_sent": [],
+   "feedback": [],
+   "rejected_output": null,
+   "error": "Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9218, please reduce your message size and try again. Need more tokens? Upgrade to Dev"
+  },
+  {
+   "attempt": 2,
+   "outcome": "error",
+   "estimated_tokens": 5119,
+   "text_budget": 3000,
+   "evidence": [
+    {
+     "act_name": "The Limitation Act, 1963",
+     "section": "18",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/15909bea-c648-47d9-85b6-21df1f969530",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 1382,
+     "shown_chars": 446,
+     "shown_units": [
+      "sub-section (1)"
+     ],
+     "omitted_units": [
+      "sub-section (2)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-section (1)); terms matched in the text shown: period, acknowledgment, claim, part",
+     "question_ids": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "74",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/457aacbc-644b-4202-a3cb-1bc539e60bdd",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 3140,
+     "shown_chars": 594,
+     "shown_units": [],
+     "omitted_units": [
+      "the rest of the operative text after its first 594 characters",
+      "Illustration (a)",
+      "Illustration (b)",
+      "Illustration (c)",
+      "Illustration (d)",
+      "Illustration (e)",
+      "Illustration (f)",
+      "Illustration (g)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text); terms matched in the text shown: none",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Limitation Act, 1963",
+     "section": "19",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/24dbacbb-aad9-466b-bedc-17852aef9524",
+     "text_complete": true,
+     "origin": "india_code_discovery",
+     "total_chars": 789,
+     "shown_chars": 789,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "133",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c38e0200-e548-4d56-bee8-737d029736cd",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 2097,
+     "shown_chars": 563,
+     "shown_units": [
+      "the operative text",
+      "Illustration (c)"
+     ],
+     "omitted_units": [
+      "Illustration (a)",
+      "Illustration (b)",
+      "Illustration (d)",
+      "Illustration (e)"
+     ],
+     "selection_reason": "no part matched the plan's terms; shown from the start; terms matched in the text shown: none",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "Limitation Act, 1963",
+     "section": "5",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/2fb1edaa-985e-4815-a969-229ebe69a3d9",
+     "text_complete": true,
+     "origin": "analyst_suggestion",
+     "total_chars": 584,
+     "shown_chars": 584,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+     ],
+     "structure_known": true
+    }
+   ],
+   "corrections_sent": [],
+   "feedback": [],
+   "rejected_output": null,
+   "error": "Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8164, please reduce your message size and try again. Need more tokens? Upgrade to Dev"
+  }
+ ],
+ "findings": null,
+ "status": "failed",
+ "failed_step": "research_plan",
+ "error": "Legal Researcher failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8164, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+ "statute_lookups": 5
+}

@@ -1,0 +1,40 @@
+╭────────────────────────────── 📋 Task Started ───────────────────────────────╮
+│                                                                              │
+│  Task Started                                                                │
+│  Name: legal_findings                                                        │
+│  ID: e3f588a3-e5ed-4088-8032-e72dea88b54c                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Using an approximate input token count for model 'openai/gpt-oss-120b': assuming one token per four characters because a native token count is unavailable.
+╭──────────────────────────── 🛡️ Guardrail Success ────────────────────────────╮
+│                                                                              │
+│  Guardrail Passed                                                            │
+│  Name: Validation Successful                                                 │
+│  Status: ✅ Validated                                                        │
+│  Attempts: 1                                                                 │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── 🛡️ Guardrail Check ─────────────────────────────╮
+│                                                                              │
+│  Guardrail Evaluation Started                                                │
+│  Name: def guardrail(output):                                                │
+│          in_guardrail[0] = T...                                              │
+│  Status: 🔄 Evaluating                                                       │
+│  Attempt: 1                                                                  │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── 📋 Task Completion ─────────────────────────────╮
+│                                                                              │
+│  Task Completed                                                              │
+│  Name: legal_findings                                                        │
+│  Agent: Legal Researcher                                                     │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+

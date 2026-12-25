@@ -1,0 +1,72 @@
+ACT LOOKUPS (the app's own find_act)
+ ---- Industrial Disputes Act, 1947 -> _LookupFailed No central Act titled 'Industrial Disputes Act, 1947' was found on India Code.
+ FOUND Industrial Relations Code, 2020 -> The Industrial Relations Code, 2020 AC_CEN_6_0_00038_2020-35_1764741523513
+ FOUND The Code on Wages, 2019 -> The Code on Wages, 2019 AC_CEN_6_0_00035_201929_1608714855550
+ FOUND Code on Social Security, 2020 -> The Code on Social Security, 2020 AC_CEN_6_0_00036_202036_1623221080799
+ ---- Payment of Gratuity Act, 1972 -> _LookupFailed No central Act titled 'Payment of Gratuity Act, 1972' was found on India Code.
+ FOUND Occupational Safety, Health and Working Conditions Code, 2020 -> The Occupational Safety, Health and Working Conditions Code, 2020 AC_CEN_6_0_00037_2020-37_1764583355013
+ FOUND Limitation Act, 1963 -> The Limitation Act, 1963 AC_CEN_3_20_00005_196336_1517807319297
+ FOUND Specific Relief Act, 1963 -> The Specific Relief Act, 1963 AC_CEN_3_20_00009_196347_1517807320084
+ FOUND Registration Act, 1908 -> The Registration Act, 1908 AC_CEN_18_43_00004_190816_1523340837338
+ FOUND Consumer Protection Act, 2019 -> The Consumer Protection Act, 2019 AC_CEN_21_44_00007_201935_1596441164903
+ ---- Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017 -> _LookupFailed No central Act titled 'Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Servic
+TITLE any state: Industrial Disputes
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'THE INDUSTRIAL DISPUTES ACT, 1947', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Punjab', 'dc.identifier.act_id': 'AC_PB_82_944_00007_00007_1556692735270'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Industrial Disputes Act, 1947', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Haryana', 'dc.identifier.act_id': 'AC_HR_67_116_00005_00005_1739791688322'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'THE INDUSTRIAL DISPUTES ACT, 1947', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Bihar', 'dc.identifier.act_id': 'AC_BR_59_1497_00023_00023_1732692826075'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'THE INDUSTRIAL DISPUTES ACT, 1947', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Chhattisgarh', 'dc.identifier.act_id': 'AC_CG_61_1182_00012_00012_1558940187566'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Industrial Disputes Act, 1947', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Dadra and Nagar Haveli and Daman and Diu', 'dc.identifier.act_id': 'AC_DH_62_998_00017_00017_1561032766794'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'Industrial Disputes Act,1947', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Delhi', 'dc.identifier.act_id': 'AC_DL_64_810_00007_00007_1591090465266'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Industrial Disputes Act, 1947', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Maharashtra', 'dc.identifier.act_id': 'AC_MH_166_1466_00029_00029_1751361750204'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'THE INDUSTRIAL DISPUTES ACT 1947', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Jharkhand', 'dc.identifier.act_id': 'AC_JH_70_730_00001_00001_1547554520919'}
+TITLE any state: Industrial Relations
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Industrial Relations Code, 2020', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Uttar Pradesh', 'dc.identifier.act_id': 'AC_UP_88_477_00023_00023_1766055372587'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Industrial Relations Code, 2020', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'CENTRAL', 'dc.identifier.act_id': 'AC_CEN_6_0_00038_2020-35_1764741523513'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Bombay Industrial Relations Act, 1946', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Maharashtra', 'dc.identifier.act_id': 'AC_MH_166_1466_00012_00012_1634029260774'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Chhattisgarh Industrial Relations Act 1960', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Chhattisgarh', 'dc.identifier.act_id': 'AC_CG_61_1069_00006_00006_1567845723592'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'THE CHHATTISGARH INDUSTRIAL RELATIONS ACT, 1960', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Chhattisgarh', 'dc.identifier.act_id': 'AC_CG_61_1182_00032_00032_1591096355525'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Madhya Pradesh Industrial Relations Act,-1960', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Madhya Pradesh', 'dc.identifier.act_id': 'AC_MP_74_271_00003_00003_1541140032124'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Maharashtra Industrial Relations (Repeal) Act, 2026.', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Maharashtra', 'dc.identifier.act_id': 'AC_MH_166_1466_202643_1795005164206'}
+    {'dc.identifier.collection': 'ACT_AMENDMENT', 'dc.title': 'Industrial Relations Code (Amendment) Act, 2026.', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'CENTRAL', 'dc.identifier.act_id': 'AC_CEN_6_0_00038_2020-35_1764741523513'}
+TITLE any state: Gratuity
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Payment of Gratuity Act, 1972', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Dadra and Nagar Haveli and Daman and Diu', 'dc.identifier.act_id': 'AC_DH_62_1003_00001_00001_1553772797588'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'the Payment of Gratuity Act, 1972', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Dadra and Nagar Haveli and Daman and Diu', 'dc.identifier.act_id': 'AC_DD_63_894_00003_00003_1552041701306'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'Payment of Gratuity Act, 1972', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Punjab', 'dc.identifier.act_id': 'AC_PB_82_944_00028_00028_1761801558460'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Payment of Gratuity Act, 1972', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Jharkhand', 'dc.identifier.act_id': 'AC_JH_70_730_00011_00011_1556728145005'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'THE PAYMENT OF GRATUITY ACT, 1972', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Chhattisgarh', 'dc.identifier.act_id': 'AC_CG_61_1182_00021_00021_1558941105899'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Payment of Gratuity Act, 1972', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Rajasthan', 'dc.identifier.act_id': 'AC_RJ_83_1123_00013_00013_1560763473522'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Assam Gratuity Act, 1992', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Assam', 'dc.identifier.act_id': 'AC_AS_58_546_00021_00021_1542793783964'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'THE PAYMENT OF GRATUITY ACT, 1972', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Haryana', 'dc.identifier.act_id': 'AC_HR_67_116_00012_00012_1740044482308'}
+TITLE any state: Shops and Establishments
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'JHARKHAND SHOPS AND ESTABLISHMENT LAWS', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Jharkhand', 'dc.identifier.act_id': 'AC_JH_70_730_00004_00004_1551267354525'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Assam Shops and Establishments Act, 1971', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Assam', 'dc.identifier.act_id': 'AC_AS_58_557_00001_00001_1564989217343'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'THE ASSAM SHOPS AND ESTABLISHMENTS ACT,1948', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Assam', 'dc.identifier.act_id': 'AC_AS_58_543_00022_00022_1590567861932'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Assam Shops and Establishment Act, 2022', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Assam', 'dc.identifier.act_id': 'AC_AS_58_546_00041_00041_1750230357235'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Manipur Shops and Establishment Act, 1972', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Manipur', 'dc.identifier.act_id': 'AC_MN_76_178_00002_00002_1551168402082'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'THE PUDUCHERRY SHOPS AND ESTABLISHMENTS ACT, 1964', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'puducherry', 'dc.identifier.act_id': 'AC_PY_81_837_00013_00013_1548141420374'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Goa Shops and Establishments Act, 1973', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Goa', 'dc.identifier.act_id': 'AC_GA_65_1387_00003_00003_1769757577634'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Telangana Shops and Establishments Act, 1988.', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'Telangana', 'dc.identifier.act_id': 'AC_TS_86_759_00004_00004_1553065606799'}
+LIMITATION: non-section items / schedule
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Limitation Act, 1963', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'CENTRAL', 'dc.identifier.act_id': 'AC_CEN_3_20_00005_196336_1517807319297'}
+    {'dc.identifier.collection': 'SCHEDULE', 'dc.title': 'THE SCHEDULE', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'CENTRAL', 'dc.identifier.act_id': 'AC_CEN_3_20_00005_196336_1517807319297'}
+    {'dc.identifier.collection': 'SCHEDULE', 'dc.title': 'THE SCHEDULE', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'CENTRAL', 'dc.identifier.act_id': 'AC_CEN_3_20_00005_196336_1517807319297'}
+    {'dc.identifier.collection': 'ACT', 'dc.title': 'The Limitation Act, 1963', 'dc.identifier.section_number': '', 'dc.identifier.state_name': 'CENTRAL', 'dc.identifier.act_id': 'AC_CEN_3_20_00005_196336_1517807319297'}
+  s. 3 Bar of limitation.
+  s. 5 Extension of prescribed period in certain cases.
+  SRA s. 10 Cases in which specific performance of contract enforceable. 170
+  SRA s. 16 Personal bars to relief. 1087
+  SRA s. 20 Substituted performance of contract 1567
+  SRA s. 21 Power to award compensation in certain cases. 1484
+  SRA s. 22 Power to grant relief for possession, partition, refund of earnest money, etc. 1054
+  CPA s. 34 Jurisdiction of District Commission. 1376
+  CPA s. 35 Manner in which complaint shall be made. 1482
+  CPA s. 38 Procedure on admission of complaint. 8063
+  CPA s. 39 Findings of District Commission. 3162
+  CPA s. 41 Appeal against order of District Commission. 928
+  CPA s. 47 Jurisdiction of State Commission. 2831
+  CPA s. 58 Jurisdiction of National Commission. 2067
+  CPA s. 67 Appeal against order of National Commission. 759
+  CPA s. 69 Limitation period. 735
+  IRC s. 2 retrieved Definitions.
+  IRC s. 25F section_not_found None
+  IRC s. 70 retrieved Conditions precedent to retrenchment of workers.

@@ -1,0 +1,53 @@
+{
+ "id": "q01",
+ "category": "CONTRACT BREACH",
+ "query": "A contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach. Separately, a homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.",
+ "attempt": 1,
+ "started": "2026-12-25T22:33:58.507906",
+ "source_sha256": "705ad0f782b69f36daf96dd7d34fdb8ee34f0c1736d12d10c77660a8971e55c6",
+ "status": "failed",
+ "error": "LegalResearchFlowError: research_plan: Legal Researcher failed: The model provider's daily allowance is used up. Retrying now cannot work. (Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196665, Requested 3716. Please try again in 2m44.592s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}})",
+ "total_seconds": 10.75,
+ "india_code_requests": 17,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 5.32,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 3868,
+   "completion_tokens": 3671,
+   "total_tokens": 7539
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.13,
+   "error": null,
+   "retry_after": "165",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  }
+ ],
+ "calls_by_app": [
+  {
+   "step": "analyse_query",
+   "outcome": "ok",
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "research_plan",
+   "outcome": "quota_exhausted",
+   "status_code": 429,
+   "waited_seconds": 0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196665, Requested 3716. Please try again in 2m44.592s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  }
+ ],
+ "waited_seconds": 0.0,
+ "guardrail_checks": []
+}

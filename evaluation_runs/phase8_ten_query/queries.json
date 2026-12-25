@@ -1,0 +1,12 @@
+[
+{"id":"q01","category":"CONTRACT BREACH","query":"A contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach. Separately, a homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA."},
+{"id":"q02","category":"RERA","query":"A homebuyer paid for an apartment, but the developer has delayed possession beyond the promised date. What statutory remedies may be available, including refund and interest?"},
+{"id":"q03","category":"CONSUMER PROTECTION","query":"I purchased a new refrigerator that stopped working shortly after delivery. The seller refuses to replace it or refund my money. What legal remedies and complaint procedures may be available?"},
+{"id":"q04","category":"EMPLOYMENT","query":"My employer terminated my employment without prior notice or an explanation. What legal rights and remedies might apply under Indian law?"},
+{"id":"q05","category":"LIMITATION","query":"Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?"},
+{"id":"q06","category":"SPECIFIC PERFORMANCE","query":"A seller signed an agreement to sell land, accepted an advance payment, and subsequently refused to complete the transaction. Can the buyer seek specific performance or compensation?"},
+{"id":"q07","category":"MULTIPLE LEGAL ISSUES","query":"A property developer delayed possession, demanded additional charges not mentioned in the agreement, and is refusing to refund the buyer. What legal issues and potential remedies should be investigated?"},
+{"id":"q08","category":"LEGAL PROCEDURE","query":"How can a consumer file a complaint before the appropriate consumer commission, and what options are available if the decision is unfavourable?"},
+{"id":"q09","category":"INSUFFICIENT FACTS","query":"Someone treated me unfairly and caused me financial loss. Can I take legal action?"},
+{"id":"q10","category":"AMBIGUOUS EMPLOYMENT CONTEXT","query":"I was removed from my job without notice. I worked for an organisation for several years, but I am unsure which employment laws apply to my position."}
+]

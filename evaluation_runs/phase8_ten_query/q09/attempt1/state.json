@@ -1,0 +1,1531 @@
+{
+ "id": "b17d1756-8a44-4235-809b-334c7901d0b4",
+ "query": "Someone treated me unfairly and caused me financial loss. Can I take legal action?",
+ "plan": {
+  "original_query": "Someone treated me unfairly and caused me financial loss. Can I take legal action?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The user did not mention any location, currency, or statute that would indicate a specific jurisdiction.",
+  "areas_of_law": [
+   "Civil law",
+   "Contract law",
+   "Tort law",
+   "Consumer protection law",
+   "Employment law"
+  ],
+  "facts_provided": [
+   "Someone treated me unfairly and caused me financial loss."
+  ],
+  "assumptions": [
+   "Assume Indian jurisdiction (India) for the purpose of planning research.",
+   "Assume the unfair treatment is a civil matter rather than a criminal offence unless later facts indicate otherwise.",
+   "Assume the claimant seeks monetary compensation."
+  ],
+  "information_gaps": [
+   "Exact nature of the relationship between the claimant and the person who treated them unfairly (e.g contract, employment, consumer transaction).",
+   "Specific conduct that constitutes \"unfair treatment\" (e.g breach of promise, negligence, harassment, misrepresentation).",
+   "Amount of financial loss suffered.",
+   "Existence of any written agreements, communications, or contracts.",
+   "Whether any statutory consumer rights were violated.",
+   "Whether the conduct may also constitute a criminal offence.",
+   "Applicable state or local laws that might affect the claim.",
+   "Date(s) of the alleged unfair treatment to assess limitation periods."
+  ],
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What legal causes of action are available for a person who has been treated unfairly and suffered financial loss?",
+    "why_it_matters": "Identifying the correct cause of action is essential to determine the appropriate legal pathway and remedies."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Does the unfair treatment constitute a breach of contract, a tort, a violation of consumer protection statutes, or an employment law claim?",
+    "why_it_matters": "Classifying the conduct directs the researcher to the relevant statutes and case law."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What elements must be established to prove liability for financial loss under each potential cause of action?",
+    "why_it_matters": "Understanding the required elements helps assess whether the facts can support a claim."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What remedies (damages, injunctions, specific performance) are available for such claims under Indian law?",
+    "why_it_matters": "Knowing the possible relief informs the claimant’s expectations and strategy."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "What limitation periods apply to filing these types of claims?",
+    "why_it_matters": "Ensuring the claim is filed within the statutory time limit is critical for its viability."
+   }
+  ],
+  "key_concepts": [
+   "unfair treatment",
+   "financial loss",
+   "civil liability",
+   "damages",
+   "breach of contract",
+   "negligence",
+   "misrepresentation",
+   "consumer rights",
+   "employment grievance",
+   "injunction",
+   "specific performance",
+   "limitation period"
+  ],
+  "provision_leads": [
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 73 deals with compensation for loss or damage caused by breach of contract."
+   },
+   {
+    "act": "Indian Penal Code, 1860",
+    "section": "420",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 420 defines cheating, which may be relevant if the unfair treatment involved deception."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Provides remedies for consumers who suffer loss due to unfair trade practices."
+   },
+   {
+    "act": "Limitation Act, 1963",
+    "section": "5",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 5 prescribes limitation periods for suits relating to breach of contract."
+   },
+   {
+    "act": "Specific Relief Act, 1963",
+    "section": "5",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 5 deals with injunctions, which may be a remedy for ongoing unfair conduct."
+   },
+   {
+    "act": "Industrial Disputes Act, 1947",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Relevant if the unfair treatment occurred in an employment context."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What causes of action are available under Indian law for a person who has been treated unfairly and suffered financial loss?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Does the factual scenario likely fall under breach of contract, tort (negligence, deceit), consumer protection, or employment law?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What are the essential elements to prove liability for financial loss under each potential cause of action?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What remedies (compensatory damages, punitive damages, injunctions) are available for each cause of action?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "What limitation periods apply to filing such claims under Indian law?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ },
+ "discovery": {
+  "leads": [
+   {
+    "lead_act": "Indian Contract Act, 1872",
+    "terms": [
+     "damage",
+     "compensation",
+     "loss",
+     "caus",
+     "breach"
+    ],
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "request": {
+      "act_name": "Indian Contract Act, 1872",
+      "terms": [
+       "damage",
+       "compensation",
+       "loss",
+       "caus",
+       "breach"
+      ],
+      "question_ids": [],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_3_20_00035_187209_1523268996428 AND (damage OR compensation OR loss OR caus OR breach)",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "candidates": [
+      {
+       "act_name": "The Indian Contract Act, 1872",
+       "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+       "section_number": "73",
+       "section_title": "Compensation for loss or damage caused by breach of contract.",
+       "rank": 1,
+       "matched_terms": [
+        "damage",
+        "compensation",
+        "loss",
+        "caus",
+        "breach"
+       ],
+       "title_match": true,
+       "snippet": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Indian Contract Act, 1872",
+       "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+       "section_number": "74",
+       "section_title": "Compensation for breach of contract where penalty stipulated for.",
+       "rank": 2,
+       "matched_terms": [
+        "damage",
+        "compensation",
+        "loss",
+        "caus",
+        "breach"
+       ],
+       "title_match": true,
+       "snippet": "if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/457aacbc-644b-4202-a3cb-1bc539e60bdd",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Indian Contract Act, 1872: s. 73, s. 74.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T12:10:28.129225Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "73",
+     "74"
+    ],
+    "decisions": [
+     {
+      "section_number": "73",
+      "rank": 1,
+      "retained": true,
+      "reason": "a search term is in the title; matched 5 of 5 terms, India Code rank 1"
+     },
+     {
+      "section_number": "74",
+      "rank": 2,
+      "retained": true,
+      "reason": "a search term is in the title; matched 5 of 5 terms, India Code rank 2"
+     }
+    ]
+   },
+   {
+    "lead_act": "Limitation Act, 1963",
+    "terms": [
+     "period",
+     "prescribe",
+     "suit",
+     "breach",
+     "contract",
+     "filing",
+     "claim"
+    ],
+    "result": {
+     "requested_act": "Limitation Act, 1963",
+     "request": {
+      "act_name": "Limitation Act, 1963",
+      "terms": [
+       "period",
+       "prescribe",
+       "suit",
+       "breach",
+       "contract",
+       "filing",
+       "claim"
+      ],
+      "question_ids": [
+       "Q5"
+      ],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_3_20_00005_196336_1517807319297 AND (period OR prescribe OR suit OR breach OR contract OR filing OR claim)",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "candidates": [
+      {
+       "act_name": "The Limitation Act, 1963",
+       "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+       "section_number": "11",
+       "section_title": "Suits on contracts entered into outside the territories to which the Act extends.",
+       "rank": 4,
+       "matched_terms": [
+        "period",
+        "prescribe",
+        "suit",
+        "contract"
+       ],
+       "title_match": true,
+       "snippet": "(1) Suits instituted in the territories to which this Act extends on contracts entered into in the State of Jammu and Kashmir or in a foreign country shall be subject to the rules of limitation contained in this Act.\n(2) No rule of limitation in force in the State of Jammu and Kashmir or in a",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/c44961d6-fdc5-4b9c-8bda-d63ccde3f144",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Limitation Act, 1963",
+       "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+       "section_number": "30",
+       "section_title": "Provision for suits, etc., for which the prescribed period is shorter than the period prescribed by the Indian Limitation Act, 1908",
+       "rank": 8,
+       "matched_terms": [
+        "period",
+        "prescribe",
+        "suit"
+       ],
+       "title_match": true,
+       "snippet": "Notwithstanding anything contained in this Act,--\n(a) any suit for which the period of limitation is shorter than the period of limitation prescribed by the Indian Limitation Act, 1908 (9 of 1908), may be instituted within a period of ^1 [seven years next] after the commencement of this Act or",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/d04b0989-6e8e-4e81-bcd4-81f4ddfbc6a2",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Limitation Act, 1963: s. 11, s. 30.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T12:10:28.697076Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "11",
+     "30"
+    ],
+    "decisions": [
+     {
+      "section_number": "11",
+      "rank": 4,
+      "retained": true,
+      "reason": "a search term is in the title; matched 4 of 7 terms, India Code rank 4"
+     },
+     {
+      "section_number": "30",
+      "rank": 8,
+      "retained": true,
+      "reason": "a search term is in the title; matched 3 of 7 terms, India Code rank 8"
+     }
+    ]
+   },
+   {
+    "lead_act": "Indian Penal Code, 1860",
+    "terms": [
+     "define",
+     "cheating",
+     "unfair",
+     "treatment",
+     "involv",
+     "deception"
+    ],
+    "result": {
+     "requested_act": "Indian Penal Code, 1860",
+     "request": {
+      "act_name": "Indian Penal Code, 1860",
+      "terms": [
+       "define",
+       "cheating",
+       "unfair",
+       "treatment",
+       "involv",
+       "deception"
+      ],
+      "question_ids": [],
+      "max_candidates": 2
+     },
+     "discovery_status": "act_not_found",
+     "query_sent": null,
+     "act_name": null,
+     "act_id": null,
+     "candidates": [],
+     "verification_status": "unverified",
+     "message": "No central Act titled 'Indian Penal Code, 1860' was found on India Code.",
+     "limitations": [
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T12:10:28.891315Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [],
+    "decisions": []
+   },
+   {
+    "lead_act": "Consumer Protection Act, 2019",
+    "terms": [
+     "loss",
+     "suffer",
+     "financial",
+     "remedies",
+     "due",
+     "unfair",
+     "trade",
+     "practice"
+    ],
+    "result": {
+     "requested_act": "Consumer Protection Act, 2019",
+     "request": {
+      "act_name": "Consumer Protection Act, 2019",
+      "terms": [
+       "loss",
+       "suffer",
+       "financial",
+       "remedies",
+       "due",
+       "unfair",
+       "trade",
+       "practice"
+      ],
+      "question_ids": [
+       "Q1"
+      ],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_21_44_00007_201935_1596441164903 AND (loss OR suffer OR financial OR remedies OR due OR unfair OR trade OR practice)",
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "candidates": [
+      {
+       "act_name": "The Consumer Protection Act, 2019",
+       "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+       "section_number": "39",
+       "section_title": "Findings of District Commission.",
+       "rank": 1,
+       "matched_terms": [
+        "loss",
+        "suffer",
+        "due",
+        "unfair",
+        "trade",
+        "practice"
+       ],
+       "title_match": false,
+       "snippet": "Where the District Commission is satisfied that the goods complained against suffer from any of the defects specified in the complaint or that any of the allegations contained in the complaint about the services or any unfair trade practices, or claims for compensation under product liability are",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/2205172f-aa80-4484-b2a9-4c017bf907d3",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Consumer Protection Act, 2019",
+       "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+       "section_number": "94",
+       "section_title": "Measures to prevent unfair trade practices in e-commerce, direct selling, etc.",
+       "rank": 4,
+       "matched_terms": [
+        "unfair",
+        "trade",
+        "practice"
+       ],
+       "title_match": true,
+       "snippet": "For the purposes of preventing unfair trade practices in e-commerce, direct selling and also to protect the interest and rights of consumers, the Central Government may take such measures in the manner as may be prescribed.",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/91789a5e-08a6-4d93-94ea-8a97d4287230",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Consumer Protection Act, 2019: s. 39, s. 94.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T12:10:29.461581Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "39",
+     "94"
+    ],
+    "decisions": [
+     {
+      "section_number": "39",
+      "rank": 1,
+      "retained": true,
+      "reason": "matched 6 of 8 terms, India Code rank 1 (at least half)"
+     },
+     {
+      "section_number": "94",
+      "rank": 4,
+      "retained": true,
+      "reason": "a search term is in the title; matched 3 of 8 terms, India Code rank 4"
+     }
+    ]
+   },
+   {
+    "lead_act": "Specific Relief Act, 1963",
+    "terms": [
+     "injunction",
+     "remedy",
+     "ongoing",
+     "unfair",
+     "conduct"
+    ],
+    "result": {
+     "requested_act": "Specific Relief Act, 1963",
+     "request": {
+      "act_name": "Specific Relief Act, 1963",
+      "terms": [
+       "injunction",
+       "remedy",
+       "ongoing",
+       "unfair",
+       "conduct"
+      ],
+      "question_ids": [],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_3_20_00009_196347_1517807320084 AND (injunction OR remedy OR ongoing OR unfair OR conduct)",
+     "act_name": "The Specific Relief Act, 1963",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "candidates": [
+      {
+       "act_name": "The Specific Relief Act, 1963",
+       "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+       "section_number": "41",
+       "section_title": "Injunction when refused.",
+       "rank": 1,
+       "matched_terms": [
+        "injunction",
+        "conduct"
+       ],
+       "title_match": true,
+       "snippet": "An injunction cannot be granted--\n(a) to restrain any person from prosecuting a judicial proceeding pending at the institution of the suit in which the injunction is sought, unless such restraint is necessary to prevent a multiplicity of proceedings;\n(b) to restrain any person from instituting or",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/1c74f2b0-699f-472e-9899-edf9878fe0dd",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Specific Relief Act, 1963",
+       "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+       "section_number": "40",
+       "section_title": "Damages in lieu of, or in addition to, injunction.",
+       "rank": 2,
+       "matched_terms": [
+        "injunction"
+       ],
+       "title_match": true,
+       "snippet": "(1) The plaintiff in a suit for perpetual injunction under section 38, or mandatory injunction under section 39, may claim damages either in addition to, or in substitution for, such injunction and the court may, if it thinks fit, award such damages.\n(2) No relief for damages shall be granted under",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/735828fc-7fc1-4306-96cc-3f798830b515",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Specific Relief Act, 1963: s. 41, s. 40.",
+     "limitations": [
+      "Chosen from the first 8 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T12:10:29.973874Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "41",
+     "40"
+    ],
+    "decisions": [
+     {
+      "section_number": "41",
+      "rank": 1,
+      "retained": true,
+      "reason": "a search term is in the title; matched 2 of 5 terms, India Code rank 1"
+     },
+     {
+      "section_number": "40",
+      "rank": 2,
+      "retained": true,
+      "reason": "a search term is in the title; matched 1 of 5 terms, India Code rank 2"
+     }
+    ]
+   },
+   {
+    "lead_act": "Industrial Disputes Act, 1947",
+    "terms": [
+     "employment",
+     "unfair",
+     "treatment",
+     "occurr",
+     "context",
+     "grievance"
+    ],
+    "result": null,
+    "skipped_reason": "The 5-lookup budget is already used by sections the user named or one section for each earlier Act.",
+    "selected_sections": [],
+    "decisions": []
+   }
+  ],
+  "provisions": [
+   {
+    "lead_act": "Indian Contract Act, 1872",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "73",
+     "section_title": "Compensation for loss or damage caused by breach of contract.",
+     "rank": 1,
+     "matched_terms": [
+      "damage",
+      "compensation",
+      "loss",
+      "caus",
+      "breach"
+     ],
+     "title_match": true,
+     "snippet": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Indian Contract Act, 1872",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "74",
+     "section_title": "Compensation for breach of contract where penalty stipulated for.",
+     "rank": 2,
+     "matched_terms": [
+      "damage",
+      "compensation",
+      "loss",
+      "caus",
+      "breach"
+     ],
+     "title_match": true,
+     "snippet": "if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/457aacbc-644b-4202-a3cb-1bc539e60bdd",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Limitation Act, 1963",
+    "question_ids": [
+     "Q5"
+    ],
+    "candidate": {
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "11",
+     "section_title": "Suits on contracts entered into outside the territories to which the Act extends.",
+     "rank": 4,
+     "matched_terms": [
+      "period",
+      "prescribe",
+      "suit",
+      "contract"
+     ],
+     "title_match": true,
+     "snippet": "(1) Suits instituted in the territories to which this Act extends on contracts entered into in the State of Jammu and Kashmir or in a foreign country shall be subject to the rules of limitation contained in this Act.\n(2) No rule of limitation in force in the State of Jammu and Kashmir or in a",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c44961d6-fdc5-4b9c-8bda-d63ccde3f144",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Limitation Act, 1963",
+    "question_ids": [
+     "Q5"
+    ],
+    "candidate": {
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "30",
+     "section_title": "Provision for suits, etc., for which the prescribed period is shorter than the period prescribed by the Indian Limitation Act, 1908",
+     "rank": 8,
+     "matched_terms": [
+      "period",
+      "prescribe",
+      "suit"
+     ],
+     "title_match": true,
+     "snippet": "Notwithstanding anything contained in this Act,--\n(a) any suit for which the period of limitation is shorter than the period of limitation prescribed by the Indian Limitation Act, 1908 (9 of 1908), may be instituted within a period of ^1 [seven years next] after the commencement of this Act or",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/d04b0989-6e8e-4e81-bcd4-81f4ddfbc6a2",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Consumer Protection Act, 2019",
+    "question_ids": [
+     "Q1"
+    ],
+    "candidate": {
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "39",
+     "section_title": "Findings of District Commission.",
+     "rank": 1,
+     "matched_terms": [
+      "loss",
+      "suffer",
+      "due",
+      "unfair",
+      "trade",
+      "practice"
+     ],
+     "title_match": false,
+     "snippet": "Where the District Commission is satisfied that the goods complained against suffer from any of the defects specified in the complaint or that any of the allegations contained in the complaint about the services or any unfair trade practices, or claims for compensation under product liability are",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/2205172f-aa80-4484-b2a9-4c017bf907d3",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Consumer Protection Act, 2019",
+    "question_ids": [
+     "Q1"
+    ],
+    "candidate": {
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "94",
+     "section_title": "Measures to prevent unfair trade practices in e-commerce, direct selling, etc.",
+     "rank": 4,
+     "matched_terms": [
+      "unfair",
+      "trade",
+      "practice"
+     ],
+     "title_match": true,
+     "snippet": "For the purposes of preventing unfair trade practices in e-commerce, direct selling and also to protect the interest and rights of consumers, the Central Government may take such measures in the manner as may be prescribed.",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/91789a5e-08a6-4d93-94ea-8a97d4287230",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Specific Relief Act, 1963",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Specific Relief Act, 1963",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "section_number": "41",
+     "section_title": "Injunction when refused.",
+     "rank": 1,
+     "matched_terms": [
+      "injunction",
+      "conduct"
+     ],
+     "title_match": true,
+     "snippet": "An injunction cannot be granted--\n(a) to restrain any person from prosecuting a judicial proceeding pending at the institution of the suit in which the injunction is sought, unless such restraint is necessary to prevent a multiplicity of proceedings;\n(b) to restrain any person from instituting or",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/1c74f2b0-699f-472e-9899-edf9878fe0dd",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Specific Relief Act, 1963",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Specific Relief Act, 1963",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "section_number": "40",
+     "section_title": "Damages in lieu of, or in addition to, injunction.",
+     "rank": 2,
+     "matched_terms": [
+      "injunction"
+     ],
+     "title_match": true,
+     "snippet": "(1) The plaintiff in a suit for perpetual injunction under section 38, or mandatory injunction under section 39, may claim damages either in addition to, or in substitution for, such injunction and the court may, if it thinks fit, award such damages.\n(2) No relief for damages shall be granted under",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/735828fc-7fc1-4306-96cc-3f798830b515",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   }
+  ],
+  "explicit_lookups": 0,
+  "lookup_budget": 5
+ },
+ "discovery_error": null,
+ "retrieval": {
+  "queue": {
+   "lookups": [
+    {
+     "position": 1,
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "india_code_discovery",
+     "lead_act": "Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "discovery_rank": 1,
+     "analyst_suggested": true,
+     "suggestion_check": "consistent",
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered and suggested (consistent)"
+    },
+    {
+     "position": 2,
+     "act_name": "The Limitation Act, 1963",
+     "section": "11",
+     "origin": "india_code_discovery",
+     "lead_act": "Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": 4,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    {
+     "position": 3,
+     "act_name": "The Consumer Protection Act, 2019",
+     "section": "39",
+     "origin": "india_code_discovery",
+     "lead_act": "Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    {
+     "position": 4,
+     "act_name": "The Specific Relief Act, 1963",
+     "section": "41",
+     "origin": "india_code_discovery",
+     "lead_act": "Specific Relief Act, 1963",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    {
+     "position": 5,
+     "act_name": "Indian Penal Code, 1860",
+     "section": "420",
+     "origin": "analyst_suggestion",
+     "lead_act": null,
+     "act_id": null,
+     "discovery_rank": null,
+     "analyst_suggested": true,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; only suggested by the analyst"
+    }
+   ],
+   "skipped": [
+    {
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "74",
+     "origin": "india_code_discovery",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "The Limitation Act, 1963",
+     "section": "30",
+     "origin": "india_code_discovery",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "The Consumer Protection Act, 2019",
+     "section": "94",
+     "origin": "india_code_discovery",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "The Specific Relief Act, 1963",
+     "section": "40",
+     "origin": "india_code_discovery",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "analyst_suggestion",
+     "reason": "duplicate of lookup 1"
+    },
+    {
+     "act_name": "Limitation Act, 1963",
+     "section": "5",
+     "origin": "analyst_suggestion",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "Specific Relief Act, 1963",
+     "section": "5",
+     "origin": "analyst_suggestion",
+     "reason": "over the 5-lookup limit"
+    }
+   ],
+   "max_lookups": 5
+  },
+  "outcomes": [
+   {
+    "lookup": {
+     "position": 1,
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "india_code_discovery",
+     "lead_act": "Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "discovery_rank": 1,
+     "analyst_suggested": true,
+     "suggestion_check": "consistent",
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered and suggested (consistent)"
+    },
+    "result": {
+     "requested_act": "The Indian Contract Act, 1872",
+     "requested_section": "73",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 73 from India Code.",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "73",
+     "section_title": "Compensation for loss or damage caused by breach of contract.",
+     "text": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it.\nSuch compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach.\nCompensation for failure to discharge obligation resembling those created by contract.When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract.\nExplanation.In estimating the loss or damage arising from a breach of contract, the means which existed of remedying the inconvenience caused by the non-performance of the contract must be taken into account.\nIllustrations\n(a) A contracts to sell and deliver 50 maunds of saltpetre to B, at a certain price to be paid on delivery. A breaks his promise. B is entitled to receive from A, by way of compensation, the sum, if any, by which the contract price falls short of the price for which B might have obtained 50 maunds of saltpetre of like quality at the time when the saltpetre ought to have been delivered.\n(b) A hires Bs ship to go to Bombay, and there take on board, on the first of January, a cargo, which A is to provide, and to bring it to Calcutta, the freight to be paid when earned. Bs ship does not go to Bombay, but A has opportunities of procuring suitable conveyance for the cargo upon terms as advantageous as those on which he had chartered the ship. A avails himself of those opportunities, but is put to trouble and expense in doing so. A is entitled to receive compensation from B in respect of such trouble and expense.\n(c) A contracts to buy of B, at a stated price, 50 maunds of rice, no time being fixed for delivery. A afterwards informs B that he will not accept the rice if tendered to him. B is entitled to receive from A, by way of compensation, the amount, if any, by which the contract price exceeds that which B can obtain for the rice at the time when A informs B that he will not accept it.\n(d) A contracts to buy B's ship for 60,000 rupees, but breaks his promise. A must pay to B, by way of compensation, the excess, if any, of the contract price over the price which B can obtain for the ship at the time of the breach of promise.\n(e) A, the owner of a boat, contracts with B to take a cargo of jute to Mirzapur, for sale at that place, starting on a specified day. The boat, owing to some avoidable cause, does not start at the time appointed, whereby the arrival of the cargo at Mirzapur is delayed beyond the time when it would have arrived if the boat had sailed according to the contract. After that date, and before the arrival of the cargo, the price of jute falls. The measure of the compensation payable to B by A is the difference between the price which B could have obtained for the cargo at Mirzapur at the time when it would have arrived if forwarded in due course, and its market price at the time when it actually arrived.\n(f) A contracts to repair B's house in a certain manner, and receives payment in advance. A repairs the house, but not according to contract. B is entitled to recover from A the cost of making the repairs conform to the contract.\n(g) A contracts to let his ship to B for a year, from the first of January, for a certain price. Freights rise, and, on the first of January, the hire obtainable for the ship is higher than the contract price. A breaks his promise. He must pay to B, by way of compensation, a sum equal to the difference between the contract price and the price for which B could hire a similar ship for a year on and from the first of January.\n(h) A contracts to supply B with a certain quantity of iron at a fixed price, being a higher price than that for which A could procure and deliver the iron. B wrongfully refuses to receive the iron. B must pay to A, by way of compensation, the difference between the contract price of the iron and the sum for which A could have obtained and delivered it.\n(i) A delivers to B, a common carrier, a machine, to be conveyed, without delay, to A's mill, informing B that his mill is stopped for want of the machine. B unreasonably delays the delivery of the machine, and A, in consequence, loses a profitable contract with the Government. A is entitled to receive from B, by way of compensation, the average amount of profit which would have been made by the working of the mill during the time that delivery of it was delayed, but not the loss sustained through the loss of the Government contract.\n(j) A, having contracted with B to supply B with 1,000 tons of iron at 100 rupees a ton, to be delivered at a stated time, contracts with C for the purchase of 1,000 tons of iron at 80 rupees a ton, telling C that he does so for the purpose of performing his contract with B. C fails to perform his contract with A, who cannot procure other iron, and B, in consequence, rescinds the contract. C must pay to A 20,000 rupees, being the profit which A would have made by the performance of his contract with B.\n(k) A contracts with B to make and deliver to B, by a fixed day, for a specified price, a certain piece of machinery. A does not deliver the piece of machinery at the time specified, and in consequence of this, B is obliged to procure another at a higher piece than that which he was to have paid to A, and is prevented from performing a contract which B had made with a third person at the time of his contract with A (but which had not been then communicated to A), and is compelled to make compensation for breach of that contract. A must pay to B, by way of compensation, the difference between the contract price of the price of machinery and the sum paid by B for another, but not the sum paid by B to the third person by way of compensation.\n(l) A, a builder, contracts to erect and finish a house by the first of January, in order that B may give possession of it at that time to C, to whom B has contracted to let it. A is informed of the contract between B and C. A builds the house so badly that, before the first of January, it falls down and has to be re-built by B, who, in consequence, loses the rent which he was to have received from C, and is obliged to make compensation to C for the breach of his contract. A must make compensation to B for the cost of rebuilding the house, for the rent lost, and for the compensation made to C.\n(m) A sells certain merchandise to B, warranting it to be of a particular quality, and B, in reliance upon this warranty, sells it to C with a similar warranty. The goods prove to be not according to the warranty, and B becomes liable to pay C a sum of money by way of compensation. B is entitled to be reimbursed this sum by A.\n(n) A contracts to pay a sum of money to B on a day specified. A does not pay the money on that day, B, in consequence of not receiving the money on that day, is unable to pay his debts, and is totally ruined. A is not liable to make good to B anything except the principal sum he contracted to pay, together with interest up to the day of payment.\n(o) A contracts to deliver 50 maunds of saltpetre to B on the first of January, at a certain price. B afterwards, before the first of January, contracts to sell the saltpetre to C at a price higher than the market price of the first of January. A breaks his promise.\nIn estimating the compensation payable by A to B, the market price of the first of January, and not the profit which would have arisen to B from the sale to C, is to be taken into account.\n(p) A contracts to sell and deliver 500 bales of cotton to B on a fixed day. A knows nothing of Bs mode of conducting his business. A breaks his promise, and B, having no cotton, is obliged to close his mill. A is not responsible to B for the loss caused to B by the closing of the mill.\n(q) A contracts to sell and deliver to B, on the first of January, certain cloth which B intends to manufacture into caps of a particular kind, for which there is no demand, except at that season. The cloth is not delivered till after the appointed time, and too late to be used that year in making caps. B is entitled to receive from A, by way of compensation, the difference between the contract price of the cloth and its market price at the time of delivery, but not the profits which he expected to obtain by making caps, nor the expenses which he has been put to in making preparation for the manufacture.\n(r) A, a ship-owner, contracts with B to convey him from Calcutta to Sydney in A's ship, sailing on the first of January, and B pays to A, by way of deposit, one-half of his passage-money. The ship does not sail on the first of January, and B, after being in consequence detained in Calcutta for some time and thereby put to some expense, proceeds to Sydney in another vessel, and, in consequence, arriving too late in Sydney, loses a sum of money. A is liable to repay to B his deposit, with interest, and the expense to which he is put by his detention in Calcutta, and the excess, if any, of the passage-money paid for the second ship over that agreed upon for the first, but not the sum of money which B lost by arriving in Sydney too late.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "web_url": "https://indiacode.gov.in/handle/123456789/531447",
+     "retrieved_at": "2026-12-25T12:10:30.395254Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 2,
+     "act_name": "The Limitation Act, 1963",
+     "section": "11",
+     "origin": "india_code_discovery",
+     "lead_act": "Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": 4,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Limitation Act, 1963",
+     "requested_section": "11",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 11 from India Code.",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "11",
+     "section_title": "Suits on contracts entered into outside the territories to which the Act extends.",
+     "text": "(1) Suits instituted in the territories to which this Act extends on contracts entered into in the State of Jammu and Kashmir or in a foreign country shall be subject to the rules of limitation contained in this Act.\n(2) No rule of limitation in force in the State of Jammu and Kashmir or in a foreign country shall be a defence to a suit instituted in the said territories on a contract entered into in that State on in a foreign country unless—\n(a) the rule has extinguished the contract; and\n(b) the parties were domiciled in that State or in the foreign country during the period prescribed by such rule.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c44961d6-fdc5-4b9c-8bda-d63ccde3f144",
+     "web_url": "https://indiacode.gov.in/handle/123456789/524557",
+     "retrieved_at": "2026-12-25T12:10:30.866228Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 3,
+     "act_name": "The Consumer Protection Act, 2019",
+     "section": "39",
+     "origin": "india_code_discovery",
+     "lead_act": "Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Consumer Protection Act, 2019",
+     "requested_section": "39",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 39 from India Code.",
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "39",
+     "section_title": "Findings of District Commission.",
+     "text": "(1) Where the District Commission is satisfied that the goods complained against suffer from any of the defects specified in the complaint or that any of the allegations contained in the complaint about the services or any unfair trade practices, or claims for compensation under product liability are proved, it shall issue an order to the opposite party directing him to do one or more of the following, namely:--\n(a) to remove the defect pointed out by the appropriate laboratory from the goods in question;\n(b) to replace the goods with new goods of similar description which shall be free from any defect;\n(c) to return to the complainant the price, or, as the case may be, the charges paid by the complainant along with such interest on such price or charges as may be decided;\n(d) to pay such amount as may be awarded by it as compensation to the consumer for any loss or injury suffered by the consumer due to the negligence of the opposite party:\nProvided that the District Commission shall have the power to grant punitive damages in such circumstances as it deems fit;\n(e) to pay such amount as may be awarded by it as compensation in a product liability action under Chapter VI;\n(f) to remove the defects in goods or deficiencies in the services in question;\n(g) to discontinue the unfair trade practice or restrictive trade practice and not to repeat them;\n(h) not to offer the hazardous or unsafe goods for sale;\n(i) to withdraw the hazardous goods from being offered for sale;\n(j) to cease manufacture of hazardous goods and to desist from offering services which are hazardous in nature;\n(k) to pay such sum as may be determined by it, if it is of the opinion that loss or injury has been suffered by a large number of consumers who are not identifiable conveniently:\nProvided that the minimum amount of sum so payable shall not be less than twenty-five per cent. of the value of such defective goods sold or service provided, as the case may be, to such consumers;\n(l) to issue corrective advertisement to neutralise the effect of misleading advertisement at the cost of the opposite party responsible for issuing such misleading advertisement;\n(m) to provide for adequate costs to parties; and\n(n) to cease and desist from issuing any misleading advertisement.\n(2) Any amount obtained under sub-section (1) shall be credited to such fund and utilised in such manner as may be prescribed.\n(3) In any proceeding conducted by the President and a member and if they differ on any point or points, they shall state the point or points on which they differ and refer the same to another member for hearing on such point or points and the opinion of the majority shall be the order of the District Commission:\nProvided that the other member shall give his opinion on such point or points referred to him within a period of one month from the date of such reference.\n(4) Every order made by the District Commission under sub-section (1) shall be signed by the President and the member who conducted the proceeding:\nProvided that where the order is made as per majority opinion under sub-section (3), such order shall also be signed by the other member.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Consumer Affairs, Food and Public Distribution, Department of Consumer Affairs",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/2205172f-aa80-4484-b2a9-4c017bf907d3",
+     "web_url": "https://indiacode.gov.in/handle/123456789/538615",
+     "retrieved_at": "2026-12-25T12:10:31.318745Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 4,
+     "act_name": "The Specific Relief Act, 1963",
+     "section": "41",
+     "origin": "india_code_discovery",
+     "lead_act": "Specific Relief Act, 1963",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Specific Relief Act, 1963",
+     "requested_section": "41",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 41 from India Code.",
+     "act_name": "The Specific Relief Act, 1963",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "section_number": "41",
+     "section_title": "Injunction when refused.",
+     "text": "An injunction cannot be granted--\n(a) to restrain any person from prosecuting a judicial proceeding pending at the institution of the suit in which the injunction is sought, unless such restraint is necessary to prevent a multiplicity of proceedings;\n(b) to restrain any person from instituting or prosecuting any proceeding in a court not sub-ordinate to that from which the injunction is sought;\n(c) to restrain any person from applying to any legislative body;\n(d) to restrain any person from instituting or prosecuting any proceeding in a criminal matter;\n(e) to prevent the breach of a contract the performance of which would not be specifically enforced;\n(f) to prevent, on the ground of nuisance, an act of which it is not reasonably clear that it will be a nuisance;\n(g) to prevent a continuing breach in which the plaintiff has acquiesced;\n(h) when equally efficacious relief can certainly be obtained by any other usual mode of proceeding except in case of breach of trust;\n^1[(ha) if it would impede or delay the progress or completion of any infrastructure project or interfere with the continued provision of relevant facility related thereto or services being the subject]matter of such project.\n(i) when the conduct of the plaintiff or his agents has been such as to disentitle him to be the assistance of the court;\n(j) when the plaintiff has no personal interest in the matter.",
+     "footnotes": [
+      "^1. Ins. by Act 18 of 2018, s. 13 (w.e.f. 1-10-2018)."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/1c74f2b0-699f-472e-9899-edf9878fe0dd",
+     "web_url": "https://indiacode.gov.in/handle/123456789/524865",
+     "retrieved_at": "2026-12-25T12:10:31.698386Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 5,
+     "act_name": "Indian Penal Code, 1860",
+     "section": "420",
+     "origin": "analyst_suggestion",
+     "lead_act": null,
+     "act_id": null,
+     "discovery_rank": null,
+     "analyst_suggested": true,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; only suggested by the analyst"
+    },
+    "result": {
+     "requested_act": "Indian Penal Code, 1860",
+     "requested_section": "420",
+     "retrieval_status": "act_not_found",
+     "source_identified": false,
+     "verification_status": "unverified",
+     "message": "No central Act titled 'Indian Penal Code, 1860' was found on India Code.",
+     "act_name": null,
+     "act_id": null,
+     "section_number": null,
+     "section_title": null,
+     "text": null,
+     "footnotes": [],
+     "jurisdiction": null,
+     "source_institution": null,
+     "source_url": null,
+     "web_url": null,
+     "retrieved_at": null,
+     "limitations": []
+    },
+    "error": null,
+    "duplicate_of": null
+   }
+  ]
+ },
+ "section_checks": [
+  {
+   "act_name": "Indian Contract Act, 1872",
+   "section": "73",
+   "analyst_reason": "Section 73 deals with compensation for loss or damage caused by breach of contract.",
+   "section_title": "Compensation for loss or damage caused by breach of contract.",
+   "outcome": "title_matches",
+   "shared_words": [
+    "compensation",
+    "loss",
+    "damage",
+    "caus",
+    "breach"
+   ],
+   "message": "The title shares words with the analyst's reason."
+  }
+ ],
+ "findings_diagnostics": [
+  {
+   "attempt": 1,
+   "outcome": "rejected",
+   "estimated_tokens": 6122,
+   "text_budget": 6000,
+   "evidence": [
+    {
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "73",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 9541,
+     "shown_chars": 1484,
+     "shown_units": [
+      "the operative text",
+      "Illustration (a)"
+     ],
+     "omitted_units": [
+      "Illustration (b)",
+      "Illustration (c)",
+      "Illustration (d)",
+      "Illustration (e)",
+      "Illustration (f)",
+      "Illustration (g)",
+      "Illustration (h)",
+      "Illustration (i)",
+      "Illustration (j)",
+      "Illustration (k)",
+      "Illustration (l)",
+      "Illustration (m)",
+      "Illustration (n)",
+      "Illustration (o)",
+      "Illustration (p)",
+      "Illustration (q)",
+      "Illustration (r)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text; Illustration (a)); terms matched in the text shown: damage, compensation, loss, caus, breach",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Limitation Act, 1963",
+     "section": "11",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c44961d6-fdc5-4b9c-8bda-d63ccde3f144",
+     "text_complete": true,
+     "origin": "india_code_discovery",
+     "total_chars": 608,
+     "shown_chars": 608,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q5"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Consumer Protection Act, 2019",
+     "section": "39",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/2205172f-aa80-4484-b2a9-4c017bf907d3",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 3162,
+     "shown_chars": 2405,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)"
+     ],
+     "omitted_units": [
+      "sub-section (3)",
+      "sub-section (4)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-section (1)); terms matched in the text shown: loss, suffer, due, unfair, trade, practice, action",
+     "question_ids": [
+      "Q1"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Specific Relief Act, 1963",
+     "section": "41",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/1c74f2b0-699f-472e-9899-edf9878fe0dd",
+     "text_complete": true,
+     "origin": "india_code_discovery",
+     "total_chars": 1394,
+     "shown_chars": 1394,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "Indian Penal Code, 1860",
+     "section": "420",
+     "retrieval_status": "act_not_found",
+     "source_url": null,
+     "text_complete": false,
+     "origin": "analyst_suggestion",
+     "total_chars": 0,
+     "shown_chars": 0,
+     "shown_units": [],
+     "omitted_units": [],
+     "selection_reason": null,
+     "question_ids": [],
+     "structure_known": null
+    }
+   ],
+   "corrections_sent": [],
+   "feedback": [
+    "Q2 finding citing The Indian Contract Act, 1872, s. 73: supporting_excerpt does not appear in the retrieved text (it begins \"When a contract has been broken, the party who suffers by such breach is entitle\"). Quote one unbroken passage exactly as shown, with no '...', no joined passages, nothing across a '[not shown: ...]' gap and nothing from text that was not shown; put your own wording in statement.",
+    "Q2 finding citing The Consumer Protection Act, 2019, s. 39: supporting_excerpt does not appear in the retrieved text (it begins \"Where the District Commission is satisfied that the goods complained against suf\"). Quote one unbroken passage exactly as shown, with no '...', no joined passages, nothing across a '[not shown: ...]' gap and nothing from text that was not shown; put your own wording in statement.",
+    "Q3 finding citing The Indian Contract Act, 1872, s. 73: supporting_excerpt does not appear in the retrieved text (it begins \"When a contract has been broken, the party who suffers by such breach is entitle\"). Quote one unbroken passage exactly as shown, with no '...', no joined passages, nothing across a '[not shown: ...]' gap and nothing from text that was not shown; put your own wording in statement.",
+    "Q3 finding citing The Consumer Protection Act, 2019, s. 39: supporting_excerpt does not appear in the retrieved text (it begins \"Where the District Commission is satisfied that the goods complained against suf\"). Quote one unbroken passage exactly as shown, with no '...', no joined passages, nothing across a '[not shown: ...]' gap and nothing from text that was not shown; put your own wording in statement.",
+    "Q4 finding citing The Consumer Protection Act, 2019, s. 39: supporting_excerpt does not appear in the retrieved text (it begins \"(a) to remove the defect ... (b) to replace the goods ... (c) to return to the c\"). Quote one unbroken passage exactly as shown, with no '...', no joined passages, nothing across a '[not shown: ...]' gap and nothing from text that was not shown; put your own wording in statement.",
+    "Q4 finding citing The Specific Relief Act, 1963, s. 41: supporting_excerpt does not appear in the retrieved text (it begins \"An injunction cannot be granted-- (a) to restrain any person from prosecuting a \"). Quote one unbroken passage exactly as shown, with no '...', no joined passages, nothing across a '[not shown: ...]' gap and nothing from text that was not shown; put your own wording in statement."
+   ],
+   "rejected_output": {
+    "question_results": [
+     {
+      "question_id": "Q1",
+      "question": "What causes of action are available under Indian law for a person who has been treated unfairly and suffered financial loss?",
+      "related_issue_ids": [
+       "I1"
+      ],
+      "status": "answered",
+      "findings": [
+       {
+        "statement": "A party whose contract is broken may claim compensation for loss or damage caused by the breach.",
+        "act_name": "The Indian Contract Act, 1872",
+        "section": "73",
+        "supporting_excerpt": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it."
+       },
+       {
+        "statement": "A consumer can seek compensation and other remedial orders for loss or injury caused by defective goods, deficient services, unfair trade practices, or product liability.",
+        "act_name": "The Consumer Protection Act, 2019",
+        "section": "39",
+        "supporting_excerpt": "(d) to pay such amount as may be awarded by it as compensation to the consumer for any loss or injury suffered by the consumer due to the negligence of the opposite party:"
+       }
+      ],
+      "unanswered_reason": null
+     },
+     {
+      "question_id": "Q2",
+      "question": "Does the factual scenario likely fall under breach of contract, tort (negligence, deceit), consumer protection, or employment law?",
+      "related_issue_ids": [
+       "I2"
+      ],
+      "status": "partially_answered",
+      "findings": [
+       {
+        "statement": "The provision deals with compensation for breach of contract, indicating that a breach‑of‑contract claim is available.",
+        "act_name": "The Indian Contract Act, 1872",
+        "section": "73",
+        "supporting_excerpt": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby..."
+       },
+       {
+        "statement": "The provision deals with consumer complaints about defective goods, deficient services and unfair trade practices, indicating that a consumer‑protection claim is available.",
+        "act_name": "The Consumer Protection Act, 2019",
+        "section": "39",
+        "supporting_excerpt": "Where the District Commission is satisfied that the goods complained against suffer from any of the defects specified in the complaint or that any of the allegations contained in the complaint about the services or any unfair trade practices, ... are proved, it shall issue an order..."
+       }
+      ],
+      "unanswered_reason": "The retrieved provisions address breach of contract (s.73 Indian Contract Act) and consumer protection (s.39 Consumer Protection Act) but do not contain any provisions on tort or employment law, so those possibilities cannot be assessed from the available text."
+     },
+     {
+      "question_id": "Q5",
+      "question": "What limitation periods apply to filing such claims under Indian law?",
+      "related_issue_ids": [
+       "I5"
+      ],
+      "status": "partially_answered",
+      "findings": [
+       {
+        "statement": "Suits relating to contracts entered into outside the territories to which the Act extends are subject to the limitation rules contained in the Act.",
+        "act_name": "The Limitation Act, 1963",
+        "section": "11",
+        "supporting_excerpt": "(1) Suits instituted in the territories to which this Act extends on contracts entered into in the State of Jammu and Kashmir or in a foreign country shall be subject to the rules of limitation contained in this Act."
+       }
+      ],
+      "unanswered_reason": "Section 11 of the Limitation Act, 1963 states that suits are subject to the rules of limitation contained in the Act, but it does not specify the length of the limitation period for the relevant causes of action."
+     },
+     {
+      "question_id": "Q3",
+      "question": "What are the essential elements to prove liability for financial loss under each potential cause of action?",
+      "related_issue_ids": [
+       "I3"
+      ],
+      "status": "answered",
+      "findings": [
+       {
+        "statement": "To recover compensation under a breach‑of‑contract claim, the plaintiff must show that a contract was broken and that the loss or damage naturally arose from the breach or was foreseeable at the time of contracting.",
+        "act_name": "The Indian Contract Act, 1872",
+        "section": "73",
+        "supporting_excerpt": "When a contract has been broken, the party who suffers by such breach is entitled to receive ... compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it."
+       },
+       {
+        "statement": "To obtain compensation under the consumer‑protection regime, the consumer must prove that the goods or services suffered from defects, that unfair trade practices occurred, or that negligence caused loss or injury.",
+        "act_name": "The Consumer Protection Act, 2019",
+        "section": "39",
+        "supporting_excerpt": "Where the District Commission is satisfied that the goods complained against suffer from any of the defects specified in the complaint or that any of the allegations contained in the complaint about the services or any unfair trade practices, ... are proved, it shall issue an order ..."
+       }
+      ],
+      "unanswered_reason": null
+     },
+     {
+      "question_id": "Q4",
+      "question": "What remedies (compensatory damages, punitive damages, injunctions) are available for each cause of action?",
+      "related_issue_ids": [
+       "I4"
+      ],
+      "status": "answered",
+      "findings": [
+       {
+        "statement": "The remedy for breach of contract is compensation for loss or damage caused by the breach, limited to direct loss and not remote or indirect loss.",
+        "act_name": "The Indian Contract Act, 1872",
+        "section": "73",
+        "supporting_excerpt": "Such compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach."
+       },
+       {
+        "statement": "The District Commission may order removal of defects, replacement of goods, refund of price with interest, compensation for loss or injury, punitive damages, product‑liability compensation, discontinuance of unfair trade practices, corrective advertising, and other remedial measures.",
+        "act_name": "The Consumer Protection Act, 2019",
+        "section": "39",
+        "supporting_excerpt": "(a) to remove the defect ... (b) to replace the goods ... (c) to return to the complainant the price ... (d) to pay such amount as may be awarded by it as compensation to the consumer for any loss or injury ... Provided that the District Commission shall have the power to grant punitive damages ... (e) to pay such amount as may be awarded by it as compensation in a product liability action ... (g) to discontinue the unfair trade practice ... (l) to issue corrective advertisement ... (n) to cease and desist from issuing any misleading advertisement."
+       },
+       {
+        "statement": "The provision lists circumstances in which an injunction cannot be granted, implying that injunctions are available in other situations not covered by those exclusions.",
+        "act_name": "The Specific Relief Act, 1963",
+        "section": "41",
+        "supporting_excerpt": "An injunction cannot be granted-- (a) to restrain any person from prosecuting a judicial proceeding pending at the institution of the suit ... (e) to prevent the breach of a contract the performance of which would not be specifically enforced; ..."
+       }
+      ],
+      "unanswered_reason": null
+     }
+    ],
+    "provisions": [
+     {
+      "act_name": "The Indian Contract Act, 1872",
+      "section": "73",
+      "retrieval_status": "retrieved",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+      "section_title": "Compensation for loss or damage caused by breach of contract."
+     },
+     {
+      "act_name": "The Limitation Act, 1963",
+      "section": "11",
+      "retrieval_status": "retrieved",
+      "text_complete": true,
+      "verification_status": "unverified",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/c44961d6-fdc5-4b9c-8bda-d63ccde3f144",
+      "section_title": "Suits on contracts entered into outside the territories to which the Act extends."
+     },
+     {
+      "act_name": "The Consumer Protection Act, 2019",
+      "section": "39",
+      "retrieval_status": "retrieved",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/2205172f-aa80-4484-b2a9-4c017bf907d3",
+      "section_title": "Findings of District Commission."
+     },
+     {
+      "act_name": "The Specific Relief Act, 1963",
+      "section": "41",
+      "retrieval_status": "retrieved",
+      "text_complete": true,
+      "verification_status": "unverified",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/1c74f2b0-699f-472e-9899-edf9878fe0dd",
+      "section_title": "Injunction when refused."
+     },
+     {
+      "act_name": "Indian Penal Code, 1860",
+      "section": "420",
+      "retrieval_status": "act_not_found",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     },
+     {
+      "act_name": "Limitation Act, 1963",
+      "section": "5",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     },
+     {
+      "act_name": "Specific Relief Act, 1963",
+      "section": "5",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     },
+     {
+      "act_name": "Industrial Disputes Act, 1947",
+      "section": "",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     },
+     {
+      "act_name": "The Indian Contract Act, 1872",
+      "section": "74",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     },
+     {
+      "act_name": "The Limitation Act, 1963",
+      "section": "30",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     },
+     {
+      "act_name": "The Consumer Protection Act, 2019",
+      "section": "94",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     },
+     {
+      "act_name": "The Specific Relief Act, 1963",
+      "section": "40",
+      "retrieval_status": "not_attempted",
+      "text_complete": false,
+      "verification_status": "unverified",
+      "source_url": null,
+      "section_title": null
+     }
+    ],
+    "limitations": [
+     "The retrieved statutory text is not legally verified.",
+     "Section 73 of the Indian Contract Act, 1872 is incomplete; only the operative text and Illustration (a) are shown.",
+     "Section 39 of the Consumer Protection Act, 2019 is incomplete; sub‑sections (3) and (4) are not shown."
+    ]
+   },
+   "error": null
+  }
+ ],
+ "findings": null,
+ "status": "researching",
+ "failed_step": null,
+ "error": null,
+ "statute_lookups": 5
+}

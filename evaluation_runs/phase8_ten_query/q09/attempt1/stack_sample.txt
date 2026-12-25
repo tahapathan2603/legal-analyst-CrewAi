@@ -1,0 +1,957 @@
+Analysis of sampling Python (pid 17586) every 1 millisecond
+Process:         Python [17586]
+Path:            /opt/homebrew/*/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python
+Load Address:    0x10267c000
+Identifier:      org.python.python
+Version:         3.13.18 (3.13.18)
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  bash [17495]
+Target Type:     live task
+
+Date/Time:       2026-12-25 21:23:05.655 +0530
+Launch Time:     2026-12-25 17:40:21.675 +0530
+OS Version:      macOS 26.7.3 (25G342)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         239.4M
+Physical footprint (peak):  239.4M
+Idle exit:                  untracked
+----
+
+Call graph:
+    2561 Thread_521702   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 2561 start  (in dyld) + 6992  [0x184d554e4]
+    +   2561 Py_BytesMain  (in Python) + 44  [0x10309dd60]
+    +     2561 pymain_main  (in Python) + 304  [0x10309dcbc]
+    +       2561 Py_RunMain  (in Python) + 1076  [0x10309d684]
+    +         2561 pymain_run_file  (in Python) + 76  [0x10309e454]
+    +           2561 pymain_run_file_obj  (in Python) + 164  [0x10309e734]
+    +             2561 _PyRun_AnyFile  (in Python) + 80  [0x10307b2bc]
+    +               2561 _PyRun_SimpleFile  (in Python) + 260  [0x10307b678]
+    +                 2561 _PyRun_File  (in Python) + 176  [0x10307c3d8]
+    +                   2561 run_mod  (in Python) + 168  [0x10315a8b0]
+    +                     2561 run_eval_code_obj  (in Python) + 104  [0x10307db10]
+    +                       2561 PyEval_EvalCode  (in Python) + 200  [0x103023ea8]
+    +                         2561 _PyEval_EvalFrameDefault  (in Python) + 18052  [0x1030287a0]
+    +                           2561 select_kqueue_control_impl  (in select.cpython-313-darwin.so) + 468  [0x10296219c]
+    +                             2561 kevent  (in libsystem_kernel.dylib) + 8  [0x1850e2fc4]
+    2561 Thread_521713
+    + 2561 thread_start  (in libsystem_pthread.dylib) + 8  [0x18511bc1c]
+    +   2561 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x185120c58]
+    +     2561 pythread_wrapper  (in Python) + 48  [0x10315ca84]
+    +       2561 thread_run  (in Python) + 180  [0x1030fe58c]
+    +         2561 method_vectorcall  (in Python) + 152  [0x10311de44]
+    +           2561 _PyEval_EvalFrameDefault  (in Python) + 12944  [0x1030273ac]
+    +             2561 method_vectorcall  (in Python) + 152  [0x10311de44]
+    +               2561 _PyEval_EvalFrameDefault  (in Python) + 8716  [0x103026328]
+    +                 2561 PyObject_Vectorcall  (in Python) + 92  [0x102f27d10]
+    +                   2561 method_vectorcall_FASTCALL  (in Python) + 108  [0x10311ebb8]
+    +                     2561 select_kqueue_control_impl  (in select.cpython-313-darwin.so) + 468  [0x10296219c]
+    +                       2561 kevent  (in libsystem_kernel.dylib) + 8  [0x1850e2fc4]
+    2561 Thread_521714
+    + 2561 thread_start  (in libsystem_pthread.dylib) + 8  [0x18511bc1c]
+    +   2561 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x185120c58]
+    +     2561 pythread_wrapper  (in Python) + 48  [0x10315ca84]
+    +       2561 thread_run  (in Python) + 180  [0x1030fe58c]
+    +         2561 method_vectorcall  (in Python) + 152  [0x10311de44]
+    +           2561 _PyEval_EvalFrameDefault  (in Python) + 15748  [0x103027ea0]
+    +             2561 PyObject_Vectorcall  (in Python) + 92  [0x102f27d10]
+    +               2561 method_vectorcall_FASTCALL_KEYWORDS_METHOD  (in Python) + 132  [0x10311ef7c]
+    +                 2561 _queue_SimpleQueue_get  (in _queue.cpython-313-darwin.so) + 224  [0x1088d8ea0]
+    +                   2561 _queue_SimpleQueue_get_impl  (in _queue.cpython-313-darwin.so) + 176  [0x1088d91a4]
+    +                     2561 _PyParkingLot_Park  (in Python) + 268  [0x1030719bc]
+    +                       2561 _PySemaphore_Wait  (in Python) + 112  [0x1030717dc]
+    +                         2561 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x185121128]
+    +                           2561 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1850e050c]
+    2561 Thread_521721
+    + 2561 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x18511bc10]
+    +   2561 _pthread_wqthread  (in libsystem_pthread.dylib) + 368  [0x18511cf0c]
+    +     2561 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x1850de9f0]
+    2561 Thread_521727
+    + 2561 thread_start  (in libsystem_pthread.dylib) + 8  [0x18511bc1c]
+    +   2561 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x185120c58]
+    +     2561 pythread_wrapper  (in Python) + 48  [0x10315ca84]
+    +       2561 thread_run  (in Python) + 180  [0x1030fe58c]
+    +         2561 method_vectorcall  (in Python) + 152  [0x10311de44]
+    +           2561 _PyEval_EvalFrameDefault  (in Python) + 12944  [0x1030273ac]
+    +             2561 method_vectorcall  (in Python) + 152  [0x10311de44]
+    +               2561 _PyEval_EvalFrameDefault  (in Python) + 18052  [0x1030287a0]
+    +                 2561 select_kqueue_control_impl  (in select.cpython-313-darwin.so) + 468  [0x10296219c]
+    +                   2561 kevent  (in libsystem_kernel.dylib) + 8  [0x1850e2fc4]
+    2561 Thread_521728: lancedb-tokio-worker
+    + 2561 thread_start  (in libsystem_pthread.dylib) + 8  [0x18511bc1c]
+    +   2561 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x185120c58]
+    +     2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8544f48  [0x1213b8f48]
+    +       2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x856a26c  [0x1213de26c]
+    +         2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x855fa68  [0x1213d3a68]
+    +           2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x857ec74  [0x1213f2c74]
+    +             2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8574d50  [0x1213e8d50]
+    +               2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x85758a0  [0x1213e98a0]
+    +                 2561 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x185121128]
+    +                   2561 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1850e050c]
+    2561 Thread_521729: lancedb-tokio-worker
+    + 2561 thread_start  (in libsystem_pthread.dylib) + 8  [0x18511bc1c]
+    +   2561 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x185120c58]
+    +     2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8544f48  [0x1213b8f48]
+    +       2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x856a26c  [0x1213de26c]
+    +         2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x855fa68  [0x1213d3a68]
+    +           2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x857ec74  [0x1213f2c74]
+    +             2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8574d50  [0x1213e8d50]
+    +               2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x85758a0  [0x1213e98a0]
+    +                 2561 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x185121128]
+    +                   2561 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1850e050c]
+    2561 Thread_521730: lancedb-tokio-worker
+    + 2561 thread_start  (in libsystem_pthread.dylib) + 8  [0x18511bc1c]
+    +   2561 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x185120c58]
+    +     2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8544f48  [0x1213b8f48]
+    +       2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x856a26c  [0x1213de26c]
+    +         2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x855fa68  [0x1213d3a68]
+    +           2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x857ec74  [0x1213f2c74]
+    +             2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8574d50  [0x1213e8d50]
+    +               2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x85758a0  [0x1213e98a0]
+    +                 2561 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x185121128]
+    +                   2561 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1850e050c]
+    2561 Thread_521731: lancedb-tokio-worker
+    + 2561 thread_start  (in libsystem_pthread.dylib) + 8  [0x18511bc1c]
+    +   2561 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x185120c58]
+    +     2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8544f48  [0x1213b8f48]
+    +       2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x856a26c  [0x1213de26c]
+    +         2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x855fa68  [0x1213d3a68]
+    +           2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x857ec74  [0x1213f2c74]
+    +             2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8574d50  [0x1213e8d50]
+    +               2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x85758a0  [0x1213e98a0]
+    +                 2561 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x185121128]
+    +                   2561 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1850e050c]
+    2561 Thread_521732: lancedb-tokio-worker
+    + 2561 thread_start  (in libsystem_pthread.dylib) + 8  [0x18511bc1c]
+    +   2561 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x185120c58]
+    +     2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8544f48  [0x1213b8f48]
+    +       2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x856a26c  [0x1213de26c]
+    +         2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x855fa68  [0x1213d3a68]
+    +           2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x857ec74  [0x1213f2c74]
+    +             2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8574d50  [0x1213e8d50]
+    +               2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x85758a0  [0x1213e98a0]
+    +                 2561 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x185121128]
+    +                   2561 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1850e050c]
+    2561 Thread_521733: lancedb-tokio-worker
+    + 2561 thread_start  (in libsystem_pthread.dylib) + 8  [0x18511bc1c]
+    +   2561 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x185120c58]
+    +     2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8544f48  [0x1213b8f48]
+    +       2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x856a26c  [0x1213de26c]
+    +         2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x855fa68  [0x1213d3a68]
+    +           2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x857ec74  [0x1213f2c74]
+    +             2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8574d50  [0x1213e8d50]
+    +               2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x85758a0  [0x1213e98a0]
+    +                 2561 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x185121128]
+    +                   2561 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1850e050c]
+    2561 Thread_521734: lancedb-tokio-worker
+    + 2561 thread_start  (in libsystem_pthread.dylib) + 8  [0x18511bc1c]
+    +   2561 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x185120c58]
+    +     2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8544f48  [0x1213b8f48]
+    +       2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x856a26c  [0x1213de26c]
+    +         2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x855fa68  [0x1213d3a68]
+    +           2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x857ec74  [0x1213f2c74]
+    +             2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8574d50  [0x1213e8d50]
+    +               2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x85758a0  [0x1213e98a0]
+    +                 2561 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x185121128]
+    +                   2561 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1850e050c]
+    2561 Thread_521735: lancedb-tokio-worker
+    + 2561 thread_start  (in libsystem_pthread.dylib) + 8  [0x18511bc1c]
+    +   2561 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x185120c58]
+    +     2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8544f48  [0x1213b8f48]
+    +       2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x856a26c  [0x1213de26c]
+    +         2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x855fa68  [0x1213d3a68]
+    +           2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x857ec74  [0x1213f2c74]
+    +             2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8574d50  [0x1213e8d50]
+    +               2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x85758a0  [0x1213e98a0]
+    +                 2561 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x185121128]
+    +                   2561 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1850e050c]
+    2561 Thread_521736: lancedb-tokio-worker
+    + 2561 thread_start  (in libsystem_pthread.dylib) + 8  [0x18511bc1c]
+    +   2561 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x185120c58]
+    +     2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8544f48  [0x1213b8f48]
+    +       2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x856a26c  [0x1213de26c]
+    +         2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x855fa68  [0x1213d3a68]
+    +           2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x857ec74  [0x1213f2c74]
+    +             2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8574d50  [0x1213e8d50]
+    +               2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x85757f8  [0x1213e97f8]
+    +                 2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x857818c  [0x1213ec18c]
+    +                   2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8578520  [0x1213ec520]
+    +                     2561 kevent  (in libsystem_kernel.dylib) + 8  [0x1850e2fc4]
+    2561 Thread_521737: lancedb-tokio-worker
+    + 2561 thread_start  (in libsystem_pthread.dylib) + 8  [0x18511bc1c]
+    +   2561 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x185120c58]
+    +     2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8544f48  [0x1213b8f48]
+    +       2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x856a26c  [0x1213de26c]
+    +         2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x855fa68  [0x1213d3a68]
+    +           2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x857ec74  [0x1213f2c74]
+    +             2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8574d50  [0x1213e8d50]
+    +               2561 ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x85758a0  [0x1213e98a0]
+    +                 2561 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x185121128]
+    +                   2561 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1850e050c]
+    2561 Thread_521740
+    + 2561 thread_start  (in libsystem_pthread.dylib) + 8  [0x18511bc1c]
+    +   2561 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x185120c58]
+    +     2561 pythread_wrapper  (in Python) + 48  [0x10315ca84]
+    +       2561 thread_run  (in Python) + 180  [0x1030fe58c]
+    +         2561 method_vectorcall  (in Python) + 152  [0x10311de44]
+    +           2561 _PyEval_EvalFrameDefault  (in Python) + 12944  [0x1030273ac]
+    +             2561 partial_vectorcall  (in Python) + 160  [0x103107de8]
+    +               2561 cfunction_vectorcall_FASTCALL_KEYWORDS  (in Python) + 88  [0x103129f24]
+    +                 2561 context_run  (in Python) + 164  [0x10304887c]
+    +                   2561 _PyObject_VectorcallTstate  (in Python) + 84  [0x10314b924]
+    +                     2561 cfunction_vectorcall_FASTCALL_KEYWORDS  (in Python) + 88  [0x103129f24]
+    +                       2561 context_run  (in Python) + 164  [0x10304887c]
+    +                         2561 _PyObject_MakeTpCall  (in Python) + 120  [0x102f2753c]
+    +                           2561 slot_tp_call  (in Python) + 128  [0x102fa2c28]
+    +                             2561 _PyObject_Call_Prepend  (in Python) + 136  [0x102f28434]
+    +                               2561 _PyObject_VectorcallDictTstate  (in Python) + 92  [0x102f27348]
+    +                                 1114 _PyEval_EvalFrameDefault  (in Python) + 18928  [0x103028b0c]
+    +                                 ! 1079 ascii_upper_or_lower  (in Python) + 232,240,...  [0x102fd72c4,0x102fd72cc,...]
+    +                                 ! 28 ascii_upper_or_lower  (in Python) + 104  [0x102fd7244]
+    +                                 ! : 17 _PyObject_Malloc  (in Python) + 52  [0x102f87110]
+    +                                 ! : | 17 pymalloc_alloc  (in Python) + 48,44,...  [0x102f87188,0x102f87184,...]
+    +                                 ! : 6 _PyObject_Malloc  (in Python) + 32  [0x102f870fc]
+    +                                 ! : | 6 _tlv_get_addr  (in libdyld.dylib) + 12,20  [0x184d1c394,0x184d1c39c]
+    +                                 ! : 3 _PyObject_Malloc  (in Python) + 24  [0x102f870f4]
+    +                                 ! : 2 pymalloc_alloc  (in Python) + 96  [0x102f871b8]
+    +                                 ! 4 _PyObject_Malloc  (in Python) + 60  [0x102f87118]
+    +                                 ! 3 unicode_lower  (in Python) + 0  [0x102fd4608]
+    +                                 794 _PyEval_EvalFrameDefault  (in Python) + 23988  [0x103029ed0]
+    +                                 ! 764 PyUnicode_Contains  (in Python) + 232  [0x102fc21cc]
+    +                                 ! : 764 ucs1lib_fastsearch  (in Python) + 140,188,...  [0x102fcd6b4,0x102fcd6e4,...]
+    +                                 ! 17 ucs1lib_fastsearch  (in Python) + 928  [0x102fcd9c8]
+    +                                 ! 13 PyUnicode_Contains  (in Python) + 232,208,...  [0x102fc21cc,0x102fc21b4,...]
+    +                                 265 _PyEval_EvalFrameDefault  (in Python) + 40380,24008,...  [0x10302ded8,0x103029ee4,...]
+    +                                 161 _PyEval_EvalFrameDefault  (in Python) + 11820  [0x103026f48]
+    +                                 ! 154 builtin_getattr  (in Python) + 64  [0x10301f754]
+    +                                 ! : 145 PyObject_GetOptionalAttr  (in Python) + 72  [0x102f7c51c]
+    +                                 ! : | 62 _PyObject_GenericGetAttrWithDict  (in Python) + 104,152,...  [0x102f7d724,0x102f7d754,...]
+    +                                 ! : | 41 _PyObject_GenericGetAttrWithDict  (in Python) + 620  [0x102f7d928]
+    +                                 ! : | + 29 PyDict_GetItemRef  (in Python) + 120  [0x102f64d60]
+    +                                 ! : | + ! 17 _Py_dict_lookup  (in Python) + 328  [0x102f63c64]
+    +                                 ! : | + ! : 17 unicodekeys_lookup_unicode  (in Python) + 84,20,...  [0x103125758,0x103125718,...]
+    +                                 ! : | + ! 10 _Py_dict_lookup  (in Python) + 88,16,...  [0x102f63b74,0x102f63b2c,...]
+    +                                 ! : | + ! 2 unicodekeys_lookup_unicode  (in Python) + 264  [0x10312580c]
+    +                                 ! : | + 6 PyDict_GetItemRef  (in Python) + 28,128,...  [0x102f64d04,0x102f64d68,...]
+    +                                 ! : | + 6 _Py_dict_lookup  (in Python) + 372  [0x102f63c90]
+    +                                 ! : | 31 _PyObject_GenericGetAttrWithDict  (in Python) + 104  [0x102f7d724]
+    +                                 ! : | + 23 _PyType_LookupRef  (in Python) + 96,132,...  [0x102f9c050,0x102f9c074,...]
+    +                                 ! : | + 8 _PyType_LookupRef  (in Python) + 48  [0x102f9c020]
+    +                                 ! : | +   8 _tlv_get_addr  (in libdyld.dylib) + 20,12,...  [0x184d1c39c,0x184d1c394,...]
+    +                                 ! : | 9 _PyType_LookupRef  (in Python) + 152,144  [0x102f9c088,0x102f9c080]
+    +                                 ! : | 2 PyDict_GetItemRef  (in Python) + 152  [0x102f64d80]
+    +                                 ! : 6 PyObject_GetOptionalAttr  (in Python) + 24,36  [0x102f7c4ec,0x102f7c4f8]
+    +                                 ! : 3 _PyObject_GenericGetAttrWithDict  (in Python) + 444  [0x102f7d878]
+    +                                 ! 6 builtin_getattr  (in Python) + 36,12,...  [0x10301f738,0x10301f720,...]
+    +                                 ! 1 PyObject_GetOptionalAttr  (in Python) + 120  [0x102f7c54c]
+    +                                 106 _PyEval_EvalFrameDefault  (in Python) + 38124  [0x10302d608]
+    +                                 ! 63 _PyObject_GenericGetAttrWithDict  (in Python) + 280  [0x102f7d7d4]
+    +                                 ! : 57 getset_get  (in Python) + 92,104,...  [0x102f31f18,0x102f31f24,...]
+    +                                 ! : 6 BaseException_get_cause  (in Python) + 0,20,...  [0x102f38dbc,0x102f38dd0,...]
+    +                                 ! 30 _PyObject_GenericGetAttrWithDict  (in Python) + 32,124,...  [0x102f7d6dc,0x102f7d738,...]
+    +                                 ! 13 _PyObject_GenericGetAttrWithDict  (in Python) + 104  [0x102f7d724]
+    +                                 !   9 _PyType_LookupRef  (in Python) + 40,96,...  [0x102f9c018,0x102f9c050,...]
+    +                                 !   4 _PyType_LookupRef  (in Python) + 48  [0x102f9c020]
+    +                                 !     4 _tlv_get_addr  (in libdyld.dylib) + 24,12  [0x184d1c3a0,0x184d1c394]
+    +                                 57 _PyEval_EvalFrameDefault  (in Python) + 20444  [0x1030290f8]
+    +                                 ! 27 PyObject_Str  (in Python) + 36,80,...  [0x102f7b9ec,0x102f7ba18,...]
+    +                                 ! 22 PyObject_Str  (in Python) + 184  [0x102f7ba80]
+    +                                 ! : 10 PyObject_Str  (in Python) + 124,244,...  [0x102f7ba44,0x102f7babc,...]
+    +                                 ! : 7 PyObject_Str  (in Python) + 84  [0x102f7ba1c]
+    +                                 ! : | 7 pthread_self  (in libsystem_pthread.dylib) + 56,28,...  [0x18511c5c8,0x18511c5ac,...]
+    +                                 ! : 4 PyObject_Str  (in Python) + 44  [0x102f7b9f4]
+    +                                 ! : | 4 _tlv_get_addr  (in libdyld.dylib) + 20  [0x184d1c39c]
+    +                                 ! : 1 BaseException_str  (in Python) + 4  [0x102f38978]
+    +                                 ! 5 PyObject_Str  (in Python) + 84  [0x102f7ba1c]
+    +                                 ! : 5 pthread_self  (in libsystem_pthread.dylib) + 56,28,...  [0x18511c5c8,0x18511c5ac,...]
+    +                                 ! 3 PyObject_Str  (in Python) + 44  [0x102f7b9f4]
+    +                                 !   3 _tlv_get_addr  (in libdyld.dylib) + 12  [0x184d1c394]
+    +                                 35 _PyEval_EvalFrameDefault  (in Python) + 24132  [0x103029f60]
+    +                                 ! 20 unicode_dealloc  (in Python) + 72  [0x1031388a4]
+    +                                 ! : 14 _PyObject_Free  (in Python) + 144,64,...  [0x102f8768c,0x102f8763c,...]
+    +                                 ! : 5 PyObject_Free  (in Python) + 16  [0x102f86ee8]
+    +                                 ! : 1 _PyObject_Free  (in Python) + 32  [0x102f8761c]
+    +                                 ! :   1 _tlv_get_addr  (in libdyld.dylib) + 20  [0x184d1c39c]
+    +                                 ! 13 unicode_dealloc  (in Python) + 60,52,...  [0x103138898,0x103138890,...]
+    +                                 ! 2 _PyObject_Free  (in Python) + 152  [0x102f87694]
+    +                                 8 builtin_getattr  (in Python) + 140  [0x10301f7a0]
+    +                                 7 unicode_dealloc  (in Python) + 76  [0x1031388a8]
+    +                                 6 ascii_upper_or_lower  (in Python) + 248  [0x102fd72d4]
+    +                                 4 PyUnicode_Contains  (in Python) + 180  [0x102fc2198]
+    +                                 4 _PyObject_GenericGetAttrWithDict  (in Python) + 444  [0x102f7d878]
+    2561 Thread_522195
+    + 2561 thread_start  (in libsystem_pthread.dylib) + 8  [0x18511bc1c]
+    +   2561 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x185120c58]
+    +     2561 pythread_wrapper  (in Python) + 48  [0x10315ca84]
+    +       2561 thread_run  (in Python) + 180  [0x1030fe58c]
+    +         2561 method_vectorcall  (in Python) + 152  [0x10311de44]
+    +           2561 _PyEval_EvalFrameDefault  (in Python) + 15748  [0x103027ea0]
+    +             2561 PyObject_Vectorcall  (in Python) + 92  [0x102f27d10]
+    +               2561 method_vectorcall_FASTCALL_KEYWORDS_METHOD  (in Python) + 132  [0x10311ef7c]
+    +                 2561 _queue_SimpleQueue_get  (in _queue.cpython-313-darwin.so) + 224  [0x1088d8ea0]
+    +                   2561 _queue_SimpleQueue_get_impl  (in _queue.cpython-313-darwin.so) + 176  [0x1088d91a4]
+    +                     2561 _PyParkingLot_Park  (in Python) + 268  [0x1030719bc]
+    +                       2561 _PySemaphore_Wait  (in Python) + 112  [0x1030717dc]
+    +                         2561 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x185121128]
+    +                           2561 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1850e050c]
+    2561 Thread_522298
+      2561 thread_start  (in libsystem_pthread.dylib) + 8  [0x18511bc1c]
+        2561 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x185120c58]
+          2561 pythread_wrapper  (in Python) + 48  [0x10315ca84]
+            2561 thread_run  (in Python) + 180  [0x1030fe58c]
+              2561 method_vectorcall  (in Python) + 152  [0x10311de44]
+                2561 _PyEval_EvalFrameDefault  (in Python) + 15748  [0x103027ea0]
+                  2561 PyObject_Vectorcall  (in Python) + 92  [0x102f27d10]
+                    2561 method_vectorcall_FASTCALL_KEYWORDS_METHOD  (in Python) + 132  [0x10311ef7c]
+                      2561 _queue_SimpleQueue_get  (in _queue.cpython-313-darwin.so) + 224  [0x1088d8ea0]
+                        2561 _queue_SimpleQueue_get_impl  (in _queue.cpython-313-darwin.so) + 176  [0x1088d91a4]
+                          2561 _PyParkingLot_Park  (in Python) + 268  [0x1030719bc]
+                            2561 _PySemaphore_Wait  (in Python) + 112  [0x1030717dc]
+                              2561 _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x185121128]
+                                2561 __psynch_cvwait  (in libsystem_kernel.dylib) + 8  [0x1850e050c]
+
+Total number in stack (recursive counted multiple, when >=5):
+        16       _pthread_start  (in libsystem_pthread.dylib) + 136  [0x185120c58]
+        16       thread_start  (in libsystem_pthread.dylib) + 8  [0x18511bc1c]
+        12       __psynch_cvwait  (in libsystem_kernel.dylib) + 0  [0x1850e0504]
+        12       _pthread_cond_wait  (in libsystem_pthread.dylib) + 980  [0x185121128]
+        10       ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8544f48  [0x1213b8f48]
+        10       ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x855fa68  [0x1213d3a68]
+        10       ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x856a26c  [0x1213de26c]
+        10       ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x8574d50  [0x1213e8d50]
+        10       ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x857ec74  [0x1213f2c74]
+        9       ???  (in _lancedb.abi3.so)  load address 0x118e74000 + 0x85758a0  [0x1213e98a0]
+        8       method_vectorcall  (in Python) + 152  [0x10311de44]
+        6       _tlv_get_addr  (in libdyld.dylib) + 0  [0x184d1c388]
+        6       pythread_wrapper  (in Python) + 48  [0x10315ca84]
+        6       thread_run  (in Python) + 180  [0x1030fe58c]
+
+Sort by top of stack, same collapsed (when >= 5):
+        __psynch_cvwait  (in libsystem_kernel.dylib)        30732
+        kevent  (in libsystem_kernel.dylib)        10244
+        __workq_kernreturn  (in libsystem_kernel.dylib)        2561
+        ascii_upper_or_lower  (in Python)        1085
+        ucs1lib_fastsearch  (in Python)        781
+        _PyEval_EvalFrameDefault  (in Python)        265
+        _PyObject_GenericGetAttrWithDict  (in Python)        99
+        getset_get  (in Python)        57
+        _PyType_LookupRef  (in Python)        41
+        PyObject_Str  (in Python)        37
+        _tlv_get_addr  (in libdyld.dylib)        26
+        unicode_dealloc  (in Python)        20
+        pymalloc_alloc  (in Python)        19
+        unicodekeys_lookup_unicode  (in Python)        19
+        PyUnicode_Contains  (in Python)        17
+        _PyObject_Free  (in Python)        16
+        _Py_dict_lookup  (in Python)        16
+        builtin_getattr  (in Python)        14
+        pthread_self  (in libsystem_pthread.dylib)        12
+        PyDict_GetItemRef  (in Python)        8
+        PyObject_GetOptionalAttr  (in Python)        7
+        _PyObject_Malloc  (in Python)        7
+        BaseException_get_cause  (in Python)        6
+        PyObject_Free  (in Python)        5
+
+Binary Images:
+       0x10267c000 -        0x10267d15f +org.python.python (3.13.18 - 3.13.18) <2B592891-E64E-3D34-9B0E-5FC0CB85C4A0> /opt/homebrew/*/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python
+       0x1028b4000 -        0x1028b9c3b +_json.cpython-313-darwin.so (0) <A99E5751-04BC-32FF-AC37-5C6E557B9F0A> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_json.cpython-313-darwin.so
+       0x1028c8000 -        0x1028cf8f3 +_hashlib.cpython-313-darwin.so (0) <5E94FB7F-B66C-3F67-8F64-E33BDBA78424> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_hashlib.cpython-313-darwin.so
+       0x1028e8000 -        0x1028f6fe3 +_datetime.cpython-313-darwin.so (0) <C2D92D90-287A-3ED0-87D3-D15E35017DBC> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_datetime.cpython-313-darwin.so
+       0x102908000 -        0x10290e657 +_blake2.cpython-313-darwin.so (0) <C875E8C7-0C4F-38F1-B88C-91972471FE96> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_blake2.cpython-313-darwin.so
+       0x10291c000 -        0x10291dafb +grp.cpython-313-darwin.so (0) <18B7311A-3107-355B-BCE1-7DC35A0C0436> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/grp.cpython-313-darwin.so
+       0x10292c000 -        0x102931fd3 +_struct.cpython-313-darwin.so (0) <138B2173-5C1E-3129-B5E9-829941AE19A1> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_struct.cpython-313-darwin.so
+       0x102940000 -        0x102943d63 +binascii.cpython-313-darwin.so (0) <04277A53-1B9F-3E8B-A84A-3D6C2850829B> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/binascii.cpython-313-darwin.so
+       0x102950000 -        0x1029524e3 +_bisect.cpython-313-darwin.so (0) <2012722C-CE01-3F5A-9D2B-D9C035F5F7C6> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_bisect.cpython-313-darwin.so
+       0x102960000 -        0x102964b53 +select.cpython-313-darwin.so (0) <7854DB53-A666-3B0A-90BF-BB69E7DC2C80> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/select.cpython-313-darwin.so
+       0x102978000 -        0x102981d6f +math.cpython-313-darwin.so (0) <DC0C9126-EF89-3D92-B172-E71F857EA871> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/math.cpython-313-darwin.so
+       0x102e24000 -        0x102e2af97 +zlib.cpython-313-darwin.so (0) <F6C5318F-1ADB-3D41-B093-17ADF039542E> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/zlib.cpython-313-darwin.so
+       0x102e44000 -        0x102e52163 +_socket.cpython-313-darwin.so (0) <DB3398C2-5E33-3CEE-B225-B0E5B4483AFF> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_socket.cpython-313-darwin.so
+       0x102e88000 -        0x102e902fb +array.cpython-313-darwin.so (0) <198820DA-39C1-3DDD-941E-09DC5FFB5663> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/array.cpython-313-darwin.so
+       0x102ea0000 -        0x102ea2e83 +_bz2.cpython-313-darwin.so (0) <4A22F2B0-F607-3C06-84C4-EF9CD67E3FB1> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_bz2.cpython-313-darwin.so
+       0x102eb0000 -        0x102eb5433 +_lzma.cpython-313-darwin.so (0) <A039D812-D568-3229-A5D3-F2110B2A3CBA> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_lzma.cpython-313-darwin.so
+       0x102ed0000 -        0x1032558a7 +org.python.python (3.13.18, [c] 2001-2024 Python Software Foundation. - 3.13.18) <13EB45EA-5A5C-34E4-8719-AFB32625B4E4> /opt/homebrew/*/Python.framework/Versions/3.13/Python
+       0x107c20000 -        0x107c21eaf +_random.cpython-313-darwin.so (0) <2D01BC55-E98B-3CEC-BAA8-125AD2DA828F> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_random.cpython-313-darwin.so
+       0x107c30000 -        0x107c31adf +_scproxy.cpython-313-darwin.so (0) <E338ADB7-EA25-36BD-896C-F07F0B7FAFA4> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_scproxy.cpython-313-darwin.so
+       0x107c40000 -        0x107c426ff +_opcode.cpython-313-darwin.so (0) <6CCF3ABA-DE56-3C72-8AFB-4112CAB8FAE6> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_opcode.cpython-313-darwin.so
+       0x107c54000 -        0x107c6e683 +_ssl.cpython-313-darwin.so (0) <E9D5E825-AF44-38F6-AC5F-36ACECB1B922> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_ssl.cpython-313-darwin.so
+       0x107c88000 -        0x107ca5e6f +liblzma.5.dylib (0) <1B6F406D-DA60-3509-8F69-51F73B16E1F8> /opt/homebrew/*/liblzma.5.dylib
+       0x107db4000 -        0x107db4b6b +_uuid.cpython-313-darwin.so (0) <E03AA77B-26F2-3C7E-84B7-80E6D4676131> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_uuid.cpython-313-darwin.so
+       0x107dc8000 -        0x108105eb7 +libcrypto.3.dylib (0) <EFBA4C7A-A8AB-3429-8076-3BF9F22BD40B> /opt/homebrew/*/libcrypto.3.dylib
+       0x108270000 -        0x1083002ab +libssl.3.dylib (0) <810D99F1-2504-3DB7-9357-4BCE9D47FC76> /opt/homebrew/*/libssl.3.dylib
+       0x108450000 -        0x10845381b +mmap.cpython-313-darwin.so (0) <987EFF0D-DBA5-3B07-8A6D-31BF3978A21D> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/mmap.cpython-313-darwin.so
+       0x108460000 -        0x108460aff +_contextvars.cpython-313-darwin.so (0) <64C1BBE0-690A-37B0-A10F-A4F9F2D12D79> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_contextvars.cpython-313-darwin.so
+       0x108478000 -        0x10848c8b7 +_pickle.cpython-313-darwin.so (0) <F6294EE3-C81F-3AD3-9889-A0FB33158636> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_pickle.cpython-313-darwin.so
+       0x1084a0000 -        0x1084a4dd3 +_zoneinfo.cpython-313-darwin.so (0) <3F29C6F5-523E-3520-A774-DC4997C93CC8> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_zoneinfo.cpython-313-darwin.so
+       0x1084b4000 -        0x1084b6d1b +fcntl.cpython-313-darwin.so (0) <619C526A-4EF9-3C5C-A815-CBEAE97ECFDE> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/fcntl.cpython-313-darwin.so
+       0x1084cc000 -        0x1084e7f07 +_decimal.cpython-313-darwin.so (0) <A6584BAE-303D-3F6D-B156-414FD3FE25C3> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_decimal.cpython-313-darwin.so
+       0x108504000 -        0x1085aa50f +unicodedata.cpython-313-darwin.so (0) <3F90A284-86A4-34FA-B5E3-22FCD263C07A> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/unicodedata.cpython-313-darwin.so
+       0x1088b8000 -        0x1088bb50b +_heapq.cpython-313-darwin.so (0) <7900A077-DD93-311F-A425-73DD865EE02E> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_heapq.cpython-313-darwin.so
+       0x1088c8000 -        0x1088caa33 +_posixsubprocess.cpython-313-darwin.so (0) <2262E998-302B-302B-95B9-F8F7C6067AA2> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_posixsubprocess.cpython-313-darwin.so
+       0x1088d8000 -        0x1088da003 +_queue.cpython-313-darwin.so (0) <5948DB13-66E9-3B5F-91A4-33DB9318C438> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_queue.cpython-313-darwin.so
+       0x1088e8000 -        0x1089034e7 +libmpdec.4.0.1.dylib (0) <52D16117-FCF0-3704-984F-CE4454923A78> /opt/homebrew/*/libmpdec.4.0.1.dylib
+       0x108d18000 -        0x108d1ae77 +termios.cpython-313-darwin.so (0) <4D32CE76-D41B-39D6-B9E4-70526B775F86> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/termios.cpython-313-darwin.so
+       0x108d34000 -        0x108d3d53f +_asyncio.cpython-313-darwin.so (0) <25E72E58-11F9-37C8-A28F-8602C4D5CDB2> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_asyncio.cpython-313-darwin.so
+       0x108d54000 -        0x108d7483f +_cffi_backend.cpython-313-darwin.so (0) <462CD822-D352-35CC-9FB5-6E854BC66BBB> ~/Downloads/*/_cffi_backend.cpython-313-darwin.so
+       0x108d90000 -        0x108db9d57 +md.cpython-313-darwin.so (0) <7F6DDDDF-E087-34BE-BD59-71B9858D7F8C> ~/Downloads/*/md.cpython-313-darwin.so
+       0x108e20000 -        0x1091d952f +_pydantic_core.cpython-313-darwin.so (0) <8DF4FF9C-37FC-329A-B665-94F01317B8DC> ~/Downloads/*/_pydantic_core.cpython-313-darwin.so
+       0x109c28000 -        0x109c2c8cf +_csv.cpython-313-darwin.so (0) <C1F3B668-6200-3202-ACFC-66194E4B6C15> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_csv.cpython-313-darwin.so
+       0x109c3c000 -        0x109c3cec3 +_speedups.cpython-313-darwin.so (0) <E186C63E-07BA-3701-827D-1C957AB22518> ~/Downloads/*/_speedups.cpython-313-darwin.so
+       0x109c50000 -        0x10a397507 +_rust.abi3.so (0) <9E026CD3-F631-37B9-AEED-31F7DCE5101B> ~/Downloads/*/_rust.abi3.so
+       0x10ab7c000 -        0x10ab93a87 +cd.cpython-313-darwin.so (0) <C8E4A1C9-E5D7-3995-89C6-78869768A3F2> ~/Downloads/*/cd.cpython-313-darwin.so
+       0x10b53c000 -        0x10b54fd27 +_ctypes.cpython-313-darwin.so (0) <8412F3B5-72FC-34AD-BF6E-9F3AA10288DD> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_ctypes.cpython-313-darwin.so
+       0x10b660000 -        0x10b676353 +_umath_linalg.cpython-313-darwin.so (0) <BCE0D4EF-0386-3973-85BC-FC362CE21DBF> ~/Downloads/*/_umath_linalg.cpython-313-darwin.so
+       0x10b7b0000 -        0x10b7c1ecb +_sqlite3.cpython-313-darwin.so (0) <CD80AED8-C40D-3647-88E4-9F1BB45B747E> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/_sqlite3.cpython-313-darwin.so
+       0x10b7ec000 -        0x10b7f12a7 +libarrow_python_parquet_encryption.2600.dylib (0) <FA882566-2FF6-37F3-BDEE-B59A87F00023> ~/Downloads/*/libarrow_python_parquet_encryption.2600.dylib
+       0x10b800000 -        0x10bb1fb2f +_multiarray_umath.cpython-313-darwin.so (0) <3F92A18A-E319-3832-81A1-C16691C7D26E> ~/Downloads/*/_multiarray_umath.cpython-313-darwin.so
+       0x10bfe8000 -        0x10c0282a7 +_yaml.cpython-313-darwin.so (0) <63D76F7D-55D6-3F83-9C4C-BF310895F638> ~/Downloads/*/_yaml.cpython-313-darwin.so
+       0x10c190000 -        0x10c2a0a7f +libsqlite3.3.55.0.dylib (0) <02D2C43C-E658-34B7-A4DB-2034F4DC6B16> /opt/homebrew/*/libsqlite3.3.55.0.dylib
+       0x10c4d4000 -        0x10c4df0f7 +_dataset_orc.cpython-313-darwin.so (0) <F3D4766B-A00A-3543-8CA2-24AFD4DC3CF5> ~/Downloads/*/_dataset_orc.cpython-313-darwin.so
+       0x10c4f0000 -        0x10c4f1c97 +resource.cpython-313-darwin.so (0) <3AFBA786-1EB9-3CD2-ABC1-F544227B3B85> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/resource.cpython-313-darwin.so
+       0x10c500000 -        0x10c514af3 +_json.cpython-313-darwin.so (0) <D876780F-7456-3959-B4E3-E725D0927D9C> ~/Downloads/*/_json.cpython-313-darwin.so
+       0x10c554000 -        0x10c56452b +_dataset_parquet_encryption.cpython-313-darwin.so (0) <E8F04468-2460-3064-A3F4-732CFABE3221> ~/Downloads/*/_dataset_parquet_encryption.cpython-313-darwin.so
+       0x10c590000 -        0x10c5d3ff7 +_message.abi3.so (0) <2F8B95E3-720A-3CB3-B768-82F6088F3D22> ~/Downloads/*/_message.abi3.so
+       0x10dff0000 -        0x10e01d5ab +_acero.cpython-313-darwin.so (0) <BAA27D9D-34E6-3A1D-8B8C-0D33102E49E6> ~/Downloads/*/_acero.cpython-313-darwin.so
+       0x10e040000 -        0x10e07ea77 +_csv.cpython-313-darwin.so (0) <CF75A89D-A977-31B3-B670-B82C2BC7D0E4> ~/Downloads/*/_csv.cpython-313-darwin.so
+       0x10e0c4000 -        0x10e1d269f +libarrow_python.2600.dylib (0) <C012B126-00BC-39C6-8402-F89D14B4EA31> ~/Downloads/*/libarrow_python.2600.dylib
+       0x10e298000 -        0x10e2b59bb +_substrait.cpython-313-darwin.so (0) <701AD0E2-6E3D-39BB-9C68-A4E4BC840F62> ~/Downloads/*/_substrait.cpython-313-darwin.so
+       0x10e2e4000 -        0x10e5b86bf +lib.cpython-313-darwin.so (0) <48FA06B1-097F-3FD7-B845-45C718E2C7D4> ~/Downloads/*/lib.cpython-313-darwin.so
+       0x10e6e4000 -        0x10e72799b +_fs.cpython-313-darwin.so (0) <F92EBD28-E265-3338-9F4C-378B8A6B38EB> ~/Downloads/*/_fs.cpython-313-darwin.so
+       0x10e750000 -        0x10e760d6f +_azurefs.cpython-313-darwin.so (0) <DD3565A7-5AC4-3669-9C3D-0CC989995DC5> ~/Downloads/*/_azurefs.cpython-313-darwin.so
+       0x10e774000 -        0x10e785ba3 +_gcsfs.cpython-313-darwin.so (0) <2A01C764-8E6A-3921-9611-557D20F4E0E4> ~/Downloads/*/_gcsfs.cpython-313-darwin.so
+       0x10e79c000 -        0x10e7af8e7 +_hdfs.cpython-313-darwin.so (0) <ACD9ADAA-74F4-3020-BF7B-0764A6566A7E> ~/Downloads/*/_hdfs.cpython-313-darwin.so
+       0x10e7d4000 -        0x10e870c3f +_dataset.cpython-313-darwin.so (0) <BAC6AD6C-4CB4-36A8-AF99-C19CF15FFD2E> ~/Downloads/*/_dataset.cpython-313-darwin.so
+       0x10e8c8000 -        0x10e8d0ceb +pyexpat.cpython-313-darwin.so (0) <72AB0517-F76D-34BA-BDEC-FC4B6201E6C6> /opt/homebrew/*/Python.framework/Versions/3.13/lib/python3.13/lib-dynload/pyexpat.cpython-313-darwin.so
+       0x10e8ec000 -        0x10e9fd677 +libarrow_acero.2600.dylib (0) <AFE46F70-2196-37B3-B2B6-2B8C75D68C07> ~/Downloads/*/libarrow_acero.2600.dylib
+       0x10eaf4000 -        0x10eb29387 +_dataset_parquet.cpython-313-darwin.so (0) <EF92C954-759F-3BF9-9EB9-2165787C9ED3> ~/Downloads/*/_dataset_parquet.cpython-313-darwin.so
+       0x10eb80000 -        0x10ee35077 +libarrow_substrait.2600.dylib (0) <419633A6-5FF0-33D9-A27A-396B6B93A13E> ~/Downloads/*/libarrow_substrait.2600.dylib
+       0x10f01c000 -        0x10f13d1f3 +libarrow_dataset.2600.dylib (0) <466E78E6-B4E3-3DCE-A4A6-376311348CAD> ~/Downloads/*/libarrow_dataset.2600.dylib
+       0x10f294000 -        0x10f5045cb +libparquet.2600.dylib (0) <41E06BD5-0D8C-343A-9F27-1359F2A0D03C> ~/Downloads/*/libparquet.2600.dylib
+       0x10fc78000 -        0x10fd2baf7 +_compute.cpython-313-darwin.so (0) <B6A92637-8DDE-3806-9FA9-C6BBE7CA30B2> ~/Downloads/*/_compute.cpython-313-darwin.so
+       0x10fea4000 -        0x10fed99b7 +_parquet_encryption.cpython-313-darwin.so (0) <152AABAC-647F-30AF-8CEA-D49BF7C4E3AD> ~/Downloads/*/_parquet_encryption.cpython-313-darwin.so
+       0x10ff3c000 -        0x10ff9966f +_parquet.cpython-313-darwin.so (0) <644B3FD1-5B26-36E2-B078-0C26353EF95D> ~/Downloads/*/_parquet.cpython-313-darwin.so
+       0x10ffd4000 -        0x10fff13f7 +_s3fs.cpython-313-darwin.so (0) <1BF03B8F-14FB-3AAC-B743-2521348B8230> ~/Downloads/*/_s3fs.cpython-313-darwin.so
+       0x1105f8000 -        0x11108136f +libarrow_compute.2600.dylib (0) <91605FEE-62EC-36FC-8E1A-DE9B5A588554> ~/Downloads/*/libarrow_compute.2600.dylib
+       0x111c90000 -        0x112154253 +libarrow_s3.2600.dylib (0) <A7AED06C-60F2-3BF5-B7AA-7F359809BAFA> ~/Downloads/*/libarrow_s3.2600.dylib
+       0x11384c000 -        0x1138ce79b +jiter.cpython-313-darwin.so (0) <92D7F18B-E769-3DE8-9FC8-BD1CF0280F0A> ~/Downloads/*/jiter.cpython-313-darwin.so
+       0x113a2c000 -        0x115219a6f +libarrow.2600.dylib (0) <73522D19-9943-395E-A469-5BD197F6B222> ~/Downloads/*/libarrow.2600.dylib
+       0x118e74000 -        0x1238383cb +_lancedb.abi3.so (0) <7153B54D-4D2E-3D9D-855F-1D2559398186> ~/Downloads/*/_lancedb.abi3.so
+       0x184cac000 -        0x184cfeb4b  libobjc.A.dylib (951.7) <74772A34-83D8-3B3B-82A0-B5678E177C8D> /usr/lib/libobjc.A.dylib
+       0x184cff000 -        0x184d34115  libdyld.dylib (1387.2) <41529082-1172-3CFC-8ADF-A682ABE693F8> /usr/lib/system/libdyld.dylib
+       0x184d35000 -        0x184de8523  dyld (1.0.0 - 1387.2) <57F4E7E7-A497-38BB-A3D2-A459C622460B> /usr/lib/dyld
+       0x184de9000 -        0x184dec228  libsystem_blocks.dylib (96) <974D6EDA-1213-3D11-B95D-267A66BADDCF> /usr/lib/system/libsystem_blocks.dylib
+       0x184ded000 -        0x184e4155f  libxpc.dylib (3102.160.5.700.1) <4E6ADFFF-C2F0-3404-B820-46F7AE2554FF> /usr/lib/system/libxpc.dylib
+       0x184e42000 -        0x184e62a1f  libsystem_trace.dylib (1861.160.4.700.1) <CFC3D51E-6886-3520-9DCB-C11E276E416D> /usr/lib/system/libsystem_trace.dylib
+       0x184e63000 -        0x184f116b7  libcorecrypto.dylib (1922.160.10.700.1) <1AB30A65-3FE6-3A5A-9078-796D9D590B7C> /usr/lib/system/libcorecrypto.dylib
+       0x184f12000 -        0x184f62257  libsystem_malloc.dylib (812.160.5) <8CF02A42-BC33-38BF-B14A-FA9B13B3CA3F> /usr/lib/system/libsystem_malloc.dylib
+       0x184f63000 -        0x184faa23f  libdispatch.dylib (1542.160.2) <7202DA41-6AF6-3268-9EA3-00013AF42D10> /usr/lib/system/libdispatch.dylib
+       0x184fab000 -        0x184fadffb  libsystem_featureflags.dylib (103) <2E4939D0-6A88-38BC-B0A3-612870FBC436> /usr/lib/system/libsystem_featureflags.dylib
+       0x184fae000 -        0x18502f1e7  libsystem_c.dylib (1752.160.4) <8CA64BC9-6B11-3685-84AE-F0AF4247B0C8> /usr/lib/system/libsystem_c.dylib
+       0x185030000 -        0x1850c0ae7  libc++.1.dylib (2100.43) <04D82867-1CBD-3AC4-B744-B27DCD09692F> /usr/lib/libc++.1.dylib
+       0x1850c1000 -        0x1850db75f  libc++abi.dylib (2100.43) <45F8930E-87C7-3EE1-9638-31B9F476CF68> /usr/lib/libc++abi.dylib
+       0x1850dc000 -        0x1851192f7  libsystem_kernel.dylib (12377.161.15.701.48) <ABE830C7-CBE9-3FEC-8F6D-97E5C691BD54> /usr/lib/system/libsystem_kernel.dylib
+       0x18511a000 -        0x185126b3b  libsystem_pthread.dylib (539.100.4) <275D7230-23C1-32EF-B22B-14F61E30AA89> /usr/lib/system/libsystem_pthread.dylib
+       0x185127000 -        0x18512f963  libsystem_platform.dylib (375.120.2) <8BC876D3-95BB-3D23-B7CB-0948531E49EB> /usr/lib/system/libsystem_platform.dylib
+       0x185130000 -        0x18515f6eb  libsystem_info.dylib (600) <309040CE-F9D3-3BC0-8464-C9F9C96B2F90> /usr/lib/system/libsystem_info.dylib
+       0x185160000 -        0x1856be91f  com.apple.CoreFoundation (6.9 - 5026.6.7.5) <F9299355-BB41-3A69-9DD7-FB7B89839B49> /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+       0x1856bf000 -        0x1859da7bf  com.apple.LaunchServices (1141.1 - 1141.1) <DB0B028A-82D8-38F4-BD09-EFA205C2EB4D> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/LaunchServices
+       0x1859db000 -        0x185bc395f  com.apple.gpusw.MetalTools (1.0 - 1) <448A8AA5-CAAA-3679-AE59-2CB9CB6BD76E> /System/Library/PrivateFrameworks/MetalTools.framework/Versions/A/MetalTools
+       0x185bc4000 -        0x1863be4bf  libBLAS.dylib (1551.160.2) <B5581F3E-1353-3AAC-ACE4-4CA5802DF7D8> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib
+       0x1863bf000 -        0x1864ce35f  com.apple.Lexicon-framework (1.0 - 195.12) <0F92E2F0-D2E3-3400-9928-1CEC60289BCB> /System/Library/PrivateFrameworks/Lexicon.framework/Versions/A/Lexicon
+       0x1864cf000 -        0x18663e38f  libSparse.dylib (184.160.6) <CBED7FA3-B725-3CEE-9775-F254209C18D9> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libSparse.dylib
+       0x18663f000 -        0x1866d210f  com.apple.SystemConfiguration (1.21 - 1.21) <A6E634C1-2104-3A1F-90E5-48100F18B457> /System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration
+       0x1866d3000 -        0x18670757b  libCRFSuite.dylib (55) <9A072938-7418-3917-A4DE-85A86FBD5242> /usr/lib/libCRFSuite.dylib
+       0x1869d0000 -        0x1879b68df  com.apple.Foundation (6.9 - 5026.6.7.5) <49A6A088-0B56-326B-A449-26304D8AA0FE> /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+       0x1879b7000 -        0x187b6683f  com.apple.LanguageModeling (1.0 - 433.6) <7171FDCB-C028-32D9-A639-ABC48521EEC2> /System/Library/PrivateFrameworks/LanguageModeling.framework/Versions/A/LanguageModeling
+       0x187b67000 -        0x187c87cbf  com.apple.CoreDisplay (291.4 - 291.4) <C8480063-4EF4-38EC-B30C-3AC2458A4DFD> /System/Library/Frameworks/CoreDisplay.framework/Versions/A/CoreDisplay
+       0x187c88000 -        0x18804b3bf  com.apple.audio.AudioToolboxCore (1.0 - 1556.709.4) <634D846F-E0F8-3DC5-9367-8ECED905C42A> /System/Library/PrivateFrameworks/AudioToolboxCore.framework/Versions/A/AudioToolboxCore
+       0x18804c000 -        0x188275ebf  com.apple.CoreText (877.20.0.2 - 877.20.0.2) <18A7C5C7-3C80-3CF8-9C9B-08F0FB314115> /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText
+       0x188276000 -        0x188a1019f  com.apple.audio.CoreAudio (5.0 - 5.0) <B9D3847F-0B2E-3AEB-853E-878E9131CAC0> /System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio
+       0x188a11000 -        0x188e3095f  com.apple.security (7.0 - 61901.160.44.702.12) <14DE7D86-8E5F-3D20-AE58-21438978D0C2> /System/Library/Frameworks/Security.framework/Versions/A/Security
+       0x188e31000 -        0x189106d53  libicucore.A.dylib (76142.5.2.1) <B33D8006-11B3-3600-B1C4-51B06FE5128C> /usr/lib/libicucore.A.dylib
+       0x189107000 -        0x189110e5f  libsystem_darwin.dylib (1752.160.4) <51EF635C-A89E-336B-8409-4E44C2443F55> /usr/lib/system/libsystem_darwin.dylib
+       0x189111000 -        0x1894060bf  com.apple.CoreServices.CarbonCore (1333 - 1333) <AE92EA43-18C2-373F-9D88-594CA84566C5> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/CarbonCore
+       0x189407000 -        0x189446f47  com.apple.CoreServicesInternal (505 - 505) <24A362F4-01D0-380F-AF66-399B31AAD17B> /System/Library/PrivateFrameworks/CoreServicesInternal.framework/Versions/A/CoreServicesInternal
+       0x189447000 -        0x1894861bf  com.apple.CSStore (1141.1 - 1141.1) <A4177ED6-153C-30FD-987A-92C081493728> /System/Library/PrivateFrameworks/CoreServicesStore.framework/Versions/A/CoreServicesStore
+       0x189487000 -        0x18956f45f  com.apple.framework.IOKit (2.0.2 - 100231.120.3.700.1) <2D0E4804-40BD-308F-B6FA-832C68BC6949> /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
+       0x189570000 -        0x1895821b6  libsystem_notify.dylib (348.160.3) <455CFD7F-6F0F-3F8B-83CC-C0B5172E4A00> /usr/lib/system/libsystem_notify.dylib
+       0x189583000 -        0x1895e12af  libsandbox.1.dylib (2680.160.6.701.1) <B311EF06-E999-302A-86DD-11DDAC9A5F5E> /usr/lib/libsandbox.1.dylib
+       0x1895e2000 -        0x18ad0549f  com.apple.AppKit (6.9 - 2685.70.102) <CDEC092C-F409-3277-A8D6-1AFC9BE13C4D> /System/Library/Frameworks/AppKit.framework/Versions/C/AppKit
+       0x18ad06000 -        0x18aebe91f  com.apple.UIFoundation (1.0 - 1019.1) <61BC98F2-21BD-3D52-81A0-78BAB557CC2F> /System/Library/PrivateFrameworks/UIFoundation.framework/Versions/A/UIFoundation
+       0x18aebf000 -        0x18aed53ff  com.apple.UniformTypeIdentifiers (709 - 709) <72D35790-C084-37C6-847A-4F9021731C63> /System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers
+       0x18b3b6000 -        0x18b48e95f  libboringssl.dylib (532.120.8) <9A50ECB4-C845-3C45-ABB8-5ECCE116DB5C> /usr/lib/libboringssl.dylib
+       0x18b48f000 -        0x18b8441df  com.apple.CFNetwork (1.0 - 3860.700.1) <A1333766-2BCE-33F4-8B9E-545D38A1EC88> /System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork
+       0x18b845000 -        0x18b85ff7b  libsystem_networkextension.dylib (2226.161.1.700.2) <76849D08-8FBB-3D8A-A1C5-23FE8D7EDD7D> /usr/lib/system/libsystem_networkextension.dylib
+       0x18b860000 -        0x18b861067  libenergytrace.dylib (23) <006202C4-AE52-3A49-A242-378C753A50D6> /usr/lib/libenergytrace.dylib
+       0x18b862000 -        0x18b8e18ff  libMobileGestalt.dylib (1484.120.3.700.1) <AF5EC128-B5E3-3DA9-8D07-7C307EA04FBA> /usr/lib/libMobileGestalt.dylib
+       0x18b8e2000 -        0x18b8f9fdf  libsystem_asl.dylib (406) <C2379107-E507-325E-BADE-A9E32156D38A> /usr/lib/system/libsystem_asl.dylib
+       0x18b8fa000 -        0x18b91d797  com.apple.TCC (1.0 - 1) <6FB92ED3-5258-3FB4-ABBC-81B22F51BF33> /System/Library/PrivateFrameworks/TCC.framework/Versions/A/TCC
+       0x18b91e000 -        0x18bed55ff  com.apple.SkyLight (1.600.0 - 922.13.4.3) <D422F0A4-1C28-35B7-A6F5-9EB7BBE0801E> /System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight
+       0x18bed6000 -        0x18c62d3ff  com.apple.CoreGraphics (2.0 - 1965.102.1) <DADA3C11-8FF9-39FC-ABA3-BF8DF722AC19> /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics
+       0x18c62e000 -        0x18c7d5bf3  com.apple.ColorSync (4.13.0 - 3813.102.1) <F24D7E95-1FC8-35BF-AE0B-6F470A898C11> /System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync
+       0x18c7d6000 -        0x18c84139f  com.apple.HIServices (1.22 - 818) <38187C08-7ECC-385D-8653-9F5A49EC44E8> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/HIServices
+       0x18c93f000 -        0x18cb3345f  com.apple.Montreal (1.0 - 178) <0F4C9AD9-0B9A-3FA3-8FFF-C045EF2E13DA> /System/Library/PrivateFrameworks/Montreal.framework/Versions/A/Montreal
+       0x18cc2a000 -        0x18d017f5f  com.apple.CoreData (120 - 1526) <5EDBE1CD-0F1E-3B4A-85FF-C954F4D79A73> /System/Library/Frameworks/CoreData.framework/Versions/A/CoreData
+       0x18d018000 -        0x18d033ddf  com.apple.ProtocolBuffer (1 - 310.26.4.23.2) <15AE854F-CF16-32A7-94BA-05341F1F7983> /System/Library/PrivateFrameworks/ProtocolBuffer.framework/Versions/A/ProtocolBuffer
+       0x18d034000 -        0x18d21ca2f  libsqlite3.dylib (382) <3D1B01EA-9838-3BB5-B59A-E334D19EEB9C> /usr/lib/libsqlite3.dylib
+       0x18d21d000 -        0x18d2a2fff  com.apple.Accounts (113 - 113) <20F935D3-C76C-32E5-B495-C13F606BFD7F> /System/Library/Frameworks/Accounts.framework/Versions/A/Accounts
+       0x18d2ba000 -        0x18d3ab49f  com.apple.BaseBoard (732.1.1 - 732.1.1) <656BC9E5-BA39-3350-8439-28D3C1F16905> /System/Library/PrivateFrameworks/BaseBoard.framework/Versions/A/BaseBoard
+       0x18d3ac000 -        0x18d417d5f  com.apple.RunningBoardServices (1.0 - 1015.160.2.0.1) <F4FC015F-2319-3F10-B3F4-E05231B26657> /System/Library/PrivateFrameworks/RunningBoardServices.framework/Versions/A/RunningBoardServices
+       0x18d418000 -        0x18d48cc27  com.apple.AE (944 - 944) <899C2106-A1CB-3DE7-B994-2F93EF59E4D3> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/AE.framework/Versions/A/AE
+       0x18d48d000 -        0x18d49ed87  libdns_services.dylib (2881.160.4.703.1) <83478DDC-BCE9-37D6-AF9E-259F994206B6> /usr/lib/libdns_services.dylib
+       0x18d49f000 -        0x18d4a7387  libsystem_symptoms.dylib (2169.160.3.701.1) <23506ADC-641A-348A-BBEF-590787FD73FC> /usr/lib/system/libsystem_symptoms.dylib
+       0x18d4a8000 -        0x18ecc529f  com.apple.Network (1.0 - 5812.160.9) <15EE499E-FA98-3A9A-A8F1-302D811DFE43> /System/Library/Frameworks/Network.framework/Versions/A/Network
+       0x18ecc6000 -        0x18ecf5ddf  com.apple.analyticsd (1.0 - 1) <65EDCDA0-8FC3-3709-8AEB-B167115B6D72> /System/Library/PrivateFrameworks/CoreAnalytics.framework/Versions/A/CoreAnalytics
+       0x18ecf6000 -        0x18ecf78bb  libDiagnosticMessagesClient.dylib (113) <CDAC3253-F971-30D7-B3C9-3CDF4AE6D69F> /usr/lib/libDiagnosticMessagesClient.dylib
+       0x18ecf8000 -        0x18ed6437f  com.apple.spotlight.metadata.utilities (1.0 - 2418.6.3.9.403) <403931A0-BC0E-3FAC-B628-B804D926BB0E> /System/Library/PrivateFrameworks/MetadataUtilities.framework/Versions/A/MetadataUtilities
+       0x18ed65000 -        0x18edf0b5f  com.apple.Metadata (26.7 - 2418.6.3.9.403) <5553FAD8-87C0-312A-BB59-3CDABA9046D7> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Metadata
+       0x18edf1000 -        0x18edfa1eb  com.apple.DiskArbitration (2.7 - 2.7) <B3365165-E7DF-3201-A0DE-48B6E34D88C6> /System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration
+       0x18edfb000 -        0x18f21f06b  com.apple.vImage (8.1 - 632.120.2.703.1) <F2217EF0-B4BD-3433-A78E-F4D969178595> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vImage.framework/Versions/A/vImage
+       0x18f220000 -        0x18f635e3f  com.apple.QuartzCore (1195.17.2 - 1195.17.2) <A5C7CA4E-9109-34FF-8BBA-59052F03B0F0> /System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore
+       0x18f636000 -        0x18f686cdf  libFontRegistry.dylib (408.20.0.2) <7268CFEB-8D47-3863-8E8A-EF3BA032E718> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Resources/libFontRegistry.dylib
+       0x18f687000 -        0x18f80d8ff  com.apple.coreui (2.1 - 975.2) <55BC94BB-9AB8-38D7-9193-E5C028A82969> /System/Library/PrivateFrameworks/CoreUI.framework/Versions/A/CoreUI
+       0x18f943000 -        0x18f94ce7f  com.apple.PerformanceAnalysis (1.427 - 427) <33EEA892-3BF6-346A-8548-BF008DE90E9A> /System/Library/PrivateFrameworks/PerformanceAnalysis.framework/Versions/A/PerformanceAnalysis
+       0x18f94d000 -        0x18f95aaff  com.apple.OpenDirectory (26.7 - 666.100.1) <EE34C95B-B8B1-3474-A65B-1165278BCFD5> /System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory
+       0x18f95b000 -        0x18f98427f  com.apple.CFOpenDirectory (26.7 - 666.100.1) <DC8CA2D2-E02B-3213-9B1C-9258AE624122> /System/Library/Frameworks/OpenDirectory.framework/Versions/A/Frameworks/CFOpenDirectory.framework/Versions/A/CFOpenDirectory
+       0x18f985000 -        0x18f99191b  com.apple.CoreServices.FSEvents (1413.160.2 - 1413.160.2) <44E2AF2E-06AB-33EA-BAA6-14B7B196C0FE> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/FSEvents
+       0x18f992000 -        0x18f9bb0df  com.apple.coreservices.SharedFileList (225 - 225) <71AA0D12-CB6D-3A88-A9BE-D7C00CF8359A> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SharedFileList.framework/Versions/A/SharedFileList
+       0x18f9bc000 -        0x18f9bf08f  libapp_launch_measurement.dylib (17) <314737A3-B023-34E0-9FE3-64F353E9D470> /usr/lib/libapp_launch_measurement.dylib
+       0x18f9c0000 -        0x18fa089bf  com.apple.CoreAutoLayout (1.0 - 34) <B8B8064A-6F64-3793-9273-E8B946083C07> /System/Library/PrivateFrameworks/CoreAutoLayout.framework/Versions/A/CoreAutoLayout
+       0x18fa09000 -        0x18faef3c3  libxml2.2.dylib (39.10.3) <9BAB4D9A-63C0-37C3-8CC6-164051B7D922> /usr/lib/libxml2.2.dylib
+       0x18faf0000 -        0x18fb70bbf  com.apple.CoreVideo (1.8 - 0.0) <76F663EF-BC03-3B28-9475-A884839D254C> /System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo
+       0x18fb71000 -        0x18fb73f5f  com.apple.loginsupport (3.0 - 264.4.2.100) <D3C912D3-0B3B-3246-A504-990948A59993> /System/Library/PrivateFrameworks/login.framework/Versions/A/Frameworks/loginsupport.framework/Versions/A/loginsupport
+       0x18fbb2000 -        0x18fbde65f  com.apple.UserManagement (1.0 - 1) <3AEEBF7E-995F-3330-82F5-343757443A29> /System/Library/PrivateFrameworks/UserManagement.framework/Versions/A/UserManagement
+       0x1900dd000 -        0x1909166df  com.apple.CoreML (1.0 - 3520.5.1.2) <7E434A4C-AE10-3C97-BAFC-0D8154DB6DC4> /System/Library/Frameworks/CoreML.framework/Versions/A/CoreML
+       0x191744000 -        0x19177c373  libsystem_containermanager.dylib (725.160.3.701.2) <FEB99D23-5EDA-3471-9982-D5EABEB0444B> /usr/lib/system/libsystem_containermanager.dylib
+       0x19177d000 -        0x19179925f  com.apple.IOSurface (393.5.11 - 393.5.11) <8927769F-BC1A-3D1F-8CD8-581ABD3A66E3> /System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface
+       0x19179a000 -        0x1917a405f  com.apple.IOAccelerator (487.4.4 - 487.4.4) <EC73E0EF-9202-32E3-AA19-5F21C98D24B4> /System/Library/PrivateFrameworks/IOAccelerator.framework/Versions/A/IOAccelerator
+       0x1917a5000 -        0x191a7f0df  com.apple.Metal (373.7.1 - 373.7.1) <1B6C61DC-EFAF-308F-8030-20FC996404DA> /System/Library/Frameworks/Metal.framework/Versions/A/Metal
+       0x191a80000 -        0x191aa93ff  com.apple.audio.caulk (1.0 - 214.701.1) <2ED6CF13-E449-3213-9696-38BFDAB3971E> /System/Library/PrivateFrameworks/caulk.framework/Versions/A/caulk
+       0x191aaa000 -        0x191c4b99f  com.apple.CoreMedia (1.0 - 3330.13.105.4) <A168B775-C9F8-396F-AA6B-0E1CFF6FB616> /System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia
+       0x191c4c000 -        0x191f1b4df  libFontParser.dylib (435.20.0.2) <BC33A5D7-6311-39F8-9255-96DDD2E2395F> /System/Library/PrivateFrameworks/FontServices.framework/libFontParser.dylib
+       0x191f1c000 -        0x19221711f  com.apple.HIToolbox (2.1.1 - 1250.1) <E9A53288-4486-3863-895D-C846CD665113> /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/HIToolbox
+       0x192218000 -        0x19222c5ff  com.apple.framework.DFRFoundation (1.0 - 293.1.1) <B49FE2B3-7CC8-3B13-9173-3A6B99D6937B> /System/Library/PrivateFrameworks/DFRFoundation.framework/Versions/A/DFRFoundation
+       0x19222d000 -        0x19223235f  com.apple.dt.XCTTargetBootstrap (26.7 - 24901) <CC287CC0-4627-3090-9D3E-A5A976CB9B3F> /System/Library/PrivateFrameworks/XCTTargetBootstrap.framework/Versions/A/XCTTargetBootstrap
+       0x192233000 -        0x19227019f  com.apple.CoreSVG (1.0 - 341) <8D621D3B-619B-32C7-9486-AA8896238207> /System/Library/PrivateFrameworks/CoreSVG.framework/Versions/A/CoreSVG
+       0x192271000 -        0x1925b22df  com.apple.ImageIO (3.3.0 - 2784.102.1) <8E95A90E-BEB9-3264-8868-C51458ABE860> /System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO
+       0x1925b3000 -        0x192a9dfbf  com.apple.CoreImage (19.0.0 - 1592.120.3) <A0AB97B1-DBAE-3A09-8552-F2ABE645EF1B> /System/Library/Frameworks/CoreImage.framework/Versions/A/CoreImage
+       0x192a9e000 -        0x192b57ddf  com.apple.MetalPerformanceShaders.MPSCore (1.0 - 1) <7656EF2E-1251-3DB2-A645-14A6C95FCEE4> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSCore.framework/Versions/A/MPSCore
+       0x192b58000 -        0x192b5c5d7  libsystem_configuration.dylib (1405.160.3.702.2) <2B64BA6F-6B26-3743-A977-D485645E6408> /usr/lib/system/libsystem_configuration.dylib
+       0x192b5d000 -        0x192b6399f  libsystem_sandbox.dylib (2680.160.6.701.1) <48D7EC25-49F3-3557-B08C-58CBF6A9495B> /usr/lib/system/libsystem_sandbox.dylib
+       0x192b64000 -        0x192b6517f  com.apple.AggregateDictionary (1.0 - 1) <8F1E5926-8AA8-3762-A7B9-0B2EEBE9BAD9> /System/Library/PrivateFrameworks/AggregateDictionary.framework/Versions/A/AggregateDictionary
+       0x192b66000 -        0x192b6a4d3  com.apple.AppleSystemInfo (3.1.5 - 3.1.5) <65B1E5C9-EF7B-3641-A8CB-0CF5D0EA98FF> /System/Library/PrivateFrameworks/AppleSystemInfo.framework/Versions/A/AppleSystemInfo
+       0x192b6b000 -        0x192b6c46b  liblangid.dylib (140) <80168A43-6E10-324B-8231-A0C09CFF4C52> /usr/lib/liblangid.dylib
+       0x192b6d000 -        0x192c8c45f  com.apple.CoreNLP (1.0 - 313) <12480853-2474-381C-954D-85CF63A4406D> /System/Library/PrivateFrameworks/CoreNLP.framework/Versions/A/CoreNLP
+       0x192c8d000 -        0x192c9391f  com.apple.LinguisticData (1.0 - 483.10) <8D51A3D9-8773-3733-ABCE-91E53D29634A> /System/Library/PrivateFrameworks/LinguisticData.framework/Versions/A/LinguisticData
+       0x192c94000 -        0x193d1c41f  libBNNS.dylib (1961.160.8) <C62CF081-FC30-3631-9A4E-4DCA50E34372> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBNNS.dylib
+       0x193d1d000 -        0x193e5a46f  libvDSP.dylib (1126.160.2) <C4F25F56-4542-3369-92FE-E409CB6EE179> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvDSP.dylib
+       0x193e5b000 -        0x193e8e63f  com.apple.CoreEmoji (1.0 - 261.4.6) <7ECEEF81-F72D-3213-A6BE-D166D79B6C1E> /System/Library/PrivateFrameworks/CoreEmoji.framework/Versions/A/CoreEmoji
+       0x193e8f000 -        0x193ec8267  com.apple.IOMobileFramebuffer (343.0.0 - 343.0.0) <14AEC59B-4CC9-38DD-94D2-97394850F31B> /System/Library/PrivateFrameworks/IOMobileFramebuffer.framework/Versions/A/IOMobileFramebuffer
+       0x193f4c000 -        0x1940c0f5f  com.apple.CoreUtils (8.3 - 830.26) <F9608FB4-DE58-3247-ABFC-987878470499> /System/Library/PrivateFrameworks/CoreUtils.framework/Versions/A/CoreUtils
+       0x1940c1000 -        0x1940d86df  com.apple.MobileKeyBag (2.0 - 1.0) <0D9D9B47-D981-398D-84D1-D6AA2FCAF55C> /System/Library/PrivateFrameworks/MobileKeyBag.framework/Versions/A/MobileKeyBag
+       0x1940d9000 -        0x1940e70ff  com.apple.AssertionServices (1.0 - 1015.160.2.0.1) <D0A8C0DC-60DA-35BC-BDC5-AFF3790C77DD> /System/Library/PrivateFrameworks/AssertionServices.framework/Versions/A/AssertionServices
+       0x1940e8000 -        0x19417aa9f  com.apple.securityfoundation (6.0 - 55293) <2AE0DB08-8817-3F9F-AA93-D41EEDC3745D> /System/Library/Frameworks/SecurityFoundation.framework/Versions/A/SecurityFoundation
+       0x19417b000 -        0x1941ac2ff  com.apple.coreservices.BackgroundTaskManagement (1.0 - 104) <00FA73A7-39FE-3445-AE7A-083518EC47AC> /System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/BackgroundTaskManagement
+       0x1941b8000 -        0x1941bb1db  libquarantine.dylib (196.160.2.701.3) <DA61E1C2-CAC1-3573-84F7-C90BB204A615> /usr/lib/system/libquarantine.dylib
+       0x1941bc000 -        0x1941c72bf  libCheckFix.dylib (33) <7D7B14D9-6482-3560-AAB5-2C458CB6B7BE> /usr/lib/libCheckFix.dylib
+       0x1941c8000 -        0x1941df7ab  libcoretls.dylib (187.100.3) <41CC1599-C714-3F3F-AB2A-5699EF61BC45> /usr/lib/libcoretls.dylib
+       0x1941e0000 -        0x1941f1283  libbsm.0.dylib (90.0.0.700.1) <5B8E3D58-E197-3BE9-86F4-592423C4185D> /usr/lib/libbsm.0.dylib
+       0x1941f2000 -        0x194250c6b  libmecab.dylib (1121.5.1) <344314CC-4963-3D13-9A1E-6F4F27D0C931> /usr/lib/libmecab.dylib
+       0x194251000 -        0x19425341b  libgermantok.dylib (31) <24969A68-1B6F-3E71-B4D6-B6437B413E2C> /usr/lib/libgermantok.dylib
+       0x194254000 -        0x194267e3f  libLinearAlgebra.dylib (1551.160.2) <8AC85A70-926A-3942-BD90-5D6A7CF97303> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLinearAlgebra.dylib
+       0x194268000 -        0x1944be17f  com.apple.MetalPerformanceShaders.MPSNeuralNetwork (1.0 - 1) <9B78D5A3-AC97-3DE9-BC2A-B91C8B3D7430> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNeuralNetwork.framework/Versions/A/MPSNeuralNetwork
+       0x1944bf000 -        0x19451319f  com.apple.MetalPerformanceShaders.MPSRayIntersector (1.0 - 1) <485E7288-32FB-3B06-84D6-93CD9402B87A> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSRayIntersector.framework/Versions/A/MPSRayIntersector
+       0x194514000 -        0x1946a6edf  com.apple.MLCompute (1.0 - 1) <8628E1C2-767E-311B-981A-8F16ACA6AD57> /System/Library/Frameworks/MLCompute.framework/Versions/A/MLCompute
+       0x1946a7000 -        0x1946d857f  com.apple.MetalPerformanceShaders.MPSMatrix (1.0 - 1) <C4101AE8-0DAD-3113-ABCB-93F930C0E08F> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSMatrix.framework/Versions/A/MPSMatrix
+       0x1946d9000 -        0x1948a8cdf  com.apple.MetalPerformanceShaders.MPSNDArray (1.0 - 1) <140A929A-C4E7-370B-9FA1-CFEBED216D07> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNDArray.framework/Versions/A/MPSNDArray
+       0x1948a9000 -        0x19493d1df  com.apple.MetalPerformanceShaders.MPSImage (1.0 - 1) <0552C9BC-C640-3F38-B44F-C72C17341A0C> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSImage.framework/Versions/A/MPSImage
+       0x19493e000 -        0x1949494c3  com.apple.AppleFSCompression (174.160.2 - 1.0) <9652FBA8-60BC-388D-B5E2-4077F0146D13> /System/Library/PrivateFrameworks/AppleFSCompression.framework/Versions/A/AppleFSCompression
+       0x19494a000 -        0x1949560a3  libbz2.1.0.dylib (49) <5520F12D-5D4C-3E09-8A3B-84F2D081ACA3> /usr/lib/libbz2.1.0.dylib
+       0x194957000 -        0x19495dd03  libsystem_coreservices.dylib (191.5.1) <65440E1E-5462-330D-B538-F16B45F4275C> /usr/lib/system/libsystem_coreservices.dylib
+       0x19495e000 -        0x19498fadf  com.apple.CoreServices.OSServices (1141.1 - 1141.1) <2CB23C8A-461F-33FF-852E-C9711B5ED74A> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/OSServices.framework/Versions/A/OSServices
+       0x194d1b000 -        0x194d6b6ff  com.apple.UserNotifications (1.0 - 640.6.5) <B4406FA1-B67B-3F55-BE75-0F30CFC2D921> /System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications
+       0x194ed7000 -        0x194ee5d97  libz.1.dylib (100.120.1) <1CF4E698-325F-3ED4-84E3-7FFBA3ED965B> /usr/lib/libz.1.dylib
+       0x194ee6000 -        0x194f23a77  libsystem_m.dylib (3312.100.1) <9BFFB8D5-AB8F-3396-AF0F-98A8A4BFBD42> /usr/lib/system/libsystem_m.dylib
+       0x194f24000 -        0x194f24c9b  libcharset.1.dylib (115.120.2) <21BEE6A3-5B08-350C-8377-336C4C43FE98> /usr/lib/libcharset.1.dylib
+       0x194f25000 -        0x194f28527  libmacho.dylib (1387.2) <A482169A-B97C-30E5-8A3A-2E98DFBA74E7> /usr/lib/system/libmacho.dylib
+       0x194f29000 -        0x194f41dc3  libkxld.dylib (12377.161.15.701.48) <71ED9839-E6BB-3352-A8D6-4ED8533B1914> /usr/lib/system/libkxld.dylib
+       0x194f42000 -        0x194f4f3a7  libcommonCrypto.dylib (600035) <3F3A9815-0AB5-378D-BDF9-9981EE44AB03> /usr/lib/system/libcommonCrypto.dylib
+       0x194f50000 -        0x194f59ca3  libunwind.dylib (2100.2) <EF950883-F36C-3B59-9960-8FAD4BDD66D5> /usr/lib/system/libunwind.dylib
+       0x194f5a000 -        0x194f61349  liboah.dylib (367.9) <81C8280C-CB3A-3F3D-82C9-38C2C1E176FB> /usr/lib/liboah.dylib
+       0x194f62000 -        0x194f6cd2b  libcopyfile.dylib (240.160.2.703.1) <8AB5AFDF-C952-3E66-8BE7-F1B22AE7B1E0> /usr/lib/system/libcopyfile.dylib
+       0x194f6d000 -        0x194f70987  libcompiler_rt.dylib (103.3) <C6F39A7B-4194-3C96-B35C-E1007EA16736> /usr/lib/system/libcompiler_rt.dylib
+       0x194f71000 -        0x194f7578b  libsystem_collections.dylib (1752.160.4) <40857856-B232-32C2-B91D-7D13B3D889C4> /usr/lib/system/libsystem_collections.dylib
+       0x194f76000 -        0x194f794cf  libsystem_secinit.dylib (168.100.7) <FC9F3012-C4B8-3EE4-A6EC-90E2738A46BB> /usr/lib/system/libsystem_secinit.dylib
+       0x194f7a000 -        0x194f7cbf7  libremovefile.dylib (85.100.6) <332434B4-C80C-36C1-8C0B-4813EEE16F55> /usr/lib/system/libremovefile.dylib
+       0x194f7d000 -        0x194f7df27  libkeymgr.dylib (31) <7DC4E9CC-C237-3F67-846F-2CCCFAB9000C> /usr/lib/system/libkeymgr.dylib
+       0x194f7e000 -        0x194f86e3f  libsystem_dnssd.dylib (2881.160.4.703.1) <E0DAC488-6562-3A27-929E-20BEFC6A11E4> /usr/lib/system/libsystem_dnssd.dylib
+       0x194f87000 -        0x194f8c09b  libcache.dylib (95) <D4FAC022-C551-3A65-8EF1-8285532030C7> /usr/lib/system/libcache.dylib
+       0x194f8d000 -        0x194f8ece3  libSystem.B.dylib (1356) <8A197E38-519D-32D1-9011-49E892FA320D> /usr/lib/libSystem.B.dylib
+       0x194f8f000 -        0x194f90fcf  libfakelink.dylib (5) <37FA5FD6-DF7B-3389-A2BD-982FE3AA2FC3> /usr/lib/libfakelink.dylib
+       0x194f91000 -        0x194f91a33  com.apple.SoftLinking (1.0 - 71) <A7EB6DF3-0EF0-3AC1-A52A-1D8EF4AD3775> /System/Library/PrivateFrameworks/SoftLinking.framework/Versions/A/SoftLinking
+       0x194fc7000 -        0x194fce2bb  libiconv.2.dylib (115.120.2) <172C9C21-879E-3BD1-86D2-333739A76F29> /usr/lib/libiconv.2.dylib
+       0x194fcf000 -        0x194fe1457  libcmph.dylib (9) <23D5EC93-00B8-3DDC-9F80-15566D35873D> /usr/lib/libcmph.dylib
+       0x194fe2000 -        0x1950d9f6f  libarchive.2.dylib (167.160.4.702.1) <7354821C-97F9-3825-8DCE-5D289AE6FC7A> /usr/lib/libarchive.2.dylib
+       0x1950da000 -        0x19513f85b  com.apple.SearchKit (1.4.2 - 1.4.2) <35DF27F7-C5B0-38B0-A2BB-9652D4BF92FA> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SearchKit.framework/Versions/A/SearchKit
+       0x195140000 -        0x19514818f  libThaiTokenizer.dylib (28) <0259219E-DE8F-35EA-924B-286FEB732800> /usr/lib/libThaiTokenizer.dylib
+       0x195149000 -        0x19516cf37  com.apple.applesauce (1.0 - 17.7) <689DCDD8-9ADA-32D5-8B47-09C856C25591> /System/Library/PrivateFrameworks/AppleSauce.framework/Versions/A/AppleSauce
+       0x19516d000 -        0x1951854ab  libapple_nghttp2.dylib (37.120.3) <7986D4DF-40A8-3E55-8E35-AFFD3858D1EC> /usr/lib/libapple_nghttp2.dylib
+       0x195186000 -        0x19522f38f  libSparseBLAS.dylib (184.160.6) <C475DAA2-984C-31FD-A5A5-6C6ECF130FAB> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libSparseBLAS.dylib
+       0x195230000 -        0x19523163f  com.apple.MetalPerformanceShaders.MetalPerformanceShaders (1.0 - 1) <4B0A0B80-50E5-3439-857C-8AC71D4618F0> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/MetalPerformanceShaders
+       0x195232000 -        0x195237ff7  libpam.2.dylib (35) <DA6E9266-F987-3C05-8EAE-F9444E0E6901> /usr/lib/libpam.2.dylib
+       0x195238000 -        0x19530c82f  libcompression.dylib (193.120.2.700.2) <66D82112-5563-3FBE-9E34-CB610A81D305> /usr/lib/libcompression.dylib
+       0x19530d000 -        0x195311267  libQuadrature.dylib (8) <F2129A93-0612-3BF3-8DDE-FD3A93F26AB5> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libQuadrature.dylib
+       0x195312000 -        0x1964e294f  libLAPACK.dylib (1551.160.2) <65559823-102D-3789-97AD-F46732A1B00E> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib
+       0x1964e3000 -        0x1965394ff  com.apple.DictionaryServices (1.2 - 382.0.1) <14B5E968-3418-35DA-9CDA-49DD1EB4737B> /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/DictionaryServices.framework/Versions/A/DictionaryServices
+       0x19653a000 -        0x1965584f7  liblzma.5.dylib (21) <8B8E47AF-35D6-3E91-BA69-765230030893> /usr/lib/liblzma.5.dylib
+       0x196559000 -        0x19655a85f  libcoretls_cfhelpers.dylib (187.100.3) <F8CE3531-6E83-3DA4-BD8F-023BBFBE423D> /usr/lib/libcoretls_cfhelpers.dylib
+       0x19655b000 -        0x1965ceadb  com.apple.APFS (2811.160.7 - 2811.160.7) <EAD5D5C9-E719-3826-9466-BBC16CC7DBCA> /System/Library/PrivateFrameworks/APFS.framework/Versions/A/APFS
+       0x1965cf000 -        0x1965dd77b  libxar.1.dylib (503.160.5.701.1) <81DADB5B-B121-3CFE-8314-C97638C39E20> /usr/lib/libxar.1.dylib
+       0x1965de000 -        0x1965e179b  libutil.dylib (73) <B7826A4E-1B1C-3167-9C9B-CD93F185C4F2> /usr/lib/libutil.dylib
+       0x1965e2000 -        0x19660ccbf  libxslt.1.dylib (21.13.2) <A5E22D48-7A90-34EC-9AF4-08829F5B9B7C> /usr/lib/libxslt.1.dylib
+       0x196615000 -        0x19668e587  libvMisc.dylib (1126.160.2) <8F315B9E-0F99-322E-BDD1-633F97D50765> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvMisc.dylib
+       0x19668f000 -        0x19671e5df  libate.dylib (3.0.12) <D9C967CD-87BE-326F-8A5E-6120F8FB121F> /usr/lib/libate.dylib
+       0x19671f000 -        0x196727923  libIOReport.dylib (107) <FE1659E7-77BD-3FE0-88FB-AB1740BEDCA3> /usr/lib/libIOReport.dylib
+       0x196728000 -        0x19673b1bf  com.apple.CrashReporterSupport (10.13 - 15140) <6882C822-26AB-356F-9FB4-6238D6721670> /System/Library/PrivateFrameworks/CrashReporterSupport.framework/Versions/A/CrashReporterSupport
+       0x19675d000 -        0x19685a83f  com.apple.CVNLP (1.0 - 119) <990EF598-EAB4-3360-813C-0BD3F45460DA> /System/Library/PrivateFrameworks/CVNLP.framework/Versions/A/CVNLP
+       0x19687f000 -        0x1968bff9f  com.apple.pluginkit.framework (1.0 - 1) <1636583E-0813-3704-8CDB-D72DDFBD7A34> /System/Library/PrivateFrameworks/PlugInKit.framework/Versions/A/PlugInKit
+       0x1968c0000 -        0x1968c74e3  libMatch.1.dylib (49.161.1) <9439C550-CC5E-31B7-BBA7-871C234DD5BF> /usr/lib/libMatch.1.dylib
+       0x196936000 -        0x19697e9ff  com.apple.AppleVAFramework (6.2.10 - 6.2.10) <A06EFA71-AD2D-3345-AD5B-889856B77EBF> /System/Library/PrivateFrameworks/AppleVA.framework/Versions/A/AppleVA
+       0x19697f000 -        0x196999ccf  libexpat.1.dylib (47) <560A4B50-E30A-3B07-B38A-C04C5266E391> /usr/lib/libexpat.1.dylib
+       0x19699a000 -        0x1969a3bfb  libheimdal-asn1.dylib (710.160.4.702.2) <04BD4F63-811C-3862-9426-55F0DB55891C> /usr/lib/libheimdal-asn1.dylib
+       0x1969a4000 -        0x196a0461f  com.apple.IconFoundation (494 - 494) <BBE04C41-2A5B-3306-BE47-815C9A381C92> /System/Library/PrivateFrameworks/IconFoundation.framework/Versions/A/IconFoundation
+       0x196a05000 -        0x196ac3c1f  com.apple.IconServices (494 - 494) <AD87888A-96C8-34D4-927B-7EDB8219F719> /System/Library/PrivateFrameworks/IconServices.framework/Versions/A/IconServices
+       0x196ac4000 -        0x196b85edf  com.apple.MediaExperience (1.0 - 1) <3C524832-15E3-3CC6-9810-94EA517166C0> /System/Library/PrivateFrameworks/MediaExperience.framework/Versions/A/MediaExperience
+       0x196bb3000 -        0x196bc27ff  com.apple.GraphVisualizer (1.0 - 307) <DFBC6755-3B0A-3E34-822C-C715556ACB20> /System/Library/PrivateFrameworks/GraphVisualizer.framework/Versions/A/GraphVisualizer
+       0x196bc3000 -        0x196c026df  com.apple.OTSVG (1.0 - 877.20.0.2) <45DF210E-4A98-3DBA-84AC-8092F18B3F18> /System/Library/PrivateFrameworks/OTSVG.framework/Versions/A/OTSVG
+       0x196c03000 -        0x196c0fc7f  com.apple.xpc.AppServerSupport (1.0 - 3102.160.5.700.1) <7BD45B10-403A-3397-B27D-F256D8B76DE8> /System/Library/PrivateFrameworks/AppServerSupport.framework/Versions/A/AppServerSupport
+       0x196c10000 -        0x196c16abf  libspindump.dylib (419.11) <17AFEFB5-0333-3593-B366-8F2AD7431C17> /usr/lib/libspindump.dylib
+       0x196c17000 -        0x196cd7ebf  com.apple.Heimdal (4.0 - 2.0) <77B7D169-4425-3864-8373-661F5687FBF9> /System/Library/PrivateFrameworks/Heimdal.framework/Versions/A/Heimdal
+       0x196cfc000 -        0x196e7ccbf  com.apple.corebrightness (1.0 - 1) <877ED9F7-D609-33EB-B1F5-64391F67AECD> /System/Library/PrivateFrameworks/CoreBrightness.framework/Versions/A/CoreBrightness
+       0x196fa6000 -        0x196fea6ef  com.apple.AppleJPEG (1.0 - 1) <930E052C-E433-37C2-B4DF-2331642332D6> /System/Library/PrivateFrameworks/AppleJPEG.framework/Versions/A/AppleJPEG
+       0x196feb000 -        0x1971ab92f  libJP2.dylib (2784.102.3) <46C50C98-169E-38A0-95EA-061FB4672954> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libJP2.dylib
+       0x1971ac000 -        0x1971ade1f  com.apple.WatchdogClient.framework (1.0 - 333) <7D66C07A-4E1F-3516-B662-FA18CC4128A5> /System/Library/PrivateFrameworks/WatchdogClient.framework/Versions/A/WatchdogClient
+       0x1971ae000 -        0x1971f3d7f  com.apple.MultitouchSupport.framework (9461.1 - 9461.1) <563F8281-01E1-38FF-AB6E-0D405EDF74D5> /System/Library/PrivateFrameworks/MultitouchSupport.framework/Versions/A/MultitouchSupport
+       0x1971f4000 -        0x19774a37f  com.apple.VideoToolbox (1.0 - 3330.13.105.4) <7BA61627-5C74-3F04-A3D8-0F4ED6F22EA7> /System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox
+       0x19774b000 -        0x19777029f  libAudioToolboxUtility.dylib (1556.709.4) <4AE80EF7-CD8C-3404-8D8F-D4E166C61628> /usr/lib/libAudioToolboxUtility.dylib
+       0x197771000 -        0x19779b04f  libPng.dylib (2784.102.3) <37DE13DF-D366-30F3-ADAF-764E676C4728> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libPng.dylib
+       0x19779c000 -        0x1977fcc9b  libTIFF.dylib (2784.102.3) <CFC01127-4E37-309B-8950-2B26E22752B1> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libTIFF.dylib
+       0x1977fd000 -        0x19781c257  com.apple.IOPresentment (67 - 67) <C170BD80-9D90-3F2A-A7EC-6B3B9C9A2434> /System/Library/PrivateFrameworks/IOPresentment.framework/Versions/A/IOPresentment
+       0x19781d000 -        0x1978217d3  com.apple.GPUWrangler (8.1.12 - 8.1.12) <6C088EE9-4EE0-35A1-860C-BE519A252A46> /System/Library/PrivateFrameworks/GPUWrangler.framework/Versions/A/GPUWrangler
+       0x197822000 -        0x197824913  libRadiance.dylib (2784.102.3) <39844361-FB45-3707-B48E-5738A6ED7E08> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libRadiance.dylib
+       0x197825000 -        0x19782a2f3  com.apple.DSExternalDisplay (3.1 - 380) <69013A6F-157A-3826-9EE4-4A2B5589973E> /System/Library/PrivateFrameworks/DSExternalDisplay.framework/Versions/A/DSExternalDisplay
+       0x19782b000 -        0x197855baf  libJPEG.dylib (2784.102.3) <72551E6D-474D-3BC1-A67F-45149E1FE465> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libJPEG.dylib
+       0x197856000 -        0x19788357f  com.apple.ATSUI (1.0 - 1) <EE801C6B-8922-3F69-AFBA-40A0F3A9A813> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATSUI.framework/Versions/A/ATSUI
+       0x197884000 -        0x1978899fb  libGIF.dylib (2784.102.3) <4F6FB712-9EA7-3E5A-9016-D93ABF086CCB> /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libGIF.dylib
+       0x19788a000 -        0x19789a19f  com.apple.CMCaptureCore (1.0 - 665.140.9) <ECDF0F57-8983-3F93-AED0-E7FCE512C08F> /System/Library/PrivateFrameworks/CMCaptureCore.framework/Versions/A/CMCaptureCore
+       0x19789b000 -        0x19790d71f  com.apple.print.framework.PrintCore (19 - 601.4) <6F68276C-B551-3994-B388-A7908DD63CB9> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/PrintCore.framework/Versions/A/PrintCore
+       0x19790e000 -        0x1979a491f  com.apple.TextureIO (3.10.12 - 3.10.12) <ED4C1479-7018-39CA-9E0E-A1F7A8EE9EE3> /System/Library/PrivateFrameworks/TextureIO.framework/Versions/A/TextureIO
+       0x1979a5000 -        0x197caef9f  com.apple.InternationalSupport (1.0 - 74) <7990E156-A46E-35B6-8EC9-BD1B6B89F325> /System/Library/PrivateFrameworks/InternationalSupport.framework/Versions/A/InternationalSupport
+       0x197caf000 -        0x197d00d1f  com.apple.datadetectorscore (8.0 - 821.7) <07D31BC2-B322-3F9E-BE11-6C8C196CDF5F> /System/Library/PrivateFrameworks/DataDetectorsCore.framework/Versions/A/DataDetectorsCore
+       0x197d01000 -        0x197d718df  com.apple.UserActivity (551 - 551) <2165D5C7-7720-3470-9123-84B087379900> /System/Library/PrivateFrameworks/UserActivity.framework/Versions/A/UserActivity
+       0x197d72000 -        0x198812e3f  com.apple.MediaToolbox (1.0 - 3330.13.105.4) <917D04B2-B535-34B9-B792-E6D422EFA61E> /System/Library/Frameworks/MediaToolbox.framework/Versions/A/MediaToolbox
+       0x198813000 -        0x19888186f  libusrtcp.dylib (5812.160.9) <82E3C23F-FD09-34F8-8BE4-41C8C71D35DE> /usr/lib/libusrtcp.dylib
+       0x198882000 -        0x198e247ff  libswiftCore.dylib (6.3.2 - 6.3.2.1.11) <5DAB65A5-E059-3E19-83C4-0418D7D3F481> /usr/lib/swift/libswiftCore.dylib
+       0x198e9e000 -        0x198ed701f  com.apple.locationsupport (3077.0.4.3 - 3077.0.4.3) <B6F99CEC-F9E6-3F77-AC43-6DEDD3711B84> /System/Library/PrivateFrameworks/LocationSupport.framework/Versions/A/LocationSupport
+       0x198ed8000 -        0x198f2d31f  libSessionUtility.dylib (398.701) <691E27F9-52DF-3594-A44F-016CF843D2EE> /System/Library/PrivateFrameworks/AudioSession.framework/libSessionUtility.dylib
+       0x198f2e000 -        0x19910377f  com.apple.audio.toolbox.AudioToolbox (1.14 - 1.14) <EEFCF655-CD7A-3BFD-BE7F-C1AB8F01213A> /System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox
+       0x199104000 -        0x199184b7f  com.apple.audio.AudioSession (1.0 - 398.701) <BC467BF8-DC0C-323A-A8EF-F9E33EC6806B> /System/Library/PrivateFrameworks/AudioSession.framework/Versions/A/AudioSession
+       0x199185000 -        0x19919e39f  libAudioStatistics.dylib (262.601) <36583214-C4B2-3756-A49A-60F56DEA0F37> /usr/lib/libAudioStatistics.dylib
+       0x19919f000 -        0x1991cc93f  com.apple.speech.synthesis.framework (9.2.22 - 9.2.22) <DF213F29-B01F-34FB-9803-BD344A83B224> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/SpeechSynthesis.framework/Versions/A/SpeechSynthesis
+       0x1991cd000 -        0x19921ae5f  com.apple.ApplicationServices.ATS (377 - 593.6.0.3) <CB7634FB-1568-3D01-9AA4-D072496AF61E> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/ATS
+       0x19921b000 -        0x19923719b  libresolv.9.dylib (96) <81595019-7BEE-3D58-8D47-47151DAC7599> /usr/lib/libresolv.9.dylib
+       0x199238000 -        0x19924a7e7  libsasl2.2.dylib (215) <81DD44C8-87DC-3241-8F65-4A1D50ABEA99> /usr/lib/libsasl2.2.dylib
+       0x199330000 -        0x19943287f  com.apple.CoreMediaIO (1000.0 - 5617.100.6.0.11) <673BEC62-F7CA-3C7A-BFE5-96D1767D7A05> /System/Library/Frameworks/CoreMediaIO.framework/Versions/A/CoreMediaIO
+       0x199433000 -        0x199513337  libSMC.dylib (38) <08CA6AFB-5033-3C4E-9A98-53E23FBFB0F3> /usr/lib/libSMC.dylib
+       0x199514000 -        0x199572e53  libcups.2.dylib (522.9.3) <ECF05E64-FA43-3CD0-A61E-5B573826FD40> /usr/lib/libcups.2.dylib
+       0x199573000 -        0x199580257  com.apple.NetAuth (6.2 - 6.2) <AE37F4A4-F0E5-382E-BE4C-B307379428F6> /System/Library/PrivateFrameworks/NetAuth.framework/Versions/A/NetAuth
+       0x199581000 -        0x199585dcb  com.apple.ColorSyncLegacy (4.13.0 - 1) <911E2ECA-367F-3942-8DF6-6A86070500D6> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ColorSyncLegacy.framework/Versions/A/ColorSyncLegacy
+       0x199586000 -        0x19958edef  com.apple.QD (4.0 - 451) <4B9198F5-14AF-3903-8C9F-65AD42E85E1D> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/QD.framework/Versions/A/QD
+       0x19958f000 -        0x19959cb1f  com.apple.perfdata (1.0 - 130) <FE9A3C45-31DA-37A5-889F-848D0EE36AE8> /System/Library/PrivateFrameworks/perfdata.framework/Versions/A/perfdata
+       0x19959d000 -        0x1995aac9f  libperfcheck.dylib (46) <392D0B12-8018-3C48-8FA8-A33006303D0C> /usr/lib/libperfcheck.dylib
+       0x1995ab000 -        0x1995bc187  com.apple.Kerberos (3.0 - 1) <D2880EC9-5514-3CCC-8F31-7D668A32ACBC> /System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos
+       0x1995bd000 -        0x19960eb0f  com.apple.GSS (4.0 - 2.0) <FE6C3724-3DFF-35DF-859C-47FFCE66EFF8> /System/Library/Frameworks/GSS.framework/Versions/A/GSS
+       0x19960f000 -        0x19961fd77  com.apple.CommonAuth (4.0 - 2.0) <1F8FD8D4-F29D-3C46-9C47-E0231FC43DD5> /System/Library/PrivateFrameworks/CommonAuth.framework/Versions/A/CommonAuth
+       0x199620000 -        0x19970405f  com.apple.MobileAssets (1.0 - 1837.160.15.698.1) <6AC15E38-68C0-35F4-89FC-F568CA984731> /System/Library/PrivateFrameworks/MobileAsset.framework/Versions/A/MobileAsset
+       0x199797000 -        0x1997a6160  com.apple.CorePhoneNumbers (1.0 - 1) <290C5E70-AE23-354B-9862-2AE245F0C726> /System/Library/PrivateFrameworks/CorePhoneNumbers.framework/Versions/A/CorePhoneNumbers
+       0x1997a7000 -        0x19983045f  libTelephonyUtilDynamic.dylib (6392) <73A1033B-7B34-3C45-865B-129815F5DF89> /usr/lib/libTelephonyUtilDynamic.dylib
+       0x1998f3000 -        0x199905227  libffi.dylib (40) <663254DD-EBE3-3463-9956-E5B210B0CC82> /usr/lib/libffi.dylib
+       0x19b0d0000 -        0x19b1884ff  com.apple.Bluetooth (1.0 - 1) <6BBDD588-EC49-3D3F-A27D-D57DA884F5DA> /System/Library/Frameworks/IOBluetooth.framework/Versions/A/IOBluetooth
+       0x19b385000 -        0x19b478a36  com.apple.combine (1.0 - 3023) <E75E2493-D928-3E42-9A84-088CEDC6CAC2> /System/Library/Frameworks/Combine.framework/Versions/A/Combine
+       0x19b479000 -        0x19d2d8bdf  com.apple.GeoServices (1.0 - 2031.26.4.23.6) <CA4A7AE0-4F5A-3939-8173-A8EE4EEAA8A6> /System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/GeoServices
+       0x19d301000 -        0x19d304967  com.apple.speech.recognition.framework (6.0.5 - 6.0.5) <13805A92-38AE-32AB-9EC6-78DFFBCC16D8> /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/SpeechRecognition.framework/Versions/A/SpeechRecognition
+       0x19d691000 -        0x19d6b3d9f  com.apple.Accessibility (1.0 - 1) <115D00ED-7404-3901-9A3B-211551E238CA> /System/Library/Frameworks/Accessibility.framework/Versions/A/Accessibility
+       0x19d6ee000 -        0x19d6ee86f  com.apple.Accelerate.vecLib (3.11 - vecLib 3.11) <F1350C5C-B09C-3EF6-9FCF-E847AB817D03> /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/vecLib
+       0x19d713000 -        0x19d71398f  com.apple.CoreServices (1226 - 1226) <E2968C5C-2C49-3845-9146-E662B29C4B22> /System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices
+       0x19d992000 -        0x19d992417  com.apple.Accelerate (1.11 - Accelerate 1.11) <82B20638-E09A-3E9D-B8E3-E23242AB7ED0> /System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate
+       0x19d9e1000 -        0x19d9f353f  com.apple.MediaAccessibility (1.0 - 153) <0F20AE00-C086-38F2-BB2F-792A45314862> /System/Library/Frameworks/MediaAccessibility.framework/Versions/A/MediaAccessibility
+       0x19da3b000 -        0x19e0d4ebf  com.apple.VN (9.5.4 - 9.5.4) <C1FBC38D-48A8-3ABD-BB9A-880EB249941F> /System/Library/Frameworks/Vision.framework/Versions/A/Vision
+       0x19e0d5000 -        0x19e0d53ef  libswiftFoundation.dylib (2000) <B4CC121A-1E35-3D84-8CE8-307306CAEF77> /usr/lib/swift/libswiftFoundation.dylib
+       0x19e78e000 -        0x19e8980df  com.apple.CoreBluetooth (196.5.0.5) <303C8541-7205-3E7E-985D-D30776E3F6D3> /System/Library/Frameworks/CoreBluetooth.framework/Versions/A/CoreBluetooth
+       0x19e899000 -        0x19e8a85df  com.apple.SymptomDiagnosticReporter (1.0 - 411.160.2) <85307EE1-4EE4-3AA7-B75A-F1EA29AAF863> /System/Library/PrivateFrameworks/SymptomDiagnosticReporter.framework/Versions/A/SymptomDiagnosticReporter
+       0x19e8a9000 -        0x19e8d725f  com.apple.PowerLog (1.0 - 1) <12C75BDD-98FC-369C-BD41-AAEE9D71D85E> /System/Library/PrivateFrameworks/PowerLog.framework/Versions/A/PowerLog
+       0x19e8e5000 -        0x19e9966df  com.apple.DiscRecording (9.0.3 - 9030.4.5) <06D03A94-3021-343E-8DEC-8B9BA4CBDA10> /System/Library/Frameworks/DiscRecording.framework/Versions/A/DiscRecording
+       0x19e997000 -        0x19e9c8137  com.apple.MediaKit (16 - 938) <42BDEE88-2D74-3BFF-857F-2DBAE580AD65> /System/Library/PrivateFrameworks/MediaKit.framework/Versions/A/MediaKit
+       0x19eaad000 -        0x19eab923f  com.apple.CoreAUC (620.1 - 620.1) <D37ECC08-CB30-3BA1-8DDA-6DB6C7CA3C0B> /System/Library/PrivateFrameworks/CoreAUC.framework/Versions/A/CoreAUC
+       0x19eaba000 -        0x19eabd77b  com.apple.Mangrove (1.0 - 25) <B8F5A19B-716C-36FB-AE63-0325270A52FC> /System/Library/PrivateFrameworks/Mangrove.framework/Versions/A/Mangrove
+       0x19eabe000 -        0x19eaebf87  com.apple.CoreAVCHD (6.0.0 - 6244.1) <38D3A260-DCA0-39A5-8EB4-65ABE1C1516B> /System/Library/PrivateFrameworks/CoreAVCHD.framework/Versions/A/CoreAVCHD
+       0x19f287000 -        0x19f46eabf  com.apple.CoreTelephony (113 - 13193) <2593E1B3-DEF8-347D-9406-4DF725B5FA3D> /System/Library/Frameworks/CoreTelephony.framework/Versions/A/CoreTelephony
+       0x19f48b000 -        0x19f4a1950  libswiftDispatch.dylib (1542.160.2) <196D36E9-3D7B-3685-8287-0C906B6404B3> /usr/lib/swift/libswiftDispatch.dylib
+       0x19f4a2000 -        0x19f7111bf  com.apple.AVFCore (1.0 - 2430.13.1) <BA1C779F-3C4E-319B-9FE2-E9FB2FD34CF4> /System/Library/PrivateFrameworks/AVFCore.framework/Versions/A/AVFCore
+       0x19f712000 -        0x19f7eb3bf  com.apple.FrontBoardServices (1000.4.12 - 1000.4.12) <6AAA99A6-5713-3E32-B885-04AEAAD52A75> /System/Library/PrivateFrameworks/FrontBoardServices.framework/Versions/A/FrontBoardServices
+       0x19f7ec000 -        0x19f878c3f  com.apple.BoardServices (1.0 - 732.1.1) <1D7AC93D-0063-3B22-9237-1AC1181F57CC> /System/Library/PrivateFrameworks/BoardServices.framework/Versions/A/BoardServices
+       0x19f8b9000 -        0x19f8c653f  com.apple.GraphicsServices (1.0 - 1.0) <691C6DEA-086E-3A7B-9399-B76F61EA55D1> /System/Library/PrivateFrameworks/GraphicsServices.framework/Versions/A/GraphicsServices
+       0x19f8cb000 -        0x19f94c17f  com.apple.CryptoTokenKit (1.0 - 1) <E45DCC2B-8888-3B74-8179-E45557253E79> /System/Library/Frameworks/CryptoTokenKit.framework/Versions/A/CryptoTokenKit
+       0x19fbe3000 -        0x19fc04e9f  com.apple.DebugSymbols (216 - 217) <0934C19B-C589-308C-9861-642235748590> /System/Library/PrivateFrameworks/DebugSymbols.framework/Versions/A/DebugSymbols
+       0x19fc05000 -        0x19fd6539f  com.apple.CoreSymbolication (16.0 - 64575.57.1) <B6CB7483-3650-391B-B477-A983AFBCBB27> /System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A/CoreSymbolication
+       0x19fd66000 -        0x19fd7009f  com.apple.CoreTime (334.0.16.3 - 334.0.16.3) <C1014F42-C4F4-39A8-B696-C2802C9E82E1> /System/Library/PrivateFrameworks/CoreTime.framework/Versions/A/CoreTime
+       0x19fd71000 -        0x19fea241f  com.apple.Rapport (7.1 - 715.2) <908D1152-B41D-3F66-8AA9-DBBC5F27D0A8> /System/Library/PrivateFrameworks/Rapport.framework/Versions/A/Rapport
+       0x1a123c000 -        0x1a16fd83f  com.apple.CoreWiFi (1.0 - 1006.2) <7D60DA7F-C03F-3046-8E45-AD43CD468ADF> /System/Library/PrivateFrameworks/CoreWiFi.framework/Versions/A/CoreWiFi
+       0x1a16fe000 -        0x1a17707ff  com.apple.BackBoardServices (1.0 - 1.0) <CCC0195D-560B-3180-87E1-B66895B2EF9A> /System/Library/PrivateFrameworks/BackBoardServices.framework/Versions/A/BackBoardServices
+       0x1a1771000 -        0x1a17ac4ef  com.apple.LDAPFramework (2.4.28 - 194.5) <7779E368-1EF2-38C0-893B-FAB57B3AFB6B> /System/Library/Frameworks/LDAP.framework/Versions/A/LDAP
+       0x1a17ad000 -        0x1a17ae7b7  com.apple.TrustEvaluationAgent (2.0 - 38) <896C9C2E-F4D5-3ED5-A1D7-34FFD4183DCE> /System/Library/PrivateFrameworks/TrustEvaluationAgent.framework/Versions/A/TrustEvaluationAgent
+       0x1a18dc000 -        0x1a199561f  com.apple.DiskImagesFramework (683.160.3.702.1 - 683.160.3.702.1) <B1379827-9EE4-320C-B8D7-EEE6AF3FD8D8> /System/Library/PrivateFrameworks/DiskImages.framework/Versions/A/DiskImages
+       0x1a19d6000 -        0x1a19ec59f  com.apple.RemoteServiceDiscovery (1.0 - 219.160.4) <A822CC29-54E3-3370-AA04-A3A8137293F7> /System/Library/PrivateFrameworks/RemoteServiceDiscovery.framework/Versions/A/RemoteServiceDiscovery
+       0x1a19ed000 -        0x1a1a02c3f  com.apple.xpc.RemoteXPC (1.0 - 3102.160.5.700.1) <C998AAB1-7EF1-348A-95A2-C6C78BD92B2E> /System/Library/PrivateFrameworks/RemoteXPC.framework/Versions/A/RemoteXPC
+       0x1a1a97000 -        0x1a1b17f5b  libcurl.4.dylib (168.0.0.700.1) <E818B124-DAF1-3391-B424-29696797C1F3> /usr/lib/libcurl.4.dylib
+       0x1a1b1e000 -        0x1a1b6141f  com.apple.AppSupport (1.0.0 - 29) <F48CECF4-9200-3BD0-8627-EEE552D95098> /System/Library/PrivateFrameworks/AppSupport.framework/Versions/A/AppSupport
+       0x1a1e31000 -        0x1a1e31927  com.apple.ApplicationServices (48 - 66) <A0C5CC3E-9875-3D21-B235-8BB4A3E3EF55> /System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices
+       0x1a1e32000 -        0x1a1e34f3f  com.apple.InternationalTextSearch (1.0 - 1) <05D28316-6C43-3D9B-ACE4-83CC8C924207> /System/Library/PrivateFrameworks/InternationalTextSearch.framework/Versions/A/InternationalTextSearch
+       0x1a2401000 -        0x1a2404d3f  com.apple.security.CryptoKit-C-Bridging (1.0 - 1) <B95F2C91-B622-3505-9472-79AB2C259C07> /System/Library/PrivateFrameworks/CryptoKitCBridging.framework/Versions/A/CryptoKitCBridging
+       0x1a2405000 -        0x1a24053f7  libHeimdalProxy.dylib (88) <B186FAD4-12C7-3102-BD68-38B17DB64B69> /System/Library/Frameworks/Kerberos.framework/Versions/A/Libraries/libHeimdalProxy.dylib
+       0x1a2406000 -        0x1a2406512  com.apple.audio.units.AudioUnit (1.14 - 1.14) <9FA70ACC-428D-3929-8412-0D9C183A9BA3> /System/Library/Frameworks/AudioUnit.framework/Versions/A/AudioUnit
+       0x1a2430000 -        0x1a244eb9f  com.apple.StreamingZip (1.0 - 1) <E5C0A888-8684-36A3-9873-7555C41AC4E6> /System/Library/PrivateFrameworks/StreamingZip.framework/Versions/A/StreamingZip
+       0x1a24a8000 -        0x1a24ab6bf  libswiftObjectiveC.dylib (951.7) <7141DB04-BEA7-3EB1-8C48-9832067B2146> /usr/lib/swift/libswiftObjectiveC.dylib
+       0x1a24ac000 -        0x1a24c96ff  libswiftos.dylib (1082) <DAF463DD-7C2F-348D-855F-B808D8B1357A> /usr/lib/swift/libswiftos.dylib
+       0x1a2590000 -        0x1a33e173f  com.apple.vision.EspressoFramework (1.0 - 3525.1.1) <B55D32AA-9BDD-3D39-A23A-AD44CBF8EFB4> /System/Library/PrivateFrameworks/Espresso.framework/Versions/A/Espresso
+       0x1a33e2000 -        0x1a341299f  com.apple.ANEServices (9.512 - 9.512) <33D2DCC5-D000-3621-9A0C-6C229F3D66F6> /System/Library/PrivateFrameworks/ANEServices.framework/Versions/A/ANEServices
+       0x1a3413000 -        0x1a34a185f  com.apple.proactive.support.ProactiveSupport (1.0 - 418.1) <FB918BF3-DD01-3D01-A85B-4F33E62A29C4> /System/Library/PrivateFrameworks/ProactiveSupport.framework/Versions/A/ProactiveSupport
+       0x1a35a0000 -        0x1a35c429f  com.apple.ASEProcessing (1.55.0 - 1.55.0) <76EEF3D6-8C96-3739-9FF8-18A165BF85A1> /System/Library/PrivateFrameworks/ASEProcessing.framework/Versions/A/ASEProcessing
+       0x1a4669000 -        0x1a46d713f  com.apple.CoreML.AppleNeuralEngine (1.0 - 1) <C87EE0B5-C3C2-3B88-A0FD-9641B0A1E324> /System/Library/PrivateFrameworks/AppleNeuralEngine.framework/Versions/A/AppleNeuralEngine
+       0x1a4825000 -        0x1a48f647f  com.apple.audio.midi.CoreMIDI (2.0 - 88) <ADC218C2-A737-39F2-A92D-CE4C2B54011C> /System/Library/Frameworks/CoreMIDI.framework/Versions/A/CoreMIDI
+       0x1a5539000 -        0x1a553d75f  com.apple.IOSurfaceAccelerator (1.0.0 - 1.0.0) <534EDB2F-6546-320E-A56C-3642BC3F93E9> /System/Library/PrivateFrameworks/IOSurfaceAccelerator.framework/Versions/A/IOSurfaceAccelerator
+       0x1a9127000 -        0x1a93688ff  com.apple.AVFCapture (1.0 - 665.140.9) <2FEDCCE0-65DB-3B4E-92A9-ADF6199D690E> /System/Library/PrivateFrameworks/AVFCapture.framework/Versions/A/AVFCapture
+       0x1a9369000 -        0x1a9499d1f  com.apple.Quagga (186 - 186) <71A17227-2028-3DFF-87F7-5C7A23B9B932> /System/Library/PrivateFrameworks/Quagga.framework/Versions/A/Quagga
+       0x1a949a000 -        0x1a9ad4e9f  com.apple.CMCapture (1.0 - 665.140.9) <EEC1A766-31EF-3132-A98A-08C95B8E55BC> /System/Library/PrivateFrameworks/CMCapture.framework/Versions/A/CMCapture
+       0x1a9ad5000 -        0x1a9c5891f  com.apple.RenderBox (7.4.25 - 7.4.25) <BAC82B7B-9370-3499-9A4B-275F14DE231E> /System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox
+       0x1aa809000 -        0x1aa81c9ff  com.apple.HID (1.0 - 1) <D50AA033-EC02-3CF3-8268-FC16D2E50F0F> /System/Library/PrivateFrameworks/HID.framework/Versions/A/HID
+       0x1ab70d000 -        0x1ab70e17f  com.apple.PhoneNumbers (1.0 - 1) <DCC81104-2225-38B7-87C4-74C8288653FB> /System/Library/PrivateFrameworks/PhoneNumbers.framework/Versions/A/PhoneNumbers
+       0x1ab719000 -        0x1ab824a3f  com.apple.accessibility.AXCoreUtilities (1.0 - 1) <9CF1F24E-FE73-3DB4-AF60-1AEDE240764A> /System/Library/PrivateFrameworks/AXCoreUtilities.framework/Versions/A/AXCoreUtilities
+       0x1ab825000 -        0x1ab85b7ff  libAccessibility.dylib (3191.39) <AA5E9FFD-E472-3688-8B7B-C97EE15B4CF5> /usr/lib/libAccessibility.dylib
+       0x1af3fe000 -        0x1af40d29f  com.apple.NetFS (6.0 - 4.0) <9B589A9D-3944-382A-AE50-3B414DE2A11E> /System/Library/Frameworks/NetFS.framework/Versions/A/NetFS
+       0x1af959000 -        0x1af959357  libswiftCoreGraphics.dylib (17) <78D3F4BF-FE11-36B7-BC54-FC7390AC215E> /usr/lib/swift/libswiftCoreGraphics.dylib
+       0x1af95a000 -        0x1af95c707  libswiftDarwin.dylib (377.160.5) <ACB7B7D9-D342-3D13-811C-6D9DBF43CF4B> /usr/lib/swift/libswiftDarwin.dylib
+       0x1b1547000 -        0x1b18e129f  com.apple.coremotion (3077.0.4.3 - 3077.0.4.3) <A857470F-42E7-3A59-A2BE-30C37F0C2B02> /System/Library/Frameworks/CoreMotion.framework/Versions/A/CoreMotion
+       0x1b1949000 -        0x1b19495a7  com.apple.avfoundation (2.0 - 2430.13.1) <2BCFB815-2C0A-3C76-AFD7-4A970AF4D0E4> /System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation
+       0x1b1a7d000 -        0x1b1b664df  libquic.dylib (5812.160.9) <7AB66E2C-0752-338B-B86F-D285B4C09243> /usr/lib/libquic.dylib
+       0x1b1b72000 -        0x1b1b9b5bf  com.apple.private.SystemPolicy (1.0 - 1) <FB7D9D72-4434-3357-963E-673C0FF5B2B3> /System/Library/PrivateFrameworks/SystemPolicy.framework/Versions/A/SystemPolicy
+       0x1b2718000 -        0x1b279185f  com.apple.NaturalLanguage (1.0 - 114) <C65C66A7-A309-3C36-B1A6-EC41AF90F8B3> /System/Library/Frameworks/NaturalLanguage.framework/Versions/A/NaturalLanguage
+       0x1b2a58000 -        0x1b2ae6c1f  com.apple.LoggingSupport (1.0 - 1861.160.4.700.1) <B67E6479-ED9A-391F-9E53-9BF4A9B4A613> /System/Library/PrivateFrameworks/LoggingSupport.framework/Versions/A/LoggingSupport
+       0x1b2ae7000 -        0x1b2af3acb  com.apple.MallocStackLogging (1.0 - 65000) <4A6B2663-20AB-3977-BC7B-D2E00AE2081A> /System/Library/PrivateFrameworks/MallocStackLogging.framework/Versions/A/MallocStackLogging
+       0x1b2b19000 -        0x1b2b73d9f  libmis.dylib (463.160.2) <419770CF-2387-32FF-8B40-C1104BA6884B> /usr/lib/libmis.dylib
+       0x1b2b74000 -        0x1b2b77c5f  com.apple.gpusw.GPURawCounter (34 - 34) <DB0AF0F6-7E3C-3DA6-9FFB-A690FC5EF79B> /System/Library/PrivateFrameworks/GPURawCounter.framework/Versions/A/GPURawCounter
+       0x1b2b78000 -        0x1b2b9787f  libswiftCoreAudio.dylib (411.701.3) <66636572-FC13-3B03-9913-C93F49A5DAEC> /usr/lib/swift/libswiftCoreAudio.dylib
+       0x1b2b98000 -        0x1b2b9e327  libswiftCoreFoundation.dylib (2411) <3B397CB0-2C97-36BF-BFD6-55B9E3A1DBDF> /usr/lib/swift/libswiftCoreFoundation.dylib
+       0x1b2bab000 -        0x1b2bf7843  libswiftXPC.dylib (128.120.2) <B91BB045-8988-3133-9B81-939409331DDC> /usr/lib/swift/libswiftXPC.dylib
+       0x1b2bf8000 -        0x1b2bf87ff  libswiftCoreImage.dylib (2.2) <A3A26F5C-8DE7-345D-985D-5925300DE435> /usr/lib/swift/libswiftCoreImage.dylib
+       0x1b2bf9000 -        0x1b2bf98a3  libswiftIOKit.dylib (1) <C2316895-0A8D-3BE6-8F1D-B3A4A197A41B> /usr/lib/swift/libswiftIOKit.dylib
+       0x1b3568000 -        0x1b35e6b1f  com.apple.TrialProto (1.0 - 474.2.18.2.1) <D5AE3489-68D3-3AD5-B050-9012C070C396> /System/Library/PrivateFrameworks/TrialProto.framework/Versions/A/TrialProto
+       0x1b35e7000 -        0x1b36907df  com.apple.trial (1.0 - 474.2.18.2.1) <ABA03258-B859-397B-9C18-FB5C3B53765D> /System/Library/PrivateFrameworks/Trial.framework/Versions/A/Trial
+       0x1b4c2b000 -        0x1b4c642c7  libbootpolicy.dylib (289.160.2) <DF315D59-8662-3137-A1EB-2EDE5E4987F6> /usr/lib/libbootpolicy.dylib
+       0x1b5d10000 -        0x1b5d3e9df  com.apple.skp.FeedbackLogger (1.0 - 1) <03EB8C13-F5B1-3FFF-B7D7-5619726142BA> /System/Library/PrivateFrameworks/FeedbackLogger.framework/Versions/A/FeedbackLogger
+       0x1b66f4000 -        0x1b670b88b  libswiftsimd.dylib (23) <DE69EF83-68A9-3267-B088-5AED9B1D0BA5> /usr/lib/swift/libswiftsimd.dylib
+       0x1b6982000 -        0x1b6b590ff  com.apple.TextInput (1.0 - 1.0) <31EA21A2-E30D-3DCD-BFF4-6A296CFA28A2> /System/Library/PrivateFrameworks/TextInput.framework/Versions/A/TextInput
+       0x1b7de0000 -        0x1b7e1c36b  libncurses.5.4.dylib (79.0.0.701.1) <E897FC2F-2076-3095-B1E0-297D3CEA8372> /usr/lib/libncurses.5.4.dylib
+       0x1b7e1d000 -        0x1b7e2637f  com.apple.IOAccelMemoryInfo (1.0 - 1) <5794E11C-1FEF-37B9-B347-3315736D625F> /System/Library/PrivateFrameworks/IOAccelMemoryInfo.framework/Versions/A/IOAccelMemoryInfo
+       0x1b85b4000 -        0x1b94af55f  com.apple.siri.SiriInstrumentation (1.0 - 1) <3DC6E78B-A98B-377F-A842-D30FC9BCF9B5> /System/Library/PrivateFrameworks/SiriInstrumentation.framework/Versions/A/SiriInstrumentation
+       0x1b94ed000 -        0x1b94f60be  libswiftCoreMIDI.dylib (6) <3604FA87-191C-3382-9ED7-10C4C2240196> /usr/lib/swift/libswiftCoreMIDI.dylib
+       0x1b9cde000 -        0x1b9ce4bbf  com.apple.MSUDataAccessor (1.0 - 1) <E22442FB-4598-3EF3-9235-B14174F3EF06> /System/Library/PrivateFrameworks/MSUDataAccessor.framework/Versions/A/MSUDataAccessor
+       0x1ba107000 -        0x1ba169ddf  com.apple.SoftwareUpdateCoreSupport (1.0 - 1) <475F02C7-6B5F-3FD6-B3E9-B6DF99927A7F> /System/Library/PrivateFrameworks/SoftwareUpdateCoreSupport.framework/Versions/A/SoftwareUpdateCoreSupport
+       0x1bbd1a000 -        0x1bbd5f0ff  com.apple.AttributeGraph (7.0.80 - 7.0.80) <8875B959-3F8F-3C73-BBF7-714B4A48379E> /System/Library/PrivateFrameworks/AttributeGraph.framework/Versions/A/AttributeGraph
+       0x1bbed1000 -        0x1bc77769f  libfaceCore.dylib (9.5.4) <88E0ED62-EC56-310F-A81C-8323F45225D6> /System/Library/Frameworks/Vision.framework/libfaceCore.dylib
+       0x1bc778000 -        0x1bc9ea59f  com.apple.TextRecognition (1.0 - 157) <CFD39663-1C95-30DF-9480-ACE719252826> /System/Library/PrivateFrameworks/TextRecognition.framework/Versions/A/TextRecognition
+       0x1bc9eb000 -        0x1bca0225f  com.apple.Futhark (1.0 - 1) <3F51B0E6-9EF1-3BAA-A342-0B9D3A1748A0> /System/Library/PrivateFrameworks/Futhark.framework/Versions/A/Futhark
+       0x1bcf44000 -        0x1bcf7dba7  com.apple.MobileBluetooth (1.0 - 1.0) <155B86D6-0B5C-3027-999A-159A0554AD42> /System/Library/PrivateFrameworks/MobileBluetooth.framework/Versions/A/MobileBluetooth
+       0x1bdc35000 -        0x1bdc8c25f  com.apple.biome.BiomeFoundation (1.0 - 209.22) <56CF0DE2-487C-316C-AE34-16FED51FFE64> /System/Library/PrivateFrameworks/BiomeFoundation.framework/Versions/A/BiomeFoundation
+       0x1c093a000 -        0x1c09b13df  com.apple.acg.InertiaCam (1.0 - 1) <E5A4E698-7FA9-35E6-B1C0-0652D7A6E163> /System/Library/PrivateFrameworks/InertiaCam.framework/Versions/A/InertiaCam
+       0x1c0b73000 -        0x1c0b80a1f  libswiftMetal.dylib (373.7.1) <48F9AFD3-F894-38A3-90D6-E5D441B7AE62> /usr/lib/swift/libswiftMetal.dylib
+       0x1c0b81000 -        0x1c0b87e05  libswiftCompression.dylib (11) <EAE14258-3386-3410-B1D8-64736B0967E0> /usr/lib/swift/libswiftCompression.dylib
+       0x1c1abb000 -        0x1c1b65d7f  libFDR.dylib (1499.160.2) <4C334A1E-83F5-35CA-A1D5-5185E29C81E5> /usr/lib/libFDR.dylib
+       0x1c1b66000 -        0x1c1be643f  com.apple.TimeSync (1.0 - 1460.4) <8B73C1F9-D065-3B3E-947B-7B048E467A9F> /System/Library/PrivateFrameworks/TimeSync.framework/Versions/A/TimeSync
+       0x1c1be7000 -        0x1c21b233f  com.apple.biome.BiomeStreams (1.0 - 209.22) <11C87F1E-CC13-35F3-8F10-10C6EE7CFE5B> /System/Library/PrivateFrameworks/BiomeStreams.framework/Versions/A/BiomeStreams
+       0x1c2686000 -        0x1c269a8ff  com.apple.SoftwareUpdateCoreConnect (1.0 - 1) <4282E980-73AA-3AFB-A86D-B890298A4CE0> /System/Library/PrivateFrameworks/SoftwareUpdateCoreConnect.framework/Versions/A/SoftwareUpdateCoreConnect
+       0x1c382a000 -        0x1c3833b5f  com.apple.audio.IOKitten (300.1 - 300.1) <62506096-D0F6-31B9-80B6-1CA94F37CF0C> /System/Library/PrivateFrameworks/IOKitten.framework/Versions/A/IOKitten
+       0x1c4ade000 -        0x1c4b48c1f  com.apple.osanalytics.OSAnalytics (1.0 - 1) <F87D0962-0DCC-3263-8923-2A148D4037AA> /System/Library/PrivateFrameworks/OSAnalytics.framework/Versions/A/OSAnalytics
+       0x1c5f9b000 -        0x1c5f9cf9f  libswiftQuartzCore.dylib (5) <70766F0E-4DCF-37D4-A24E-565526212D14> /usr/lib/swift/libswiftQuartzCore.dylib
+       0x1c638e000 -        0x1c63938e7  com.apple.kperf (1.0 - 1) <EE4CFA78-29BC-3E25-8B31-3ABA2E5086EF> /System/Library/PrivateFrameworks/kperf.framework/Versions/A/kperf
+       0x1c64a5000 -        0x1c64aa63f  com.apple.MobileSystemServices (1.0 - 1) <C7F00204-AD01-3660-9DFA-72FB9F925C97> /System/Library/PrivateFrameworks/MobileSystemServices.framework/Versions/A/MobileSystemServices
+       0x1c7a97000 -        0x1c7ab929f  libamsupport.dylib (434.160.4) <ED360406-AA45-334A-96DA-AFE2F9C46256> /usr/lib/libamsupport.dylib
+       0x1c7e95000 -        0x1c7ef50ff  com.apple.biome.BiomePubSub (1.0 - 209.22) <EFC3D56B-2935-3470-9D0F-D4078AF67CB4> /System/Library/PrivateFrameworks/BiomePubSub.framework/Versions/A/BiomePubSub
+       0x1c7ef6000 -        0x1c7f3919f  com.apple.biome.BiomeStorage (1.0 - 209.22) <027C338C-2145-3062-88B3-6EE24A906260> /System/Library/PrivateFrameworks/BiomeStorage.framework/Versions/A/BiomeStorage
+       0x1caa34000 -        0x1caa4313f  libswiftUniformTypeIdentifiers.dylib (877.5.2) <46D4134D-32BB-3D9B-96B2-61FBFEA405B6> /usr/lib/swift/libswiftUniformTypeIdentifiers.dylib
+       0x1caa44000 -        0x1cab09a9b  libswiftAccelerate.dylib (77.100.2) <B8087448-23F0-366A-8A4E-F5F35F891AAC> /usr/lib/swift/libswiftAccelerate.dylib
+       0x1cac63000 -        0x1cac7411f  libpartition2_dynamic.dylib (3476.160.2) <251FA6C1-E9D3-398B-9437-DC8B18DB48A1> /usr/lib/libpartition2_dynamic.dylib
+       0x1cb1d2000 -        0x1cb1dcfdf  com.apple.AFKUser (1.0 - 1) <CFE481F7-2569-3099-8547-4F09B8F2943F> /System/Library/PrivateFrameworks/AFKUser.framework/Versions/A/AFKUser
+       0x1cd68d000 -        0x1cd697b3f  com.apple.CPMS (1.0 - 1) <928B706F-43D8-3215-B058-92838A3CF9A0> /System/Library/PrivateFrameworks/CPMS.framework/Versions/A/CPMS
+       0x1cebd9000 -        0x1cec3a75f  libswiftCoreMedia.dylib (3330.13.105.4) <4F4F9615-BE1E-3206-9510-4078B0A3B596> /usr/lib/swift/libswiftCoreMedia.dylib
+       0x1d038c000 -        0x1d038dbbf  libswiftOSLog.dylib (10) <FC467420-250D-3856-B5B8-6F773AF23BEC> /usr/lib/swift/libswiftOSLog.dylib
+       0x1d0625000 -        0x1d066d5df  libswiftAVFoundation.dylib (2430.13.1) <4249D335-2089-31E6-BBDC-014841023C7C> /usr/lib/swift/libswiftAVFoundation.dylib
+       0x1d44a5000 -        0x1d45b1d5f  com.apple.Symbolication (16.0 - 64575.70.1) <A8A4A15D-C3A7-3F3A-BCAE-F3ED6307DA94> /System/Library/PrivateFrameworks/Symbolication.framework/Versions/A/Symbolication
+       0x1d4c7c000 -        0x1d4c854d3  com.apple.framework.netrb (1.0 - 1) <7894AB0A-1C8B-3DDC-B581-3F4CF88A6F46> /System/Library/PrivateFrameworks/Netrb.framework/Versions/A/Netrb
+       0x1d4cba000 -        0x1d4cdec1f  com.apple.CoreMaterial (1.0 - 1) <040B9DBD-6D34-35D3-96D8-245099EEBB08> /System/Library/PrivateFrameworks/CoreMaterial.framework/Versions/A/CoreMaterial
+       0x1d8b39000 -        0x1d8b493ff  com.apple.OSLog (1.0 - 1861.160.4.700.1) <3FFE61BB-2BBC-3722-8B11-42813B6330C5> /System/Library/Frameworks/OSLog.framework/Versions/A/OSLog
+       0x1d8e4d000 -        0x1d8f5e75f  com.apple.InternalSwiftProtobuf (1.0 - 1.26.0) <9CF0E34A-8FEE-3A92-A454-24FF335AE0F4> /System/Library/PrivateFrameworks/InternalSwiftProtobuf.framework/Versions/A/InternalSwiftProtobuf
+       0x1d9024000 -        0x1d902f0bf  com.apple.HIDDisplay (1.0 - 1) <BD2C7B06-0452-3385-A739-8F07AE54F8C1> /System/Library/PrivateFrameworks/HIDDisplay.framework/Versions/A/HIDDisplay
+       0x1dbc5b000 -        0x1dbd00cff  com.apple.security.CryptoKit (1.0 - 1) <84B75B26-000A-3FD6-B1A4-9EBB483A1C29> /System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit
+       0x1def11000 -        0x1def2ed9f  libedit.3.dylib (65) <55CEE3FF-EB7E-3B75-9AF1-0E00F1755518> /usr/lib/libedit.3.dylib
+       0x1e1059000 -        0x1e1059af3  com.apple.FeatureFlags (1.0 - 103) <F8CACA60-18BC-30E1-8E18-93C80186800D> /System/Library/PrivateFrameworks/FeatureFlags.framework/Versions/A/FeatureFlags
+       0x1e1065000 -        0x1e106ccbf  libswiftNaturalLanguage.dylib (4.3) <691751D1-2998-385B-80C2-888B3B5EF36E> /usr/lib/swift/libswiftNaturalLanguage.dylib
+       0x1e10de000 -        0x1e112fd3f  com.apple.WiFiPeerToPeer (861.4.0 - 861.4) <9FB60267-E2C0-3651-A064-D152956E90D2> /System/Library/PrivateFrameworks/WiFiPeerToPeer.framework/Versions/A/WiFiPeerToPeer
+       0x1ea14e000 -        0x1ea17024f  libswiftSwiftOnoneSupport.dylib (6.3.2 - 6.3.2.1.11) <FC17C020-7FD1-358F-AE89-63C6D26DFA13> /usr/lib/swift/libswiftSwiftOnoneSupport.dylib
+       0x1ea7ad000 -        0x1ea7af5bf  com.apple.ConfigProfileHelper (18.0 - 1800) <5B5620ED-6CB6-3C7C-AD34-1B073387F9D5> /System/Library/PrivateFrameworks/ConfigProfileHelper.framework/Versions/A/ConfigProfileHelper
+       0x228209000 -        0x229882067  com.apple.ANECompiler (9.510.0 - 9.510.0) <2C63556F-9A33-3873-B3DA-688A354B7B70> /System/Library/PrivateFrameworks/ANECompiler.framework/Versions/A/ANECompiler
+       0x22ae80000 -        0x22ae87657  libCoreFSCache.dylib (352.4) <46A96137-3BE4-38CD-AE4E-BE51074D6DDB> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCoreFSCache.dylib
+       0x22ae88000 -        0x22ae8d67f  libCoreVMClient.dylib (352.4) <3C75005C-022E-39AB-BFFE-D4AB3869EDDC> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCoreVMClient.dylib
+       0x22ae8e000 -        0x22ae9e2b7  com.apple.opengl (23.1.1 - 23.1.1) <C1318FC7-8577-3EFC-81BB-EF4B91ADCBB9> /System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL
+       0x22ae9f000 -        0x22aea17bf  libCVMSPluginSupport.dylib (23.1.1) <DF6AE818-D6FC-3AF2-BD5E-0AA9FD0BA91C> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCVMSPluginSupport.dylib
+       0x22aea2000 -        0x22aeaa4ff  libGFXShared.dylib (23.1.1) <9F9EBBEC-B6DA-38AD-AD0F-D924EBF6820F> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGFXShared.dylib
+       0x22aeab000 -        0x22aede54b  libGLImage.dylib (23.1.1) <09E61A14-CD45-3E85-AF27-EE10BDD9A46D> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLImage.dylib
+       0x22aedf000 -        0x22af185bf  libGLU.dylib (23.1.1) <E131F9DA-7CE4-3B77-B2EA-A2F5B5A9B3B7> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLU.dylib
+       0x22b06f000 -        0x22b078bc7  libGL.dylib (23.1.1) <2B0F2036-D9E5-3609-AEB1-2DFA12F45594> /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+       0x22b3fb000 -        0x22b53d9ff  com.apple.audio.AVFAudio (1.0 - 743.508) <86652388-8BE9-3FCA-B4F5-4275934FD31F> /System/Library/Frameworks/AVFAudio.framework/Versions/A/AVFAudio
+       0x22b53f000 -        0x22b5b9ebf  com.apple.AVRouting (1.0 - 1) <1E081B0B-895B-374D-B5A5-5249DA8D7517> /System/Library/Frameworks/AVRouting.framework/Versions/A/AVRouting
+       0x22c88f000 -        0x22c8d7fdf  com.apple.CoreTransferable (1.0.1 - 1) <98AFDDAF-2326-34CE-A30A-DA4798869129> /System/Library/Frameworks/CoreTransferable.framework/Versions/A/CoreTransferable
+       0x22cdaa000 -        0x22cdb7bff  com.apple.DataDetection (8.0 - 821.7) <EB62274B-D03D-3FF4-B295-6ED55D993360> /System/Library/Frameworks/DataDetection.framework/Versions/A/DataDetection
+       0x22cdc1000 -        0x22cdd875f  com.apple.dt.DeveloperToolsSupport (23.40.26 - 23.40.26) <8788CB7C-2560-3C93-99CD-054C3269F815> /System/Library/Frameworks/DeveloperToolsSupport.framework/Versions/A/DeveloperToolsSupport
+       0x22cf0b000 -        0x22d07ef1f  com.apple.ExtensionFoundation (97 - 97) <AB0D2100-2C64-3C3F-B32A-434BA8ADDA97> /System/Library/Frameworks/ExtensionFoundation.framework/Versions/A/ExtensionFoundation
+       0x22e2f2000 -        0x22e334a1f  com.apple.LightweightCodeRequirements (1.0 - 1) <8C5FB0B0-74F3-3DEE-8D82-3800A5231447> /System/Library/Frameworks/LightweightCodeRequirements.framework/Versions/A/LightweightCodeRequirements
+       0x22f158000 -        0x22f1761ff  com.apple.MPSBenchmarkLoop (1.0 - 1) <49877A92-986C-31B1-8C74-67A2EF5C56E8> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSBenchmarkLoop.framework/Versions/A/MPSBenchmarkLoop
+       0x22f177000 -        0x22f18ae7f  com.apple.MPSFunctions (1.0 - 1) <CEFC6932-0769-3D08-9D41-E466C6778729> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSFunctions.framework/Versions/A/MPSFunctions
+       0x22f18b000 -        0x22f19053f  com.apple.MPSHost (1.0 - 1) <DC1000EF-B106-3D3C-AD53-CB30B980EC37> /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSHost.framework/Versions/A/MPSHost
+       0x22f191000 -        0x2304c883f  com.apple.MetalPerformanceShadersGraph (6.5.1 - 6.5.1) <BBD7635A-F442-39A0-8055-A784B51BEFA1> /System/Library/Frameworks/MetalPerformanceShadersGraph.framework/Versions/A/MetalPerformanceShadersGraph
+       0x23243b000 -        0x2325a74bf  com.apple.SwiftData (1.0 - 135) <7C841237-6A7B-3D5A-BC78-C7C281304462> /System/Library/Frameworks/SwiftData.framework/Versions/A/SwiftData
+       0x2325a8000 -        0x23350491f  com.apple.SwiftUICore (7.6.1 - 7.6.1) <82CC44D4-91DA-3001-8F9C-0CE8047B2004> /System/Library/Frameworks/SwiftUICore.framework/Versions/A/SwiftUICore
+       0x233505000 -        0x233518e3f  com.apple.Symbols (1.0 - 190.4.0.1) <62EC6A4F-2EC6-3D86-9CED-BD0B8C5A72D0> /System/Library/Frameworks/Symbols.framework/Versions/A/Symbols
+       0x23351f000 -        0x23365db5f  com.apple.DataFrame (1.0 - 52) <B2CDB11E-6E23-30C0-A776-FBEC1A0394A9> /System/Library/Frameworks/TabularData.framework/Versions/A/TabularData
+       0x234499000 -        0x2344c3b5f  com.apple.CoreLocation.LocationEssentials (1.0 - 1) <F2FF6A02-31D3-310C-97AF-E81763E021AD> /System/Library/Frameworks/_LocationEssentials.framework/Versions/A/_LocationEssentials
+       0x239100000 -        0x239114abf  com.apple.AppleDeviceQuerySupport (1.0 - 408.120.3) <C06A95BC-E271-3CAC-9B72-D52562867520> /System/Library/PrivateFrameworks/AppleDeviceQuerySupport.framework/Versions/A/AppleDeviceQuerySupport
+       0x239167000 -        0x23918209f  com.apple.siri.flatbuffer.AppleFlatBuffers (1) <F47A8641-2C8B-332E-942A-897D64F8BFA4> /System/Library/PrivateFrameworks/AppleFlatBuffers.framework/Versions/A/AppleFlatBuffers
+       0x23953d000 -        0x2395cc5df  com.apple.proactive.AppleIntelligenceReporting (1.0 - 1) <89DE7BFC-FE07-38AF-8B2D-A4D9E73DF4CE> /System/Library/PrivateFrameworks/AppleIntelligenceReporting.framework/Versions/A/AppleIntelligenceReporting
+       0x2396c3000 -        0x239891bd7  com.apple.cmphoto.AppleJPEGXL (1.0 - 1) <F832EABC-7DB3-3DD8-8822-C8E26B883292> /System/Library/PrivateFrameworks/AppleJPEGXL.framework/Versions/A/AppleJPEGXL
+       0x239892000 -        0x23990db46  com.apple.AppleKeyStore (1.0 - 1.0) <5A427A96-52AA-3C53-AEAC-511636EFE836> /System/Library/PrivateFrameworks/AppleKeyStore.framework/Versions/A/AppleKeyStore
+       0x23a23a000 -        0x23a2529df  com.apple.private.AppleMobileFileIntegrity-fmk (1.0 - 1) <2846B1E6-5082-3DEE-9584-89F35463A694> /System/Library/PrivateFrameworks/AppleMobileFileIntegrity.framework/Versions/A/AppleMobileFileIntegrity
+       0x23a3ea000 -        0x23a465ea7  com.apple.ArgumentParserInternal (1.0 - 1.20.2) <2ABBA729-ABD7-3536-8F82-F800825D5931> /System/Library/PrivateFrameworks/ArgumentParserInternal.framework/Versions/A/ArgumentParserInternal
+       0x23a74c000 -        0x23a75e799  com.apple.AtomicsInternal (1.1.0 - 5026.6.1) <5E19FB03-4B93-3D08-80A2-B685DAD5140E> /System/Library/PrivateFrameworks/AtomicsInternal.framework/Versions/A/AtomicsInternal
+       0x23a81b000 -        0x23a83ddff  com.apple.imgaudio.AudioAnalytics (1.0 - 1) <62172E64-2743-3E62-8D77-2A45FCDE7BA2> /System/Library/PrivateFrameworks/AudioAnalytics.framework/Versions/A/AudioAnalytics
+       0x23ae81000 -        0x23aec985f  com.apple.BackBoardHIDEventFoundation (1.0 - 1) <22FA7C33-F2BD-3BA4-897C-B78A00B087CD> /System/Library/PrivateFrameworks/BackBoardHIDEventFoundation.framework/Versions/A/BackBoardHIDEventFoundation
+       0x23af62000 -        0x23af7b77f  com.apple.biome.BiomeDSL (1.0 - 209.22) <A22778D7-6CE9-3BED-8A73-1EE2D41FF723> /System/Library/PrivateFrameworks/BiomeDSL.framework/Versions/A/BiomeDSL
+       0x23af7c000 -        0x23b836f7f  com.apple.BiomeLibrary (274.60) <F2E38A7D-D2B5-3E0B-B33D-1926D0E6ACA8> /System/Library/PrivateFrameworks/BiomeLibrary.framework/Versions/A/BiomeLibrary
+       0x23b837000 -        0x23b83cb5f  com.apple.biome.BiomeSync (1.0 - 209.22) <F54B18FA-2747-38F9-B8F7-FB0AA86FBBC5> /System/Library/PrivateFrameworks/BiomeSync.framework/Versions/A/BiomeSync
+       0x23c28f000 -        0x23c29112f  com.apple.CMCaptureDevice (665.140.9) <E24B17CF-4FB8-3EC7-947A-0919CCA7FBE7> /System/Library/PrivateFrameworks/CMCaptureDevice.framework/Versions/A/CMCaptureDevice
+       0x23c354000 -        0x23c55c49f  com.apple.CMImaging (1.0 - 665.140.9) <C1C2D75A-15C6-341A-8A8C-DE38B16424F2> /System/Library/PrivateFrameworks/CMImaging.framework/Versions/A/CMImaging
+       0x23c55d000 -        0x23c727b9f  com.apple.CMPhoto (1.0 - 1) <48F52CAB-05B6-38DD-96BC-7D43569F4B24> /System/Library/PrivateFrameworks/CMPhoto.framework/Versions/A/CMPhoto
+       0x23ce6d000 -        0x23cf058bf  com.apple.biome.CascadeSets (1.0 - 209.22) <6B9621E7-9D2F-3F62-B959-F522A95019C9> /System/Library/PrivateFrameworks/CascadeSets.framework/Versions/A/CascadeSets
+       0x23cf21000 -        0x23cf26cff  com.apple.Centauri (1.0 - 1) <22BE8897-B145-3FF7-9AB6-81BB48FA3FF6> /System/Library/PrivateFrameworks/Centauri.framework/Versions/A/Centauri
+       0x23d418000 -        0x23d45059f  com.apple.CinematicFraming (1.0 - 665.140.9) <D374B56A-C568-3F6F-8EB7-C28A550CBD20> /System/Library/PrivateFrameworks/CinematicFraming.framework/Versions/A/CinematicFraming
+       0x23e29b000 -        0x23e2bf8ff  com.apple.CollectionViewCore (1.0 - 1) <FA524628-AEB6-30E4-BF6D-C187715391D6> /System/Library/PrivateFrameworks/CollectionViewCore.framework/Versions/A/CollectionViewCore
+       0x23e2c0000 -        0x23e3fe4ee  com.apple.CollectionsInternal (1.2.0 - 5026.6.1) <D805F1A8-DB8F-3EBB-A846-80D78CCB5BA2> /System/Library/PrivateFrameworks/CollectionsInternal.framework/Versions/A/CollectionsInternal
+       0x2406bb000 -        0x240758fff  com.apple.audio.coreaudio.Stravinsky (1.0 - 1) <C9E54011-60FF-339A-8834-1688B1A6BC48> /System/Library/PrivateFrameworks/CoreAudioOrchestration.framework/Versions/A/CoreAudioOrchestration
+       0x244561000 -        0x24466725f  com.apple.CoreSceneUnderstanding (1.74.0 - 1.74.0) <88341380-F152-3904-AAA4-6489D45EC66B> /System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/Versions/A/CoreSceneUnderstanding
+       0x2448c3000 -        0x2448eb0bf  com.apple.CoreUtilsExtras (1.0 - 1) <B47D8394-4A21-3417-BB6D-20F37890D928> /System/Library/PrivateFrameworks/CoreUtilsExtras.framework/Versions/A/CoreUtilsExtras
+       0x245442000 -        0x2454b1e7f  com.apple.aiml.dendrite.Dendrite (1.0 - 1) <7E0B5895-25DA-3E57-84AD-6DFE283719C6> /System/Library/PrivateFrameworks/Dendrite.framework/Versions/A/Dendrite
+       0x2454b2000 -        0x24562faff  com.apple.DesignLibrary (7.5.2 - 7.5.2) <B4B5401F-C983-3DE5-BBB9-BB2A0EB360C9> /System/Library/PrivateFrameworks/DesignLibrary.framework/Versions/A/DesignLibrary
+       0x2459d2000 -        0x2459e549f  com.apple.DeviceRecovery (1.0 - 1) <EBDCFE5F-0DEE-3A7E-B228-7CBC2A59556C> /System/Library/PrivateFrameworks/DeviceRecovery.framework/Versions/A/DeviceRecovery
+       0x245e0a000 -        0x245e2067f  com.apple.DistributedSensing (1.0 - 1) <068183E9-8CB0-3896-B23A-66253C853502> /System/Library/PrivateFrameworks/DistributedSensing.framework/Versions/A/DistributedSensing
+       0x247aa9000 -        0x247afc53f  com.apple.UIKit.FocusEngine (9126.6.8) <B6ADA95E-D104-310F-80B5-AA6C42BB6662> /System/Library/PrivateFrameworks/FocusEngine.framework/Versions/A/FocusEngine
+       0x247c77000 -        0x247c7a2ff  com.apple.FontServices (1.0 - 1) <933F7125-1A40-3CF3-ACAB-D0FCE69F25E4> /System/Library/PrivateFrameworks/FontServices.framework/Versions/A/FontServices
+       0x247c7b000 -        0x247d6ae2f  libXTFontStaticRegistryData.dylib (335.4.0.6) <EA5AB5E8-6DC7-33E8-BBDE-F3E257C548CE> /System/Library/PrivateFrameworks/FontServices.framework/libXTFontStaticRegistryData.dylib
+       0x247d6c000 -        0x247d78c9f  com.apple.FramePacing (1.0 - 1) <A9E12708-88EA-3F19-84D4-0D5200175473> /System/Library/PrivateFrameworks/FramePacing.framework/Versions/A/FramePacing
+       0x247d79000 -        0x247e3a39f  com.apple.FrontBoard (1000.4.12 - 1000.4.12) <1184A991-FCC7-3ADC-BD4D-9BDC539E9DCC> /System/Library/PrivateFrameworks/FrontBoard.framework/Versions/A/FrontBoard
+       0x248e9a000 -        0x248e9ff07  libGPUCompilerUtils.dylib (32023.886.1) <A5FEB958-CFD6-3943-829E-834FB54E63F7> /System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/32023/Libraries/libGPUCompilerUtils.dylib
+       0x24d30d000 -        0x24d34c797  libllvm-flatbuffers.dylib (32023.886.1) <E05C1C3B-7EA5-381B-A8D0-20AD5B112233> /System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/32023/Libraries/libllvm-flatbuffers.dylib
+       0x250a80000 -        0x250acd7a6  com.apple.GenerativeFunctions.GenerativeFunctions (1.0 - 222.46) <492632FA-A919-3ED4-B663-42DBFC80F1EE> /System/Library/PrivateFrameworks/GenerativeFunctions.framework/Versions/A/GenerativeFunctions
+       0x250ace000 -        0x250b6387f  com.apple.GenerativeFunctions.GenerativeFunctionsFoundation (1.0 - 222.46) <F6B5987D-CC0F-34EC-9216-E0496B299EFE> /System/Library/PrivateFrameworks/GenerativeFunctionsFoundation.framework/Versions/A/GenerativeFunctionsFoundation
+       0x250b64000 -        0x250bc997f  com.apple.GenerativeFunctions.GenerativeFunctionsInstrumentation (1.0 - 222.46) <D5943C36-B87F-3A75-B97F-0E05F7118D18> /System/Library/PrivateFrameworks/GenerativeFunctionsInstrumentation.framework/Versions/A/GenerativeFunctionsInstrumentation
+       0x250bca000 -        0x250cabf5f  com.apple.GenerativeFunctions.GenerativeModels (1.0 - 222.46) <6686A26B-3C1D-3014-9EDC-3426F71A7240> /System/Library/PrivateFrameworks/GenerativeModels.framework/Versions/A/GenerativeModels
+       0x250cac000 -        0x250d21b9f  com.apple.GenerativeFunctions.GenerativeModelsFoundation (1.0 - 222.46) <E49ADC56-FC0D-3681-B591-88F503833BBE> /System/Library/PrivateFrameworks/GenerativeModelsFoundation.framework/Versions/A/GenerativeModelsFoundation
+       0x250ec7000 -        0x250ecc33f  com.apple.GeoServices (1.0 - 2031.26.4.23.6) <A612409E-61D1-3D48-830D-51F536E42FC1> /System/Library/PrivateFrameworks/GeoServicesCore.framework/Versions/A/GeoServicesCore
+       0x251075000 -        0x251138e9f  com.apple.Gestures (9126.1.5 - 9126.1.5) <2FF9C714-23D7-3FDF-A269-9EAE918C9D3E> /System/Library/PrivateFrameworks/Gestures.framework/Versions/A/Gestures
+       0x25419e000 -        0x2541ff31f  com.apple.IO80211 (1.0 - 1) <9A5B1A4C-DD80-34A0-95A2-549516E00E17> /System/Library/PrivateFrameworks/IO80211.framework/Versions/A/IO80211
+       0x254209000 -        0x25421383f  com.apple.IPConfiguration (1.21 - 1.21) <7F562619-0ABD-3FA2-BD22-F13FEF98832E> /System/Library/PrivateFrameworks/IPConfiguration.framework/Versions/A/IPConfiguration
+       0x254249000 -        0x2542baadf  com.apple.cocoa.IconRendering (1.0 - 92.3) <CA27B7A6-D149-3BB3-BB43-3FCB2A78D340> /System/Library/PrivateFrameworks/IconRendering.framework/Versions/A/IconRendering
+       0x254c90000 -        0x254d992bf  com.apple.InstalledContentLibrary (1.0 - 1.0) <77C95DA5-08F2-3199-992A-355B886C6CC4> /System/Library/PrivateFrameworks/InstalledContentLibrary.framework/Versions/A/InstalledContentLibrary
+       0x2576bb000 -        0x257e89d3f  com.apple.IntelligencePlatformLibrary (274.60) <E71CD239-DDDD-3993-8BF2-C91E10043049> /System/Library/PrivateFrameworks/IntelligencePlatformLibrary.framework/Versions/A/IntelligencePlatformLibrary
+       0x258037000 -        0x25806eb5f  com.apple.audio.CoreAudio.IsolatedCoreAudioClient (1.0 - 1) <430AFD7B-AFA0-30D9-B8B6-FDC0BC43632D> /System/Library/PrivateFrameworks/IsolatedCoreAudioClient.framework/Versions/A/IsolatedCoreAudioClient
+       0x25964d000 -        0x2596515df  com.apple.CoreLocation.LocationLogEncryption (3077.0.4.3) <A5972663-770D-3A88-BCDB-FC092F687A1F> /System/Library/PrivateFrameworks/LocationLogEncryption.framework/Versions/A/LocationLogEncryption
+       0x25976b000 -        0x259e01923  com.apple.MIL (3520.4 - 3520.4.1) <30A1356F-9686-3F1C-80A6-A9E68CA7B6EA> /System/Library/PrivateFrameworks/MIL.framework/Versions/A/MIL
+       0x259e02000 -        0x259e7f03f  com.apple.CoreML.MLAssetIO (1.0 - 3520.5.1.2) <65184089-D548-39B0-9ACD-C396BB066384> /System/Library/PrivateFrameworks/MLAssetIO.framework/Versions/A/MLAssetIO
+       0x259e80000 -        0x259ed9b0f  com.apple.mlcompiler.runtime (3404.3.1 - 3404.3.1) <DD82E896-F5B5-31FA-93BA-42FFAAE79901> /System/Library/PrivateFrameworks/MLCompilerRuntime.framework/Versions/A/MLCompilerRuntime
+       0x259eda000 -        0x259ef3827  com.apple.mlcompiler.services (3404.3.1 - 3404.3.1) <18AC4996-ABCD-3277-840D-6892E1999D7C> /System/Library/PrivateFrameworks/MLCompilerServices.framework/Versions/A/MLCompilerServices
+       0x25cb67000 -        0x25cb7e31f  com.apple.ggml.ModelAsset (1.0 - 1) <CBE30A68-F19F-32E7-9529-39AD0526A4BE> /System/Library/PrivateFrameworks/MLModelAsset.framework/Versions/A/MLModelAsset
+       0x25e9ce000 -        0x25ea2fabf  com.apple.MessageSecurity (1.0 - 195.160.36) <98A7DD2A-91DF-3F9D-8775-E88D498ABECC> /System/Library/PrivateFrameworks/MessageSecurity.framework/Versions/A/MessageSecurity
+       0x25f968000 -        0x25fc06b1f  com.apple.ModelCatalog.ModelCatalog (1.0 - 233.41) <3113DFEC-AA4D-32FE-8DB8-7683733395D8> /System/Library/PrivateFrameworks/ModelCatalog.framework/Versions/A/ModelCatalog
+       0x25fca7000 -        0x25fe3f7df  com.apple.ModelManagerServices (1.0 - 1) <61FCF111-C848-35D4-83DF-D37B8CAF7EC2> /System/Library/PrivateFrameworks/ModelManagerServices.framework/Versions/A/ModelManagerServices
+       0x2637c6000 -        0x263a3e3df  com.apple.mlpt.ODIE (1.0 - 1) <F78FF413-9FC8-3F08-A21D-079128F18A04> /System/Library/PrivateFrameworks/ODIE.framework/Versions/A/ODIE
+       0x263a44000 -        0x263a6e1bf  com.apple.OSEligibility (319.160.17) <74AF9F5D-6DC1-3957-B7DC-1D654535D92C> /System/Library/PrivateFrameworks/OSEligibility.framework/Versions/A/OSEligibility
+       0x2646d1000 -        0x2647e985f  com.apple.ParsingInternal (0.0.1 - 5026.6.1) <7E4B597D-6194-38C2-B16B-00C5D6F26CF9> /System/Library/PrivateFrameworks/ParsingInternal.framework/Versions/A/ParsingInternal
+       0x267b82000 -        0x267ba3e1f  com.apple.accessibility.PhotosensitivityProcessing (1.0 - 1) <EF22D37F-C900-3620-8DAC-BC9DAF86B2C2> /System/Library/PrivateFrameworks/PhotosensitivityProcessing.framework/Versions/A/PhotosensitivityProcessing
+       0x267f97000 -        0x267fd3a3c  com.apple.PoirotSQLite (1.0 - 1) <9EE0827D-E0C1-3E5F-A6CE-2DE87D7E7843> /System/Library/PrivateFrameworks/PoirotSQLite.framework/Versions/A/PoirotSQLite
+       0x267fd4000 -        0x26804125f  com.apple.PoirotSchematizer (1.0 - 1) <C7D9468F-DE65-39CD-B335-C63E10F4B45E> /System/Library/PrivateFrameworks/PoirotSchematizer.framework/Versions/A/PoirotSchematizer
+       0x268042000 -        0x268077bff  com.apple.PoirotUDFs (1.0 - 1) <8E062647-E2A6-3EE8-B4BF-A16A453FE0BD> /System/Library/PrivateFrameworks/PoirotUDFs.framework/Versions/A/PoirotUDFs
+       0x269210000 -        0x26934bddf  com.apple.ProDisplayLibrary (10.6.1 - 10.6.1) <BC80CDB8-2133-3F2F-9335-311CDA84A85B> /System/Library/PrivateFrameworks/ProDisplayLibrary.framework/Versions/A/ProDisplayLibrary
+       0x2693ae000 -        0x2693db59f  com.apple.intelligenceflow.ProactiveDaemonSupport (1.0 - 3525.11.14) <9FC6D3E1-A86A-3DCF-BEF5-F4D5719AA2E1> /System/Library/PrivateFrameworks/ProactiveDaemonSupport.framework/Versions/A/ProactiveDaemonSupport
+       0x269998000 -        0x269b4795f  com.apple.GenerativeFunctions.PromptKit (1.0 - 222.46) <9B4126D9-82C3-3720-AF70-636D6F6D9D31> /System/Library/PrivateFrameworks/PromptKit.framework/Versions/A/PromptKit
+       0x26a306000 -        0x26a30e4df  com.apple.ReflectionInternal (1.0.0 - 5026.6.1) <608D10EF-1B34-3CA6-8A67-6F6163055D25> /System/Library/PrivateFrameworks/ReflectionInternal.framework/Versions/A/ReflectionInternal
+       0x26b25a000 -        0x26b26d9d7  com.apple.RuntimeInternal (1.0.0 - 5026.6.1) <CE29C4DD-459F-3FAD-A27B-E8B89E553A66> /System/Library/PrivateFrameworks/RuntimeInternal.framework/Versions/A/RuntimeInternal
+       0x26b43f000 -        0x26b4c4a3f  com.apple.SFSymbolsFramework (1 - 190.4.0.1) <271DABAD-8D08-3011-AFD7-75669C3236BF> /System/Library/PrivateFrameworks/SFSymbols.framework/Versions/A/SFSymbols
+       0x26b4c5000 -        0x26b532abf  com.apple.SILManager (53.19 - 53.19) <34E373AD-4FFD-3422-9645-1F8F6C7E4A28> /System/Library/PrivateFrameworks/SILManager.framework/Versions/A/SILManager
+       0x26cb6f000 -        0x26cc5c0bf  com.apple.SensitiveContentAnalysisML (1) <6FE79295-6D69-3C10-8AB0-A9681B2D0B40> /System/Library/PrivateFrameworks/SensitiveContentAnalysisML.framework/Versions/A/SensitiveContentAnalysisML
+       0x26ce3f000 -        0x26ced18ff  com.apple.SentencePieceInternal (57.3) <63BE1C91-C560-3874-994D-92D80A7ED792> /System/Library/PrivateFrameworks/SentencePieceInternal.framework/Versions/A/SentencePieceInternal
+       0x26d955000 -        0x26da7213f  com.apple.siri.SiriAnalytics (1.0 - 1) <5617935D-9B60-3DA6-AA74-42079D32B256> /System/Library/PrivateFrameworks/SiriAnalytics.framework/Versions/A/SiriAnalytics
+       0x2769e6000 -        0x276a124a1  com.apple.security.SwiftASN1Internal (1.0 - 1) <799CAA5F-6D83-32E7-B6F5-66806D01B9DB> /System/Library/PrivateFrameworks/SwiftASN1Internal.framework/Versions/A/SwiftASN1Internal
+       0x277576000 -        0x2775d16df  com.apple.SystemStatus (1.0 - 1) <725432D6-0E78-35A9-A770-0CECA1F3FE97> /System/Library/PrivateFrameworks/SystemStatus.framework/Versions/A/SystemStatus
+       0x279e46000 -        0x279e821df  com.apple.tightbeam (1.0 - 483.100.88) <006191A6-65EA-3BF9-BA6B-5E90EA575BDB> /System/Library/PrivateFrameworks/Tightbeam.framework/Versions/A/Tightbeam
+       0x27a34b000 -        0x27a58217f  com.apple.TokenGeneration (1.0 - 1) <D21AAC27-2435-3A32-8DE6-B34473F1CABC> /System/Library/PrivateFrameworks/TokenGeneration.framework/Versions/A/TokenGeneration
+       0x27a583000 -        0x27a750f3f  com.apple.TokenGenerationCore (1.0 - 1) <C0D81FBB-7B5B-3A31-9306-F2D854915905> /System/Library/PrivateFrameworks/TokenGenerationCore.framework/Versions/A/TokenGenerationCore
+       0x27bf94000 -        0x27c0ca51f  com.apple.UIIntelligenceSupport (1.0 - 1) <3A125FB3-AE69-3E1F-AE16-0CD8D4AF1902> /System/Library/PrivateFrameworks/UIIntelligenceSupport.framework/Versions/A/UIIntelligenceSupport
+       0x27c66f000 -        0x27c73475f  com.apple.UnifiedAssetFramework (1.0 - 1) <4C278A02-1684-3D2D-9E21-51F5CF37C789> /System/Library/PrivateFrameworks/UnifiedAssetFramework.framework/Versions/A/UnifiedAssetFramework
+       0x27cee1000 -        0x27cee31ff  com.apple.UpdateCycle (1 - 1) <EB674E48-AA26-38D2-A79D-F7557F9B39E8> /System/Library/PrivateFrameworks/UpdateCycle.framework/Versions/A/UpdateCycle
+       0x27e5be000 -        0x27e5bf2cf  com.apple.VideoToolboxParavirtualizationSupport (64.5 - 64.5) <13718053-13FB-31F2-A6AB-EF77A1108130> /System/Library/PrivateFrameworks/VideoToolboxParavirtualizationSupport.framework/Versions/A/VideoToolboxParavirtualizationSupport
+       0x27f1d4000 -        0x27f22009f  com.apple.VisionCore (9.5.4 - 9.5.4) <6CE0F4A5-AE17-3435-9326-CA8F6CABC588> /System/Library/PrivateFrameworks/VisionCore.framework/Versions/A/VisionCore
+       0x281936000 -        0x2819561bf  com.apple.WindowManagement (1.0 - 341.6.1) <FCF06B75-CF92-3B3A-BCB9-A875C33F55D5> /System/Library/PrivateFrameworks/WindowManagement.framework/Versions/A/WindowManagement
+       0x282b40000 -        0x282b449ff  com.apple.WritingTools (1.0 - 1) <C09CA151-34DC-3B0D-AB2C-966423FEE5A5> /System/Library/PrivateFrameworks/WritingTools.framework/Versions/A/WritingTools
+       0x288713000 -        0x28871689f  com.apple.UIUtilities (9126.6.8) <6896F75D-956F-31D8-8361-5F7D7C9A1496> /System/Library/SubFrameworks/UIUtilities.framework/Versions/A/UIUtilities
+       0x2887f6000 -        0x2887f8d5f  libAXSafeCategoryBundle.dylib (3191.39) <A6785DD3-5674-3CCF-86A0-69631790C7AE> /usr/lib/libAXSafeCategoryBundle.dylib
+       0x288833000 -        0x2888cd71f  libAppleArchive.dylib (450.160.2) <7E93D261-69D8-364C-AE92-DF8040C2AEA2> /usr/lib/libAppleArchive.dylib
+       0x288988000 -        0x28899245f  libCoreEntitlements.dylib (80.100.6) <08357E55-E9EA-3943-A7B4-67D019A4AAB5> /usr/lib/libCoreEntitlements.dylib
+       0x288c7e000 -        0x288c8587f  libReverseProxyDevice.dylib (104.120.2) <32F462F3-484F-38B5-9B52-81DB78B01E7A> /usr/lib/libReverseProxyDevice.dylib
+       0x288c86000 -        0x288c8d349  libRosetta.dylib (367.9) <81C8280C-CB3A-3F3D-82C9-38C2C1E176FB> /usr/lib/libRosetta.dylib
+       0x288cf3000 -        0x288cf335f  libSpatial.dylib (108) <AAF08541-CF3F-33E2-9373-B1D9C8344FCB> /usr/lib/libSpatial.dylib
+       0x288cf6000 -        0x288cff3ff  libTLE.dylib (80.100.6) <CCB7AE45-65C1-318B-BA53-5C8033A3A8F0> /usr/lib/libTLE.dylib
+       0x28950c000 -        0x28961dc37  libcrypto.46.dylib (109.100.2.699.3) <7581D28E-949E-3D32-B9D2-64312849FFDD> /usr/lib/libcrypto.46.dylib
+       0x289758000 -        0x289774762  libhvf.dylib (11) <44583947-0EE5-3FDF-B0E6-D4D1B107546E> /usr/lib/libhvf.dylib
+       0x289ba8000 -        0x289bb028a  libmrc.dylib (2881.160.4.703.1) <FC22EAD6-3C88-3866-8966-B9D538925EF2> /usr/lib/libmrc.dylib
+       0x28a091000 -        0x28a0c9527  libssl.48.dylib (109.100.2.699.3) <FEA5B0D7-C8E9-34DF-A7D9-D5EBF1E88FE6> /usr/lib/libssl.48.dylib
+       0x28a104000 -        0x28a1322ef  libswiftPrespecialized.dylib (0) <884C1BA8-4BD4-3197-9868-B036DA0F4634> /usr/lib/libswiftPrespecialized.dylib
+       0x28a3ce000 -        0x28a3e0043  libswiftDistributed.dylib (6.3.2 - 6.3.2.1.11) <42B2B8D4-ED11-3DE5-B50D-7212459929E8> /usr/lib/swift/libswiftDistributed.dylib
+       0x28a3e8000 -        0x28a3ef31f  libswiftMLCompute.dylib (84) <23910F72-55EA-311A-98EB-CBFFA14B06CE> /usr/lib/swift/libswiftMLCompute.dylib
+       0x28a3f7000 -        0x28a406ebc  libswiftObservation.dylib (6.3.2 - 6.3.2.1.11) <D83D9EAB-224A-382C-B281-A3373E218A46> /usr/lib/swift/libswiftObservation.dylib
+       0x28a416000 -        0x28a422817  libswiftRegexBuilder.dylib (6.3.2 - 6.3.2.1.11) <F6778F13-17BC-3A07-8FD9-A50614C216E5> /usr/lib/swift/libswiftRegexBuilder.dylib
+       0x28a4b9000 -        0x28a52f72f  libswiftSpatial.dylib (108) <0572E0BC-371F-34D6-A87A-1D1A02EABDC8> /usr/lib/swift/libswiftSpatial.dylib
+       0x28a533000 -        0x28a5468ef  libswiftSynchronization.dylib (6.3.2 - 6.3.2.1.11) <1ACBFCE7-909F-377A-9621-83A652AB5018> /usr/lib/swift/libswiftSynchronization.dylib
+       0x28a547000 -        0x28a55fe60  libswiftSystem.dylib (75) <73161BFD-1E24-36DA-9AE4-0C854C119572> /usr/lib/swift/libswiftSystem.dylib
+       0x28a561000 -        0x28a57779f  libswiftVideoToolbox.dylib (3330.13.105.4) <4ECB3632-0AD8-35F1-85A8-F8DA6F6B0CEE> /usr/lib/swift/libswiftVideoToolbox.dylib
+       0x28a579000 -        0x28a579669  libswift_Builtin_float.dylib (6.3.2.1.11) <9DD9D39A-B799-38A0-81CD-CB4A1E7464C2> /usr/lib/swift/libswift_Builtin_float.dylib
+       0x28a57a000 -        0x28a605095  libswift_Concurrency.dylib (6.3.2 - 6.3.2.1.11) <D8508E43-6809-32B4-9640-2F41A4C34C3B> /usr/lib/swift/libswift_Concurrency.dylib
+       0x28a606000 -        0x28a608f83  libswift_DarwinFoundation1.dylib (377.160.5) <10C2BEC4-9ECE-3527-AC0B-2CA9EAE10C62> /usr/lib/swift/libswift_DarwinFoundation1.dylib
+       0x28a609000 -        0x28a609eeb  libswift_DarwinFoundation2.dylib (377.160.5) <0E4BC0D5-5940-35AC-B869-27205DE63778> /usr/lib/swift/libswift_DarwinFoundation2.dylib
+       0x28a60a000 -        0x28a60a7a7  libswift_DarwinFoundation3.dylib (377.160.5) <5F778523-2170-3787-B0AA-BE7238DA5AE6> /usr/lib/swift/libswift_DarwinFoundation3.dylib
+       0x28a60b000 -        0x28a6a949f  libswift_RegexParser.dylib (6.3.2 - 6.3.2.1.11) <D6087583-79C3-3694-A8C6-819FC2386BA0> /usr/lib/swift/libswift_RegexParser.dylib
+       0x28a6aa000 -        0x28a7360cd  libswift_StringProcessing.dylib (6.3.2 - 6.3.2.1.11) <CAEAA58F-B84E-34D6-AA19-A59DB70A4FE5> /usr/lib/swift/libswift_StringProcessing.dylib
+       0x28a73f000 -        0x28a73f3d3  libswiftsys_time.dylib (377.160.5) <080B7983-6ED2-39F4-8A67-E5C92B39B9DF> /usr/lib/swift/libswiftsys_time.dylib
+       0x28a89b000 -        0x28a89ea4b  libsystem_darwindirectory.dylib (122) <27786CEA-2A9E-38F0-8949-D3CB8CCF1DE1> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x28a89f000 -        0x28a8a939b  libsystem_eligibility.dylib (319.160.17) <B0F822FD-F94D-3C30-BCDE-FDA9C93DB5F1> /usr/lib/system/libsystem_eligibility.dylib
+       0x28a8aa000 -        0x28a8b188b  libsystem_sanitizers.dylib (26.1) <35C9CE3E-7ABA-3872-AF41-429F4CA3B51D> /usr/lib/system/libsystem_sanitizers.dylib
+       0x28a8b2000 -        0x28a8b2bbf  libsystem_trial.dylib (474.2.18.2.1) <698A199E-73E6-3D12-AB87-C8E100BEA52E> /usr/lib/system/libsystem_trial.dylib

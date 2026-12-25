@@ -1,0 +1,154 @@
+
+q01 A contractor has failed to complete work according to the agreed contract, and the customer wants to claim com
+  before: Real Estate (Regulation an s.18; Indian Contract Act, 1872 s.73; Consumer Protection Act, 2 s.18; Real Estate (Regulation an s.19; Indian Contract Act, 1872 s.74
+  after:  Real Estate (Regulation an s.18; Indian Contract Act, 1872 s.73; Consumer Protection Act, 2 s.18; Real Estate (Regulation an s.19; Indian Contract Act, 1872 s.74
+    title check: Indian Contract Act, 1872 s.73: verified | Compensation for loss or damage caused by breach of contract.
+    title check: Indian Contract Act, 1872 s.74: verified | Compensation for breach of contract where penalty stipulated for.
+    title check: Real Estate (Regulation and De s.18: weak | Return of amount and compensation.
+    title check: Real Estate (Regulation and De s.15: weak | Obligations of promoter in case of transfer of a real estate project to a third party.
+    skipped: Indian Contract Act, 1872 s.73: duplicate of lookup 2
+    skipped: Indian Contract Act, 1872 s.74: duplicate of lookup 5
+    skipped: The Consumer Protection Act, 2019 s.94: over the 5-lookup limit
+    skipped: Real Estate (Regulation and Develo s.18: duplicate of lookup 1
+    skipped: Real Estate (Regulation and Develo s.15: over the 5-lookup limit
+
+q02 A homebuyer paid for an apartment, but the developer has delayed possession beyond the promised date. What sta
+  before: Indian Contract Act, 1872 s.73; Real Estate (Regulation an s.18; Consumer Protection Act, 2 s.35; Specific Relief Act, 1963 s.15; Transfer of Property Act,  s.58
+  after:  Indian Contract Act, 1872 s.73; Specific Relief Act, 1963 s.10; Transfer of Property Act,  s.53A; Real Estate (Regulation an s.18; Real Estate (Regulation an s.19
+    title check: Real Estate (Regulation and De s.12: weak | Obligations of promoter regarding veracity of the advertisement or prospectus.
+    title check: Real Estate (Regulation and De s.15: mismatch | Obligations of promoter in case of transfer of a real estate project to a third party.
+    title check: Indian Contract Act, 1872 s.73: verified | Compensation for loss or damage caused by breach of contract.
+    title check: Indian Contract Act, 1872 s.74: mismatch | Compensation for breach of contract where penalty stipulated for.
+    title check: Consumer Protection Act, 2019 s.12: mismatch | Vacancy, etc., not to invalidate proceedings of Central Authority.
+    title check: Consumer Protection Act, 2019 s.14: mismatch | Procedure of Central Authority.
+    title check: Specific Relief Act, 1963 s.10: verified | Cases in which specific performance of contract enforceable.
+    title check: Transfer of Property Act, 1882 s.53A: verified | Part performance.
+    skipped: Indian Contract Act, 1872 s.73: duplicate of lookup 1
+    skipped: The Specific Relief Act, 1963 s.15: over the 5-lookup limit
+    skipped: The Transfer of Property Act, 1882 s.58: over the 5-lookup limit
+    skipped: The Transfer of Property Act, 1882 s.55: over the 5-lookup limit
+    skipped: The Consumer Protection Act, 2019 s.35: over the 5-lookup limit
+    skipped: The Specific Relief Act, 1963 s.20: over the 5-lookup limit
+    skipped: The Indian Contract Act, 1872 s.74: over the 5-lookup limit
+    skipped: Real Estate (Regulation and Develo s.12: over the 5-lookup limit
+    skipped: Indian Contract Act, 1872 s.74: over the 5-lookup limit
+    skipped: Real Estate (Regulation and Develo s.15: over the 5-lookup limit
+    skipped: Consumer Protection Act, 2019 s.12: over the 5-lookup limit
+    skipped: Consumer Protection Act, 2019 s.14: over the 5-lookup limit
+
+q03 I purchased a new refrigerator that stopped working shortly after delivery. The seller refuses to replace it o
+  before: Sale of Goods Act, 1930 s.16; Indian Contract Act, 1872 s.73; Consumer Protection Act, 2 s.39; Consumer Protection Act, 2 s.38; Sale of Goods Act, 1930 s.13
+  after:  Sale of Goods Act, 1930 s.16; Indian Contract Act, 1872 s.73; Consumer Protection Act, 2 s.39; Sale of Goods Act, 1930 s.13; Indian Contract Act, 1872 s.74
+    title check: Consumer Protection Act, 2019 s.14: mismatch | Procedure of Central Authority.
+    title check: Consumer Protection Act, 2019 s.16: mismatch | Power of District Collector.
+    title check: Sale of Goods Act, 1930 s.16: verified | Implied conditions as to quality or fitness.
+    title check: Sale of Goods Act, 1930 s.20: mismatch | Specific goods in a deliverable state.
+    title check: Indian Contract Act, 1872 s.73: verified | Compensation for loss or damage caused by breach of contract.
+    skipped: Sale of Goods Act, 1930 s.16: duplicate of lookup 1
+    skipped: Indian Contract Act, 1872 s.73: duplicate of lookup 2
+    skipped: The Consumer Protection Act, 2019 s.38: over the 5-lookup limit
+    skipped: Consumer Protection Act, 2019 s.14: over the 5-lookup limit
+    skipped: Consumer Protection Act, 2019 s.16: over the 5-lookup limit
+    skipped: Sale of Goods Act, 1930 s.20: over the 5-lookup limit
+
+q04 My employer terminated my employment without prior notice or an explanation. What legal rights and remedies mi
+  before: Indian Contract Act, 1872 s.73; Industrial Disputes Act, 1 s.2(oo); Payment of Gratuity Act, 1 s.13; Indian Contract Act, 1872 s.200; Industrial Disputes Act, 1 s.24
+  after:  Indian Contract Act, 1872 s.73; Code on Social Security, 2 s.59; Indian Contract Act, 1872 s.200; Code on Social Security, 2 s.53; Industrial Relations Code, s.58
+    title check: Indian Contract Act, 1872 s.73: verified | Compensation for loss or damage caused by breach of contract.
+    replacement: Industrial Disputes Act, 1947 -> The Industrial Relations Code, 2020 (s. 104)
+    replacement: Payment of Gratuity Act, 1972 -> The Code on Social Security, 2020 (s. 164)
+    skipped: Industrial Disputes Act, 1947 s.2(oo): India Code does not list this Act among the central Acts in force
+    skipped: Industrial Disputes Act, 1947 s.24: India Code does not list this Act among the central Acts in force
+    skipped: Industrial Disputes Act, 1947 s.25: India Code does not list this Act among the central Acts in force
+    skipped: Payment of Gratuity Act, 1972 s.13: India Code does not list this Act among the central Acts in force
+    skipped: Indian Contract Act, 1872 s.73: duplicate of lookup 1
+    skipped: The Industrial Relations Code, 202 s.75: over the 5-lookup limit
+
+q05 Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a
+  before: Limitation Act, 1963 s.18; Indian Contract Act, 1872 s.74; Limitation Act, 1963 s.19; Indian Contract Act, 1872 s.133; Limitation Act, 1963 s.5
+  after:  Limitation Act, 1963 s.19; Indian Contract Act, 1872 s.74; Indian Contract Act, 1872 s.133; Limitation Act, 1963 s.18; Limitation Act, 1963 s.5
+    title check: Limitation Act, 1963 s.5: weak | Extension of prescribed period in certain cases.
+    title check: Limitation Act, 1963 s.18: weak | Effect of acknowledgment in writing.
+    title check: Limitation Act, 1963 s.14: mismatch | Exclusion of time of proceeding bona fide in court without jurisdiction.
+    skipped: Limitation Act, 1963 s.18: duplicate of lookup 4
+    skipped: Limitation Act, 1963 s.14: over the 5-lookup limit
+
+q06 A seller signed an agreement to sell land, accepted an advance payment, and subsequently refused to complete t
+  before: Indian Contract Act, 1872 s.73; Transfer of Property Act,  s.69; Specific Relief Act, 1963 s.28; Registration Act, 1908 s.49; Indian Contract Act, 1872 s.74
+  after:  Indian Contract Act, 1872 s.73; Transfer of Property Act,  s.54; Specific Relief Act, 1963 s.10; Registration Act, 1908 s.17; Specific Relief Act, 1963 s.12
+    title check: Transfer of Property Act, 1882 s.54: verified | “Sale” defined.
+    title check: Indian Contract Act, 1872 s.73: verified | Compensation for loss or damage caused by breach of contract.
+    title check: Specific Relief Act, 1963 s.10: verified | Cases in which specific performance of contract enforceable.
+    title check: Specific Relief Act, 1963 s.12: verified | Specific performance of part of contract.
+    title check: Registration Act, 1908 s.17: verified | Documents of which registration is compulsory.
+    skipped: Indian Contract Act, 1872 s.73: duplicate of lookup 1
+    skipped: The Transfer of Property Act, 1882 s.69: over the 5-lookup limit
+    skipped: The Specific Relief Act, 1963 s.28: over the 5-lookup limit
+    skipped: The Specific Relief Act, 1963 s.21: over the 5-lookup limit
+    skipped: The Registration Act, 1908 s.49: over the 5-lookup limit
+    skipped: The Registration Act, 1908 s.21: over the 5-lookup limit
+    skipped: The Indian Contract Act, 1872 s.74: over the 5-lookup limit
+
+q07 A property developer delayed possession, demanded additional charges not mentioned in the agreement, and is re
+  before: Indian Contract Act, 1872 s.73; Consumer Protection Act, 2 s.39; Specific Relief Act, 1963 s.15; Real Estate (Regulation an s.19; Indian Contract Act, 1872 s.74
+  after:  Indian Contract Act, 1872 s.73; Specific Relief Act, 1963 s.10; Consumer Protection Act, 2 s.39; Real Estate (Regulation an s.19; Indian Contract Act, 1872 s.74
+    title check: Indian Contract Act, 1872 s.73: verified | Compensation for loss or damage caused by breach of contract.
+    title check: Indian Contract Act, 1872 s.74: weak | Compensation for breach of contract where penalty stipulated for.
+    title check: Specific Relief Act, 1963 s.10: verified | Cases in which specific performance of contract enforceable.
+    title check: Real Estate (Regulation and De s.12: mismatch | Obligations of promoter regarding veracity of the advertisement or prospectus.
+    title check: Real Estate (Regulation and De s.15: mismatch | Obligations of promoter in case of transfer of a real estate project to a third party.
+    title check: Consumer Protection Act, 2019 s.2(1)(g): mismatch | Definitions.
+    title check: Consumer Protection Act, 2019 s.14: mismatch | Procedure of Central Authority.
+    title check: Consumer Protection Act, 2019 s.17: mismatch | Complaints to authorities.
+    skipped: Indian Contract Act, 1872 s.73: duplicate of lookup 1
+    skipped: The Real Estate (Regulation and De s.18: over the 5-lookup limit
+    skipped: The Consumer Protection Act, 2019 s.94: over the 5-lookup limit
+    skipped: The Specific Relief Act, 1963 s.15: over the 5-lookup limit
+    skipped: The Specific Relief Act, 1963 s.28: over the 5-lookup limit
+    skipped: Indian Contract Act, 1872 s.74: duplicate of lookup 5
+    skipped: Consumer Protection Act, 2019 s.2(1)(g): over the 5-lookup limit
+    skipped: Real Estate (Regulation and Develo s.12: over the 5-lookup limit
+    skipped: Real Estate (Regulation and Develo s.15: over the 5-lookup limit
+    skipped: Consumer Protection Act, 2019 s.14: over the 5-lookup limit
+    skipped: Consumer Protection Act, 2019 s.17: over the 5-lookup limit
+
+q08 How can a consumer file a complaint before the appropriate consumer commission, and what options are available
+  before: Consumer Protection Act, 2 s.58; Code of Civil Procedure, 1 s.44A; Consumer Protection Act, 2 s.47; Code of Civil Procedure, 1 s.44; Consumer Protection Act, 2 s.12
+  after:  Consumer Protection Act, 2 s.58; Code of Civil Procedure, 1 s.44A; Consumer Protection Act, 2 s.47; Code of Civil Procedure, 1 s.44; Consumer Protection Act, 2 s.20
+    title check: Consumer Protection Act, 2019 s.12: mismatch | Vacancy, etc., not to invalidate proceedings of Central Authority.
+    title check: Consumer Protection Act, 2019 s.14: mismatch | Procedure of Central Authority.
+    title check: Consumer Protection Act, 2019 s.15: mismatch | Investigation Wing.
+    title check: Consumer Protection Act, 2019 s.20: weak | Power of Central Authority to recall goods, etc.
+    title check: Consumer Protection Act, 2019 s.24: mismatch | Appeal.
+    title check: Consumer Protection Act, 2019 s.25: mismatch | Grants by Central Government.
+    title check: Code of Civil Procedure, 1908 s.96: weak | Appeal from original decree.
+    skipped: Code of Civil Procedure, 1908 s.96: over the 5-lookup limit
+    skipped: Consumer Protection Act, 2019 s.12: over the 5-lookup limit
+    skipped: Consumer Protection Act, 2019 s.14: over the 5-lookup limit
+    skipped: Consumer Protection Act, 2019 s.15: over the 5-lookup limit
+    skipped: Consumer Protection Act, 2019 s.24: over the 5-lookup limit
+    skipped: Consumer Protection Act, 2019 s.25: over the 5-lookup limit
+
+q09 Someone treated me unfairly and caused me financial loss. Can I take legal action?
+  before: Indian Contract Act, 1872 s.73; Limitation Act, 1963 s.11; Consumer Protection Act, 2 s.39; Specific Relief Act, 1963 s.41; Indian Penal Code, 1860 s.420
+  after:  Indian Contract Act, 1872 s.73; Limitation Act, 1963 s.11; Consumer Protection Act, 2 s.39; Indian Contract Act, 1872 s.74; Bharatiya Nyaya Sanhita, 2 s.318
+    title check: Indian Contract Act, 1872 s.73: verified | Compensation for loss or damage caused by breach of contract.
+    title check: Limitation Act, 1963 s.5: weak | Extension of prescribed period in certain cases.
+    title check: Specific Relief Act, 1963 s.5: mismatch | Recovery of specific immovable property.
+    replacement: Indian Penal Code, 1860 -> The Bharatiya Nyaya Sanhita, 2023 (s. 358)
+    skipped: Indian Penal Code, 1860 s.420: India Code does not list this Act among the central Acts in force
+    skipped: Indian Contract Act, 1872 s.73: duplicate of lookup 1
+    skipped: The Limitation Act, 1963 s.30: over the 5-lookup limit
+    skipped: The Consumer Protection Act, 2019 s.94: over the 5-lookup limit
+    skipped: The Specific Relief Act, 1963 s.41: over the 5-lookup limit
+    skipped: The Specific Relief Act, 1963 s.40: over the 5-lookup limit
+    skipped: Limitation Act, 1963 s.5: over the 5-lookup limit
+    skipped: Specific Relief Act, 1963 s.5: over the 5-lookup limit
+
+q10 I was removed from my job without notice. I worked for an organisation for several years, but I am unsure whic
+  before: Indian Contract Act, 1872 s.73; Industrial Disputes Act, 1 s.25
+  after:  Code on Social Security, 2 s.59; Code on Social Security, 2 s.53; Code on Social Security, 2 s.114; Industrial Relations Code, s.40; Indian Contract Act, 1872 s.73
+    replacement: Industrial Disputes Act, 1947 -> The Industrial Relations Code, 2020 (s. 104)
+    replacement: Payment of Gratuity Act, 1972 -> The Code on Social Security, 2020 (s. 164)
+    replacement: Employees' Provident Funds and Miscellaneous Provisions Act, 1952 -> The Code on Social Security, 2020 (s. 164)
+    skipped: Industrial Disputes Act, 1947 s.25: India Code does not list this Act among the central Acts in force

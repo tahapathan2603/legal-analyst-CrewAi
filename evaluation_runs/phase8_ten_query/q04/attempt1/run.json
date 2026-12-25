@@ -1,0 +1,102 @@
+{
+ "id": "q04",
+ "category": "EMPLOYMENT",
+ "query": "My employer terminated my employment without prior notice or an explanation. What legal rights and remedies might apply under Indian law?",
+ "attempt": 1,
+ "started": "2026-12-25T17:29:13.158646",
+ "source_sha256": "fd127c91ce9371f153514d7d5a0792db09c05c18ef46f75c98aec48c32d15ca7",
+ "status": "completed",
+ "error": null,
+ "total_seconds": 79.2,
+ "india_code_requests": 12,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 429,
+   "seconds": 0.21,
+   "error": null,
+   "retry_after": "27",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 3.99,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 3441,
+   "completion_tokens": 2593,
+   "total_tokens": 6034
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.12,
+   "error": null,
+   "retry_after": "47",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.14,
+   "error": null,
+   "retry_after": "41",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.14,
+   "error": null,
+   "retry_after": "43",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.05,
+   "error": null,
+   "retry_after": "35",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.15,
+   "error": null,
+   "retry_after": "3",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 4.33,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 3352,
+   "completion_tokens": 2965,
+   "total_tokens": 6317
+  }
+ ],
+ "guardrail_checks": [
+  {
+   "at": 79.18,
+   "passed": true,
+   "feedback": null
+  }
+ ]
+}

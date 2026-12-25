@@ -1,0 +1,816 @@
+{
+ "id": "817eee03-c454-4ceb-9e7b-b6db6b8e19f4",
+ "query": "I was removed from my job without notice. I worked for an organisation for several years, but I am unsure which employment laws apply to my position.",
+ "plan": {
+  "original_query": "I was removed from my job without notice. I worked for an organisation for several years, but I am unsure which employment laws apply to my position.",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "User did not specify any jurisdictional indicators such as location, currency, or statutes.",
+  "areas_of_law": [
+   "Employment law",
+   "Labour law",
+   "Contract law"
+  ],
+  "facts_provided": [
+   "I was removed from my job without notice.",
+   "I worked for an organisation for several years.",
+   "I am unsure which employment laws apply to my position."
+  ],
+  "assumptions": [
+   "The employment relationship is governed by Indian law for the purpose of planning research.",
+   "The employee was engaged under a contract of service rather than a contract of apprenticeship.",
+   "The employer is a private sector organization.",
+   "The termination was effective immediately."
+  ],
+  "information_gaps": [
+   "Exact location (state) of employment to determine applicable state-specific statutes.",
+   "Whether the employee was covered under any specific service rules or collective bargaining agreement.",
+   "The terms of the employment contract regarding notice period.",
+   "Whether the employee falls under the definition of 'workman' under the Industrial Disputes Act.",
+   "Any prior disciplinary actions or warnings given to the employee."
+  ],
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Does the employer have the right to terminate the employee without notice under the applicable employment law?",
+    "why_it_matters": "Determines whether the termination was lawful or constitutes wrongful dismissal."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What notice period or payment in lieu of notice is required for an employee with several years of service?",
+    "why_it_matters": "Establishes the employee's entitlement upon termination."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "Which specific statutes govern termination and notice requirements for this employee's position?",
+    "why_it_matters": "Identifies the correct legal framework to apply to the case."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "Are there procedural requirements (e.g., prior notice, hearing) that the employer must follow before termination?",
+    "why_it_matters": "Assesses compliance with due‑process obligations."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "What remedies are available to the employee if the termination without notice is found unlawful?",
+    "why_it_matters": "Guides the employee on possible relief such as reinstatement or compensation."
+   }
+  ],
+  "key_concepts": [
+   "Termination without notice",
+   "Notice period",
+   "Payment in lieu of notice",
+   "Wrongful dismissal",
+   "Industrial Disputes Act, 1947",
+   "Shops and Establishments Act",
+   "Contract of service",
+   "Workman definition",
+   "Remedies for unlawful termination"
+  ],
+  "provision_leads": [
+   {
+    "act": "Industrial Disputes Act, 1947",
+    "section": "25",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 25 deals with termination of service and notice requirements for workmen."
+   },
+   {
+    "act": "Shops and Establishments Act",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "State-specific Acts often contain provisions on notice periods for employees in shops and commercial establishments."
+   },
+   {
+    "act": "Payment of Gratuity Act, 1972",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Provides entitlement to gratuity on termination after a certain period of service."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Governs the contractual relationship between employer and employee, including breach and remedies."
+   },
+   {
+    "act": "Employees' Provident Funds and Miscellaneous Provisions Act, 1952",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "May be relevant if the employee is a member and termination affects PF contributions."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "Under Indian labour law, can an employer terminate a service employee without any notice?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What is the statutory notice period or payment in lieu of notice for an employee with several years of continuous service?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "Which Indian statutes (central and state) specifically regulate termination and notice requirements for private sector employees?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What procedural steps (e.g., prior notice, hearing) must an employer follow before terminating an employee under the Industrial Disputes Act and related regulations?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "What legal remedies (reinstatement, compensation, damages) are available to an employee if termination without notice is deemed unlawful?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "case_law",
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ },
+ "discovery": {
+  "leads": [
+   {
+    "lead_act": "Industrial Disputes Act, 1947",
+    "terms": [
+     "notice",
+     "termination",
+     "service",
+     "requirement",
+     "workmen",
+     "procedural",
+     "step",
+     "prior"
+    ],
+    "result": {
+     "requested_act": "Industrial Disputes Act, 1947",
+     "request": {
+      "act_name": "Industrial Disputes Act, 1947",
+      "terms": [
+       "notice",
+       "termination",
+       "service",
+       "requirement",
+       "workmen",
+       "procedural",
+       "step",
+       "prior"
+      ],
+      "question_ids": [
+       "Q4"
+      ],
+      "max_candidates": 2
+     },
+     "discovery_status": "act_not_found",
+     "query_sent": null,
+     "act_name": null,
+     "act_id": null,
+     "candidates": [],
+     "verification_status": "unverified",
+     "message": "No central Act titled 'Industrial Disputes Act, 1947' was found on India Code.",
+     "limitations": [
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T15:53:57.937936Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [],
+    "decisions": []
+   },
+   {
+    "lead_act": "Payment of Gratuity Act, 1972",
+    "terms": [
+     "entitlement",
+     "termination",
+     "certain",
+     "period",
+     "service"
+    ],
+    "result": {
+     "requested_act": "Payment of Gratuity Act, 1972",
+     "request": {
+      "act_name": "Payment of Gratuity Act, 1972",
+      "terms": [
+       "entitlement",
+       "termination",
+       "certain",
+       "period",
+       "service"
+      ],
+      "question_ids": [],
+      "max_candidates": 2
+     },
+     "discovery_status": "act_not_found",
+     "query_sent": null,
+     "act_name": null,
+     "act_id": null,
+     "candidates": [],
+     "verification_status": "unverified",
+     "message": "No central Act titled 'Payment of Gratuity Act, 1972' was found on India Code.",
+     "limitations": [
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T15:53:58.139222Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [],
+    "decisions": []
+   },
+   {
+    "lead_act": "Shops and Establishments Act",
+    "terms": [
+     "notice",
+     "period",
+     "state",
+     "often",
+     "employee",
+     "commercial"
+    ],
+    "result": {
+     "requested_act": "Shops and Establishments Act",
+     "request": {
+      "act_name": "Shops and Establishments Act",
+      "terms": [
+       "notice",
+       "period",
+       "state",
+       "often",
+       "employee",
+       "commercial"
+      ],
+      "question_ids": [],
+      "max_candidates": 2
+     },
+     "discovery_status": "act_not_found",
+     "query_sent": null,
+     "act_name": null,
+     "act_id": null,
+     "candidates": [],
+     "verification_status": "unverified",
+     "message": "No central Act titled 'Shops and Establishments Act' was found on India Code.",
+     "limitations": [
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T15:53:58.410551Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [],
+    "decisions": []
+   },
+   {
+    "lead_act": "Indian Contract Act, 1872",
+    "terms": [
+     "contractual",
+     "relationship",
+     "employer",
+     "employee",
+     "including",
+     "breach",
+     "remedies"
+    ],
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "request": {
+      "act_name": "Indian Contract Act, 1872",
+      "terms": [
+       "contractual",
+       "relationship",
+       "employer",
+       "employee",
+       "including",
+       "breach",
+       "remedies"
+      ],
+      "question_ids": [],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_3_20_00035_187209_1523268996428 AND (contractual OR relationship OR employer OR employee OR including OR breach OR remedies)",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "candidates": [
+      {
+       "act_name": "The Indian Contract Act, 1872",
+       "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+       "section_number": "73",
+       "section_title": "Compensation for loss or damage caused by breach of contract.",
+       "rank": 1,
+       "matched_terms": [
+        "breach"
+       ],
+       "title_match": true,
+       "snippet": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Indian Contract Act, 1872",
+       "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+       "section_number": "222",
+       "section_title": "Agent to be indemnified against consequences of lawful acts.",
+       "rank": 3,
+       "matched_terms": [
+        "employer",
+        "breach"
+       ],
+       "title_match": false,
+       "snippet": "The employer of an agent is bound to indemnify him against the consequences of all lawful acts done by such agent in exercise of the authority conferred upon him.\nIllustrations\n(a) B, at Singapur, under instructions from A of Calcutta, contracts with C to deliver certain goods to him. A does not",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/31bebd6f-980c-448d-8cdc-c6fa426530d9",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Indian Contract Act, 1872: s. 73, s. 222.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T15:53:58.926756Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "73"
+    ],
+    "decisions": [
+     {
+      "section_number": "73",
+      "rank": 1,
+      "retained": true,
+      "reason": "a search term is in the title; matched 1 of 7 terms, India Code rank 1"
+     },
+     {
+      "section_number": "222",
+      "rank": 3,
+      "retained": false,
+      "reason": "weak match: matched 2 of 7 terms, India Code rank 3, below half (4) and no term in the title"
+     }
+    ]
+   },
+   {
+    "lead_act": "Employees' Provident Funds and Miscellaneous Provisions Act, 1952",
+    "terms": [
+     "member",
+     "termination",
+     "affect",
+     "contribution"
+    ],
+    "result": {
+     "requested_act": "Employees' Provident Funds and Miscellaneous Provisions Act, 1952",
+     "request": {
+      "act_name": "Employees' Provident Funds and Miscellaneous Provisions Act, 1952",
+      "terms": [
+       "member",
+       "termination",
+       "affect",
+       "contribution"
+      ],
+      "question_ids": [],
+      "max_candidates": 2
+     },
+     "discovery_status": "act_not_found",
+     "query_sent": null,
+     "act_name": null,
+     "act_id": null,
+     "candidates": [],
+     "verification_status": "unverified",
+     "message": "No central Act titled 'Employees' Provident Funds and Miscellaneous Provisions Act, 1952' was found on India Code. Similar titles on India Code: ['The Employees Provident Funds and Miscellaneous Provisions Act, 1952, 19 of 1952 (Rep., Act 36 of 2020)'].",
+     "limitations": [
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T15:53:59.181062Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [],
+    "decisions": []
+   }
+  ],
+  "provisions": [
+   {
+    "lead_act": "Indian Contract Act, 1872",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "73",
+     "section_title": "Compensation for loss or damage caused by breach of contract.",
+     "rank": 1,
+     "matched_terms": [
+      "breach"
+     ],
+     "title_match": true,
+     "snippet": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   }
+  ],
+  "explicit_lookups": 0,
+  "lookup_budget": 5
+ },
+ "discovery_error": null,
+ "retrieval": {
+  "queue": {
+   "lookups": [
+    {
+     "position": 1,
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "india_code_discovery",
+     "lead_act": "Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    {
+     "position": 2,
+     "act_name": "Industrial Disputes Act, 1947",
+     "section": "25",
+     "origin": "analyst_suggestion",
+     "lead_act": null,
+     "act_id": null,
+     "discovery_rank": null,
+     "analyst_suggested": true,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; only suggested by the analyst"
+    }
+   ],
+   "skipped": [],
+   "max_lookups": 5
+  },
+  "outcomes": [
+   {
+    "lookup": {
+     "position": 1,
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "india_code_discovery",
+     "lead_act": "Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Indian Contract Act, 1872",
+     "requested_section": "73",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 73 from India Code.",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "73",
+     "section_title": "Compensation for loss or damage caused by breach of contract.",
+     "text": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it.\nSuch compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach.\nCompensation for failure to discharge obligation resembling those created by contract.When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract.\nExplanation.In estimating the loss or damage arising from a breach of contract, the means which existed of remedying the inconvenience caused by the non-performance of the contract must be taken into account.\nIllustrations\n(a) A contracts to sell and deliver 50 maunds of saltpetre to B, at a certain price to be paid on delivery. A breaks his promise. B is entitled to receive from A, by way of compensation, the sum, if any, by which the contract price falls short of the price for which B might have obtained 50 maunds of saltpetre of like quality at the time when the saltpetre ought to have been delivered.\n(b) A hires Bs ship to go to Bombay, and there take on board, on the first of January, a cargo, which A is to provide, and to bring it to Calcutta, the freight to be paid when earned. Bs ship does not go to Bombay, but A has opportunities of procuring suitable conveyance for the cargo upon terms as advantageous as those on which he had chartered the ship. A avails himself of those opportunities, but is put to trouble and expense in doing so. A is entitled to receive compensation from B in respect of such trouble and expense.\n(c) A contracts to buy of B, at a stated price, 50 maunds of rice, no time being fixed for delivery. A afterwards informs B that he will not accept the rice if tendered to him. B is entitled to receive from A, by way of compensation, the amount, if any, by which the contract price exceeds that which B can obtain for the rice at the time when A informs B that he will not accept it.\n(d) A contracts to buy B's ship for 60,000 rupees, but breaks his promise. A must pay to B, by way of compensation, the excess, if any, of the contract price over the price which B can obtain for the ship at the time of the breach of promise.\n(e) A, the owner of a boat, contracts with B to take a cargo of jute to Mirzapur, for sale at that place, starting on a specified day. The boat, owing to some avoidable cause, does not start at the time appointed, whereby the arrival of the cargo at Mirzapur is delayed beyond the time when it would have arrived if the boat had sailed according to the contract. After that date, and before the arrival of the cargo, the price of jute falls. The measure of the compensation payable to B by A is the difference between the price which B could have obtained for the cargo at Mirzapur at the time when it would have arrived if forwarded in due course, and its market price at the time when it actually arrived.\n(f) A contracts to repair B's house in a certain manner, and receives payment in advance. A repairs the house, but not according to contract. B is entitled to recover from A the cost of making the repairs conform to the contract.\n(g) A contracts to let his ship to B for a year, from the first of January, for a certain price. Freights rise, and, on the first of January, the hire obtainable for the ship is higher than the contract price. A breaks his promise. He must pay to B, by way of compensation, a sum equal to the difference between the contract price and the price for which B could hire a similar ship for a year on and from the first of January.\n(h) A contracts to supply B with a certain quantity of iron at a fixed price, being a higher price than that for which A could procure and deliver the iron. B wrongfully refuses to receive the iron. B must pay to A, by way of compensation, the difference between the contract price of the iron and the sum for which A could have obtained and delivered it.\n(i) A delivers to B, a common carrier, a machine, to be conveyed, without delay, to A's mill, informing B that his mill is stopped for want of the machine. B unreasonably delays the delivery of the machine, and A, in consequence, loses a profitable contract with the Government. A is entitled to receive from B, by way of compensation, the average amount of profit which would have been made by the working of the mill during the time that delivery of it was delayed, but not the loss sustained through the loss of the Government contract.\n(j) A, having contracted with B to supply B with 1,000 tons of iron at 100 rupees a ton, to be delivered at a stated time, contracts with C for the purchase of 1,000 tons of iron at 80 rupees a ton, telling C that he does so for the purpose of performing his contract with B. C fails to perform his contract with A, who cannot procure other iron, and B, in consequence, rescinds the contract. C must pay to A 20,000 rupees, being the profit which A would have made by the performance of his contract with B.\n(k) A contracts with B to make and deliver to B, by a fixed day, for a specified price, a certain piece of machinery. A does not deliver the piece of machinery at the time specified, and in consequence of this, B is obliged to procure another at a higher piece than that which he was to have paid to A, and is prevented from performing a contract which B had made with a third person at the time of his contract with A (but which had not been then communicated to A), and is compelled to make compensation for breach of that contract. A must pay to B, by way of compensation, the difference between the contract price of the price of machinery and the sum paid by B for another, but not the sum paid by B to the third person by way of compensation.\n(l) A, a builder, contracts to erect and finish a house by the first of January, in order that B may give possession of it at that time to C, to whom B has contracted to let it. A is informed of the contract between B and C. A builds the house so badly that, before the first of January, it falls down and has to be re-built by B, who, in consequence, loses the rent which he was to have received from C, and is obliged to make compensation to C for the breach of his contract. A must make compensation to B for the cost of rebuilding the house, for the rent lost, and for the compensation made to C.\n(m) A sells certain merchandise to B, warranting it to be of a particular quality, and B, in reliance upon this warranty, sells it to C with a similar warranty. The goods prove to be not according to the warranty, and B becomes liable to pay C a sum of money by way of compensation. B is entitled to be reimbursed this sum by A.\n(n) A contracts to pay a sum of money to B on a day specified. A does not pay the money on that day, B, in consequence of not receiving the money on that day, is unable to pay his debts, and is totally ruined. A is not liable to make good to B anything except the principal sum he contracted to pay, together with interest up to the day of payment.\n(o) A contracts to deliver 50 maunds of saltpetre to B on the first of January, at a certain price. B afterwards, before the first of January, contracts to sell the saltpetre to C at a price higher than the market price of the first of January. A breaks his promise.\nIn estimating the compensation payable by A to B, the market price of the first of January, and not the profit which would have arisen to B from the sale to C, is to be taken into account.\n(p) A contracts to sell and deliver 500 bales of cotton to B on a fixed day. A knows nothing of Bs mode of conducting his business. A breaks his promise, and B, having no cotton, is obliged to close his mill. A is not responsible to B for the loss caused to B by the closing of the mill.\n(q) A contracts to sell and deliver to B, on the first of January, certain cloth which B intends to manufacture into caps of a particular kind, for which there is no demand, except at that season. The cloth is not delivered till after the appointed time, and too late to be used that year in making caps. B is entitled to receive from A, by way of compensation, the difference between the contract price of the cloth and its market price at the time of delivery, but not the profits which he expected to obtain by making caps, nor the expenses which he has been put to in making preparation for the manufacture.\n(r) A, a ship-owner, contracts with B to convey him from Calcutta to Sydney in A's ship, sailing on the first of January, and B pays to A, by way of deposit, one-half of his passage-money. The ship does not sail on the first of January, and B, after being in consequence detained in Calcutta for some time and thereby put to some expense, proceeds to Sydney in another vessel, and, in consequence, arriving too late in Sydney, loses a sum of money. A is liable to repay to B his deposit, with interest, and the expense to which he is put by his detention in Calcutta, and the excess, if any, of the passage-money paid for the second ship over that agreed upon for the first, but not the sum of money which B lost by arriving in Sydney too late.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "web_url": "https://indiacode.gov.in/handle/123456789/531447",
+     "retrieved_at": "2026-12-25T15:53:59.637794Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 2,
+     "act_name": "Industrial Disputes Act, 1947",
+     "section": "25",
+     "origin": "analyst_suggestion",
+     "lead_act": null,
+     "act_id": null,
+     "discovery_rank": null,
+     "analyst_suggested": true,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; only suggested by the analyst"
+    },
+    "result": {
+     "requested_act": "Industrial Disputes Act, 1947",
+     "requested_section": "25",
+     "retrieval_status": "act_not_found",
+     "source_identified": false,
+     "verification_status": "unverified",
+     "message": "No central Act titled 'Industrial Disputes Act, 1947' was found on India Code.",
+     "act_name": null,
+     "act_id": null,
+     "section_number": null,
+     "section_title": null,
+     "text": null,
+     "footnotes": [],
+     "jurisdiction": null,
+     "source_institution": null,
+     "source_url": null,
+     "web_url": null,
+     "retrieved_at": null,
+     "limitations": []
+    },
+    "error": null,
+    "duplicate_of": null
+   }
+  ]
+ },
+ "section_checks": [],
+ "findings_diagnostics": [
+  {
+   "attempt": 1,
+   "outcome": "accepted",
+   "estimated_tokens": 5448,
+   "text_budget": 6000,
+   "evidence": [
+    {
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "73",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 9541,
+     "shown_chars": 5741,
+     "shown_units": [
+      "the operative text",
+      "Illustration (a)",
+      "Illustration (b)",
+      "Illustration (c)",
+      "Illustration (d)",
+      "Illustration (e)",
+      "Illustration (f)",
+      "Illustration (g)",
+      "Illustration (h)",
+      "Illustration (i)",
+      "Illustration (j)",
+      "Illustration (m)"
+     ],
+     "omitted_units": [
+      "Illustration (k)",
+      "Illustration (l)",
+      "Illustration (n)",
+      "Illustration (o)",
+      "Illustration (p)",
+      "Illustration (q)",
+      "Illustration (r)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text; Illustration (d)); terms matched in the text shown: breach",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "Industrial Disputes Act, 1947",
+     "section": "25",
+     "retrieval_status": "act_not_found",
+     "source_url": null,
+     "text_complete": false,
+     "origin": "analyst_suggestion",
+     "total_chars": 0,
+     "shown_chars": 0,
+     "shown_units": [],
+     "omitted_units": [],
+     "selection_reason": null,
+     "question_ids": [],
+     "structure_known": null
+    }
+   ],
+   "corrections_sent": [],
+   "feedback": [],
+   "rejected_output": null,
+   "error": null
+  }
+ ],
+ "findings": {
+  "original_query": "I was removed from my job without notice. I worked for an organisation for several years, but I am unsure which employment laws apply to my position.",
+  "question_results": [
+   {
+    "question_id": "Q1",
+    "question": "Under Indian labour law, can an employer terminate a service employee without any notice?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "status": "unanswered",
+    "findings": [],
+    "unanswered_reason": "The retrieved provision (The Indian Contract Act, 1872 s.73) deals with compensation for breach of contract and does not establish the employer's right to terminate a service employee without notice. The parts of s.73 not shown were not reviewed."
+   },
+   {
+    "question_id": "Q2",
+    "question": "What is the statutory notice period or payment in lieu of notice for an employee with several years of continuous service?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "status": "unanswered",
+    "findings": [],
+    "unanswered_reason": "The retrieved provision (The Indian Contract Act, 1872 s.73) concerns compensation for breach of contract and does not provide any statutory notice period or payment in lieu of notice for employees. The remainder of s.73 was not shown."
+   },
+   {
+    "question_id": "Q4",
+    "question": "What procedural steps (e.g., prior notice, hearing) must an employer follow before terminating an employee under the Industrial Disputes Act and related regulations?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "status": "unanswered",
+    "findings": [],
+    "unanswered_reason": "No provision relating to procedural steps for termination under the Industrial Disputes Act was retrieved; the only retrieved text (The Indian Contract Act, 1872 s.73) addresses compensation for breach of contract and does not establish any such procedural requirements. The unretrieved parts of s.73 were not examined."
+   },
+   {
+    "question_id": "Q3",
+    "question": "Which Indian statutes (central and state) specifically regulate termination and notice requirements for private sector employees?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "status": "unanswered",
+    "findings": [],
+    "unanswered_reason": "The retrieved material does not list any statutes governing termination and notice requirements; it only contains The Indian Contract Act, 1872 s.73 on compensation for breach of contract, which does not address the question. The unseen portions of s.73 were not reviewed."
+   },
+   {
+    "question_id": "Q5",
+    "question": "What legal remedies (reinstatement, compensation, damages) are available to an employee if termination without notice is deemed unlawful?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "status": "unanswered",
+    "findings": [],
+    "unanswered_reason": "The only retrieved provision (The Indian Contract Act, 1872 s.73) provides for compensation for breach of contract and does not specify remedies such as reinstatement or damages for unlawful termination. The remainder of s.73 was not shown."
+   }
+  ],
+  "provisions": [
+   {
+    "act_name": "The Indian Contract Act, 1872",
+    "section": "73",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+    "section_title": "Compensation for loss or damage caused by breach of contract.",
+    "from_plan": false,
+    "origin": "india_code_discovery",
+    "discovery_rank": 1,
+    "note": "Retrieved section 73 from India Code.",
+    "coverage": "partial",
+    "shown_units": [
+     "the operative text",
+     "Illustration (a)",
+     "Illustration (b)",
+     "Illustration (c)",
+     "Illustration (d)",
+     "Illustration (e)",
+     "Illustration (f)",
+     "Illustration (g)",
+     "Illustration (h)",
+     "Illustration (i)",
+     "Illustration (j)",
+     "Illustration (m)"
+    ],
+    "omitted_units": [
+     "Illustration (k)",
+     "Illustration (l)",
+     "Illustration (n)",
+     "Illustration (o)",
+     "Illustration (p)",
+     "Illustration (q)",
+     "Illustration (r)"
+    ],
+    "provenance": "Identified through India Code section discovery."
+   },
+   {
+    "act_name": "Industrial Disputes Act, 1947",
+    "section": "25",
+    "retrieval_status": "act_not_found",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "analyst_suggestion",
+    "discovery_rank": null,
+    "note": "No central Act titled 'Industrial Disputes Act, 1947' was found on India Code.",
+    "coverage": "not_retrieved",
+    "shown_units": [],
+    "omitted_units": [],
+    "provenance": "Suggested by the query analyst."
+   },
+   {
+    "act_name": "Shops and Establishments Act",
+    "section": "",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "plan_lead",
+    "discovery_rank": null,
+    "note": "",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "provenance": "An Act named in the research plan without a section number."
+   },
+   {
+    "act_name": "Payment of Gratuity Act, 1972",
+    "section": "",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "plan_lead",
+    "discovery_rank": null,
+    "note": "",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "provenance": "An Act named in the research plan without a section number."
+   },
+   {
+    "act_name": "Employees' Provident Funds and Miscellaneous Provisions Act, 1952",
+    "section": "",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "plan_lead",
+    "discovery_rank": null,
+    "note": "",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "provenance": "An Act named in the research plan without a section number."
+   }
+  ],
+  "limitations": [
+   "The retrieved text is incomplete (section 73 shown only partially).",
+   "The text has not been legally verified."
+  ]
+ },
+ "status": "completed",
+ "failed_step": null,
+ "error": null,
+ "statute_lookups": 2
+}

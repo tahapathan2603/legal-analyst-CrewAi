@@ -1,0 +1,106 @@
+{
+ "id": "q02",
+ "category": "RERA",
+ "query": "A homebuyer paid for an apartment, but the developer has delayed possession beyond the promised date. What statutory remedies may be available, including refund and interest?",
+ "attempt": 1,
+ "started": "2026-12-25T17:20:31.713085",
+ "source_sha256": "fd127c91ce9371f153514d7d5a0792db09c05c18ef46f75c98aec48c32d15ca7",
+ "status": "failed",
+ "error": "LegalResearchFlowError: research_plan: Legal Researcher failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8474, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+ "total_seconds": 31.02,
+ "india_code_requests": 20,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 429,
+   "seconds": 0.13,
+   "error": null,
+   "retry_after": "12",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "analysing",
+   "status": 429,
+   "seconds": 0.14,
+   "error": null,
+   "retry_after": "2",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 3.92,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 3449,
+   "completion_tokens": 2724,
+   "total_tokens": 6173
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.14,
+   "error": null,
+   "retry_after": "46",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.05,
+   "error": null,
+   "retry_after": "42",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.09,
+   "error": null,
+   "retry_after": "44",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.12,
+   "error": null,
+   "retry_after": "36",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.08,
+   "error": null,
+   "retry_after": "38",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.12,
+   "error": null,
+   "retry_after": "36",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  }
+ ],
+ "guardrail_checks": []
+}

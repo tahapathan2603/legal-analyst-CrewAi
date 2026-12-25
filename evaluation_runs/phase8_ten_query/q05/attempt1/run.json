@@ -1,0 +1,96 @@
+{
+ "id": "q05",
+ "category": "LIMITATION",
+ "query": "Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?",
+ "attempt": 1,
+ "started": "2026-12-25T17:32:33.576223",
+ "source_sha256": "fd127c91ce9371f153514d7d5a0792db09c05c18ef46f75c98aec48c32d15ca7",
+ "status": "failed",
+ "error": "LegalResearchFlowError: research_plan: Legal Researcher failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8164, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+ "total_seconds": 49.25,
+ "india_code_requests": 14,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 3.94,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 3443,
+   "completion_tokens": 2562,
+   "total_tokens": 6005
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.17,
+   "error": null,
+   "retry_after": "47",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.09,
+   "error": null,
+   "retry_after": "42",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.15,
+   "error": null,
+   "retry_after": "44",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.07,
+   "error": null,
+   "retry_after": "34",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.12,
+   "error": null,
+   "retry_after": "5",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.05,
+   "error": null,
+   "retry_after": "5",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.06,
+   "error": null,
+   "retry_after": "2",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  }
+ ],
+ "guardrail_checks": []
+}

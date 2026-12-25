@@ -1,0 +1,71 @@
+"""Do the tests notice when a safety check is switched off? Offline.
+
+For each mutation: copy the project's code to a temporary folder, switch one check
+off there, run the test suite, and expect at least one failure.
+    .venv/bin/python evaluation_runs/phase9/mutation_checks.py
+"""
+import shutil
+import subprocess
+import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+F, R, E = "src/guardrails/research_findings.py", "src/guardrails/findings_review.py", "src/config/llm_errors.py"
+Q, I = "src/tasks/retrieval_queue.py", "src/tools/india_code_index.py"
+MUTATIONS = {
+    "nothing changed (must pass)": (F, "", ""),
+    "unknown passage id accepted": (R, "if unknown := [i for i in ids if i not in index]:", "ids = [i for i in ids if i in index] or list(index)[:1]\n    if unknown := []:"),
+    "finding without a passage accepted": (R, "    if not ids:\n", "    ids = ids or list(index)[:1]\n    if not ids:\n"),
+    "quotes not compared with the source": (F, "if not any(excerpt in _normalise(run) for run in cited.runs):", "if False:"),
+    "unretrieved section may support a finding": (F, 'if cited.result.retrieval_status != "retrieved":\n        return', 'if False:\n        return'),
+    "'...' in the middle of a quote ignored": (F, 'text = re.sub(r"^\\s*\\.{3,}|\\.{3,}\\s*$", " ", text)', 'text = re.sub(r"\\.{3,}", " ", text)'),
+    "contradicted absence claim in a finding kept": (R, "if found := contradiction(answer.statement, lookups):", "if found := None:"),
+    "contradicted absence claim in a gap kept": (R, "refused = contradiction(gap, about, evidence)", "refused = None"),
+    "final evidence check skipped": ("src/tasks/legal_research.py", "if problems := find_evidence_problems(draft, plan, evidence, discovered):", "if problems := []:"),
+    "invented source URL accepted": (F, "elif p.source_url != actual.source_url:", "elif False:"),
+    "footnotes left out of the report": (F, "footnotes=list(shown.result.footnotes) if shown is not None else [],", ""),
+    "daily quota retried": (E, "if failure.kind not in RETRYABLE or", "if failure.kind not in RETRYABLE | {'quota_exhausted'} or"),
+    "error cause cycle followed forever": (E, "while current is not None and not any(current is seen for seen in chain):", "while current is not None and len(chain) < 10**7:"),
+    "CrewAI's hidden retries left on": (E, "token = flag.set(True)", "token = flag.set(False)"),
+    "no cap on requests": (E, "MAX_CALLS = 6", "MAX_CALLS = 600"),
+    "no cap on waiting": (E, "if self.waited + wait > self.max_wait or", "if"),
+    "insufficient facts ignored": ("src/flows/legal_research_flow.py", 'return "clarify" if stop else "research"', 'return "research"'),
+    "partial repeal read as a replacement": (I, r're.search(r"\b(?:of|in|under|to)\s+(?:the\s+)?$", opening[:m.start()], re.IGNORECASE)', "False"),
+    "later mention read as a repeal": (I, "maxsplit=1, flags=re.IGNORECASE)[0]", "maxsplit=1, flags=re.IGNORECASE) and text"),
+    "one of several replacements chosen": ("src/tasks/provision_discovery.py", "if len(found) == 1 and", "if found and"),
+    "wrong title no longer ranks last": (Q, 'support = {"verified": VERIFIED, "mismatch": WRONG_TITLE}.get(outcome, SUGGESTED_ONLY)', 'support = {"verified": VERIFIED}.get(outcome, SUGGESTED_ONLY)'),
+    "weak hits compete with strong ones": (Q, "for tier in ([c for c in candidates if c[3]], [c for c in candidates if not c[3]]):", "for tier in (list(candidates),):"),
+}
+
+
+def check(name: str) -> tuple[bool, str]:
+    file, old, new = MUTATIONS[name]
+    with tempfile.TemporaryDirectory() as folder:
+        for part in ("src", "tests", "scripts", "evaluation_runs"):
+            if (ROOT / part).exists():
+                shutil.copytree(ROOT / part, Path(folder, part), ignore=shutil.ignore_patterns("__pycache__"))
+        for part in ("pytest.ini", "pyproject.toml"):
+            if (ROOT / part).exists():
+                shutil.copy(ROOT / part, folder)
+        source = Path(folder, file).read_text()
+        if old and source.count(old) != 1:
+            return False, f"BROKEN   {name}: the code to change was found {source.count(old)} times"
+        Path(folder, file).write_text(source.replace(old, new) if old else source)
+        try:
+            out = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:warnings", "-p", "no:cacheprovider"],
+                                 cwd=folder, capture_output=True, text=True, timeout=60)
+            passed, last = out.returncode == 0, out.stdout.strip().split("\n")[-1]
+        except subprocess.TimeoutExpired:
+            passed, last = False, "stopped after 60 s (the freeze is back)"
+    good = passed if not old else not passed
+    return good, f"{'ok      ' if good else 'MISSED  '} {name}: {last}"
+
+
+if __name__ == "__main__":
+    with ThreadPoolExecutor(3) as pool:
+        results = list(pool.map(check, MUTATIONS))
+    print("\n".join(line for _, line in results))
+    print(f"\n{sum(g for g, _ in results)} of {len(results)} as expected")
+    sys.exit(not all(g for g, _ in results))

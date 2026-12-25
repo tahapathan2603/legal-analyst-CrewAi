@@ -1,0 +1,23 @@
+ok       nothing changed (must pass): 569 passed in 7.58s
+ok       unknown passage id accepted: 1 failed, 74 passed in 2.31s
+ok       finding without a passage accepted: 1 failed, 117 passed in 3.14s
+ok       quotes not compared with the source: 1 failed, 59 passed in 1.93s
+ok       unretrieved section may support a finding: 1 failed, 119 passed in 2.90s
+ok       '...' in the middle of a quote ignored: 1 failed, 115 passed in 2.83s
+ok       contradicted absence claim in a finding kept: 1 failed, 118 passed in 2.90s
+ok       contradicted absence claim in a gap kept: 1 failed, 108 passed in 2.67s
+ok       final evidence check skipped: 1 failed, 140 passed in 3.59s
+ok       invented source URL accepted: 1 failed, 314 passed in 4.60s
+ok       daily quota retried: 1 failed, 336 passed in 4.62s
+ok       error cause cycle followed forever: 1 failed, 334 passed in 7.59s
+ok       CrewAI's hidden retries left on: 1 failed, 344 passed in 7.91s
+ok       no cap on requests: 1 failed, 343 passed in 4.67s
+ok       no cap on waiting: 1 failed, 343 passed in 4.50s
+ok       insufficient facts ignored: 1 failed, 350 passed in 5.58s
+ok       partial repeal read as a replacement: 1 failed, 261 passed in 4.19s
+ok       later mention read as a repeal: 1 failed, 264 passed in 4.19s
+ok       one of several replacements chosen: 1 failed, 280 passed in 4.26s
+ok       wrong title no longer ranks last: 1 failed, 276 passed in 4.24s
+ok       weak hits compete with strong ones: 1 failed, 287 passed in 4.27s
+
+21 of 21 as expected

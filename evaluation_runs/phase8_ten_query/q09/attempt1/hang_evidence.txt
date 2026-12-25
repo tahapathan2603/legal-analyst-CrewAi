@@ -1,0 +1,10 @@
+<string>:10 <module>
+<string>:1 <module>
+/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/selectors.py:548 select
+/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py:2023 _run_once
+/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py:684 run_forever
+/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py:713 run_until_complete
+/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py:119 run
+/opt/homebrew/Cellar/python@3.13/3.13.18/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py:196 run
+<project>/.venv/lib/python3.13/site-packages/crewai/flow/runtime/__init__.py:2221 kickoff
+<project>/evaluation_runs/phase8_ten_query/run_query.py:51 <module>

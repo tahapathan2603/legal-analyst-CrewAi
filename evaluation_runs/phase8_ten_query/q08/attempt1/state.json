@@ -1,0 +1,1146 @@
+{
+ "id": "2f5a8343-2420-4ddc-bc34-b2bbb9c3b4c9",
+ "query": "How can a consumer file a complaint before the appropriate consumer commission, and what options are available if the decision is unfavourable?",
+ "plan": {
+  "original_query": "How can a consumer file a complaint before the appropriate consumer commission, and what options are available if the decision is unfavourable?",
+  "jurisdiction": "India",
+  "jurisdiction_basis": "inferred_from_query",
+  "jurisdiction_reason": "The query refers to \"consumer commission\", which matches the structure of Consumer Disputes Redressal Commissions under the Indian Consumer Protection Act.",
+  "areas_of_law": [
+   "Consumer law",
+   "Administrative law"
+  ],
+  "facts_provided": [],
+  "assumptions": [
+   "The consumer is located in India and the applicable law is the Consumer Protection Act, 2019.",
+   "The consumer seeks to file a complaint regarding a dispute over goods or services.",
+   "The consumer is a natural person, not a corporate entity."
+  ],
+  "information_gaps": [
+   "Exact nature of the dispute (goods, services, price, defect, etc.).",
+   "Monetary value of the claim to determine the appropriate commission (district, state, national).",
+   "Whether the consumer has already sent a notice to the opposite party.",
+   "Whether the consumer wishes to file the complaint electronically or physically.",
+   "Any time limits already elapsed that could affect filing."
+  ],
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What is the procedure for filing a consumer complaint before the appropriate Consumer Disputes Redressal Commission?",
+    "why_it_matters": "Understanding the filing steps is essential to answer the first part of the query."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What remedies or options are available to a consumer if the commission’s decision is unfavourable?",
+    "why_it_matters": "Identifying post‑decision options addresses the second part of the query."
+   }
+  ],
+  "key_concepts": [
+   "Consumer complaint",
+   "Consumer Disputes Redressal Commission",
+   "Jurisdictional thresholds (district, state, national)",
+   "Section 12 filing of complaint",
+   "Section 14 jurisdiction",
+   "Section 15 appeal",
+   "Section 20 powers of commission",
+   "Section 21 interim relief",
+   "Section 24 execution of award",
+   "Section 25 revision",
+   "Section 30 consumer's right to file complaint",
+   "Section 35 consumer's right to redress",
+   "Appeal to higher commission",
+   "Revision petition",
+   "Execution of award",
+   "E‑filing provisions"
+  ],
+  "provision_leads": [
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "12",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 12 deals with the manner of filing a complaint before the commission."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "14",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 14 specifies the jurisdictional limits for district, state and national commissions."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "15",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 15 outlines the right of appeal against an order of a commission."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "20",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 20 enumerates the powers of the consumer commissions, including granting relief."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "24",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 24 deals with execution of the commission’s award."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "25",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 25 provides for revision of the commission’s order by a higher authority."
+   },
+   {
+    "act": "Consumer Protection (Amendment) Act, 2020",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "The amendment introduced e‑filing provisions and updated procedural timelines."
+   },
+   {
+    "act": "Code of Civil Procedure, 1908",
+    "section": "96",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 96 may be relevant for execution of a commission’s decree."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What are the step‑by‑step procedural requirements for a consumer to file a complaint with the appropriate Consumer Disputes Redressal Commission under Indian law?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary",
+     "government_notification"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What are the jurisdictional thresholds (monetary limits) that determine whether a complaint should be filed with the District, State, or National Consumer Dispute Redressal Commission?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What documents, fees, and timelines are required for filing a consumer complaint before the commission?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary",
+     "government_notification"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What types of relief and remedies can a consumer obtain from a commission’s award?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "What options are available to a consumer if the commission’s decision is unfavourable, including appeal, revision, and execution of the award?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q6",
+    "question": "What are the procedural steps, timelines, and jurisdiction for appealing a commission’s order to the higher commission?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q7",
+    "question": "Are there alternative dispute resolution mechanisms (e.g., mediation, arbitration) available after an unfavorable commission decision?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ },
+ "discovery": {
+  "leads": [
+   {
+    "lead_act": "Consumer Protection Act, 2019",
+    "terms": [
+     "commission",
+     "complaint",
+     "award",
+     "appeal",
+     "execution",
+     "revision",
+     "filing",
+     "jurisdictional"
+    ],
+    "result": {
+     "requested_act": "Consumer Protection Act, 2019",
+     "request": {
+      "act_name": "Consumer Protection Act, 2019",
+      "terms": [
+       "commission",
+       "complaint",
+       "award",
+       "appeal",
+       "execution",
+       "revision",
+       "filing",
+       "jurisdictional"
+      ],
+      "question_ids": [
+       "Q1",
+       "Q2",
+       "Q3",
+       "Q4",
+       "Q5",
+       "Q6"
+      ],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_21_44_00007_201935_1596441164903 AND (commission OR complaint OR award OR appeal OR execution OR revision OR filing OR jurisdictional)",
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "candidates": [
+      {
+       "act_name": "The Consumer Protection Act, 2019",
+       "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+       "section_number": "58",
+       "section_title": "Jurisdiction of National Commission.",
+       "rank": 2,
+       "matched_terms": [
+        "commission",
+        "complaint",
+        "appeal"
+       ],
+       "title_match": true,
+       "snippet": "(1) Subject to the other provisions of this Act, the National Commission shall have jurisdiction--\n(a) to entertain--\n(i) complaints where the value of the goods or services paid as consideration exceeds rupees ten crore:\nProvided that where the Central Government deems it necessary so to do, it",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/1988bdda-c8cc-43fa-9f8a-1f3fa8756100",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Consumer Protection Act, 2019",
+       "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+       "section_number": "47",
+       "section_title": "Jurisdiction of State Commission.",
+       "rank": 3,
+       "matched_terms": [
+        "commission",
+        "complaint",
+        "appeal"
+       ],
+       "title_match": true,
+       "snippet": "(1) Subject to the other provisions of this Act, the State Commission shall have jurisdiction--\n(a) to entertain--\n(i) complaints where the value of the goods or services paid as consideration, exceeds rupees one crore, but does not exceed rupees ten crore:\nProvided that where the Central",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/655335ea-531d-4446-8241-4e4089dabb8f",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Consumer Protection Act, 2019: s. 58, s. 47.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T12:07:35.422106Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "58",
+     "47"
+    ],
+    "decisions": [
+     {
+      "section_number": "58",
+      "rank": 2,
+      "retained": true,
+      "reason": "a search term is in the title; matched 3 of 8 terms, India Code rank 2"
+     },
+     {
+      "section_number": "47",
+      "rank": 3,
+      "retained": true,
+      "reason": "a search term is in the title; matched 3 of 8 terms, India Code rank 3"
+     }
+    ]
+   },
+   {
+    "lead_act": "Consumer Protection (Amendment) Act, 2020",
+    "terms": [
+     "introduc",
+     "filing",
+     "updat",
+     "procedural",
+     "timeline"
+    ],
+    "result": {
+     "requested_act": "Consumer Protection (Amendment) Act, 2020",
+     "request": {
+      "act_name": "Consumer Protection (Amendment) Act, 2020",
+      "terms": [
+       "introduc",
+       "filing",
+       "updat",
+       "procedural",
+       "timeline"
+      ],
+      "question_ids": [],
+      "max_candidates": 2
+     },
+     "discovery_status": "act_not_found",
+     "query_sent": null,
+     "act_name": null,
+     "act_id": null,
+     "candidates": [],
+     "verification_status": "unverified",
+     "message": "No central Act titled 'Consumer Protection (Amendment) Act, 2020' was found on India Code.",
+     "limitations": [
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T12:07:35.721756Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [],
+    "decisions": []
+   },
+   {
+    "lead_act": "Code of Civil Procedure, 1908",
+    "terms": [
+     "execution",
+     "commission",
+     "decree"
+    ],
+    "result": {
+     "requested_act": "Code of Civil Procedure, 1908",
+     "request": {
+      "act_name": "Code of Civil Procedure, 1908",
+      "terms": [
+       "execution",
+       "commission",
+       "decree"
+      ],
+      "question_ids": [],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_3_20_00051_190805_1523340333624 AND (execution OR commission OR decree)",
+     "act_name": "The Code of Civil Procedure, 1908",
+     "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+     "candidates": [
+      {
+       "act_name": "The Code of Civil Procedure, 1908",
+       "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+       "section_number": "44A",
+       "section_title": "Execution of decrees passed by Courts in reciprocating territory.",
+       "rank": 5,
+       "matched_terms": [
+        "execution",
+        "decree"
+       ],
+       "title_match": true,
+       "snippet": "^1[44A. Execution of decrees passed by Courts in reciprocating territory.--(1) Where a certified copy of a decree of any of the superior Courts of ^2 *** any reciprocating territory has been filed in a District Court, the decree may be executed in ^3 [India] as if it had been passed by the District",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/a16eb37d-0d9b-427d-b9d3-b62fa3584ad1",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Code of Civil Procedure, 1908",
+       "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+       "section_number": "44",
+       "section_title": "Execution of decrees passed by Revenue Courts in places to which this Code does not extend.",
+       "rank": 7,
+       "matched_terms": [
+        "execution",
+        "decree"
+       ],
+       "title_match": true,
+       "snippet": "^1[44. Execution of decrees passed by Revenue Courts in places to which this Code does not extend.-- The State Government may, by notification in the Official Gazette, declare that the decrees of any Revenue Court in any part of India to which the provisions of this Code do not extend, or any class",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/0271a683-6873-420b-a91a-1c68fc7f5bcd",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Code of Civil Procedure, 1908: s. 44A, s. 44.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-25T12:07:36.280232Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "44A",
+     "44"
+    ],
+    "decisions": [
+     {
+      "section_number": "44A",
+      "rank": 5,
+      "retained": true,
+      "reason": "a search term is in the title; matched 2 of 3 terms, India Code rank 5"
+     },
+     {
+      "section_number": "44",
+      "rank": 7,
+      "retained": true,
+      "reason": "a search term is in the title; matched 2 of 3 terms, India Code rank 7"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "lead_act": "Consumer Protection Act, 2019",
+    "question_ids": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5",
+     "Q6"
+    ],
+    "candidate": {
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "58",
+     "section_title": "Jurisdiction of National Commission.",
+     "rank": 2,
+     "matched_terms": [
+      "commission",
+      "complaint",
+      "appeal"
+     ],
+     "title_match": true,
+     "snippet": "(1) Subject to the other provisions of this Act, the National Commission shall have jurisdiction--\n(a) to entertain--\n(i) complaints where the value of the goods or services paid as consideration exceeds rupees ten crore:\nProvided that where the Central Government deems it necessary so to do, it",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/1988bdda-c8cc-43fa-9f8a-1f3fa8756100",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Consumer Protection Act, 2019",
+    "question_ids": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "Q5",
+     "Q6"
+    ],
+    "candidate": {
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "47",
+     "section_title": "Jurisdiction of State Commission.",
+     "rank": 3,
+     "matched_terms": [
+      "commission",
+      "complaint",
+      "appeal"
+     ],
+     "title_match": true,
+     "snippet": "(1) Subject to the other provisions of this Act, the State Commission shall have jurisdiction--\n(a) to entertain--\n(i) complaints where the value of the goods or services paid as consideration, exceeds rupees one crore, but does not exceed rupees ten crore:\nProvided that where the Central",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/655335ea-531d-4446-8241-4e4089dabb8f",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Code of Civil Procedure, 1908",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Code of Civil Procedure, 1908",
+     "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+     "section_number": "44A",
+     "section_title": "Execution of decrees passed by Courts in reciprocating territory.",
+     "rank": 5,
+     "matched_terms": [
+      "execution",
+      "decree"
+     ],
+     "title_match": true,
+     "snippet": "^1[44A. Execution of decrees passed by Courts in reciprocating territory.--(1) Where a certified copy of a decree of any of the superior Courts of ^2 *** any reciprocating territory has been filed in a District Court, the decree may be executed in ^3 [India] as if it had been passed by the District",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/a16eb37d-0d9b-427d-b9d3-b62fa3584ad1",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   },
+   {
+    "lead_act": "Code of Civil Procedure, 1908",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Code of Civil Procedure, 1908",
+     "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+     "section_number": "44",
+     "section_title": "Execution of decrees passed by Revenue Courts in places to which this Code does not extend.",
+     "rank": 7,
+     "matched_terms": [
+      "execution",
+      "decree"
+     ],
+     "title_match": true,
+     "snippet": "^1[44. Execution of decrees passed by Revenue Courts in places to which this Code does not extend.-- The State Government may, by notification in the Official Gazette, declare that the decrees of any Revenue Court in any part of India to which the provisions of this Code do not extend, or any class",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/0271a683-6873-420b-a91a-1c68fc7f5bcd",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    }
+   }
+  ],
+  "explicit_lookups": 0,
+  "lookup_budget": 5
+ },
+ "discovery_error": null,
+ "retrieval": {
+  "queue": {
+   "lookups": [
+    {
+     "position": 1,
+     "act_name": "The Consumer Protection Act, 2019",
+     "section": "58",
+     "origin": "india_code_discovery",
+     "lead_act": "Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": 2,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    {
+     "position": 2,
+     "act_name": "The Code of Civil Procedure, 1908",
+     "section": "44A",
+     "origin": "india_code_discovery",
+     "lead_act": "Code of Civil Procedure, 1908",
+     "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+     "discovery_rank": 5,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    {
+     "position": 3,
+     "act_name": "The Consumer Protection Act, 2019",
+     "section": "47",
+     "origin": "india_code_discovery",
+     "lead_act": "Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": 3,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    {
+     "position": 4,
+     "act_name": "The Code of Civil Procedure, 1908",
+     "section": "44",
+     "origin": "india_code_discovery",
+     "lead_act": "Code of Civil Procedure, 1908",
+     "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+     "discovery_rank": 7,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    {
+     "position": 5,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "12",
+     "origin": "analyst_suggestion",
+     "lead_act": null,
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": null,
+     "analyst_suggested": true,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; only suggested by the analyst"
+    }
+   ],
+   "skipped": [
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "14",
+     "origin": "analyst_suggestion",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "15",
+     "origin": "analyst_suggestion",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "20",
+     "origin": "analyst_suggestion",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "24",
+     "origin": "analyst_suggestion",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "25",
+     "origin": "analyst_suggestion",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "Code of Civil Procedure, 1908",
+     "section": "96",
+     "origin": "analyst_suggestion",
+     "reason": "over the 5-lookup limit"
+    }
+   ],
+   "max_lookups": 5
+  },
+  "outcomes": [
+   {
+    "lookup": {
+     "position": 1,
+     "act_name": "The Consumer Protection Act, 2019",
+     "section": "58",
+     "origin": "india_code_discovery",
+     "lead_act": "Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": 2,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Consumer Protection Act, 2019",
+     "requested_section": "58",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 58 from India Code.",
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "58",
+     "section_title": "Jurisdiction of National Commission.",
+     "text": "(1) Subject to the other provisions of this Act, the National Commission shall have jurisdiction--\n(a) to entertain--\n(i) complaints where the value of the goods or services paid as consideration exceeds rupees ten crore:\nProvided that where the Central Government deems it necessary so to do, it may prescribe such other value, as it deems fit;\n(ii) complaints against unfair contracts, where the value of goods or services paid as consideration exceeds ten crore rupees;\n(iii) appeals against the orders of any State Commission;\n(iv) appeals against the orders of the Central Authority; and\n(b) to call for the records and pass appropriate orders in any consumer dispute which is pending before or has been decided by any State Commission where it appears to the National Commission that such State Commission has exercised a jurisdiction not vested in it by law, or has failed to exercise a jurisdiction so vested, or has acted in the exercise of its jurisdiction illegally or with material irregularity.\n(2) The jurisdiction, powers and authority of the National Commission may be exercised by Benches thereof and a Bench may be constituted by the President with one or more members as he may deem fit:\nProvided that the senior-most member of the Bench shall preside over the Bench.\n(3) Where the members of a Bench differ in opinion on any point, the points shall be decided according to the opinion of the majority, if there is a majority, but if the members are equally divided, they shall state the point or points on which they differ, and make a reference to the President who shall either hear the point or points himself or refer the case for hearing on such point or points by one or more of the other members and such point or points shall be decided according to the opinion of the majority of the members who have heard the case, including those who first heard it:\nProvided that the President or the other member, as the case may be, shall give opinion on the point or points so referred within a period of two months from the date of such reference.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Consumer Affairs, Food and Public Distribution, Department of Consumer Affairs",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/1988bdda-c8cc-43fa-9f8a-1f3fa8756100",
+     "web_url": "https://indiacode.gov.in/handle/123456789/538633",
+     "retrieved_at": "2026-12-25T12:07:36.697915Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 2,
+     "act_name": "The Code of Civil Procedure, 1908",
+     "section": "44A",
+     "origin": "india_code_discovery",
+     "lead_act": "Code of Civil Procedure, 1908",
+     "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+     "discovery_rank": 5,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Code of Civil Procedure, 1908",
+     "requested_section": "44A",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 44A from India Code.",
+     "act_name": "The Code of Civil Procedure, 1908",
+     "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+     "section_number": "44A",
+     "section_title": "Execution of decrees passed by Courts in reciprocating territory.",
+     "text": "^1[44A. Execution of decrees passed by Courts in reciprocating territory.--(1) Where a certified copy of a decree of any of the superior Courts of ^2 *** any reciprocating territory has been filed in a District Court, the decree may be executed in ^3 [India] as if it had been passed by the District Court.\n(2) Together with the certified copy of the decree shall be filed a certificate from such superior Court stating the extent, if any, to which the decree has been satisfied or adjusted and such certificate shall, for the purposes of proceedings under this section, be conclusive proof of the extent of such satisfaction or adjustment.\n(3) The provisions of section 47 shall as from the filing of the certified copy of the decree apply to the proceedings of a District Court executing a decree under this section, and the District Court shall refuse execution of any such decree, if it is shown to the satisfaction of the Court that the decree falls within any of the exceptions specified in clauses (a) to (f) of section 13.\n^4[Explanation 1.-- \"Reciprocating territory\" means any country or territory outside India which the Central Government may, by notification in the Official Gazette, declare to be a reciprocating territory for the purposes of this section; and superior Courts, with reference to any such territory, means such Courts as may be specified in the said notification.\nExplanation 2.-- \"Decree\" with reference to a superior Court means any decree or judgment of such Court under which a sum of money is payable, not being a sum payable in respect of taxes or other charges of a like nature or in respect of a fine or other penalty, but shall in no case include an arbitration award, even if such an award is enforceable as a decree or judgment.]]",
+     "footnotes": [
+      "^1. Ins. by Act 8 of 1937, s. 2.",
+      "^2. The words \"the United Kingdom or\" omitted by Act 71 of 1952, s. 2.",
+      "^3. Subs. by Act 2 of 1951, s. 3, for \"the States\" (w.e.f. 1-4-1951).",
+      "^4. Subs. by Act 71 of 1952, s. 2, for Explanations 1 to 3."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/a16eb37d-0d9b-427d-b9d3-b62fa3584ad1",
+     "web_url": "https://indiacode.gov.in/handle/123456789/527406",
+     "retrieved_at": "2026-12-25T12:07:37.019334Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 3,
+     "act_name": "The Consumer Protection Act, 2019",
+     "section": "47",
+     "origin": "india_code_discovery",
+     "lead_act": "Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": 3,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Consumer Protection Act, 2019",
+     "requested_section": "47",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 47 from India Code.",
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "47",
+     "section_title": "Jurisdiction of State Commission.",
+     "text": "(1) Subject to the other provisions of this Act, the State Commission shall have jurisdiction--\n(a) to entertain--\n(i) complaints where the value of the goods or services paid as consideration, exceeds rupees one crore, but does not exceed rupees ten crore:\nProvided that where the Central Government deems it necessary so to do, it may prescribe such other value, as it deems fit;\n(ii) complaints against unfair contracts, where the value of goods or services paid as consideration does not exceed ten crore rupees;\n(iii) appeals against the orders of any District Commission within the State; and\n(b) to call for the records and pass appropriate orders in any consumer dispute which is pending before or has been decided by any District Commission within the State, where it appears to the State Commission that such District Commission has exercised a jurisdiction not vested in it by law, or has failed to exercise a jurisdiction so vested or has acted in exercise of its jurisdiction illegally or with material irregularity.\n(2) The jurisdiction, powers and authority of the State Commission may be exercised by Benches thereof, and a Bench may be constituted by the President with one or more members as the President may deem fit:\nProvided that the senior-most member shall preside over the Bench.\n(3) Where the members of a Bench differ in opinion on any point, the points shall be decided according to the opinion of the majority, if there is a majority, but if the members are equally divided, they shall state the point or points on which they differ, and make a reference to the President who shall either hear the point or points himself or refer the case for hearing on such point or points by one or more of the other members and such point or points shall be decided according to the opinion of the majority of the members who have heard the case, including those who first heard it:\nProvided that the President or the other members, as the case may be, shall give opinion on the point or points so referred within a period of one month from the date of such reference.\n(4) A complaint shall be instituted in a State Commission within the limits of whose jurisdiction,--\n(a) the opposite party or each of the opposite parties, where there are more than one, at the time of the institution of the complaint, ordinarily resides or carries on business or has a branch office or personally works for gain; or\n(b) any of the opposite parties, where there are more than one, at the time of the institution of the complaint, actually and voluntarily resides, or carries on business or has a branch office or personally works for gain, provided in such case, the permission of the State Commission is given; or\n(c) the cause of action, wholly or in part, arises; or\n(d) the complainant resides or personally works for gain.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Consumer Affairs, Food and Public Distribution, Department of Consumer Affairs",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/655335ea-531d-4446-8241-4e4089dabb8f",
+     "web_url": "https://indiacode.gov.in/handle/123456789/538622",
+     "retrieved_at": "2026-12-25T12:07:37.419067Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 4,
+     "act_name": "The Code of Civil Procedure, 1908",
+     "section": "44",
+     "origin": "india_code_discovery",
+     "lead_act": "Code of Civil Procedure, 1908",
+     "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+     "discovery_rank": 7,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Code of Civil Procedure, 1908",
+     "requested_section": "44",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 44 from India Code.",
+     "act_name": "The Code of Civil Procedure, 1908",
+     "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+     "section_number": "44",
+     "section_title": "Execution of decrees passed by Revenue Courts in places to which this Code does not extend.",
+     "text": "^1[44. Execution of decrees passed by Revenue Courts in places to which this Code does not extend.-- The State Government may, by notification in the Official Gazette, declare that the decrees of any Revenue Court in any part of India to which the provisions of this Code do not extend, or any class of such decrees, may be executed in the State as if they had been passed by Courts in that State.]",
+     "footnotes": [
+      "^1. Subs. by s. 9, ibid., for section 44 (w.e.f. 1-4-1951)."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/0271a683-6873-420b-a91a-1c68fc7f5bcd",
+     "web_url": "https://indiacode.gov.in/handle/123456789/527405",
+     "retrieved_at": "2026-12-25T12:07:37.798656Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 5,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "12",
+     "origin": "analyst_suggestion",
+     "lead_act": null,
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": null,
+     "analyst_suggested": true,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; only suggested by the analyst"
+    },
+    "result": {
+     "requested_act": "Consumer Protection Act, 2019",
+     "requested_section": "12",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 12 from India Code.",
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "12",
+     "section_title": "Vacancy, etc., not to invalidate proceedings of Central Authority.",
+     "text": "No act or proceeding of the Central Authority shall be invalid merely by reason of--\n(a) any vacancy in, or any defect in the constitution of, the Central Authority; or\n(b) any defect in the appointment of a person acting as the Chief Commissioner or as a Commissioner; or\n(c) any irregularity in the procedure of the Central Authority not affecting the merits of the case.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Consumer Affairs, Food and Public Distribution, Department of Consumer Affairs",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/08fd38f7-ec1f-4bcc-a712-e5c788c7b56c",
+     "web_url": "https://indiacode.gov.in/handle/123456789/538587",
+     "retrieved_at": "2026-12-25T12:07:38.158625Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   }
+  ]
+ },
+ "section_checks": [
+  {
+   "act_name": "Consumer Protection Act, 2019",
+   "section": "12",
+   "analyst_reason": "Section 12 deals with the manner of filing a complaint before the commission.",
+   "section_title": "Vacancy, etc., not to invalidate proceedings of Central Authority.",
+   "outcome": "possible_mismatch",
+   "shared_words": [],
+   "message": "WARNING: suggested for 'Section 12 deals with the manner of filing a complaint before the commission.', but India Code titles this section 'Vacancy, etc., not to invalidate proceedings of Central Authority.'. The analyst may have recalled the wrong section number."
+  }
+ ],
+ "findings_diagnostics": [
+  {
+   "attempt": 1,
+   "outcome": "request_too_large",
+   "estimated_tokens": 6328,
+   "text_budget": 6000,
+   "evidence": [
+    {
+     "act_name": "The Consumer Protection Act, 2019",
+     "section": "58",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/1988bdda-c8cc-43fa-9f8a-1f3fa8756100",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 2067,
+     "shown_chars": 1286,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)"
+     ],
+     "omitted_units": [
+      "sub-section (3)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-sections (1), (2)); terms matched in the text shown: commission, complaint, appeal, state, national",
+     "question_ids": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Code of Civil Procedure, 1908",
+     "section": "44A",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/a16eb37d-0d9b-427d-b9d3-b62fa3584ad1",
+     "text_complete": true,
+     "origin": "india_code_discovery",
+     "total_chars": 1771,
+     "shown_chars": 1771,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)",
+      "sub-section (3)"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Consumer Protection Act, 2019",
+     "section": "47",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/655335ea-531d-4446-8241-4e4089dabb8f",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 2831,
+     "shown_chars": 2050,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)",
+      "sub-section (4)"
+     ],
+     "omitted_units": [
+      "sub-section (3)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-sections (1), (2), (4)); terms matched in the text shown: commission, complaint, appeal, district, state",
+     "question_ids": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Code of Civil Procedure, 1908",
+     "section": "44",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/0271a683-6873-420b-a91a-1c68fc7f5bcd",
+     "text_complete": true,
+     "origin": "india_code_discovery",
+     "total_chars": 398,
+     "shown_chars": 398,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "12",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/08fd38f7-ec1f-4bcc-a712-e5c788c7b56c",
+     "text_complete": true,
+     "origin": "analyst_suggestion",
+     "total_chars": 373,
+     "shown_chars": 373,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+     ],
+     "structure_known": true
+    }
+   ],
+   "corrections_sent": [],
+   "feedback": [],
+   "rejected_output": null,
+   "error": "Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8764, please reduce your message size and try again. Need more tokens? Upgrade to Dev"
+  },
+  {
+   "attempt": 2,
+   "outcome": "error",
+   "estimated_tokens": 5507,
+   "text_budget": 3000,
+   "evidence": [
+    {
+     "act_name": "The Consumer Protection Act, 2019",
+     "section": "58",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/1988bdda-c8cc-43fa-9f8a-1f3fa8756100",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 2067,
+     "shown_chars": 871,
+     "shown_units": [
+      "clause (a) of sub-section (1)",
+      "the opening and closing words of sub-section (1)",
+      "sub-section (2)"
+     ],
+     "omitted_units": [
+      "clause (b) of sub-section (1)",
+      "sub-section (3)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-sections (1), (2)); terms matched in the text shown: commission, complaint, appeal, state, national",
+     "question_ids": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Code of Civil Procedure, 1908",
+     "section": "44A",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/a16eb37d-0d9b-427d-b9d3-b62fa3584ad1",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 1771,
+     "shown_chars": 640,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)"
+     ],
+     "omitted_units": [
+      "sub-section (3)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-sections (1), (2)); terms matched in the text shown: execution, decree",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Consumer Protection Act, 2019",
+     "section": "47",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/655335ea-531d-4446-8241-4e4089dabb8f",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 2831,
+     "shown_chars": 598,
+     "shown_units": [
+      "clause (a) of sub-section (1)",
+      "the opening and closing words of sub-section (1)"
+     ],
+     "omitted_units": [
+      "clause (b) of sub-section (1)",
+      "sub-section (2)",
+      "sub-section (3)",
+      "sub-section (4)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-section (1)); terms matched in the text shown: commission, complaint, appeal, district, state",
+     "question_ids": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Code of Civil Procedure, 1908",
+     "section": "44",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/0271a683-6873-420b-a91a-1c68fc7f5bcd",
+     "text_complete": true,
+     "origin": "india_code_discovery",
+     "total_chars": 398,
+     "shown_chars": 398,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "12",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/08fd38f7-ec1f-4bcc-a712-e5c788c7b56c",
+     "text_complete": true,
+     "origin": "analyst_suggestion",
+     "total_chars": 373,
+     "shown_chars": 373,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+     ],
+     "structure_known": true
+    }
+   ],
+   "corrections_sent": [],
+   "feedback": [],
+   "rejected_output": null,
+   "error": "Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8509, please reduce your message size and try again. Need more tokens? Upgrade to Dev"
+  }
+ ],
+ "findings": null,
+ "status": "failed",
+ "failed_step": "research_plan",
+ "error": "Legal Researcher failed: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8509, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+ "statute_lookups": 5
+}

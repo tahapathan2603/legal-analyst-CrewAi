@@ -181,12 +181,19 @@ class ActReplacement(BaseModel):
 
 
 class ScheduleNotice(BaseModel):
-    """An Act has a Schedule on India Code. Its text is not available there."""
+    """An Act has a Schedule on India Code, and what was done with its text."""
 
     act_name: str
     act_id: str
     title: str
-    source_url: str
+    source_url: str = Field(description="The official PDF, or India Code's record if there is none.")
+    outcome: Literal["shown", "none_matched", "not_read", "unavailable"] = Field(
+        default="not_read", description="shown: some entries were given to the researcher; none_matched: read, but no "
+        "entry shares enough words with the plan; not_read: no text, or a layout the program cannot split safely.")
+    entry_word: str = ""  # "article" or "item"
+    entries: int = 0
+    shown: list[int] = Field(default_factory=list)
+    note: str = ""
 
 
 class SuggestedTitle(BaseModel):

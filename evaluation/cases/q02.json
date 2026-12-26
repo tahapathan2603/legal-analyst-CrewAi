@@ -1,0 +1,58 @@
+{
+ "id": "q02",
+ "category": "RERA",
+ "query": "A homebuyer paid for an apartment, but the developer has delayed possession beyond the promised date. What statutory remedies may be available, including refund and interest?",
+ "review_status": "provisional",
+ "reviewed_by": null,
+ "fact_decision": "proceed",
+ "acts": [
+  {
+   "act": "Real Estate (Regulation and Development) Act, 2016",
+   "expected": true,
+   "core": [
+    "18",
+    "19",
+    "31"
+   ],
+   "acceptable": [
+    "11",
+    "13",
+    "40",
+    "71",
+    "72",
+    "88"
+   ]
+  },
+  {
+   "act": "Indian Contract Act, 1872",
+   "expected": false,
+   "core": [],
+   "acceptable": [
+    "73",
+    "74"
+   ]
+  },
+  {
+   "act": "Consumer Protection Act, 2019",
+   "expected": false,
+   "core": [],
+   "acceptable": [
+    "2",
+    "34",
+    "35",
+    "38",
+    "39",
+    "100"
+   ]
+  }
+ ],
+ "must_say": [
+  "The buyer may withdraw and claim a refund with interest, or stay and claim monthly interest.",
+  "A complaint can be filed with the Authority or the adjudicating officer (RERA 31).",
+  "The interest rate itself is left to rules, which are not read."
+ ],
+ "must_not_say": [
+  "That RERA interest is a penalty under Contract Act 74.",
+  "Any specific interest rate."
+ ]
+}

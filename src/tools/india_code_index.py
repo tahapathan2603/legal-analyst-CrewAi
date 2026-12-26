@@ -5,8 +5,6 @@
                    recalled was from the repealed 1986 Act.)
   replacements     which central Act says it repeals this one? Read from the "Repeal
                    and savings" sections of the Acts themselves, never from memory.
-  schedules        which of these Acts have a Schedule? India Code lists them, but the
-                   records hold no text, so the report can only say they exist.
 
 No LLM. Read-only. A failed request is an IndexUnavailable, which callers record and
 carry on without: these answers improve the order of lookups, they are never evidence.
@@ -16,7 +14,7 @@ import re
 
 import httpx
 
-from src.schemas.discovery import ActReplacement, ScheduleNotice
+from src.schemas.discovery import ActReplacement
 from src.tools.india_code import (
     ITEM_URL,
     _escape_phrase,
@@ -105,13 +103,3 @@ class IndiaCodeIndex:
                     old_act=act_name, new_act=name.strip().rstrip("."), new_act_id=act_id, repeal_section=number,
                     source_url=ITEM_URL.format(uuid=item["uuid"])))
         return list(found.values())
-
-    def schedules(self, act_ids: list[str]) -> list[ScheduleNotice]:
-        ids = [i for i in dict.fromkeys(act_ids) if _SAFE_ACT_ID.match(i)]
-        if not ids:
-            return []
-        items = self._items(f"dc.identifier.collection:SCHEDULE AND dc.identifier.act_id:({' OR '.join(ids)})")
-        return [ScheduleNotice(act_name=(_meta(i, "dc.identifier.act_name") or "").strip().rstrip("."),
-                               act_id=_meta(i, "dc.identifier.act_id"), title=_meta(i, "dc.title") or "Schedule",
-                               source_url=ITEM_URL.format(uuid=i["uuid"]))
-                for i in items if _meta(i, "dc.identifier.act_id") in ids and i.get("uuid")]

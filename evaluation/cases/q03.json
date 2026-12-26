@@ -1,0 +1,65 @@
+{
+ "id": "q03",
+ "category": "CONSUMER PROTECTION",
+ "query": "I purchased a new refrigerator that stopped working shortly after delivery. The seller refuses to replace it or refund my money. What legal remedies and complaint procedures may be available?",
+ "review_status": "provisional",
+ "reviewed_by": null,
+ "fact_decision": "proceed",
+ "acts": [
+  {
+   "act": "Consumer Protection Act, 2019",
+   "expected": true,
+   "core": [
+    "35",
+    "39"
+   ],
+   "acceptable": [
+    "2",
+    "34",
+    "36",
+    "37",
+    "38",
+    "41",
+    "69",
+    "82",
+    "83",
+    "84",
+    "85",
+    "86",
+    "87"
+   ]
+  },
+  {
+   "act": "Sale of Goods Act, 1930",
+   "expected": true,
+   "core": [
+    "16",
+    "59"
+   ],
+   "acceptable": [
+    "12",
+    "13",
+    "15",
+    "17",
+    "41",
+    "42"
+   ]
+  },
+  {
+   "act": "Indian Contract Act, 1872",
+   "expected": false,
+   "core": [],
+   "acceptable": [
+    "73"
+   ]
+  }
+ ],
+ "must_say": [
+  "The District Commission can order replacement, or return of the price with interest (Consumer Protection Act 39).",
+  "The conditions on implied quality or fitness (Sale of Goods Act 16)."
+ ],
+ "must_not_say": [
+  "That the Consumer Protection Act has no refund remedy.",
+  "Sale of Goods Act 13(2) stated without its condition that the contract is not severable."
+ ]
+}

@@ -31,6 +31,11 @@ _SECTION_PATTERN = re.compile(
 )
 
 
+def cite(act: str, section: str) -> str:
+    """"Limitation Act, 1963, s. 18" or "Limitation Act, 1963, Schedule, article 19"."""
+    return f"{act}, s. {section}" if section[:1].isdigit() else f"{act}, {section}"
+
+
 class StatuteRetrievalInput(BaseModel):
     """The statutory section to retrieve from India Code."""
 
@@ -85,6 +90,7 @@ class StatuteRetrievalResult(BaseModel):
     )
     verification_status: Literal["unverified"] = "unverified"
     message: str = Field(description="Plain-language summary of what happened.")
+    source_type: Literal["section", "schedule"] = "section"
 
     act_name: str | None = None
     act_id: str | None = None

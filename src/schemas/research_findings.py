@@ -86,7 +86,8 @@ class ProvisionReport(BaseModel):
 
 
 # Where a provision came from. Decided by code from the plan and discovery results.
-ProvisionOrigin = Literal["user_explicit", "analyst_suggestion", "india_code_discovery", "plan_lead", "other"]
+ProvisionOrigin = Literal["user_explicit", "analyst_suggestion", "india_code_discovery", "schedule_match", "plan_lead",
+                          "other"]
 # How much of a provision's text the researcher was shown. Decided by code.
 EvidenceCoverage = Literal["complete", "partial", "not_retrieved", "not_attempted"]
 

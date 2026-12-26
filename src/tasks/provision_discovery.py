@@ -33,7 +33,7 @@ import re
 from collections.abc import Callable
 from typing import NamedTuple
 
-from src.tasks.retrieval_queue import MAX_RETRIEVALS
+from src.schemas.retrieval import MAX_RETRIEVALS
 from src.guardrails.research_findings import lookup_key
 from src.guardrails.research_plan import act_key, names_act, user_explicit_leads, user_named_acts
 from src.schemas.discovery import (

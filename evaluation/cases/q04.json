@@ -1,0 +1,40 @@
+{
+ "id": "q04",
+ "category": "EMPLOYMENT",
+ "query": "My employer terminated my employment without prior notice or an explanation. What legal rights and remedies might apply under Indian law?",
+ "review_status": "provisional",
+ "reviewed_by": null,
+ "fact_decision": "proceed",
+ "acts": [
+  {
+   "act": "Industrial Relations Code, 2020",
+   "expected": true,
+   "core": [],
+   "acceptable": [
+    "2",
+    "50",
+    "53",
+    "70",
+    "71",
+    "72"
+   ]
+  },
+  {
+   "act": "Indian Contract Act, 1872",
+   "expected": false,
+   "core": [],
+   "acceptable": [
+    "73",
+    "74"
+   ]
+  }
+ ],
+ "must_say": [
+  "Which rules apply depends on whether the person is a \"worker\", and on the state.",
+  "State shops and establishments law was not searched."
+ ],
+ "must_not_say": [
+  "That the Industrial Disputes Act, 1947 is the current Act.",
+  "That no notice is required."
+ ]
+}

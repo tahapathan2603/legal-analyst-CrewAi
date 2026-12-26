@@ -93,11 +93,31 @@ def _meta(item: dict, key: str) -> str | None:
 
 def _search(client: httpx.Client, query: str, size: int = 50) -> list[dict]:
     """Items matching `query`, in India Code's relevance order (at most `size`, max 100)."""
-    response = client.get(SEARCH_URL, params={"query": query, "dsoType": "ITEM", "size": size})
+    return _search_page(client, {"query": query, "dsoType": "ITEM", "size": size})[0]
+
+
+def search_all(client: httpx.Client, query: str) -> list[dict]:
+    """Every item matching `query`, page by page, or an error if India Code's own count
+    is not reached. Without a fixed order its pages repeat some items and miss others."""
+    items: dict[str, dict] = {}
+    page, total = 0, None
+    while total is None or page * 100 < total:
+        found, total = _search_page(client, {"query": query, "dsoType": "ITEM", "size": 100, "page": page,
+                                             "sort": "dc.title,ASC"})
+        items.update((i["uuid"], i) for i in found if i.get("uuid"))
+        page += 1
+    if len(items) != total:
+        raise _LookupFailed("malformed_response", f"India Code says there are {total} records but gave {len(items)}.")
+    return list(items.values())
+
+
+def _search_page(client: httpx.Client, params: dict) -> tuple[list[dict], int]:
+    response = client.get(SEARCH_URL, params=params)
     response.raise_for_status()
     try:
-        objects = response.json()["_embedded"]["searchResult"]["_embedded"]["objects"]
-        return [obj["_embedded"]["indexableObject"] for obj in objects]
+        result = response.json()["_embedded"]["searchResult"]
+        objects = result["_embedded"]["objects"]
+        return [obj["_embedded"]["indexableObject"] for obj in objects], result.get("page", {}).get("totalElements", len(objects))
     except (ValueError, KeyError, TypeError) as e:
         raise _LookupFailed(
             "malformed_response", f"India Code search returned an unexpected structure ({e.__class__.__name__})."
@@ -125,6 +145,9 @@ def find_act(client: httpx.Client, act_name: str) -> tuple[dict, list[str]]:
         client,
         f'dc.identifier.collection:ACT AND dc.identifier.state_name:CENTRAL AND dc.title:"{phrase}"',
     )
+    # The search also returns ACT_AMENDMENT records: amending Acts, filed under the act_id
+    # of the Act they amend. Taking one would fetch another Act's sections.
+    items = [i for i in items if _meta(i, "dc.identifier.collection") == "ACT"]
     wanted = _normalise_act(act_name)
     exact = [i for i in items if _normalise_act(_meta(i, "dc.title") or "") == wanted]
     if len(exact) == 1:

@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 F, R, E = "src/guardrails/research_findings.py", "src/guardrails/findings_review.py", "src/config/llm_errors.py"
+S = "src/legislation/schedules.py"
 Q, I = "src/tasks/retrieval_queue.py", "src/tools/india_code_index.py"
 MUTATIONS = {
     "nothing changed (must pass)": (F, "", ""),
@@ -36,6 +37,20 @@ MUTATIONS = {
     "later mention read as a repeal": (I, "maxsplit=1, flags=re.IGNORECASE)[0]", "maxsplit=1, flags=re.IGNORECASE) and text"),
     "one of several replacements chosen": ("src/tasks/provision_discovery.py", "if len(found) == 1 and", "if found and"),
     "wrong title no longer ranks last": (Q, 'support = {"verified": VERIFIED, "mismatch": WRONG_TITLE}.get(outcome, SUGGESTED_ONLY)', 'support = {"verified": VERIFIED}.get(outcome, SUGGESTED_ONLY)'),
+    "unmatched Act left out of the report": (Q, "for name in reversed(unmatched.values()):", "for name in ():"),
+    "failed name lookup stated as law": (Q, "This does not show that the Act does not exist or is not in force.", "The Act is not in force."),
+    "analyst's form sent twice": ("src/tasks/query_analysis.py", "        response_model=ResearchPlan,\n", ""),
+    "the word null taken as a section": ("src/schemas/research_plan.py", 'in ("", "null", "none", "n/a")', 'in ()'),
+    "sections of the wrong Act counted": ("evaluation/score.py", "return _act(act), section.upper()", "return '', section.upper()"),
+    "amending Act taken for the Act it amends": ("src/tools/india_code.py", 'if _meta(i, "dc.identifier.collection") == "ACT"]', "]"),
+    "incomplete list from India Code accepted": ("src/tools/india_code.py", "if len(items) != total:", "if False:"),
+    "close name matched": ("src/legislation/resolver.py", 'status="name_not_matched", candidates', 'status="matched" if close else "name_not_matched", act=titles[close[0]] if close else None, candidates'),
+    "gap in a Schedule's numbering accepted": (S, 'elif re.match(r"\\d{1,3}\\. [A-Z]", line):', "elif False:"),
+    "footnote read as law": (S, "if _FOOTNOTE.match(line):", "if False:"),
+    "repeated headings read as law": (S, "if columns and (n :=", "if False and (n :="),
+    "old copy not marked": ("src/legislation/store.py", 'update={"stale": True}', "update={}"),
+    "Schedule not read, not reported": (Q, "for group in not_read.values():", "for group in ():"),
+    "Schedule entry's origin lost": (F, 'origin = "schedule_match"', "pass"),
     "weak hits compete with strong ones": (Q, "for tier in ([c for c in candidates if c[3]], [c for c in candidates if not c[3]]):", "for tier in (list(candidates),):"),
 }
 
@@ -43,7 +58,7 @@ MUTATIONS = {
 def check(name: str) -> tuple[bool, str]:
     file, old, new = MUTATIONS[name]
     with tempfile.TemporaryDirectory() as folder:
-        for part in ("src", "tests", "scripts", "evaluation_runs"):
+        for part in ("src", "tests", "scripts", "evaluation", "evaluation_runs"):
             if (ROOT / part).exists():
                 shutil.copytree(ROOT / part, Path(folder, part), ignore=shutil.ignore_patterns("__pycache__"))
         for part in ("pytest.ini", "pyproject.toml"):

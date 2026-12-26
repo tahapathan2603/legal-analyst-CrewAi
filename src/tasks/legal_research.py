@@ -111,7 +111,7 @@ def shown_results(
     used: dict[LookupKey, StatuteRetrievalResult] = {}
     for r in results:
         key = lookup_key(r.requested_act, r.requested_section)
-        if key in allowed:
+        if key in allowed or r.source_type == "schedule":
             used.setdefault(key, r)  # first result per lookup
     retrieved = [key for key, r in used.items() if r.retrieval_status == "retrieved" and r.text]
     # A section of a replacement Act is read with the terms of the Act the plan named.
@@ -242,7 +242,7 @@ def render_evidence(evidence: Sequence[RecordedLookup], missing: Sequence[Missin
         if not lookup.shown_text:
             failed.append(f"- {lookup.label}: {r.retrieval_status}")
             continue
-        header = f"SECTION {len(blocks) + 1}: {lookup.label}"
+        header = f"{r.source_type.upper()} {len(blocks) + 1}: {lookup.label}"
         if r.section_title:
             header += f" ({r.section_title.strip().rstrip('.')})"
         if lookup.text_complete:
@@ -380,7 +380,8 @@ def evidence_refs(plan, results, text_budget, discovery) -> list[EvidenceRef]:
         refs.append(EvidenceRef(
             act_name=s.result.requested_act, section=s.result.requested_section,
             retrieval_status=s.result.retrieval_status, source_url=s.result.source_url,
-            text_complete=s.complete, origin=origin_of(s.result.requested_act, s.result.requested_section)[0],
+            text_complete=s.complete, origin="schedule_match" if s.result.source_type == "schedule"
+            else origin_of(s.result.requested_act, s.result.requested_section)[0],
             total_chars=len(s.result.text or ""), shown_chars=len(s.text),
             shown_units=list(e.included) if e else [], omitted_units=list(e.omitted) if e else [],
             selection_reason=e.reason if e else None, question_ids=list(e.question_ids) if e else [],

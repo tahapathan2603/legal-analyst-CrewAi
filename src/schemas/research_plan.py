@@ -17,7 +17,7 @@ Two layers of validation live here:
 
 from typing import Annotated, Any, Literal, Self
 
-from pydantic import AfterValidator, BaseModel, Field, model_validator
+from pydantic import AfterValidator, BaseModel, BeforeValidator, Field, model_validator
 
 # Literal types become JSON-schema enums: the model can only pick these values.
 SourceType = Literal[
@@ -54,6 +54,13 @@ class LegalIssue(BaseModel):
     )
 
 
+def _null_if_no_section(value: Any) -> Any:
+    """The model sometimes writes the word "null" where it means no section."""
+    if isinstance(value, str) and value.strip().lower() in ("", "null", "none", "n/a"):
+        return None
+    return value
+
+
 class ProvisionLead(BaseModel):
     """A statutory reference recalled from model knowledge.
 
@@ -64,7 +71,7 @@ class ProvisionLead(BaseModel):
     act: NonBlankStr = Field(
         description="Full name and year of the Act, e.g. 'Indian Contract Act, 1872'."
     )
-    section: str | None = Field(
+    section: Annotated[str | None, BeforeValidator(_null_if_no_section)] = Field(
         description=(
             "Section number such as '74' or '18(1)', or null if only the Act "
             "is suggested. Recalled from memory, so it may be wrong."

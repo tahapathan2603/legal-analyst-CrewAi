@@ -12,10 +12,13 @@ from pydantic import BaseModel, Field
 from src.schemas.discovery import ScheduleNotice
 from src.schemas.statute import StatuteRetrievalResult
 
+MAX_RETRIEVALS = 5
+
 LookupOrigin = Literal[
     "user_explicit",         # the user's query cites this section (checked by code): guaranteed priority
     "analyst_suggestion",    # the Query Analyst recalled it: a candidate, not guaranteed
     "india_code_discovery",  # India Code search found it: a candidate
+    "schedule_match",        # an entry of an Act's Schedule, picked by shared words
 ]
 
 # How each origin is explained, wherever it is shown (Task 2, findings, diagnostics).
@@ -24,6 +27,7 @@ PROVENANCE_EXPLANATIONS = {
     "user_explicit": "Explicitly identified in the user's query.",
     "analyst_suggestion": "Suggested by the query analyst.",
     "india_code_discovery": "Identified through India Code section discovery.",
+    "schedule_match": "Picked from the Act's Schedule because it shares words with the question.",
     "plan_lead": "An Act named in the research plan without a section number.",
     "other": "Not part of the research plan or of discovery.",
 }
@@ -74,8 +78,8 @@ class LookupOutcome(BaseModel):
 class RetrievalRun(BaseModel):
     queue: RetrievalQueue
     outcomes: list[LookupOutcome] = Field(default_factory=list)
-    schedules: list[ScheduleNotice] = Field(default_factory=list, description="Schedules of the Acts retrieved, "
-                                            "which India Code lists without text.")
+    schedules: list[ScheduleNotice] = Field(default_factory=list, description="Schedules of the plan's Acts, "
+                                            "and what was done with each.")
 
     @property
     def results(self) -> list[StatuteRetrievalResult]:
@@ -84,4 +88,5 @@ class RetrievalRun(BaseModel):
 
     @property
     def lookups_made(self) -> int:
-        return len(self.outcomes)
+        """Sections looked up. Schedule entries come from the store and use no lookup."""
+        return sum(o.lookup.origin != "schedule_match" for o in self.outcomes)

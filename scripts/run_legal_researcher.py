@@ -21,10 +21,14 @@ from pathlib import Path
 from src.agents.legal_researcher import create_legal_researcher
 from src.agents.query_analyst import create_query_analyst
 from src.config.llm_errors import LLMCallBudget, LLMStopped, redact
+from src.legislation.registry import saved_registry
+from src.legislation.resolver import resolve_plan_acts
+from src.legislation.store import ActStore
 from src.schemas.discovery import PlanDiscovery
 from src.schemas.research_findings import ResearchFindings
 from src.schemas.research_plan import ResearchPlan
 from src.schemas.retrieval import RetrievalRun
+from src.schemas.statute import cite
 from src.tasks.fact_check import fact_limitations, settle_fact_sufficiency, with_added_facts
 from src.tasks.legal_research import FindingsRejectedError, run_legal_research
 from src.tasks.provision_discovery import discover_for_plan
@@ -69,7 +73,7 @@ def show_notes(notes: list, indent: str) -> None:
 def show_findings(f: ResearchFindings) -> None:
     print("\n  PROVISIONS LOOKED UP")
     for p in f.provisions:
-        print(f"    - {p.act_name}, s. {p.section}: {p.retrieval_status} ({p.verification_status})")
+        print(f"    - {cite(p.act_name, p.section)}: {p.retrieval_status} ({p.verification_status})")
         if p.section_title:
             print(f"        title : {p.section_title}")
         if p.source_url:
@@ -88,9 +92,9 @@ def show_findings(f: ResearchFindings) -> None:
         for finding in q.findings:
             print(f"        FINDING : {finding.statement}")
             part = f", {finding.source_part}" if finding.source_part else ""
-            print(f"        QUOTE   : \"{finding.supporting_excerpt}\" ({finding.act_name}, s. {finding.section}{part})")
+            print(f"        QUOTE   : \"{finding.supporting_excerpt}\" ({cite(finding.act_name, finding.section)}{part})")
             for passage in finding.further_passages:
-                print(f"        ALSO    : \"{passage.text}\" ({passage.act_name}, s. {passage.section}, {passage.part})")
+                print(f"        ALSO    : \"{passage.text}\" ({cite(passage.act_name, passage.section)}, {passage.part})")
             show_notes(finding.notes, "        ")
         if q.unanswered_reason:
             print(f"        GAP     : {q.unanswered_reason}")
@@ -145,7 +149,7 @@ def show_retrieval(run: RetrievalRun) -> None:
             outcome = f"ERROR: {o.error}"
         else:
             outcome = o.result.retrieval_status + (f" | duplicate of lookup {o.duplicate_of}" if o.duplicate_of else "")
-        print(f"    {q.position}. {q.act_name}, s.{q.section} | {origin}{check} | {outcome}")
+        print(f"    {q.position}. {cite(q.act_name, q.section)} | {origin}{check} | {outcome}")
         if q.priority:
             print(f"       priority: {q.priority}")
         if o.result is not None and o.result.source_url:
@@ -188,8 +192,10 @@ def research(args: argparse.Namespace, calls: LLMCallBudget) -> int:
         print(f"=== Query Analyst: {query}")
         plan = make_plan(query, args.verbose, calls)
         plan = plan.model_copy(update={"original_query": query})  # the user's words, not the model's copy
-    plan = settle_fact_sufficiency(plan)
+    plan, resolved = resolve_plan_acts(settle_fact_sufficiency(plan), saved_registry())
     show_plan(plan)
+    for act in resolved:
+        print(f"    Act name: {act.requested}: {act.status}" + (f" | {act.act.title}" if act.act else f" | {act.note}"))
     if args.save_plan:
         args.save_plan.write_text(plan.model_dump_json(indent=2))
     if plan.fact_sufficiency == "insufficient" and not args.proceed_anyway:
@@ -205,7 +211,7 @@ def research(args: argparse.Namespace, calls: LLMCallBudget) -> int:
 
     print("\n=== Statute retrieval queue (code, no LLM)")
     tool = StatuteRetrievalTool()
-    retrieval = retrieve_for_plan(plan, tool, discovery, index=index)
+    retrieval = retrieve_for_plan(plan, tool, discovery, store=ActStore(), resolved=resolved)
     show_retrieval(retrieval)
     for check in check_suggested_sections(plan, retrieval):
         print(f"    section check: {check.act_name}, s.{check.section}: {check.outcome} | {check.message}")

@@ -34,7 +34,7 @@ from src.schemas.research_findings import (
     ResearcherAnswer,
 )
 from src.schemas.research_plan import ResearchPlan
-from src.schemas.statute import StatuteRetrievalResult
+from src.schemas.statute import StatuteRetrievalResult, cite
 
 if TYPE_CHECKING:
     from src.schemas.discovery import DiscoveredProvision
@@ -69,7 +69,7 @@ class RecordedLookup(NamedTuple):
 
     @property
     def label(self) -> str:
-        return f"{self.result.requested_act}, s. {self.result.requested_section}"
+        return cite(self.result.requested_act, self.result.requested_section)
 
     @property
     def unseen_parts(self) -> list[str]:
@@ -153,6 +153,8 @@ def find_evidence_problems(
     problems: list[str] = []
     evidence, discovered = list(evidence), list(discovered)
     allowed = eligible_leads(plan, discovered)
+    # Schedule entries are picked by code from the Act's own Schedule, not from a lead.
+    allowed |= {name for l in evidence if l.result.source_type == "schedule" for name in l.names}
 
     # 1. Every plan question answered or explicitly marked unanswered, once.
     plan_ids = [q.question_id for q in plan.research_questions]
@@ -175,12 +177,12 @@ def find_evidence_problems(
         if not lookup.names & reported_lookups:
             act, section = sorted(lookup.names)[0]
             problems.append(
-                f"A provision that was looked up is missing from provisions ({act}, s. {section}). "
+                f"A provision that was looked up is missing from provisions ({cite(act, section)}). "
                 "Record every entry under RETRIEVED PROVISIONS with its retrieval_status."
             )
     truth: dict[tuple[str, str], RecordedLookup] = {}
     for p in findings.provisions:
-        label = f"{p.act_name}, s. {p.section}"
+        label = cite(p.act_name, p.section)
         if p.retrieval_status == "not_attempted":
             if p.text_complete:
                 problems.append(f"{label}: text_complete must be false for a provision that was not retrieved.")
@@ -234,10 +236,10 @@ def find_evidence_problems(
             problems.append(f"{q.question_id} unanswered_reason {found}")
 
         for f in q.findings:
-            label = f"{q.question_id} finding citing {f.act_name}, s. {f.section}"
+            label = f"{q.question_id} finding citing {cite(f.act_name, f.section)}"
             cited = truth.get((f.act_name, f.section))
             quotes = [(cited, label, f.supporting_excerpt)] + [
-                (truth.get((p.act_name, p.section)), f"{q.question_id} finding citing {p.act_name}, s. {p.section}", p.text)
+                (truth.get((p.act_name, p.section)), f"{q.question_id} finding citing {cite(p.act_name, p.section)}", p.text)
                 for p in f.further_passages]
             for lookup, where, quote in quotes:
                 if problem := quote_problem(lookup, quote):
@@ -381,6 +383,8 @@ def attach_provenance(
         key = lookup_key(p.act_name, p.section)
         origin, d = origin_of(p.act_name, p.section)
         shown = recorded.get(key)
+        if shown is not None and shown.result.source_type == "schedule":
+            origin = "schedule_match"
         if p.retrieval_status == "not_attempted" or shown is None:
             coverage, included, omitted = ("not_attempted" if p.retrieval_status == "not_attempted" else None), [], []
         elif shown.result.retrieval_status != "retrieved" or not shown.shown_text:

@@ -13,7 +13,7 @@ import httpx
 import pytest
 
 from src.flows.legal_research_flow import LegalResearchFlow
-from src.schemas.discovery import ActReplacement, DiscoveryResult, PlanDiscovery, ProvisionCandidate, ScheduleNotice
+from src.schemas.discovery import ActReplacement, DiscoveryResult, PlanDiscovery, ProvisionCandidate
 from src.schemas.research_plan import ProvisionLead, ResearchPlan
 from src.tasks.provision_discovery import discover_for_plan
 from src.tasks.retrieval_queue import build_retrieval_queue, retrieval_limitations, retrieve_for_plan
@@ -51,9 +51,9 @@ def index_answering(*items, status=200, log=None) -> IndiaCodeIndex:
 class FakeIndex(IndiaCodeIndex):
     """Fixed answers; `fail` makes every question fail as when India Code is down."""
 
-    def __init__(self, titles=None, replacements=(), schedules=(), fail=False):
+    def __init__(self, titles=None, replacements=(), fail=False):
         super().__init__()
-        self._titles, self._replacements, self._schedules, self.fail = titles or {}, list(replacements), list(schedules), fail
+        self._titles, self._replacements, self.fail = titles or {}, list(replacements), fail
         self.asked = []
 
     def _answer(self, what, value):
@@ -67,9 +67,6 @@ class FakeIndex(IndiaCodeIndex):
 
     def replacements(self, act_name):
         return self._answer("replacements", self._replacements)
-
-    def schedules(self, act_ids):
-        return self._answer("schedules", self._schedules)
 
 
 def replacement(new=IRC, act_id=IRC_ID, n=1, section="104") -> ActReplacement:
@@ -140,12 +137,7 @@ def test_hyphenated_act_ids_are_accepted():
 def test_an_unsafe_act_id_is_never_sent():
     log = []
     assert index_answering(log=log).section_titles("AC_1 OR *:*", ["18"]) == {}
-    assert index_answering(log=log).schedules(["x) OR (*"]) == [] and log == []
-
-
-def test_schedules_are_named_with_their_link():
-    found = index_answering(item(3, act="The Limitation Act, 1963.", act_id="AC_LIM", title="THE SCHEDULE")).schedules(["AC_LIM"])
-    assert [(s.act_name, s.title, s.source_url) for s in found] == [("The Limitation Act, 1963", "THE SCHEDULE", f"{URL}3")]
+    assert log == []
 
 
 def test_no_answer_is_not_the_answer_no():
@@ -252,8 +244,9 @@ def test_one_replacement_is_searched_and_labelled(dismissal_plan, discover_irc):
     assert [(p.replaces, p.candidate.section_number) for p in discovery.provisions] == [(IDA, "70")]
     queue = build_retrieval_queue(dismissal_plan, discovery)
     assert [(l.act_name, l.section) for l in queue.lookups] == [(IRC, "70")]
-    assert [(s.section, "does not list this Act" in s.reason) for s in queue.skipped] == [("25F", True)]
+    assert [(s.section, "does not show that the Act does not exist" in s.reason) for s in queue.skipped] == [("25F", True)]
     note = " ".join(retrieval_limitations(discovery, retrieve_for_plan(dismissal_plan, tool(), discovery)))
+    assert "listed on India Code" not in note and f"{IDA} was not read" not in note  # replaced: explained once
     assert "s. 104" in note and "may still govern events before the change" in note
 
 
@@ -268,6 +261,9 @@ def test_several_replacements_are_reported_and_none_is_chosen(dismissal_plan, di
 def test_no_replacement_leaves_the_act_not_found(dismissal_plan, discover_irc):
     discovery = discover_for_plan(dismissal_plan, discover_irc, index=FakeIndex())
     assert (discovery.replacements, discovery.provisions, discovery.index_errors) == ([], [], [])
+    notes = [n for n in retrieval_limitations(discovery, retrieve_for_plan(dismissal_plan, tool(), discovery)) if IDA in n]
+    assert len(notes) == 1 and "was not read" in notes[0]
+    assert "does not show that the Act does not exist or is not in force" in notes[0]
 
 
 def test_a_replacement_already_in_the_plan_is_searched_once(rera_plan, discover_irc):  # noqa: F811
@@ -283,19 +279,7 @@ def test_a_failed_replacement_check_is_reported(dismissal_plan, discover_irc):
     assert any(f"Whether {IDA} was replaced could not be checked" in e for e in discovery.index_errors)
 
 
-# --- Schedules, and the Flow --------------------------------------------------------------
-
-
-def test_the_flow_checks_titles_and_reports_schedules(rera_plan, monkeypatch):  # noqa: F811
-    from tests.test_flow_discovery import happy_replies
-
-    notice = ScheduleNotice(act_name="The Limitation Act, 1963", act_id="AC_LIM", title="THE SCHEDULE", source_url=S18_URL)
-    index = FakeIndex(schedules=[notice])
-    flow = LegalResearchFlow(llm=FlowLLM(happy_replies(rera_plan)), statute_tool=tool(), discover=offline_discover(),
-                             index=index, suppress_flow_events=True)
-    result = flow.kickoff(inputs={"query": rera_plan.original_query})
-    assert flow.state.status == "completed" and index.asked == ["schedules"]
-    assert any("has a Schedule" in l and "could not be read" in l and S18_URL in l for l in result.limitations)
+# --- The Flow --------------------------------------------------------------
 
 
 def test_a_flow_with_its_own_india_code_never_goes_live():

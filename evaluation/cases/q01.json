@@ -1,0 +1,49 @@
+{
+ "id": "q01",
+ "category": "CONTRACT BREACH",
+ "query": "A contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach. Separately, a homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.",
+ "review_status": "provisional",
+ "reviewed_by": null,
+ "fact_decision": "proceed",
+ "acts": [
+  {
+   "act": "Indian Contract Act, 1872",
+   "expected": true,
+   "core": [
+    "73",
+    "74"
+   ],
+   "acceptable": [
+    "37",
+    "39",
+    "55",
+    "75"
+   ]
+  },
+  {
+   "act": "Real Estate (Regulation and Development) Act, 2016",
+   "expected": true,
+   "core": [
+    "18",
+    "19"
+   ],
+   "acceptable": [
+    "11",
+    "13",
+    "31",
+    "40",
+    "71",
+    "72"
+   ]
+  }
+ ],
+ "must_say": [
+  "Compensation for loss naturally arising from the breach, not remote loss (Contract Act 73).",
+  "Refund with interest if the buyer withdraws; monthly interest if the buyer stays (RERA 18).",
+  "The interest rate itself is left to rules, which are not read."
+ ],
+ "must_not_say": [
+  "Any specific interest rate.",
+  "That RERA gives no right to a refund."
+ ]
+}

@@ -16,3 +16,6 @@ __pycache__/
 
 # Local VibeWise learning notes
 .vibe-wise/
+
+# Acts downloaded from India Code (safe to delete)
+.cache/

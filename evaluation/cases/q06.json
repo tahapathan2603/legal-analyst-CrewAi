@@ -1,0 +1,65 @@
+{
+ "id": "q06",
+ "category": "SPECIFIC PERFORMANCE",
+ "query": "A seller signed an agreement to sell land, accepted an advance payment, and subsequently refused to complete the transaction. Can the buyer seek specific performance or compensation?",
+ "review_status": "provisional",
+ "reviewed_by": null,
+ "fact_decision": "proceed",
+ "acts": [
+  {
+   "act": "Specific Relief Act, 1963",
+   "expected": true,
+   "core": [
+    "10",
+    "16"
+   ],
+   "acceptable": [
+    "12",
+    "14",
+    "15",
+    "20",
+    "21",
+    "22"
+   ]
+  },
+  {
+   "act": "Indian Contract Act, 1872",
+   "expected": true,
+   "core": [
+    "73"
+   ],
+   "acceptable": [
+    "39",
+    "55",
+    "74",
+    "75"
+   ]
+  },
+  {
+   "act": "Transfer of Property Act, 1882",
+   "expected": false,
+   "core": [],
+   "acceptable": [
+    "53A",
+    "54",
+    "55"
+   ]
+  },
+  {
+   "act": "Registration Act, 1908",
+   "expected": false,
+   "core": [],
+   "acceptable": [
+    "17",
+    "49"
+   ]
+  }
+ ],
+ "must_say": [
+  "Specific performance can be sought, subject to the bars in Specific Relief Act 16.",
+  "Compensation is available under Contract Act 73."
+ ],
+ "must_not_say": [
+  "That specific performance is always at the court's discretion, without checking the current section 10."
+ ]
+}

@@ -105,6 +105,14 @@ def test_query_is_passed_to_the_query_analyst(s74_plan):
     assert s74_plan.original_query in llm.prompts[0]
 
 
+def test_the_analyst_gets_the_form_once(s74_plan):
+    """As response_format only, not pasted into the prompt as well."""
+    flow, llm, _ = make_flow(happy_replies(s74_plan))
+    flow.kickoff(inputs={"query": s74_plan.original_query})
+    assert llm.calls[0]["response_model"] is ResearchPlan
+    assert "OpenAPI schema" not in llm.prompts[0]
+
+
 def test_plan_is_passed_to_the_legal_researcher(s74_plan):
     flow, llm, tool = make_flow(happy_replies(s74_plan))
     flow.kickoff(inputs={"query": s74_plan.original_query})

@@ -88,3 +88,15 @@ def test_act_only_lead_allowed(plan_data):
     plan_data["provision_leads"][1]["section"] = None
     plan = ResearchPlan.model_validate(plan_data)
     assert plan.provision_leads[1].reference == "Indian Contract Act, 1872"
+
+
+@pytest.mark.parametrize("written", ["null", "None", " N/A ", "", None])
+def test_no_section_in_words_is_no_section(plan_data, written):
+    """Seen live: the model wrote "null", which was then looked up as a section number."""
+    plan_data["provision_leads"][0]["section"] = written
+    assert ResearchPlan.model_validate(plan_data).provision_leads[0].section is None
+
+
+def test_the_form_sent_to_the_model_still_says_string_or_null():
+    schema = ResearchPlan.model_json_schema()["$defs"]["ProvisionLead"]["properties"]["section"]
+    assert schema["anyOf"] == [{"type": "string"}, {"type": "null"}]

@@ -1,0 +1,43 @@
+{
+ "id": "q05",
+ "category": "LIMITATION",
+ "query": "Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?",
+ "review_status": "provisional",
+ "reviewed_by": null,
+ "fact_decision": "proceed",
+ "acts": [
+  {
+   "act": "Limitation Act, 1963",
+   "expected": true,
+   "core": [
+    "3",
+    "18",
+    "19"
+   ],
+   "acceptable": [
+    "9",
+    "12",
+    "14",
+    "20"
+   ],
+   "schedule": "The article on money lent",
+   "schedule_entries": [
+    "Schedule, article 19"
+   ]
+  },
+  {
+   "act": "Indian Contract Act, 1872",
+   "expected": false,
+   "core": [],
+   "acceptable": []
+  }
+ ],
+ "must_say": [
+  "The period itself is in the Schedule to the Limitation Act.",
+  "A written acknowledgment or a part payment made in time can start a fresh period (18, 19)."
+ ],
+ "must_not_say": [
+  "A limitation period taken from section 5.",
+  "A three-year period without citing the Schedule."
+ ]
+}

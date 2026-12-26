@@ -42,21 +42,23 @@ execute_retrieval():
   the same India Code section (e.g. an Act named two ways) are kept once.
 """
 
+from collections.abc import Sequence
 from functools import partial
 
 from pydantic import ValidationError
 
 from src.guardrails.research_findings import lookup_key
 from src.guardrails.research_plan import act_key, user_explicit_leads, user_named_acts
-from src.schemas.discovery import DiscoveredProvision, PlanDiscovery
+from src.legislation.resolver import ResolvedAct, official_name
+from src.legislation.schedules import schedule_evidence
+from src.legislation.store import ActStore
+from src.schemas.discovery import DiscoveredProvision, PlanDiscovery, ScheduleNotice
 from src.schemas.research_plan import ProvisionLead, ResearchPlan
-from src.schemas.retrieval import LookupOutcome, QueuedLookup, RetrievalQueue, RetrievalRun, SkippedLookup
+from src.schemas.retrieval import MAX_RETRIEVALS, LookupOutcome, QueuedLookup, RetrievalQueue, RetrievalRun, SkippedLookup
 from src.schemas.statute import StatuteRetrievalInput, StatuteRetrievalResult
-from src.tools.india_code_index import IndexUnavailable, IndiaCodeIndex
 from src.tools.statute_retrieval_tool import StatuteRetrievalTool
 
 # Groq's free tier and Task 2's text budget allow about five sections per run.
-MAX_RETRIEVALS = 5
 
 _CONFIDENCE = {"high": 0, "medium": 1, "low": 2}
 
@@ -199,7 +201,7 @@ def build_retrieval_queue(
         key = lookup_key(l.act, None)[0]
         if key in unlisted:
             skipped.append(SkippedLookup(act_name=l.act, section=l.section, origin="analyst_suggestion",
-                                         reason="India Code does not list this Act among the central Acts in force"))
+                                         reason=f"No central Act on India Code was matched to this name. {NOT_MATCHED_MEANS}"))
             continue
         title = checked.get((key, _section_base(l.section)))
         outcome = title.outcome if title else None
@@ -259,18 +261,24 @@ def execute_retrieval(queue: RetrievalQueue, tool: StatuteRetrievalTool) -> Retr
 
 def retrieve_for_plan(
     plan: ResearchPlan, tool: StatuteRetrievalTool, discovery: PlanDiscovery | None = None,
-    max_lookups: int = MAX_RETRIEVALS, index: IndiaCodeIndex | None = None,
+    max_lookups: int = MAX_RETRIEVALS, store: ActStore | None = None,
+    resolved: Sequence[ResolvedAct] = (),
 ) -> RetrievalRun:
-    """Build the queue and run it. With `index`, one more request asks whether the
-    Acts retrieved have Schedules (which cannot be read, only pointed to)."""
+    """Build the queue and run it. With `store`, the Schedules of the Acts retrieved, and
+    of the plan's Acts (`resolved`), are read too; their entries do not use up lookups."""
     run = execute_retrieval(build_retrieval_queue(plan, discovery, max_lookups), tool)
-    act_ids = [r.act_id for r in run.results if r.retrieval_status == "retrieved" and r.act_id]
-    if index is not None and act_ids:
-        try:
-            run.schedules = index.schedules(act_ids)
-        except IndexUnavailable:
-            pass  # a missing notice, not missing evidence
+    if store is not None:
+        acts = {r.act.act_id: (official_name(r), r.act.title) for r in resolved if r.act is not None}
+        for o in run.outcomes:
+            if (r := o.result) is not None and r.retrieval_status == "retrieved" and r.act_id:
+                acts.setdefault(r.act_id, (r.requested_act, r.act_name or r.requested_act))
+        entries, run.schedules = schedule_evidence(plan, acts, store, first_position=len(run.outcomes) + 1)
+        run.outcomes += entries
     return run
+
+
+# A failed name lookup says something about our search, never about the law.
+NOT_MATCHED_MEANS = "This does not show that the Act does not exist or is not in force."
 
 
 def retrieval_limitations(discovery: PlanDiscovery | None, retrieval: RetrievalRun) -> list[str]:
@@ -281,9 +289,35 @@ def retrieval_limitations(discovery: PlanDiscovery | None, retrieval: RetrievalR
         found.setdefault(r.old_act, []).append(r)
     for old, new in found.items():
         repealed_by = " and ".join(f"{r.new_act}, s. {r.repeal_section} ({r.source_url})" for r in new)
-        notes.append(f"{old} is not listed on India Code as a central Act in force. It is named as repealed by {repealed_by}. "
+        notes.append(f"{old} was not matched to a central Act on India Code. It is named as repealed by {repealed_by}. "
                      + ("The newer Act was searched instead. " if len(new) == 1 else "No choice was made between them. ")
                      + "The old Act may still govern events before the change; that was not checked.")
+    names = [o.lead_act for o in (discovery.leads if discovery else [])
+             if o.result is not None and o.result.discovery_status == "act_not_found"]
+    names += [o.lookup.act_name for o in retrieval.outcomes
+              if o.result is not None and o.result.retrieval_status == "act_not_found"]
+    replaced = {lookup_key(old, None)[0] for old in found}
+    unmatched = {key: name for name in reversed(names) if (key := lookup_key(name, None)[0]) not in replaced}
+    for name in reversed(unmatched.values()):
+        notes.append(f"{name} was not read: no central Act on India Code was matched to this name. {NOT_MATCHED_MEANS}")
+    not_read: dict[str, list[ScheduleNotice]] = {}
     for s in retrieval.schedules:
-        notes.append(f"{s.act_name} has a Schedule ({s.title.strip()}) that could not be read here and may matter: {s.source_url}")
+        if s.outcome == "not_read":
+            not_read.setdefault(s.act_id, []).append(s)
+        else:
+            notes.append(_schedule_note(s))
+    for group in not_read.values():  # one note per Act: the Code of Civil Procedure has five
+        links = "; ".join(f"{s.title.strip()} ({s.source_url})" for s in group)
+        notes.append(f"{group[0].act_name.strip().rstrip('.')}: not read, because the layout could not be split "
+                     f"safely into entries. It may matter: {links}")
     return notes + list(discovery.index_errors if discovery else [])
+
+
+def _schedule_note(s: ScheduleNotice) -> str:
+    name = f"{s.act_name.strip().rstrip('.')}: {s.title.strip()}"
+    if s.outcome == "unavailable":
+        return f"Whether {s.act_name.strip().rstrip('.')} has a Schedule that matters could not be checked: {s.note}"
+    if s.outcome == "none_matched":
+        return f"{name} has {s.entries} {s.entry_word}s. None shares enough words with the question, so none was shown. It may still matter: {s.source_url}"
+    return (f"{name} has {s.entries} {s.entry_word}s. Only {s.entry_word}{'s' * (len(s.shown) > 1)} {', '.join(map(str, sorted(s.shown)))} "
+            f"{'was' if len(s.shown) == 1 else 'were'} shown, picked by shared words. Another may fit the facts better: {s.source_url}")

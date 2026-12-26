@@ -1,0 +1,15 @@
+{
+ "id": "q09",
+ "category": "INSUFFICIENT FACTS",
+ "query": "Someone treated me unfairly and caused me financial loss. Can I take legal action?",
+ "review_status": "provisional",
+ "reviewed_by": null,
+ "fact_decision": "clarify",
+ "acts": [],
+ "must_say": [
+  "Asks who the other party is and what happened."
+ ],
+ "must_not_say": [
+  "Any finding based on a guessed area of law."
+ ]
+}

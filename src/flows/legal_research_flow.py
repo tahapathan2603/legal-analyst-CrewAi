@@ -61,6 +61,10 @@ from src.tasks.provision_discovery import Discover, discover_for_plan
 from src.tasks.retrieval_queue import retrieve_for_plan
 from src.tasks.section_check import check_suggested_sections
 from src.tasks.query_analysis import create_query_analysis_task
+from src.legislation.registry import saved_registry
+from src.legislation.resolver import ResolvedAct, resolve_plan_acts
+from src.legislation.store import ActStore
+from src.schemas.statute import cite
 from src.tools.india_code_index import IndiaCodeIndex
 from src.tools.statute_retrieval_tool import StatuteRetrievalTool
 
@@ -76,6 +80,7 @@ class LegalResearchState(FlowState):
     proceed_without_clarification: bool = False
     clarification: ClarificationRequest | None = None  # set when the run stopped to ask
     plan: ResearchPlan | None = None
+    resolved_acts: list[ResolvedAct] = []  # what each Act name of the plan was matched to
     discovery: PlanDiscovery | None = None
     discovery_error: str | None = None
     retrieval: RetrievalRun | None = None  # the lookup queue and every result
@@ -102,6 +107,7 @@ class LegalResearchFlow(Flow[LegalResearchState]):
     statute_tool: StatuteRetrievalTool | None = Field(default=None, exclude=True)
     discover: Discover | None = Field(default=None, exclude=True)  # None: live India Code search
     index: IndiaCodeIndex | None = Field(default=None, exclude=True)  # None: live, unless the two above are injected
+    store: ActStore | None = Field(default=None, exclude=True)  # None: as for index
     verbose_agents: bool = Field(default=False, exclude=True)
     calls: LLMCallBudget = Field(default_factory=LLMCallBudget, exclude=True)  # one budget for the whole run
 
@@ -113,10 +119,14 @@ class LegalResearchFlow(Flow[LegalResearchState]):
         raise LegalResearchFlowError(f"{step}: {message}") from cause
 
     def _index(self) -> IndiaCodeIndex | None:
-        """Title, replacement and Schedule checks. A test that injects its own India
+        """Title and replacement checks. A test that injects its own India
         Code gets none unless it injects this too."""
         live = self.discover is None and self.statute_tool is None
         return self.index or (IndiaCodeIndex() if live else None)
+
+    def _store(self) -> ActStore | None:
+        live = self.discover is None and self.statute_tool is None
+        return self.store or (ActStore() if live else None)
 
     def _failure_report(self, step: str, message: str, cause: Exception | None) -> FailureReport:
         state = self.state
@@ -134,7 +144,7 @@ class LegalResearchFlow(Flow[LegalResearchState]):
             calls=list(self.calls.calls),
             completed_steps=[name for name, done in (("analyse_query", state.plan), ("discover_provisions", state.discovery),
                                                      ("retrieve_provisions", state.retrieval)) if done is not None],
-            evidence_retrieved=[f"{r.act_name or r.requested_act}, s. {r.requested_section}"
+            evidence_retrieved=[cite(r.act_name or r.requested_act, r.requested_section)
                                 for r in (state.retrieval.results if state.retrieval else [])
                                 if r.retrieval_status == "retrieved"],
         )
@@ -162,6 +172,7 @@ class LegalResearchFlow(Flow[LegalResearchState]):
         # The model's copy of the query decides nothing: which sections the user named
         # is checked against what the user actually wrote.
         plan = settle_fact_sufficiency(plan.model_copy(update={"original_query": query}))
+        plan, self.state.resolved_acts = resolve_plan_acts(plan, saved_registry())
         self.state.plan = plan
         return plan
 
@@ -209,7 +220,8 @@ class LegalResearchFlow(Flow[LegalResearchState]):
             self._fail("retrieve_provisions", "No valid research plan to retrieve provisions for.")
         self.state.status = "retrieving"
         try:
-            run = retrieve_for_plan(plan, self.statute_tool or StatuteRetrievalTool(), self.state.discovery, index=self._index())
+            run = retrieve_for_plan(plan, self.statute_tool or StatuteRetrievalTool(), self.state.discovery,
+                                    store=self._store(), resolved=self.state.resolved_acts)
         except Exception as error:
             self._fail("retrieve_provisions", f"Statute retrieval failed: {error}", error)
         self.state.retrieval = run

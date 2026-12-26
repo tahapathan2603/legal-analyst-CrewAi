@@ -1,0 +1,4327 @@
+{
+"built_at": "2026-12-26T07:26:51.969164Z",
+"acts": [
+{
+"title": "Extending certain Acts to Straits Settlement , 1852",
+"act_id": "AC_CEN_5_5_00117_185214_1691752147214"
+},
+{
+"title": "Madras Board of Revenue,1849",
+"act_id": "AC_CEN_5_5_00116_184910_1691751875007"
+},
+{
+"title": "The \"Tribhuvan\" Sahkari University Act, 2025",
+"act_id": "AC_CEN_200_0_00003_A2025-11_1745400500757"
+},
+{
+"title": "The Aadhaar (Targeted Delivery of Financial and Other Subsidies, Benefits and Services) Act, 2016.",
+"act_id": "AC_CEN_37_85_00001_201618_1517807328460"
+},
+{
+"title": "The Academy of Scientific and Innovative Research Act, 2011",
+"act_id": "AC_CEN_31_82_00001_201213_1517807327700"
+},
+{
+"title": "The Acquired Territories (Merger) Act, 1960",
+"act_id": "AC_CEN_5_5_000010_196064_1517807319109"
+},
+{
+"title": "The Acquisition of Certain Area at Ayodhya Act, 1993",
+"act_id": "AC_CEN_5_24_00012_199333_1517807323180"
+},
+{
+"title": "The Actuaries Act, 2006",
+"act_id": "AC_CEN_2_11_00032_200635_1517807323168"
+},
+{
+"title": "The Administrative Tribunals Act, 1985",
+"act_id": "AC_CEN_26_36_000010_198513_1517807325572"
+},
+{
+"title": "The Administrators-General Act, 1963",
+"act_id": "AC_CEN_3_20_00006_196345_1517807319400"
+},
+{
+"title": "The Admiralty (Jurisdiction and Settlement of Maritime Claims) Act, 2017",
+"act_id": "AC_CEN_7_7_00013_201722_1517807327069"
+},
+{
+"title": "The Advocates Act, 1961",
+"act_id": "AC_CEN_3_46_00001_196125_1517807320172"
+},
+{
+"title": "The Advocates' Welfare Fund Act, 2001",
+"act_id": "AC_CEN_3_46_00005_200145_1517807324391"
+},
+{
+"title": "The African Development Bank Act, 1983",
+"act_id": "AC_CEN_2_11_00044_198313_1517807325468"
+},
+{
+"title": "The African Development Fund Act, 1982",
+"act_id": "AC_CEN_2_11_00047_198201_1517807325869"
+},
+{
+"title": "The Agricultural and Processed Food Products Export Development Authority Act, 1985",
+"act_id": "AC_CEN_39_65_00004_198602_1517807326779"
+},
+{
+"title": "The Agricultural Produce (Grading and Marking) Act, 1937",
+"act_id": "AC_CEN_23_31_00011_193701_1535099362507"
+},
+{
+"title": "The Agriculturists' Loans Act, 1884",
+"act_id": "AC_CEN_5_5_00098_188412_1663829667024"
+},
+{
+"title": "The Air (Prevention and Control of Pollution) Act, 1981",
+"act_id": "AC_CEN_16_18_00004_198114_1517807322114"
+},
+{
+"title": "The Air Force Act, 1950",
+"act_id": "AC_CEN_28_38_00018_195045_1517807325980"
+},
+{
+"title": "The Airports Authority of India Act, 1994",
+"act_id": "AC_CEN_36_56_00003_199455_1517807323698"
+},
+{
+"title": "The Airports Economic Regulatory Authority of India Act, 2008",
+"act_id": "AC_CEN_36_56_00009_200827_1517807327369"
+},
+{
+"title": "The Ajmer Tenancy and Land Records Act, 1950",
+"act_id": "AC_CEN_18_21_000010_195042_1517807326028"
+},
+{
+"title": "The Aligarh Muslim University Act, 1920",
+"act_id": "AC_CEN_9_30_00038_192040_1523343938865"
+},
+{
+"title": "The All India Council for Technical Education Act, 1987",
+"act_id": "AC_CEN_9_30_00029_198752_1517807327237"
+},
+{
+"title": "The All-India Institutes of Medical Science Act, 1956",
+"act_id": "AC_CEN_12_13_00016_195625_1517807324129"
+},
+{
+"title": "The All-India Services Act, 1951",
+"act_id": "AC_CEN_26_36_00002_195161_1517807321358"
+},
+{
+"title": "The Anand Marriage Act, 1909",
+"act_id": "AC_CEN_3_20_00053_190907_1523341015192"
+},
+{
+"title": "The Ancient Monuments and Archaeological Sites and Remains Act, 1958",
+"act_id": "AC_CEN_27_37_00002_195824_1517807319310"
+},
+{
+"title": "The Ancient Monuments Preservation Act, 1904",
+"act_id": "AC_CEN_27_0_00013_190407_1523340103367"
+},
+{
+"title": "The Andhra Pradesh and Madras (Alteration of Boundaries) Act, 1959",
+"act_id": "AC_CEN_5_5_00024_195956_1517807321383"
+},
+{
+"title": "The Andhra Pradesh and Mysore (Transfer of Territory) Act, 1968",
+"act_id": "AC_CEN_5_5_00016_196836_1517807320060"
+},
+{
+"title": "The Andhra Pradesh Legislative Council Act, 2005",
+"act_id": "AC_CEN_3_20_00031_200601_1517807324932"
+},
+{
+"title": "The Andhra Pradesh Reorganisation Act, 2014",
+"act_id": "AC_CEN_5_5_00058_201406_1517807327989"
+},
+{
+"title": "The Andhra State Act, 1953",
+"act_id": "AC_CEN_5_5_00060_195330_1517807328522"
+},
+{
+"title": "The Anti-Apartheid (United Nations Convention) Act, 1981",
+"act_id": "AC_CEN_10_10_00017_198148_1517807326608"
+},
+{
+"title": "The Anti-Hijacking Act, 2016.",
+"act_id": "AC_CEN_36_56_00011_201630_1517807328179"
+},
+{
+"title": "The Antiquities and Art Treasures Act, 1972",
+"act_id": "AC_CEN_27_37_00009_197252_1517807324344"
+},
+{
+"title": "The Anusandhan National Research Foundation Act, 2023",
+"act_id": "AC_CEN_3_20_00081_202325_1707384553118"
+},
+{
+"title": "The Apprentices Act, 1961",
+"act_id": "AC_CEN_6_6_00016_196152_1517807321778"
+},
+{
+"title": "The Arbitration and Conciliation Act, 1996",
+"act_id": "AC_CEN_3_46_00004_199626_1517807323919"
+},
+{
+"title": "The Architects Act, 1972",
+"act_id": "AC_CEN_9_30_00017_197220_1517807324770"
+},
+{
+"title": "The Armed Forces (Emergency Duties) Act, 1947",
+"act_id": "AC_CEN_28_38_00009_194715_1517807322354"
+},
+{
+"title": "The Armed Forces (Jammu and Kashmir) Special Powers Act, 1990",
+"act_id": "AC_CEN_5_23_00016_199021_1517807323727"
+},
+{
+"title": "The Armed Forces (Punjab and Chandigarh) Special Powers Act, 1983",
+"act_id": "AC_CEN_5_5_00050_198334_1517807326561"
+},
+{
+"title": "The Armed Forces (Special Powers) Act, 1958",
+"act_id": "AC_CEN_28_38_00003_195828_1517807319490"
+},
+{
+"title": "The Armed Forces Tribunal Act, 2007",
+"act_id": "AC_CEN_28_38_00013_200755_1517807323574"
+},
+{
+"title": "The Arms Act, 1959",
+"act_id": "AC_CEN_5_23_00014_195954_1517807322009"
+},
+{
+"title": "The Army Act, 1950",
+"act_id": "AC_CEN_28_38_00012_195046_1517807323368"
+},
+{
+"title": "The Army and Air Force (Disposal of Private Property) Act, 1950",
+"act_id": "AC_CEN_28_38_00019_195040_1517807326187"
+},
+{
+"title": "The Arya Marriage Validation Act, 1937",
+"act_id": "AC_CEN_3_20_00061_193719_1523351569548"
+},
+{
+"title": "The Asian Development Bank Act, 1966",
+"act_id": "AC_CEN_2_11_00015_196618_1517807319945"
+},
+{
+"title": "The Asiatic Society Act, 1984",
+"act_id": "AC_CEN_27_37_00012_198405_1517807326040"
+},
+{
+"title": "The Assam (Alteration of Boundaries) Act, 1951",
+"act_id": "AC_CEN_5_5_00001_195147_1517807317243"
+},
+{
+"title": "The Assam Reorganisation (Meghalaya) Act, 1969",
+"act_id": "AC_CEN_5_5_00045_196955_1517807324804"
+},
+{
+"title": "The Assam Rifles Act, 2006",
+"act_id": "AC_CEN_5_23_00025_200647_1517807326902"
+},
+{
+"title": "The Assam University Act, 1989",
+"act_id": "AC_CEN_9_30_00002_198923_1517807320208"
+},
+{
+"title": "The Assisted Reproductive Technology (Regulation) Act, 2021",
+"act_id": "AC_CEN_12_72_00001_202142_1643274805540"
+},
+{
+"title": "The Atomic Energy Act, 1962",
+"act_id": "AC_CEN_38_63_00001_196233_1517807321654"
+},
+{
+"title": "The Auroville Foundation Act, 1988",
+"act_id": "AC_CEN_9_30_00021_198854_1517807325595"
+},
+{
+"title": "The Authoritative Texts (Central Laws) Act, 1973",
+"act_id": "AC_CEN_3_20_00020_197350_1517807322031"
+},
+{
+"title": "The Babasaheb Bhimrao Ambedkar University Act, 1994",
+"act_id": "AC_CEN_9_30_000010_199458_1517807323674"
+},
+{
+"title": "The Banaras Hindu University Act, 1915",
+"act_id": "AC_CEN_9_30_00037_191516_1523342355197"
+},
+{
+"title": "The Bankers’ Books Evidence Act, 2026",
+"act_id": "AC_CEN_2_33_202615_1793781495664"
+},
+{
+"title": "The Banking Companies (Acquisition and Transfer of Undertakings) Act, 1970",
+"act_id": "AC_CEN_2_11_00023_197005_1517807321575"
+},
+{
+"title": "The Banking Companies (Acquisition and Transfer of Undertakings) Act, 1980",
+"act_id": "AC_CEN_2_11_00045_198040_1517807325501"
+},
+{
+"title": "The Banking Regulation Act, 1949",
+"act_id": "AC_CEN_2_11_00002_194910_1517807317779"
+},
+{
+"title": "The Banning of Unregulated Deposit Schemes Act, 2019",
+"act_id": "AC_CEN_3_20_00070_A2019-21_1566198986977"
+},
+{
+"title": "The Bengal Bonded Warehouse Association Act, 1838",
+"act_id": "AC_CEN_5_5_00093_183805_1662013952073"
+},
+{
+"title": "The Bengal Bonded Warehouse Association Act, 1854",
+"act_id": "AC_CEN_5_5_00082_185405_1660111138723"
+},
+{
+"title": "The Bengal Embankment Act, 1855",
+"act_id": "AC_CEN_5_5_00084_185532_1660111426081"
+},
+{
+"title": "The Bengal Ghatwali Land Act, 1859",
+"act_id": "AC_CEN_5_5_00088_1859-05_1660728881582"
+},
+{
+"title": "The Bengal Indigo Contracts Act, 1836",
+"act_id": "AC_CEN_5_5_00062_183610_1657710068459"
+},
+{
+"title": "The Bengal Land Holder's Attendance Act, 1848",
+"act_id": "AC_CEN_5_5_00071_184820_1658140228374"
+},
+{
+"title": "The Bengal Land Revenue Sales Act, 1859",
+"act_id": "AC_CEN_18_43_00004_185911_1667972824098"
+},
+{
+"title": "The Bengal Military Police Act, 1892",
+"act_id": "AC_CEN_5_5_00111_189205_1666334510811"
+},
+{
+"title": "The Bengal, Agra and Assam Civil Courts Act, 1887",
+"act_id": "AC_CEN_3_3_00027_188712_1523273842065"
+},
+{
+"title": "The Betwa River Board Act, 1976",
+"act_id": "AC_CEN_24_32_00001_197663_1517807318578"
+},
+{
+"title": "The Bharatiya Nagarik Suraksha Sanhita, 2023",
+"act_id": "AC_CEN_5_23_00049_202346_1719552320687"
+},
+{
+"title": "The Bharatiya Nyaya Sanhita, 2023",
+"act_id": "AC_CEN_5_23_00048_2023-45_1719292564123"
+},
+{
+"title": "The Bharatiya Sakshya Adhiniyam, 2023",
+"act_id": "AC_CEN_5_23_00049_2023-47_1719292804654"
+},
+{
+"title": "The Bharatiya Vayuyan Adhiniyam, 2024",
+"act_id": "AC_CEN_36_0_000010_202416_1738131525716"
+},
+{
+"title": "The Bhopal Gas Leak Disaster (Processing of Claims) Act, 1985",
+"act_id": "AC_CEN_26_36_00012_198521_1517807326754"
+},
+{
+"title": "The Bihar and Uttar Pradesh (Alteration of Boundaries) Act, 1968",
+"act_id": "AC_CEN_5_5_00007_196824_1517807318543"
+},
+{
+"title": "The Bihar and West Bengal (Transfer of Territories) Act, 1956",
+"act_id": "AC_CEN_5_5_00021_195640_1517807320949"
+},
+{
+"title": "The Bihar Land Reforms Laws (Regulating Mines and Minerals) Validation Act, 1969.",
+"act_id": "AC_CEN_18_43_00008_196942_1673602840703"
+},
+{
+"title": "The Bihar Reorganisation Act, 2000",
+"act_id": "AC_CEN_5_5_00043_200030_1517807324285"
+},
+{
+"title": "The Bihar Value Added Tax Act, 2005",
+"act_id": "AC_CEN_5_5_00065_200527_1657795970032"
+},
+{
+"title": "The Bilateral Netting of Qualified Financial Contracts Act, 2020",
+"act_id": "AC_CEN_2_11_00032_202030_1602065217441"
+},
+{
+"title": "The Bills of Lading Act, 2025",
+"act_id": "AC_CEN_198_0_00006_2025-18_1758263039996"
+},
+{
+"title": "The Biological Diversity Act, 2002",
+"act_id": "AC_CEN_16_18_000010_200318_1517807327125"
+},
+{
+"title": "The Bird and Company Limited (Acquisition and Transfer of Undertakings and Other Properties) Act, 1980",
+"act_id": "AC_CEN_14_15_00007_198067_1517807324670"
+},
+{
+"title": "The Births, Deaths and Marriages Registration Act, 1886",
+"act_id": "AC_CEN_3_20_00045_188606_1523273337975"
+},
+{
+"title": "The Black Money (Undisclosed Foreign Income and Assets) and Imposition of Tax Act, 2015",
+"act_id": "AC_CEN_2_2_00045_201522_1517807328155"
+},
+{
+"title": "The Boilers Act, 2025",
+"act_id": "AC_CEN_11_61_00011_A2025-12_1748411048044"
+},
+{
+"title": "The Bombay Civil Court's Act, 1869",
+"act_id": "AC_CEN_3_3_00022_186914_1523268305336"
+},
+{
+"title": "The Bombay Rent-free Estates Act, 1851",
+"act_id": "AC_CEN_5_5_00077_1852-11_1659085066642"
+},
+{
+"title": "The Bombay Reorganisation Act, 1960",
+"act_id": "AC_CEN_5_5_00011_196011_1517807319436"
+},
+{
+"title": "The Bombay Revenue Jurisdiction Act, 1876",
+"act_id": "AC_CEN_18_21_00005_187610_1550814354714"
+},
+{
+"title": "The Bonded Labour System (Abolition) Act, 1976",
+"act_id": "AC_CEN_6_6_00006_197619_1517807318694"
+},
+{
+"title": "The Border Security Force Act, 1968",
+"act_id": "AC_CEN_5_23_00003_196847_1517807319062"
+},
+{
+"title": "The Boundary-Marks, Bombay 1846",
+"act_id": "AC_CEN_5_5_00067_184603_1658137912860"
+},
+{
+"title": "The Brahmaputra Board Act, 1980",
+"act_id": "AC_CEN_24_32_00004_198046_1517807326354"
+},
+{
+"title": "The British India Corporation Limited (Acquisition of Shares) Act, 1981",
+"act_id": "AC_CEN_20_25_00009_198129_1517807326125"
+},
+{
+"title": "The Broach and Kaira Incumbered Estates Act, 1877",
+"act_id": "AC_CEN_5_5_00119_187714_1668661120990"
+},
+{
+"title": "The Bureau of Indian Standards Act, 2016.",
+"act_id": "AC_CEN_21_44_00008_201611_1517807328370"
+},
+{
+"title": "The Cable Television Networks (Regulation) Act, 1995",
+"act_id": "AC_CEN_29_41_00006_199507_1517807323097"
+},
+{
+"title": "The Calcutta High Court (Extension of Jurisdiction) Act, 1953",
+"act_id": "AC_CEN_3_3_00022_195341_1517807328250"
+},
+{
+"title": "The Calcutta High Court (Jurisdictional Limits) Act, 1919",
+"act_id": "AC_CEN_3_3_00030_191915_1523343136342"
+},
+{
+"title": "The Calcutta Land-Revenue Act, 1856",
+"act_id": "AC_CEN_5_5_00076_1856-18_1659084451530"
+},
+{
+"title": "The Calcutta Metro Railway (Operation and Maintenance) Temporary Provisions Act, 1985",
+"act_id": "AC_CEN_17_19_00025_198510_1517807326841"
+},
+{
+"title": "The Calcutta Port (Pilotage) Act, 1948",
+"act_id": "AC_CEN_7_7_00007_194833_1517807326076"
+},
+{
+"title": "The Cantonments (Extension of Rent Control Laws) Act, 1957",
+"act_id": "AC_CEN_28_38_00007_195746_1517807321552"
+},
+{
+"title": "The Cantonments Act, 2006",
+"act_id": "AC_CEN_28_38_00011_200641_1517807323015"
+},
+{
+"title": "The Cardamom Act, 1965",
+"act_id": "AC_CEN_11_12_00002_196542_1517807318367"
+},
+{
+"title": "The Carriage by Air Act, 1972",
+"act_id": "AC_CEN_36_56_00001_197269_1517807321014"
+},
+{
+"title": "The Carriage by Road Act, 2007",
+"act_id": "AC_CEN_30_42_000010_200741_1517807327557"
+},
+{
+"title": "The Carriage of Goods by Sea Act, 2025",
+"act_id": "AC_CEN_198_0_00005_2025-19_1757570478140"
+},
+{
+"title": "The Cattle-Trespass Act, 1871",
+"act_id": "AC_CEN_23_62_00006_187101_1523268567263"
+},
+{
+"title": "The Census Act, 1948",
+"act_id": "AC_CEN_5_40_00002_194837_1517807319480"
+},
+{
+"title": "The Central Agricultural University Act, 1992",
+"act_id": "AC_CEN_23_47_00001_199240_1517807320364"
+},
+{
+"title": "The Central Armed Police Forces (General Administration) Act, 2026",
+"act_id": "AC_CEN_5_0_202609_1791525105138"
+},
+{
+"title": "The Central Boards of Revenue Act, 1963",
+"act_id": "AC_CEN_2_2_00004_196354_1517807318186"
+},
+{
+"title": "The Central Educational Institutions (Reservation in Admission) Act, 2006",
+"act_id": "AC_CEN_9_30_00031_200705_1517807327501"
+},
+{
+"title": "The Central Educational Institutions (Reservation in Teachers Cadre) Act, 2019",
+"act_id": "AC_CEN_9_30_00043_201910_1562758090123"
+},
+{
+"title": "The Central Excise Act, 1944",
+"act_id": "AC_CEN_2_2_00036_A1944-01_1671705649438"
+},
+{
+"title": "The Central Goods and Services Tax (Extension to Jammu and Kashmir) Act, 2017",
+"act_id": "AC_CEN_2_2_00040_201726_1517807327964"
+},
+{
+"title": "The Central Goods and Services Tax Act, 2017",
+"act_id": "AC_CEN_2_2_00042_201712_1517807328102"
+},
+{
+"title": "The Central Industrial Security Force Act, 1968",
+"act_id": "AC_CEN_5_23_00009_196850_1517807320389"
+},
+{
+"title": "The Central Laws (Extension to Arunachal Pradesh) Act, 1993",
+"act_id": "AC_CEN_5_24_00016_199344_1517807323526"
+},
+{
+"title": "The Central Laws (Extension to Jammu and Kashmir) Act, 1968",
+"act_id": "AC_CEN_5_34_00001_196825_1517807318681"
+},
+{
+"title": "The Central Provinces Court of Wards Act, 1899",
+"act_id": "AC_CEN_5_5_00120_189924_1668661247420"
+},
+{
+"title": "The Central Provinces Financial Commissioner's Act, 1908",
+"act_id": "AC_CEN_5_5_00113_190813_1666335686003"
+},
+{
+"title": "The Central Provinces Land-Revenue Act, 1881",
+"act_id": "AC_CEN_5_5_00108_188118_1666091160281"
+},
+{
+"title": "The Central Provinces Tenancy Act, 1898",
+"act_id": "AC_CEN_5_5_00119_189811_1675234739417"
+},
+{
+"title": "The Central Reserve Police Force Act, 1949",
+"act_id": "AC_CEN_5_23_00006_194966_1517807319820"
+},
+{
+"title": "The Central Road and Infrastructure Fund Act, 2000",
+"act_id": "AC_CEN_30_42_00004_200054_1517807323465"
+},
+{
+"title": "The Central Sales Tax Act, 1956",
+"act_id": "AC_CEN_2_2_00044_195674_1538559878884"
+},
+{
+"title": "The Central Sanskrit Universities Act, 2020",
+"act_id": "AC_CEN_9_30_00043_202005_1587725302551"
+},
+{
+"title": "The Central Silk Board Act, 1948",
+"act_id": "AC_CEN_20_25_00002_194861_1517807318751"
+},
+{
+"title": "The Central Universities Act, 2009",
+"act_id": "AC_CEN_9_30_00014_200925_1517807324115"
+},
+{
+"title": "The Central Vigilance Commission Act, 2003",
+"act_id": "AC_CEN_26_36_00005_200345_1517807323069"
+},
+{
+"title": "The Cess and Other Taxes on Minerals (Validation) Act, 1992",
+"act_id": "AC_CEN_15_16_00003_199216_1517807322780"
+},
+{
+"title": "The Chandigarh (Delegation of Powers) Act, 1987",
+"act_id": "AC_CEN_5_5_00031_198802_1517807321952"
+},
+{
+"title": "The Chandigarh Disturbed Areas Act, 1983",
+"act_id": "AC_CEN_5_5_00048_198333_1517807325584"
+},
+{
+"title": "The Charitable and Religious Trusts Act, 1920",
+"act_id": "AC_CEN_3_20_00057_192014_1523343564162"
+},
+{
+"title": "The Charitable Endowments Act, 1890",
+"act_id": "AC_CEN_3_20_00046_189006_1523274192012"
+},
+{
+"title": "The Chartered Accountants Act, 1949",
+"act_id": "AC_CEN_22_29_00001_194938_1517807318353"
+},
+{
+"title": "The Chemical Weapons Convention Act, 2000",
+"act_id": "AC_CEN_35_55_00002_200034_1517807323290"
+},
+{
+"title": "The Chief Election Commissioner And Other Election Commissioners (Appointment, Conditions of Service And Term of Office) Act, 2023",
+"act_id": "AC_CEN_3_20_00080_A2023-49_1704690560714"
+},
+{
+"title": "The Child and Adolescent Labour (Prohibition and Regulation) Act, 1986",
+"act_id": "AC_CEN_6_6_00034_198661_1517807326525"
+},
+{
+"title": "The Chit Funds Act, 1982",
+"act_id": "AC_CEN_2_11_00050_198240_1517807326163"
+},
+{
+"title": "The Chutia Nagpur Encumbered Estates Act, 1876",
+"act_id": "AC_CEN_5_5_00094_187606_1663821910941"
+},
+{
+"title": "The Cigarettes and Other Tobacco Products (Prohibition of Advertisement and Regulation of Trade and Commerce, Production, Supply and Distribution) Act, 2003",
+"act_id": "AC_CEN_12_13_00020_200334_1517807327289"
+},
+{
+"title": "The Cinematograph Act, 1952",
+"act_id": "AC_CEN_29_41_00011_195237_1517807328551"
+},
+{
+"title": "The Citizenship Act, 1955",
+"act_id": "AC_CEN_5_40_00001_195557_1517807319455"
+},
+{
+"title": "The City of Bombay Municipal (Supplementary) Act, 1888",
+"act_id": "AC_CEN_5_5_00118_A1888-12_1692600153824"
+},
+{
+"title": "The Civil Defence Act, 1968",
+"act_id": "AC_CEN_5_23_00004_196827_1517807319412"
+},
+{
+"title": "The Civil Liability for Nuclear Damage Act, 2010",
+"act_id": "AC_CEN_38_63_00002_201038_1517807327224"
+},
+{
+"title": "The Clinical Establishments (Registration and Regulation) Act, 2010",
+"act_id": "AC_CEN_12_13_00022_201023_1517807327396"
+},
+{
+"title": "The Co-operative Societies Act, 1912",
+"act_id": "AC_CEN_5_5_00116_191202_1667287261557"
+},
+{
+"title": "The Coal Bearing Areas (Acquisition and Development) Act, 1957",
+"act_id": "AC_CEN_8_8_00006_195720_1517807322514"
+},
+{
+"title": "The Coal India (Regulation of Transfers and Validation) Act, 2000",
+"act_id": "AC_CEN_8_8_00007_200045_1517807324022"
+},
+{
+"title": "The Coal Mines (Special Provisions) Act, 2015",
+"act_id": "AC_CEN_8_8_000010_201511_1517807328142"
+},
+{
+"title": "The Coal Mines Labour Welfare Fund (Repeal) Act, 1986",
+"act_id": "AC_CEN_15_16_00009_198627_1517807326828"
+},
+{
+"title": "The Coal Mines Provident Fund and Miscellaneous Provisions Act, 1948",
+"act_id": "AC_CEN_8_8_00009_194846_1517807326587"
+},
+{
+"title": "The Coast Guard Act, 1978",
+"act_id": "AC_CEN_28_38_00016_197830_1517807325203"
+},
+{
+"title": "The Coastal Aquaculture Authority Act, 2005",
+"act_id": "AC_CEN_23_62_00004_200524_1517807323120"
+},
+{
+"title": "The Coastal Shipping Act, 2025",
+"act_id": "AC_CEN_198_0_00007_2025-20_1777265394360"
+},
+{
+"title": "The Coconut Development Board Act, 1979",
+"act_id": "AC_CEN_23_31_00005_197905_1517807325216"
+},
+{
+"title": "The Code of Civil Procedure, 1908",
+"act_id": "AC_CEN_3_20_00051_190805_1523340333624"
+},
+{
+"title": "The Code on Social Security, 2020",
+"act_id": "AC_CEN_6_0_00036_202036_1623221080799"
+},
+{
+"title": "The Code on Wages, 2019",
+"act_id": "AC_CEN_6_0_00035_201929_1608714855550"
+},
+{
+"title": "The Coffee Act, 1942",
+"act_id": "AC_CEN_11_12_00012_194207_1523353762094"
+},
+{
+"title": "The Coinage Act, 2011",
+"act_id": "AC_CEN_2_11_00052_201111_1517807327275"
+},
+{
+"title": "The Coir Industry Act, 1953",
+"act_id": "AC_CEN_46_77_00003_195345_1517807328323"
+},
+{
+"title": "The Collection of Statistics Act, 2008",
+"act_id": "AC_CEN_40_66_00002_200907_1517807325488"
+},
+{
+"title": "The Commercial Courts Act, 2015",
+"act_id": "AC_CEN_3_46_00008_201604_1517807328347"
+},
+{
+"title": "The Commercial Documents Evidence Act, 1939",
+"act_id": "AC_CEN_3_20_00065_193930_1523352708381"
+},
+{
+"title": "The Commission for Air Quality Management in National Capital Region and Adjoining Areas Act, 2021",
+"act_id": "AC_CEN_16_0_00011_202129_1629266138666"
+},
+{
+"title": "The Commission of Sati (Prevention ) Act, 1987",
+"act_id": "AC_CEN_9_17_00003_198803_1517807326065"
+},
+{
+"title": "The Commissions for Protection of Child Rights Act, 2005",
+"act_id": "AC_CEN_9_17_00001_200604_1517807317700"
+},
+{
+"title": "The Commissions of Inquiry Act, 1952",
+"act_id": "AC_CEN_5_24_00004_195260_1517807319316"
+},
+{
+"title": "The Companies (Donations to National Funds) Act, 1951",
+"act_id": "AC_CEN_22_0_00013_195154_1523604737656"
+},
+{
+"title": "The Companies (Profits) Surtax Act, 1964",
+"act_id": "AC_CEN_2_45_00002_196407_1517807321251"
+},
+{
+"title": "The Companies Act, 2013",
+"act_id": "AC_CEN_22_29_00008_201318_1517807327856"
+},
+{
+"title": "The Company Secretaries Act, 1980",
+"act_id": "AC_CEN_22_29_00006_198056_1517807325344"
+},
+{
+"title": "The Compensatory Afforestation Fund Act, 2016.",
+"act_id": "AC_CEN_16_18_00012_201638_1517807328204"
+},
+{
+"title": "The Competition Act, 2002",
+"act_id": "AC_CEN_22_29_00005_200312_1517807324781"
+},
+{
+"title": "The Comptroller Auditor-General's (Duties, Powers and Conditions of Service) Act, 1971",
+"act_id": "AC_CEN_2_11_00004_197156_1517807318130"
+},
+{
+"title": "The Conservation of Foreign Exchange and Prevention of Smuggling Activities Act, 1974",
+"act_id": "AC_CEN_2_2_00013_197452_1517807319869"
+},
+{
+"title": "The Consumer Protection Act, 2019",
+"act_id": "AC_CEN_21_44_00007_201935_1596441164903"
+},
+{
+"title": "The Contempt of Courts Act, 1971",
+"act_id": "AC_CEN_3_3_00005_197170_1517807319029"
+},
+{
+"title": "The Contingency Fund of India Act, 1950",
+"act_id": "AC_CEN_2_11_00038_195049_1517807324632"
+},
+{
+"title": "The Control of National Highways (Land and Traffic) Act, 2002",
+"act_id": "AC_CEN_30_42_00008_200313_1517807326137"
+},
+{
+"title": "The Copyright Act, 1957",
+"act_id": "AC_CEN_9_30_00006_195714_1517807321712"
+},
+{
+"title": "The Cost Accountants Act, 1959",
+"act_id": "AC_CEN_22_29_00003_195923_1517807321587"
+},
+{
+"title": "The Court-Fees Act, 1870",
+"act_id": "AC_CEN_3_3_00023_187007_1523268447465"
+},
+{
+"title": "The Credit Information Companies (Regulation) Act, 2005.",
+"act_id": "AC_CEN_2_11_00003_200530_1517807317795"
+},
+{
+"title": "The Criminal Procedure (Identification) Act, 2022",
+"act_id": "AC_CEN_5_23_00043_202211_1659596300196"
+},
+{
+"title": "The Customs Act, 1962",
+"act_id": "AC_CEN_2_2_00042_196252_1534829466423"
+},
+{
+"title": "The Customs Tariff Act, 1975",
+"act_id": "AC_CEN_2_2_00039_197551_1554713855359"
+},
+{
+"title": "The Cutchi Memons Act, 1938",
+"act_id": "AC_CEN_3_20_00075_193810_1535002780703"
+},
+{
+"title": "The Dadra and Nagar Haveli Act, 1961",
+"act_id": "AC_CEN_5_5_00019_196135_1517807320493"
+},
+{
+"title": "The Dadra and Nagar Haveli and Daman and Diu (Merger of Union territories) Act, 2019",
+"act_id": "AC_CEN_3_20_00078_201944_1576735558443"
+},
+{
+"title": "The Dakshina Bharat Hindi Prachar Sabha Act, 1964",
+"act_id": "AC_CEN_9_30_00007_196414_1517807322573"
+},
+{
+"title": "The Dalmia Dadri Cement Limited (Acquisition and Transfer of Undertakings) Act, 1981",
+"act_id": "AC_CEN_14_15_000010_198131_1517807325377"
+},
+{
+"title": "The Dam Safety Act, 2021",
+"act_id": "AC_CEN_199_1516_00001_202141_1641277357892"
+},
+{
+"title": "The Damodar Valley Corporation Act, 1948",
+"act_id": "AC_CEN_19_22_00004_194814_1517807325824"
+},
+{
+"title": "The Dehra Dun Act, 1871",
+"act_id": "AC_CEN_5_5_00092_187121_1661923541218"
+},
+{
+"title": "The Dekkhan Agriculturists' Relief Act, 1879",
+"act_id": "AC_CEN_5_5_00099_187917_1663829896037"
+},
+{
+"title": "The Delhi (Urban Areas) Tenant's Relief Act, 1961",
+"act_id": "AC_CEN_17_19_00018_196130_1517807324533"
+},
+{
+"title": "The Delhi and Ajmer-Merwara Land Development Act, 1948",
+"act_id": "AC_CEN_23_57_00001_194866_1517807321056"
+},
+{
+"title": "The Delhi Apartment Ownership Act, 1986",
+"act_id": "AC_CEN_17_19_00023_198658_1517807326406"
+},
+{
+"title": "The Delhi Development Act, 1957",
+"act_id": "AC_CEN_17_19_00009_195761_1517807321540"
+},
+{
+"title": "The Delhi High Court Act, 1966",
+"act_id": "AC_CEN_3_3_00016_196626_1517807324274"
+},
+{
+"title": "The Delhi Land Holdings (Ceiling) Act, 1960",
+"act_id": "AC_CEN_17_19_00002_196024_1517807319468"
+},
+{
+"title": "The Delhi Lands (Restrictions on Transfer) Act, 1972",
+"act_id": "AC_CEN_17_19_00022_197230_1517807324983"
+},
+{
+"title": "The Delhi Motor Vehicles Taxation Act, 1962",
+"act_id": "AC_CEN_7_7_00001_196257_1517807317320"
+},
+{
+"title": "The Delhi Municipal Corporation Act, 1957",
+"act_id": "AC_CEN_5_5_00028_195766_1517807321857"
+},
+{
+"title": "The Delhi Police Act, 1978",
+"act_id": "AC_CEN_5_23_00020_197834_1517807325264"
+},
+{
+"title": "The Delhi Primary Education Act, 1960",
+"act_id": "AC_CEN_9_9_00003_196039_1517807319675"
+},
+{
+"title": "The Delhi Rent Control Act, 1958",
+"act_id": "AC_CEN_5_5_00115_195859_1666697046553"
+},
+{
+"title": "The Delhi Sales Tax Act, 1975",
+"act_id": "AC_CEN_2_2_00015_197543_1517807320024"
+},
+{
+"title": "The Delhi School Education Act, 1973",
+"act_id": "AC_CEN_9_9_00001_197318_1517807317397"
+},
+{
+"title": "The Delhi Sikh Gurdwaras Act, 1971",
+"act_id": "AC_CEN_5_5_00017_197182_1517807320223"
+},
+{
+"title": "The Delhi Special Police Establishment Act, 1946",
+"act_id": "AC_CEN_26_36_00012_00012_1523948002193"
+},
+{
+"title": "The Delhi University Act, 1922",
+"act_id": "AC_CEN_9_30_00039_192208_1523344160352"
+},
+{
+"title": "The Delhi Urban Art Commission Act, 1973",
+"act_id": "AC_CEN_17_19_00007_197401_1517807320737"
+},
+{
+"title": "The Delimitation Act, 2026",
+"act_id": "AC_CEN_3_20_202623_1797144302540"
+},
+{
+"title": "The Delivery of Books and Newspapers (Public Libraries) Act, 1954",
+"act_id": "AC_CEN_27_37_00006_195427_1517807322342"
+},
+{
+"title": "The Deo Estate Act",
+"act_id": "AC_CEN_5_5_00117_188609_1692335295088"
+},
+{
+"title": "The Departmental Inquiries (Enforcement of Attendance of Witnesses and Production of Documents) Act, 1972",
+"act_id": "AC_CEN_26_36_00008_197218_1517807325020"
+},
+{
+"title": "The Departmentalisation of Union Accounts (Transfer of Personnel) Act, 1976",
+"act_id": "AC_CEN_2_26_00001_197676_1517807318234"
+},
+{
+"title": "The Deposit Insurance and Credit Guarantee Corporation Act, 1961",
+"act_id": "AC_CEN_2_11_00020_196147_1517807321164"
+},
+{
+"title": "The Depositories Act, 1996",
+"act_id": "AC_CEN_5_24_00013_199622_1517807323191"
+},
+{
+"title": "The Designs Act, 2000",
+"act_id": "AC_CEN_11_61_00003_200016_1517807322629"
+},
+{
+"title": "The Destruction of Records Act, 1917",
+"act_id": "AC_CEN_27_0_00015_191705_1523342690765"
+},
+{
+"title": "The Destructive Insects and Pests (Amendment and Validation) Act, 1992.",
+"act_id": "AC_CEN_23_31_00012_199212_1673603282507"
+},
+{
+"title": "The Destructive Insects and Pests Act, 1914",
+"act_id": "AC_CEN_23_31_00008_191402_1523342057238"
+},
+{
+"title": "The Digital Personal Data Protection Act, 2023.",
+"act_id": "AC_CEN_45_0_00003_2023-22_1763464807080"
+},
+{
+"title": "The Diplomatic and Consular Officers (Oaths and Fees) (Extension to Jammu and Kashmir) Act, 1973",
+"act_id": "AC_CEN_3_20_00002_197302_1517807317977"
+},
+{
+"title": "The Diplomatic and Consular Officers (Oaths and Fees) Act, 1948",
+"act_id": "AC_CEN_3_20_00033_194841_1517807325277"
+},
+{
+"title": "The Diplomatic Relations (Vienna Convention) Act, 1972",
+"act_id": "AC_CEN_10_10_00014_197243_1517807324657"
+},
+{
+"title": "The Direct Tax Vivad se Vishwas Act, 2020",
+"act_id": "AC_CEN_2_2_00039_202003_1584597766943"
+},
+{
+"title": "The Disaster Management Act, 2005",
+"act_id": "AC_CEN_5_5_00053_200553_1517807327022"
+},
+{
+"title": "The Dissolution of Muslim Marriages Act, 1939",
+"act_id": "AC_CEN_3_20_00064_193908_1523352479755"
+},
+{
+"title": "The Disturbed Areas (Special Courts) Act, 1976",
+"act_id": "AC_CEN_3_3_00006_197677_1517807319077"
+},
+{
+"title": "The Divorce Act, 1869",
+"act_id": "AC_CEN_3_20_00033_186904_1523268113865"
+},
+{
+"title": "The Dock Workers (Regulation of Employment) (Inapplicability to Major Ports) Act, 1997",
+"act_id": "AC_CEN_30_42_00003_199731_1517807322817"
+},
+{
+"title": "The Dock Workers (Regulation of Employment) Act, 1948",
+"act_id": "AC_CEN_6_6_00027_194809_1517807324417"
+},
+{
+"title": "The Dowry Prohibition Act, 1961",
+"act_id": "AC_CEN_13_14_00003_196128_1517807322681"
+},
+{
+"title": "The Dr. Rajendra Prasad Central Agricultural University Act, 2016.",
+"act_id": "AC_CEN_23_47_00006_201632_1517807328191"
+},
+{
+"title": "The Drugs and Cosmetics Act, 1940",
+"act_id": "AC_CEN_12_13_00023_194023_1523353460112"
+},
+{
+"title": "The Drugs and Magic Remedies (Objectionable Advertisement) Act, 1954",
+"act_id": "AC_CEN_12_13_00011_195421_1517807322330"
+},
+{
+"title": "The Durgah khawaja Saheb Act, 1955",
+"act_id": "AC_CEN_25_35_00001_195536_1517807318826"
+},
+{
+"title": "The Easements (Extending Act 5 of 1882), 1891",
+"act_id": "AC_CEN_3_20_00048_189108_1523336153564"
+},
+{
+"title": "The East Punjab Urban Rent Restriction Act (Extension to Chandigarh) Act, 1974",
+"act_id": "AC_CEN_18_21_00004_197454_1517807320333"
+},
+{
+"title": "The Economic Offences (Inapplicability of Limitation) Act, 1974",
+"act_id": "AC_CEN_2_2_00012_197412_1517807319698"
+},
+{
+"title": "The Election Laws (Extension to Sikkim) Act, 1976",
+"act_id": "AC_CEN_3_20_00017_197610_1517807321616"
+},
+{
+"title": "The Electricity Act, 2003",
+"act_id": "AC_CEN_19_22_00001_200336_1517807317930"
+},
+{
+"title": "The Emblems and Names (Prevention of Improper Use) Act, 1950",
+"act_id": "AC_CEN_21_44_00002_195012_1517807320273"
+},
+{
+"title": "The Emigration Act, 1983",
+"act_id": "AC_CEN_6_6_00032_198331_1517807325857"
+},
+{
+"title": "The Employment of Manual Scavengers and Construction of Dry Latrines (Prohibition) Act, 1993",
+"act_id": "AC_CEN_17_19_00003_199346_1517807319884"
+},
+{
+"title": "The Enemy Property Act, 1968",
+"act_id": "AC_CEN_10_10_00006_196834_1517807319967"
+},
+{
+"title": "The Energy Conservation Act, 2001",
+"act_id": "AC_CEN_19_22_00003_200152_1517807324452"
+},
+{
+"title": "The English and Foreign Languages University Act, 2006",
+"act_id": "AC_CEN_9_30_00009_200707_1517807323610"
+},
+{
+"title": "The Environment (Protection) Act, 1986",
+"act_id": "AC_CEN_16_18_00011_198629_1517807327582"
+},
+{
+"title": "The Epidemic Diseases Act, 1897",
+"act_id": "AC_CEN_12_13_00021_189703_1523337650143"
+},
+{
+"title": "The Essential Commodities Act, 1955",
+"act_id": "AC_CEN_21_28_00003_195510_1517807320439"
+},
+{
+"title": "The Essential Services Maintenance (Assam) Act, 1980",
+"act_id": "AC_CEN_5_5_00068_198041_1658138840430"
+},
+{
+"title": "The Expenditure-tax Act, 1987",
+"act_id": "AC_CEN_2_2_00016_198735_1517807320073"
+},
+{
+"title": "The Explosive Substances Act, 1908",
+"act_id": "AC_CEN_5_23_00051_190806_1545374878109"
+},
+{
+"title": "The Explosives Act, 1884",
+"act_id": "AC_CEN_11_61_00011_188404_1523272950845"
+},
+{
+"title": "The Export (Quality Control and Inspection) Act, 1963",
+"act_id": "AC_CEN_11_12_00004_196322_1517807320141"
+},
+{
+"title": "The Export-Import Bank of India Act, 1981",
+"act_id": "AC_CEN_2_11_00049_198128_1517807326088"
+},
+{
+"title": "The Extradition Act, 1962",
+"act_id": "AC_CEN_10_10_00009_196234_1517807322487"
+},
+{
+"title": "The Factoring Regulation Act, 2011",
+"act_id": "AC_CEN_2_33_00006_201212_1517807327606"
+},
+{
+"title": "The Family Courts Act, 1984",
+"act_id": "AC_CEN_3_3_00019_198466_1517807326692"
+},
+{
+"title": "The Faridabad Development Corporation Act, 1956",
+"act_id": "AC_CEN_25_35_00006_195690_1517807325168"
+},
+{
+"title": "The Farm Laws Repeal Act, 2021",
+"act_id": "AC_CEN_23_31_00012_202140_1638437177885"
+},
+{
+"title": "The Fatal Accidents Act, 1855",
+"act_id": "AC_CEN_3_20_00031_185513_1523265540979"
+},
+{
+"title": "The Finance Commission (Miscellaneous Provisions) Act, 1951",
+"act_id": "AC_CEN_2_11_00033_195133_1517807323203"
+},
+{
+"title": "The Fiscal Responsibility and Budget Management Act, 2003",
+"act_id": "AC_CEN_2_11_00031_200339_1517807322918"
+},
+{
+"title": "The Food Corporations Act, 1964",
+"act_id": "AC_CEN_39_65_00001_196437_1517807322282"
+},
+{
+"title": "The Food Safety and Standards Act, 2006",
+"act_id": "AC_CEN_39_65_00002_200634_1517807326101"
+},
+{
+"title": "The Footwear Design and Development Institute Act, 2017",
+"act_id": "AC_CEN_11_12_00011_201720_1517807328050"
+},
+{
+"title": "The Foreign Aircraft (Exemption from Taxes and Duties on Fuel and Lubricants) Act, 2002",
+"act_id": "AC_CEN_36_56_00005_200236_1517807324544"
+},
+{
+"title": "The Foreign Contribution (Regulation) Act, 2010",
+"act_id": "AC_CEN_5_24_00024_201042_1517807327802"
+},
+{
+"title": "The Foreign Exchange Management Act, 1999",
+"act_id": "AC_CEN_2_45_00004_199942_1517807323986"
+},
+{
+"title": "The Foreign Marriage Act, 1969",
+"act_id": "AC_CEN_3_20_00029_196933_1517807324405"
+},
+{
+"title": "The Foreign Trade (Development and Regulation) Act, 1992",
+"act_id": "AC_CEN_11_60_00003_199222_1517807323477"
+},
+{
+"title": "The Foreigners Law (Application and Amendment) Act, 1962",
+"act_id": "AC_CEN_5_23_00045_196242_1673602097671"
+},
+{
+"title": "The Forfeited Deposits Act, 1850",
+"act_id": "AC_CEN_5_5_00072_185025_1658825457062"
+},
+{
+"title": "The Former Secretary of State Service Officers (Conditions of Service) Act, 1972",
+"act_id": "AC_CEN_26_36_00009_197259_1517807325044"
+},
+{
+"title": "The Forward Contracts (Regulation) Act, 1952",
+"act_id": "AC_CEN_21_28_00011_195274_1517807328287"
+},
+{
+"title": "The Fugitive Economic Offenders Act, 2018",
+"act_id": "AC_CEN_2_11_00032_A2018-17_1542613466306"
+},
+{
+"title": "The General Clauses Act, 1897",
+"act_id": "AC_CEN_3_20_00050_189710_1523337761854"
+},
+{
+"title": "The General Insurance Business (Nationalisation) Act, 1972",
+"act_id": "AC_CEN_2_11_00039_197257_1517807324710"
+},
+{
+"title": "The Geneva Conventions Act, 1960",
+"act_id": "AC_CEN_10_10_00004_196006_1517807318923"
+},
+{
+"title": "The Geographical Indications of Goods (Registration and Protection) Act, 1999",
+"act_id": "AC_CEN_11_60_00002_199948_1517807322766"
+},
+{
+"title": "The Gift-tax Act, 1958",
+"act_id": "AC_CEN_2_2_00043_195818_1538115590939"
+},
+{
+"title": "The Goa, Daman and Diu (Administration) Act, 1962",
+"act_id": "AC_CEN_5_5_00029_196201_1517807321884"
+},
+{
+"title": "The Goa, Daman and Diu (Extension of the Code of Civil Procedure and the Arbitration Act) Act, 1965",
+"act_id": "AC_CEN_3_20_000010_196530_1517807320098"
+},
+{
+"title": "The Goa, Daman and Diu Mining Concessions (Abolition and Declaration as Mining Leases) Act, 1987",
+"act_id": "AC_CEN_15_16_00001_198716_1517807317676"
+},
+{
+"title": "The Goa, Daman and Diu Reorganisation Act, 1987",
+"act_id": "AC_CEN_5_5_00003_198718_1517807317832"
+},
+{
+"title": "The Gold Bonds (Immunities and Exemptions) Act, 1993",
+"act_id": "AC_CEN_2_11_00034_199325_1517807323419"
+},
+{
+"title": "The Goods and Services Tax (Compensation to States) Act, 2017",
+"act_id": "AC_CEN_2_2_00039_201715_1517807326965"
+},
+{
+"title": "The Government Buildings Act, 1899",
+"act_id": "AC_CEN_17_0_00036_189904_1523339193774"
+},
+{
+"title": "The Government of National Capital Territory of Delhi Act, 1991",
+"act_id": "AC_CEN_5_24_00014_199201_1517807323250"
+},
+{
+"title": "The Government of Union Territories of Puducherry Act, 1963.",
+"act_id": "AC_CEN_5_5_00002_196320_1517807317637"
+},
+{
+"title": "The Government Savings Promotion Act, 1873",
+"act_id": "AC_CEN_2_11_00026_187305_1523269408953"
+},
+{
+"title": "The Government Securities Act, 2006",
+"act_id": "AC_CEN_2_11_00005_200638_1517807318273"
+},
+{
+"title": "The Governors (Emoluments, Allowances and Privileges) Act, 1982",
+"act_id": "AC_CEN_5_40_00008_198243_1517807326622"
+},
+{
+"title": "The Gram Nyayalayas Act, 2008",
+"act_id": "AC_CEN_3_3_00009_200904_1517807319778"
+},
+{
+"title": "The Guardians and Wards Act, 1890",
+"act_id": "AC_CEN_3_20_00047_189008_1523274313365"
+},
+{
+"title": "The Haj Committee Act, 2002",
+"act_id": "AC_CEN_10_10_00011_200235_1517807322907"
+},
+{
+"title": "The Handlooms (Reservation of Articles for Production) Act, 1985",
+"act_id": "AC_CEN_20_25_00013_198522_1517807326816"
+},
+{
+"title": "The Haryana and Punjab Agricultural Universities Act, 1970",
+"act_id": "AC_CEN_23_47_00003_197016_1517807321470"
+},
+{
+"title": "The Haryana and Uttar Pradesh (Alteration of Boundaries) Act, 1979",
+"act_id": "AC_CEN_5_5_00047_197931_1517807325290"
+},
+{
+"title": "The Health Security Se National Security Cess Act, 2025",
+"act_id": "AC_CEN_2_2_00037_2025-35_1771398637863"
+},
+{
+"title": "The High Court at Bombay (Extension of Jurisdiction to Goa, Daman and Diu) Act, 1981",
+"act_id": "AC_CEN_3_3_00018_198126_1517807326176"
+},
+{
+"title": "The High Court at Patna (Establishment of a Permanent Bench at Ranchi) Act, 1976",
+"act_id": "AC_CEN_3_3_00003_197657_1517807318022"
+},
+{
+"title": "The High Court Judges Salaries and Conditions of Service Act, 1954",
+"act_id": "AC_CEN_3_3_00013_195428_1517807322429"
+},
+{
+"title": "The High Courts (Seals) Act, 1950",
+"act_id": "AC_CEN_3_3_00004_195007_1517807318859"
+},
+{
+"title": "The Himachal Pradesh and Bilaspur (New State) Act, 1954",
+"act_id": "AC_CEN_5_5_00023_195432_1517807321314"
+},
+{
+"title": "The Hind Cycles Limited and Sen-Raleigh Limited (Nationalisation) Act, 1980",
+"act_id": "AC_CEN_14_51_00002_198070_1517807325388"
+},
+{
+"title": "The Hindi Sahitya Sammelan Act, 1962",
+"act_id": "AC_CEN_9_9_00005_196213_1517807322380"
+},
+{
+"title": "The Hindu Adoptions and Maintenance Act, 1956",
+"act_id": "AC_CEN_3_20_00015_195678_1517807320925"
+},
+{
+"title": "The Hindu Disposition of Property Act, 1916",
+"act_id": "AC_CEN_3_20_00055_191615_1523342501478"
+},
+{
+"title": "The Hindu Gains of Learning Act, 1930",
+"act_id": "AC_CEN_3_20_00060_193030_1523350319482"
+},
+{
+"title": "The Hindu Marriage Act, 1955",
+"act_id": "AC_CEN_3_20_00004_195525_1517807318992"
+},
+{
+"title": "The Hindu Minority and Guardianship Act, 1956",
+"act_id": "AC_CEN_3_20_00013_195632_1517807320902"
+},
+{
+"title": "The Hindu Succession Act, 1956",
+"act_id": "AC_CEN_3_20_00027_195630_1517807324239"
+},
+{
+"title": "The Hotel-Receipts Tax Act, 1980",
+"act_id": "AC_CEN_2_2_00034_198054_1517807326468"
+},
+{
+"title": "The Human Immunodeficiency Virus and Acquired Immune Deficiency Syndrome (Prevention and Control) Act, 2017",
+"act_id": "AC_CEN_12_13_00021_201716_1517807327383"
+},
+{
+"title": "The Illegal Migrants (Determination by Tribunals) Act, 1983",
+"act_id": "AC_CEN_5_23_00021_198339_1517807325421"
+},
+{
+"title": "The Immigrants (Expulsion from Assam) Act, 1950",
+"act_id": "AC_CEN_5_5_00032_195010_1517807322055"
+},
+{
+"title": "The Immigration and Foreigners Act, 2025",
+"act_id": "AC_CEN_5_40_00022_2025-13_1757572252406"
+},
+{
+"title": "The Immoral Traffic (Prevention) Act, 1956",
+"act_id": "AC_CEN_13_0_00015_1956104_1673601098535"
+},
+{
+"title": "The Improvements in Towns Act, 1850",
+"act_id": "AC_CEN_5_5_00073_185026_1658826305589"
+},
+{
+"title": "The Inchek Tyres Limited and National Rubber Manufacturers Limited (Nationalisation) Act, 1984",
+"act_id": "AC_CEN_11_61_00004_198417_1517807326572"
+},
+{
+"title": "The Indecent Representation of Women (Prohibition) Act, 1986",
+"act_id": "AC_CEN_13_14_00007_198660_1517807324297"
+},
+{
+"title": "The India International Arbitration Centre Act, 2019",
+"act_id": "AC_CEN_3_46_00012_A2019-17_1564468638143"
+},
+{
+"title": "The Indian Antarctic Act, 2022",
+"act_id": "AC_CEN_203_0_00001_202213_1694673147668"
+},
+{
+"title": "The Indian Christian Marriage Act, 1872",
+"act_id": "AC_CEN_3_20_00036_187215_1523269135126"
+},
+{
+"title": "The Indian Contract Act, 1872",
+"act_id": "AC_CEN_3_20_00035_187209_1523268996428"
+},
+{
+"title": "The Indian Council of World Affairs Act, 2001",
+"act_id": "AC_CEN_10_10_000010_200129_1517807322884"
+},
+{
+"title": "The Indian Easements Act, 1882",
+"act_id": "AC_CEN_3_20_00043_188205_1523272326474"
+},
+{
+"title": "The Indian Forest Act, 1927",
+"act_id": "AC_CEN_16_0_00013_192716_1523350029217"
+},
+{
+"title": "The Indian Institute of Management Act, 2017",
+"act_id": "AC_CEN_9_30_00040_201733_1528448470711"
+},
+{
+"title": "The Indian Institute of Petroleum and Energy Act, 2017",
+"act_id": "AC_CEN_32_0_00011_201803_1523880255984"
+},
+{
+"title": "The Indian Institutes of Information Technology (Public-private Partnership) Act, 2017",
+"act_id": "AC_CEN_9_30_00033_201723_1517807328002"
+},
+{
+"title": "The Indian Institutes of Information Technology Act, 2014",
+"act_id": "AC_CEN_9_30_00035_201430_1517807328075"
+},
+{
+"title": "The Indian Maritime University Act, 2008",
+"act_id": "AC_CEN_7_7_00015_200822_1517807327775"
+},
+{
+"title": "The Indian Museum Act, 1910",
+"act_id": "AC_CEN_27_0_00014_191010_1523341315850"
+},
+{
+"title": "The Indian Naval Armament Act, 1923",
+"act_id": "AC_CEN_28_38_00022_192307_1523344595133"
+},
+{
+"title": "The Indian Nursing Council Act, 1947",
+"act_id": "AC_CEN_12_13_00018_194748_1517807325628"
+},
+{
+"title": "The Indian Partnership Act, 1932",
+"act_id": "AC_CEN_22_0_00012_193209_1523350631460"
+},
+{
+"title": "The Indian Ports Act 2025",
+"act_id": "AC_CEN_198_0_00008_2025-7_1780909543261"
+},
+{
+"title": "The Indian Red Cross Society Act, 1920",
+"act_id": "AC_CEN_12_13_00022_192015_1523343659114"
+},
+{
+"title": "The Indian Reserve Forces Act, 1888",
+"act_id": "AC_CEN_5_23_00040_188804_1523273943369"
+},
+{
+"title": "The Indian Soldiers (Litigation) Act, 1925",
+"act_id": "AC_CEN_28_38_00023_1925_1523345043370"
+},
+{
+"title": "The Indian Stamp Act, 1899",
+"act_id": "AC_CEN_2_2_00036_189902_1523339055436"
+},
+{
+"title": "The Indian Statistical Institute Act, 1959",
+"act_id": "AC_CEN_40_66_00001_195957_1517807322454"
+},
+{
+"title": "The Indian Succession Act, 1925",
+"act_id": "AC_CEN_3_20_00058_192539_1523349789879"
+},
+{
+"title": "The Indian Telegraph Act, 1885",
+"act_id": "AC_CEN_37_58_00003_188513_1523273054156"
+},
+{
+"title": "The Indian Tolls (Army and Air Force) Act, 1901",
+"act_id": "AC_CEN_28_38_00019_190102_1523339562372"
+},
+{
+"title": "The Indian Tolls Act, 1851",
+"act_id": "AC_CEN_30_0_00008_185108_1523264886492"
+},
+{
+"title": "The Indian Tolls Act, 1864",
+"act_id": "AC_CEN_30_0_00017_186415_1553751167865"
+},
+{
+"title": "The Indian Treasure-trove Act, 1878",
+"act_id": "AC_CEN_2_11_00027_187806_1523270020940"
+},
+{
+"title": "The Indian Trusts Act, 1882",
+"act_id": "AC_CEN_3_20_00041_188202_1523272124725"
+},
+{
+"title": "The Indian Veterinary Council Act, 1984",
+"act_id": "AC_CEN_23_62_00005_198452_1517807325559"
+},
+{
+"title": "The Indian Wireless Telegraphy Act, 1933",
+"act_id": "AC_CEN_37_58_00004_193317_1523350808039"
+},
+{
+"title": "The Indira Gandhi National Open University Act, 1985",
+"act_id": "AC_CEN_9_30_00020_198550_1517807325539"
+},
+{
+"title": "The Indira Gandhi National Tribal University Act, 2007",
+"act_id": "AC_CEN_9_30_00019_200752_1517807325078"
+},
+{
+"title": "The Indo-Tibetan Border Police Force Act, 1992",
+"act_id": "AC_CEN_5_24_00011_199235_1517807323155"
+},
+{
+"title": "The Industrial Development Bank (Transfer of Undertaking and Repeal) Act, 2003",
+"act_id": "AC_CEN_2_11_00048_200353_1517807326053"
+},
+{
+"title": "The Industrial Disputes (Banking and Insurance Companies) Act, 1949",
+"act_id": "AC_CEN_6_6_00021_194954_1517807322840"
+},
+{
+"title": "The Industrial Finance Corporation (Transfer of Undertaking and Repeal) Act, 1993",
+"act_id": "AC_CEN_2_11_00022_199323_1517807321346"
+},
+{
+"title": "The Industrial Reconstruction Bank (Transfer of Undertakings and Repeal) Act, 1997",
+"act_id": "AC_CEN_2_33_00046_199707_1613368563388"
+},
+{
+"title": "The Industrial Relations Code, 2020",
+"act_id": "AC_CEN_6_0_00038_2020-35_1764741523513"
+},
+{
+"title": "The Industries (Development and Regulation) Act, 1951",
+"act_id": "AC_CEN_11_61_00006_195165_1517807327166"
+},
+{
+"title": "The Infant Milk Substitutes, Feeding Bottles and Infant Foods (Regulation of Production, Supply and Distribution) Act, 1992",
+"act_id": "AC_CEN_13_14_00006_199241_1517807323765"
+},
+{
+"title": "The Inflammable Substances Act, 1952",
+"act_id": "AC_CEN_11_60_00005_195220_1517807328359"
+},
+{
+"title": "The Information Technology Act, 2000",
+"act_id": "AC_CEN_45_76_00001_200021_1517807324077"
+},
+{
+"title": "The Inland Vessels Act, 2021",
+"act_id": "AC_CEN_198_0_00002_202124_1645693186182"
+},
+{
+"title": "The Inland Waterways Authority of India Act, 1985",
+"act_id": "AC_CEN_2_2_00036_198582_1517807326680"
+},
+{
+"title": "The Insecticides Act, 1968",
+"act_id": "AC_CEN_23_31_00001_196846_1517807318487"
+},
+{
+"title": "The Insolvency and Bankruptcy Code, 2016.",
+"act_id": "AC_CEN_2_11_00055_201631_1517807328273"
+},
+{
+"title": "The Institute of Teaching and Research in Ayurveda Act, 2020",
+"act_id": "AC_CEN_51_0_00005_202016_1603175098070"
+},
+{
+"title": "The Institutes of Technology Act, 1961",
+"act_id": "AC_CEN_9_30_00018_196159_1517807324881"
+},
+{
+"title": "The Insurance Act, 1938",
+"act_id": "AC_CEN_2_33_00044_193804_1523351752525"
+},
+{
+"title": "The Insurance Regulatory and Development Authority Act, 1999",
+"act_id": "AC_CEN_2_45_00001_199941_1517807320115"
+},
+{
+"title": "The Integrated Goods and Services Tax (Extension to Jammu and Kashmir) Act, 2017",
+"act_id": "AC_CEN_2_2_00041_201727_1517807328026"
+},
+{
+"title": "The Integrated Goods and Services Tax Act, 2017",
+"act_id": "AC_CEN_2_2_00043_201713_1517807328116"
+},
+{
+"title": "The Intelligence Organisations (Restriction of Rights) Act, 1985",
+"act_id": "AC_CEN_39_65_00003_198558_1517807326430"
+},
+{
+"title": "The Inter-Services Organisations (Command, Control and Discipline) Act, 2023",
+"act_id": "AC_CEN_28_1408_00016_202328_1715339556253"
+},
+{
+"title": "The Inter-State Corporations Act, 1957",
+"act_id": "AC_CEN_5_5_00034_195738_1517807322257"
+},
+{
+"title": "The Inter-State River Water Disputes Act, 1956",
+"act_id": "AC_CEN_24_32_00003_195633_1517807321564"
+},
+{
+"title": "The Interest Act, 1978",
+"act_id": "AC_CEN_2_11_00041_197814_1517807325128"
+},
+{
+"title": "The Interest-tax Act, 1974",
+"act_id": "AC_CEN_2_2_00017_197445_1517807320626"
+},
+{
+"title": "The International Development Association (Status, Immunities and Privileges) Act, 1960",
+"act_id": "AC_CEN_10_10_00005_196032_1517807319165"
+},
+{
+"title": "The International Finance Corporation (Status, Immunities and Privileges) Act, 1958",
+"act_id": "AC_CEN_2_11_00008_195842_1517807318726"
+},
+{
+"title": "The International Financial Services Centres Authority Act, 2019",
+"act_id": "AC_CEN_2_11_00031_201950_1589797713024"
+},
+{
+"title": "The International Monetary Fund and Bank Act, 1945",
+"act_id": "AC_CEN_2_11_00031_194547_1523354437533"
+},
+{
+"title": "The Jallianwala Bagh National Memorial Act, 1951",
+"act_id": "AC_CEN_5_24_00023_195125_1517807327154"
+},
+{
+"title": "The Jamia Millia Islamia Act, 1988",
+"act_id": "AC_CEN_9_30_00022_198858_1517807325657"
+},
+{
+"title": "The Jammu and Kashmir (Extension of Laws) Act, 1956",
+"act_id": "AC_CEN_5_34_00003_195662_1517807324855"
+},
+{
+"title": "The Jammu and Kashmir Official Languages Act, 2020.",
+"act_id": "AC_CEN_5_34_00004_202023_1601447366243"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"act_id": "AC_CEN_3_20_00071_201934_1568889824041"
+},
+{
+"title": "The Jammu and Kashmir Representation of the People (Supplementary) Act, 1968",
+"act_id": "AC_CEN_3_20_00072_19683_1532945434555"
+},
+{
+"title": "The Jawaharlal Institute of Post-Graduate Medical Education and Research, Puducherry, Act, 2008",
+"act_id": "AC_CEN_12_13_00019_200819_1517807327178"
+},
+{
+"title": "The Jawaharlal Nehru University Act, 1966",
+"act_id": "AC_CEN_9_30_00016_196653_1517807324379"
+},
+{
+"title": "The Judges (Inquiry) Act, 1968",
+"act_id": "AC_CEN_3_3_00008_196851_1517807319594"
+},
+{
+"title": "The Judges (Protection) Act, 1985",
+"act_id": "AC_CEN_3_3_00020_198559_1517807326718"
+},
+{
+"title": "The Jute Companies (Nationalisation) Act, 1980",
+"act_id": "AC_CEN_20_25_00007_198062_1517807325307"
+},
+{
+"title": "The Jute Packaging Materials (Compulsory Use in Packing Commodities) Act, 1987",
+"act_id": "AC_CEN_20_25_00014_198710_1517807326889"
+},
+{
+"title": "The Juvenile Justice (Care and Protection of Children) Act, 2015.",
+"act_id": "AC_CEN_13_14_000010_201602_1517807328168"
+},
+{
+"title": "The Kalakshetra Foundation Act, 1993",
+"act_id": "AC_CEN_27_37_00008_199406_1517807323777"
+},
+{
+"title": "The Kazis' Act, 1880",
+"act_id": "AC_CEN_3_20_00040_188012_1523270912626"
+},
+{
+"title": "The Kerala (Alteration of Name) Act, 2026",
+"act_id": "AC_CEN_5_0_202618_1788259652475"
+},
+{
+"title": "The Khaddar (Protection of Name) Act, 1950",
+"act_id": "AC_CEN_20_25_00005_195078_1517807321750"
+},
+{
+"title": "The Khadi and Village Industries Commission Act, 1956",
+"act_id": "AC_CEN_46_77_00001_195661_1517807324225"
+},
+{
+"title": "The Khuda Bakhsh Oriental Public Library Act, 1969",
+"act_id": "AC_CEN_27_37_00011_196943_1517807324568"
+},
+{
+"title": "The King of Oudh's Estate Act, 1887",
+"act_id": "AC_CEN_5_5_00117_188719_1667973159306"
+},
+{
+"title": "The King of Oudh's Estate Act, 1888",
+"act_id": "AC_CEN_5_5_00120_188814_1675765637561"
+},
+{
+"title": "The King of Oudh's Estate Validation Act, 1917",
+"act_id": "AC_CEN_5_5_00118_191712_1674121988053"
+},
+{
+"title": "The Labour Laws (Simplification of Procedure for Furnishing Returns and Maintaining Registers by certain Establishments) Act, 1988",
+"act_id": "AC_CEN_6_6_00028_198851_1517807324521"
+},
+{
+"title": "The Lady Hardinge Medical College and Hospital (Acquisition and Miscellaneous Provisions) Act, 1977",
+"act_id": "AC_CEN_12_13_00005_197734_1517807320130"
+},
+{
+"title": "The Lalit Kala Akadami (Taking Over of Management) Act, 1997",
+"act_id": "AC_CEN_27_37_00003_199717_1517807320153"
+},
+{
+"title": "The Land Acquisition (Amendment and Validation) Act, 1967",
+"act_id": "AC_CEN_18_43_00007_196713_1673602452661"
+},
+{
+"title": "The Land Improvement Loans Act, 1883",
+"act_id": "AC_CEN_18_43_00003_188319_1523272692578"
+},
+{
+"title": "The Land Ports Authority of India Act, 2010",
+"act_id": "AC_CEN_5_80_00001_201031_1517807327519"
+},
+{
+"title": "The Laws Local Extent Act, 1874",
+"act_id": "AC_CEN_5_5_000100_187415_1663830097653"
+},
+{
+"title": "The Leaders and Chief Whips of Recognised Parties and Groups in Parliament (Facilities) Act, 1998",
+"act_id": "AC_CEN_33_52_00004_199905_1517807323998"
+},
+{
+"title": "The Legal Metrology Act, 2009",
+"act_id": "AC_CEN_21_44_00007_201001_1517807327712"
+},
+{
+"title": "The Legal Practitioners Act, 1879",
+"act_id": "AC_CEN_3_46_00008_187918_1523270691223"
+},
+{
+"title": "The Legal Representatives Suits Act, 1855",
+"act_id": "AC_CEN_3_20_00030_185512_1523265304472"
+},
+{
+"title": "The Legal Services Authorities Act, 1987",
+"act_id": "AC_CEN_3_46_00003_198739_1517807322718"
+},
+{
+"title": "The Legal Tender (Inscribed Notes) Act, 1964",
+"act_id": "AC_CEN_2_11_00025_196428_1517807321930"
+},
+{
+"title": "The Legislative Assembly of Nagaland (Change in Representation) Act, 1968",
+"act_id": "AC_CEN_3_20_00011_196861_1517807320262"
+},
+{
+"title": "The Life Insurance Corporation (Modification of Settlements) Act, 1976",
+"act_id": "AC_CEN_2_11_00029_197672_1517807322415"
+},
+{
+"title": "The Life Insurance Corporation Act, 1956",
+"act_id": "AC_CEN_2_11_00018_195631_1517807320796"
+},
+{
+"title": "The Limitation Act, 1963",
+"act_id": "AC_CEN_3_20_00005_196336_1517807319297"
+},
+{
+"title": "The Limited Liability Partnership Act, 2008",
+"act_id": "AC_CEN_22_29_00007_200906_1517807325904"
+},
+{
+"title": "The Live-stock Importation Act, 1898",
+"act_id": "AC_CEN_23_62_00007_189809_1523338057879"
+},
+{
+"title": "The Local Authorities Loans Act, 1914",
+"act_id": "AC_CEN_5_5_00104_191409_1663845852095"
+},
+{
+"title": "The Lok Sahayak Sena Act, 1956",
+"act_id": "AC_CEN_28_38_00008_195653_1517807321824"
+},
+{
+"title": "The Lokpal and Lokayuktas Act, 2013",
+"act_id": "AC_CEN_26_36_00014_201401_1517807327889"
+},
+{
+"title": "The Lotteries (Regulation) Act, 1998",
+"act_id": "AC_CEN_5_24_00017_199817_1517807323788"
+},
+{
+"title": "The Lushai Hills District (Change of Name) Act, 1954",
+"act_id": "AC_CEN_5_5_00022_195418_1517807321290"
+},
+{
+"title": "The Madhya Pradesh Reorganisation Act, 2000",
+"act_id": "AC_CEN_5_5_00037_200028_1517807323263"
+},
+{
+"title": "The Madras City Civil Court Act, 1892",
+"act_id": "AC_CEN_3_3_00029_189207_1523337170643"
+},
+{
+"title": "The Madras City Land Revenue Act, 1851",
+"act_id": "AC_CEN_5_5_00074_185112_1658826550747"
+},
+{
+"title": "The Madras Civil Courts' Act, 1873",
+"act_id": "AC_CEN_3_3_00024_187303_1523269251496"
+},
+{
+"title": "The Madras District Police Act, 1859",
+"act_id": "AC_CEN_5_5_00091_185924_1661923291284"
+},
+{
+"title": "The Madras Rent and Revenue Sales Act, 1839",
+"act_id": "AC_CEN_5_5_00114_183907_1691478563347"
+},
+{
+"title": "The Madras, Bengal and Bombay Children (Supplementary) Act, 1925",
+"act_id": "AC_CEN_5_5_00118_192535_1668063050055"
+},
+{
+"title": "The Mahatma Gandhi Antarrashtriya Hindi Vishwavidyalaya Act, 1996",
+"act_id": "AC_CEN_9_30_00012_199703_1517807323841"
+},
+{
+"title": "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007",
+"act_id": "AC_CEN_25_35_00007_200756_1517807326382"
+},
+{
+"title": "The Maintenance Orders Enforcement Act, 1921",
+"act_id": "AC_CEN_3_46_000010_192118_1523344048158"
+},
+{
+"title": "The Major Port Authorities Act, 2021",
+"act_id": "AC_CEN_198_0_00001_202101_1636538981512"
+},
+{
+"title": "The Majority Act, 1875",
+"act_id": "AC_CEN_3_20_00038_187509_1523269774430"
+},
+{
+"title": "The Mangrol and Manavadar (Administration of Property) Act, 1949",
+"act_id": "AC_CEN_17_19_00011_194902_1517807322792"
+},
+{
+"title": "The Manipur (Courts) Act, 1955",
+"act_id": "AC_CEN_3_3_00007_195556_1517807319389"
+},
+{
+"title": "The Manipur (Hill Areas) District Councils Act, 1971",
+"act_id": "AC_CEN_5_5_00020_197176_1517807320542"
+},
+{
+"title": "The Manipur (Sales of Motor Spirit and Lubricants) Taxation Act, 1962",
+"act_id": "AC_CEN_2_2_00020_196255_1517807322221"
+},
+{
+"title": "The Manipur (Village Authorities in Hill Areas) Act, 1956",
+"act_id": "AC_CEN_5_24_00009_195680_1517807321665"
+},
+{
+"title": "The Manipur Land Revenue and Land Reforms Act, 1960",
+"act_id": "AC_CEN_18_21_00002_196033_1517807318501"
+},
+{
+"title": "The Manipur Municipalities Act, 1994",
+"act_id": "AC_CEN_17_19_00016_199443_1517807323737"
+},
+{
+"title": "The Manipur Panchayati Raj Act, 1994",
+"act_id": "AC_CEN_18_21_00005_199426_1517807320414"
+},
+{
+"title": "The Manipur University Act, 2005",
+"act_id": "AC_CEN_9_30_00026_200554_1517807326978"
+},
+{
+"title": "The Manoeuvres, Field Firing and Artillery Practice Act, 1938",
+"act_id": "AC_CEN_28_38_00026_193805_1535002455667"
+},
+{
+"title": "The Marine Aids to Navigation Act, 2021.",
+"act_id": "AC_CEN_198_0_00003_202120_1648026775700"
+},
+{
+"title": "The Marine Insurance Act, 1963",
+"act_id": "AC_CEN_2_11_00006_196311_1517807318286"
+},
+{
+"title": "The Marine Products Export Development Authority Act, 1972",
+"act_id": "AC_CEN_23_62_00001_197213_1517807321605"
+},
+{
+"title": "The Maritime Anti-Piracy Act, 2022.",
+"act_id": "AC_CEN_10_0_00019_202303_1696834013167"
+},
+{
+"title": "The Maritime Zones of India (Regulation of Fishing by Foreign Vessels) Act, 1981",
+"act_id": "AC_CEN_23_62_00006_198142_1517807326538"
+},
+{
+"title": "The Marking of Heavy Packages Act, 1951",
+"act_id": "AC_CEN_21_44_00003_195139_1517807322872"
+},
+{
+"title": "The Married Women's Property Act, 1874",
+"act_id": "AC_CEN_3_20_00037_187403_1523269675897"
+},
+{
+"title": "The Maulana Azad National Urdu University Act, 1996",
+"act_id": "AC_CEN_9_30_00013_199702_1517807323852"
+},
+{
+"title": "The Mediation Act, 2023",
+"act_id": "AC_CEN_3_46_00011_A2023-32_1697800640677"
+},
+{
+"title": "The Medical Termination of Pregnancy Act, 1971",
+"act_id": "AC_CEN_12_13_00006_197134_1517807320428"
+},
+{
+"title": "The Mental Healthcare Act, 2017",
+"act_id": "AC_CEN_12_13_00024_201710_1517807327874"
+},
+{
+"title": "The Merchant Shipping Act, 2025",
+"act_id": "AC_CEN_198_0_00006_2025-24_1777264737276"
+},
+{
+"title": "The Metro Railways (Construction of Works) Act, 1978",
+"act_id": "AC_CEN_30_42_00005_197833_1517807325089"
+},
+{
+"title": "The Metro Railways (Operation and Maintenance) Act, 2002",
+"act_id": "AC_CEN_17_19_00020_200260_1517807324698"
+},
+{
+"title": "The Micro, Small and Medium Enterprises Development Act, 2006",
+"act_id": "AC_CEN_46_77_00002_200627_1517807324919"
+},
+{
+"title": "The Mines and Minerals (Development and Regulation) Act, 1957",
+"act_id": "AC_CEN_15_16_00002_195767_1517807322197"
+},
+{
+"title": "The Mizoram University Act, 2000",
+"act_id": "AC_CEN_9_30_00011_200008_1517807323818"
+},
+{
+"title": "The Motor Vehicles Act, 1988",
+"act_id": "AC_CEN_30_42_00009_198859_1517807326286"
+},
+{
+"title": "The Multi-State Co-operative Societies Act, 2002",
+"act_id": "AC_CEN_23_31_00003_200239_1517807323108"
+},
+{
+"title": "The Multimodal Transportation of Goods Act, 1993",
+"act_id": "AC_CEN_7_7_00004_199328_1517807323277"
+},
+{
+"title": "The Murshidabad Act, 1891",
+"act_id": "AC_CEN_5_5_00062_189115_1523336259308"
+},
+{
+"title": "The Murshidabad Estate Administration Act, 1933",
+"act_id": "AC_CEN_5_5_00065_193323_1523350928774"
+},
+{
+"title": "The Muslim Personal Law (Shariat) Application Act, 1937",
+"act_id": "AC_CEN_3_20_00062_193726_1523351646990"
+},
+{
+"title": "The Muslim Women (Protection of Rights on Divorce) Act, 1986",
+"act_id": "AC_CEN_3_20_00034_198625_1517807327331"
+},
+{
+"title": "The Muslim Women (Protection of Rights on Marriage) Act, 2019.",
+"act_id": "AC_CEN_3_20_00069_201920_1565334896444"
+},
+{
+"title": "The Mussalman Wakf (Repeal) Act, 2025",
+"act_id": "AC_CEN_44_0_00005_A2025-15_1745400820389"
+},
+{
+"title": "The Naga Hills-Tuensang Area Act, 1957",
+"act_id": "AC_CEN_5_5_00030_195742_1517807321919"
+},
+{
+"title": "The Nagaland University Act, 1989",
+"act_id": "AC_CEN_9_30_00008_198935_1517807322669"
+},
+{
+"title": "The Nalanda University Act, 2010",
+"act_id": "AC_CEN_10_10_00019_201039_1517807327409"
+},
+{
+"title": "The Narcotic Drugs and Psychotropic Substances Act, 1985",
+"act_id": "AC_CEN_2_2_00029_198561_1517807326222"
+},
+{
+"title": "The National Anti-Doping Act, 2022",
+"act_id": "AC_CEN_34_53_00003_2022-15_1785389786301"
+},
+{
+"title": "The National Bank for Agriculture and Rural Development Act, 1981",
+"act_id": "AC_CEN_23_57_00002_198161_1517807321872"
+},
+{
+"title": "The National Bank for Financing Infrastructure and Development Act, 2021",
+"act_id": "AC_CEN_2_33_00047_202117_1619088293867"
+},
+{
+"title": "The National Cadet Corps Act, 1948",
+"act_id": "AC_CEN_28_38_00014_194831_1517807324178"
+},
+{
+"title": "The National Capital Region Planning Board Act, 1985",
+"act_id": "AC_CEN_17_19_00024_198502_1517807326741"
+},
+{
+"title": "The National Capital Territory of Delhi (Recognition of Property Rights of Residents in Unauthorised Colonies) Act, 2019",
+"act_id": "AC_CEN_3_20_00079_201945_1576820830514"
+},
+{
+"title": "The National Capital Territory of Delhi Laws (Special Provisions) Second Act, 2011",
+"act_id": "AC_CEN_17_19_00026_201120_1517807326878"
+},
+{
+"title": "The National Co-operative Development Corporation Act, 1962",
+"act_id": "AC_CEN_18_21_00001_196226_1517807317885"
+},
+{
+"title": "The National Commission for Allied and Healthcare Professions Act, 2021",
+"act_id": "AC_CEN_12_13_00023_202114_1622792373723"
+},
+{
+"title": "The National Commission for Backward Classes (Repeal) Act, 2018",
+"act_id": "AC_CEN_25_35_00006_A2018-24_1542613153379"
+},
+{
+"title": "The National Commission for Homoeopathy Act, 2020.",
+"act_id": "AC_CEN_51_0_00004_202015_1602499849967"
+},
+{
+"title": "The National Commission for Indian System of Medicine Act, 2020",
+"act_id": "AC_CEN_51_0_00003_202014_1602498622060"
+},
+{
+"title": "The National Commission for Minorities Act, 1992",
+"act_id": "AC_CEN_41_69_00001_199219_1517807322944"
+},
+{
+"title": "The National Commission for Minority Educational Institutes Act, 2004",
+"act_id": "AC_CEN_9_30_00003_200502_1517807320310"
+},
+{
+"title": "The National Commission for Safai Karamcharis Act, 1993",
+"act_id": "AC_CEN_25_35_00003_199364_1517807322969"
+},
+{
+"title": "The National Commission for Women Act, 1990",
+"act_id": "AC_CEN_13_14_00004_199020_1517807322756"
+},
+{
+"title": "The National Company Limited (Acquisition and Transfer of Undertakings) Act, 1980",
+"act_id": "AC_CEN_20_25_00008_198042_1517807325814"
+},
+{
+"title": "The National Council for Teacher Education Act, 1993",
+"act_id": "AC_CEN_9_67_00001_199373_1517807322617"
+},
+{
+"title": "The National Dairy Development Board Act, 1987",
+"act_id": "AC_CEN_23_62_00003_198737_1517807323001"
+},
+{
+"title": "The National Dental Commission Act, 2023",
+"act_id": "AC_CEN_12_13_00024_2023-21_1710130648069"
+},
+{
+"title": "The National Food Security Act, 2013",
+"act_id": "AC_CEN_21_28_000010_201320_1517807327638"
+},
+{
+"title": "The National Forensic Sciences University Act, 2020",
+"act_id": "AC_CEN_5_1461_00001_202032_1602501703622"
+},
+{
+"title": "The National Green Tribunal Act, 2010",
+"act_id": "AC_CEN_16_18_00009_201019_1517807326004"
+},
+{
+"title": "The National Highways Act, 1956",
+"act_id": "AC_CEN_30_42_00002_195648_1517807321068"
+},
+{
+"title": "The National Highways Authority of India Act, 1988",
+"act_id": "AC_CEN_30_42_00007_198868_1517807326113"
+},
+{
+"title": "The National Housing Bank Act, 1987",
+"act_id": "AC_CEN_2_11_00053_198753_1517807327356"
+},
+{
+"title": "The National Institute of Fashion Technology Act, 2006",
+"act_id": "AC_CEN_20_25_000010_200628_1517807326274"
+},
+{
+"title": "The National Institute of Mental Health and Neuro-Sciences, Bangalore Act, 2012",
+"act_id": "AC_CEN_12_13_00023_201238_1517807327843"
+},
+{
+"title": "The National Institutes of Design Act, 2014",
+"act_id": "AC_CEN_11_61_00007_201418_1517807327924"
+},
+{
+"title": "The National Institutes of Food Technology, Entrepreneurship and Management Act, 2021.",
+"act_id": "AC_CEN_39_65_00001_202119_1633427623344"
+},
+{
+"title": "The National Institutes of Pharmaceutical Education and Research Act, 1998",
+"act_id": "AC_CEN_12_72_00001_199813_1517807323357"
+},
+{
+"title": "The National Institutes of Technology, Science Education and Research Act, 2007",
+"act_id": "AC_CEN_9_30_00027_200729_1517807327079"
+},
+{
+"title": "The National Investigation Agency Act, 2008",
+"act_id": "AC_CEN_5_24_00020_200834_1517807326916"
+},
+{
+"title": "The National Judicial Appointments Commission Act, 2014",
+"act_id": "AC_CEN_3_3_00021_201440_1517807328088"
+},
+{
+"title": "The National Jute Board Act, 2008",
+"act_id": "AC_CEN_20_25_00016_200912_1517807327624"
+},
+{
+"title": "The National Medical Commission Act, 2019",
+"act_id": "AC_CEN_12_13_00022_201930_1568010505879"
+},
+{
+"title": "The National Nursing and Midwifery Commission Act, 2023",
+"act_id": "AC_CEN_12_13_00025_202326_1710407531189"
+},
+{
+"title": "The National Rural Employment Guarantee (Extension to Jammu and Kashmir) Act, 2007",
+"act_id": "AC_CEN_18_21_00012_200723_1517807327001"
+},
+{
+"title": "The National Security Act, 1980",
+"act_id": "AC_CEN_5_23_00019_198065_1517807325254"
+},
+{
+"title": "The National Security Guard Act, 1986",
+"act_id": "AC_CEN_2_2_00037_198647_1517807326729"
+},
+{
+"title": "The National Service Act, 1972",
+"act_id": "AC_CEN_34_53_00001_197228_1517807320827"
+},
+{
+"title": "The National Sports Governance Act, 2025",
+"act_id": "AC_CEN_34_92_00002_2025-25_1767697307397"
+},
+{
+"title": "The National Sports University Act, 2018",
+"act_id": "AC_CEN_34_92_00001_A2018-25_1542612433983"
+},
+{
+"title": "The National Tax Tribunal Act, 2005",
+"act_id": "AC_CEN_3_46_00006_200549_1517807326331"
+},
+{
+"title": "The National Trust for Welfare of Persons with Autism, Cerebral Palsy, Mental Retardation and Multiple Disabilities Act, 1999",
+"act_id": "AC_CEN_25_35_00004_199944_1517807323315"
+},
+{
+"title": "The National Waterways Act, 2016.",
+"act_id": "AC_CEN_7_7_00016_201617_1517807328429"
+},
+{
+"title": "The Naval and Aircraft Prize Act, 1971",
+"act_id": "AC_CEN_28_38_00005_197159_1517807320658"
+},
+{
+"title": "The Navy Act, 1957",
+"act_id": "AC_CEN_28_38_00006_195762_1517807321397"
+},
+{
+"title": "The Negotiable Instruments Act, 1881",
+"act_id": "AC_CEN_2_33_00042_00042_1523271998701"
+},
+{
+"title": "The New Delhi Municipal Council Act, 1994",
+"act_id": "AC_CEN_17_19_00017_199444_1517807323932"
+},
+{
+"title": "The North-Eastern Areas (Reorganisation) Act, 1971",
+"act_id": "AC_CEN_5_5_00012_197181_1517807319607"
+},
+{
+"title": "The North-Eastern Council Act, 1971",
+"act_id": "AC_CEN_5_5_00013_197184_1517807319796"
+},
+{
+"title": "The North-Eastern Hill University Act, 1973",
+"act_id": "AC_CEN_9_9_00002_197324_1517807318442"
+},
+{
+"title": "The North-western Provinces and Oudh Act, 1890",
+"act_id": "AC_CEN_5_5_00114_189020_1666335792135"
+},
+{
+"title": "The Northern India Canal and Drainage Act, 1873",
+"act_id": "AC_CEN_7_0_00018_187308_1523269512549"
+},
+{
+"title": "The Northern Indian Ferries Act, 1878",
+"act_id": "AC_CEN_30_0_00012_187817_1523270134718"
+},
+{
+"title": "The Notaries Act, 1952",
+"act_id": "AC_CEN_3_46_00007_195253_1517807328336"
+},
+{
+"title": "The Oaths Act, 1969",
+"act_id": "AC_CEN_3_20_00014_196944_1517807320915"
+},
+{
+"title": "The Occupational Safety, Health and Working Conditions Code, 2020",
+"act_id": "AC_CEN_6_0_00037_2020-37_1764583355013"
+},
+{
+"title": "The Official Languages Act, 1963",
+"act_id": "AC_CEN_5_39_00001_196319_1517807319151"
+},
+{
+"title": "The Official Secrets Act, 1923",
+"act_id": "AC_CEN_5_23_00042_192319_1523344792011"
+},
+{
+"title": "The Official Trustees Act, 1913",
+"act_id": "AC_CEN_3_20_00054_191302_1523341485774"
+},
+{
+"title": "The Offshore Areas Mineral (Development and Regulation) Act, 2002",
+"act_id": "AC_CEN_15_16_000010_200317_1517807327201"
+},
+{
+"title": "The Oil and Natural Gas Commission (Transfer of Undertaking and Repeal) Act, 1993",
+"act_id": "AC_CEN_32_50_00001_199365_1517807320596"
+},
+{
+"title": "The Oil Industry (Development) Act, 1974",
+"act_id": "AC_CEN_32_50_00002_197447_1517807320936"
+},
+{
+"title": "The Oilfields (Regulation and Development) Act, 1948",
+"act_id": "AC_CEN_32_50_00003_194853_1517807321812"
+},
+{
+"title": "The Orissa (Alteration of Name) Act, 2011",
+"act_id": "AC_CEN_5_24_00021_201115_1517807326989"
+},
+{
+"title": "The Orissa Weights and Measures (Delhi Repeal) Act, 1958",
+"act_id": "AC_CEN_5_5_00006_195857_1517807318429"
+},
+{
+"title": "The Orphanages and other Charitable Homes (Supervision and Control) Act, 1960",
+"act_id": "AC_CEN_12_13_00004_196010_1517807318791"
+},
+{
+"title": "The Oudh Estates' Act, 1869",
+"act_id": "AC_CEN_5_5_00102_186901_1663845682032"
+},
+{
+"title": "The Oudh Laws Act, 1876",
+"act_id": "AC_CEN_5_5_00109_187618_1666091274292"
+},
+{
+"title": "The Oudh Taluqdar's Relief Act, 1870",
+"act_id": "AC_CEN_5_5_00103_187024_1663845783612"
+},
+{
+"title": "The Panjab District Boards Act, 1883",
+"act_id": "AC_CEN_18_21_00011_188320_1523272812780"
+},
+{
+"title": "The Parel Investments and Trading Private Limited and Domestic Gas Private Limited (Taking Over of Management) Repeal Act, 2005",
+"act_id": "AC_CEN_32_0_00012_200514_1657789728848"
+},
+{
+"title": "The Parliament (Prevention of Disqualification) Act, 1959",
+"act_id": "AC_CEN_3_20_00018_195910_1517807321802"
+},
+{
+"title": "The Parliamentary Proceedings (Protection of Publication) Act, 1977",
+"act_id": "AC_CEN_33_52_00001_197715_1517807320683"
+},
+{
+"title": "The Parsi Marriage and Divorce Act, 1936",
+"act_id": "AC_CEN_3_20_00076_1936-03_1535537599943"
+},
+{
+"title": "The Partition Act, 1893",
+"act_id": "AC_CEN_3_20_00070_189304_1547448130517"
+},
+{
+"title": "The Partition of Revenue-paying Estates Act, 1863",
+"act_id": "AC_CEN_5_5_00078_186319_1659335140903"
+},
+{
+"title": "The Passports Act, 1967",
+"act_id": "AC_CEN_10_10_00008_196715_1517807321481"
+},
+{
+"title": "The Patents Act, 1970",
+"act_id": "AC_CEN_11_61_00002_197039_1517807321764"
+},
+{
+"title": "The Payment and Settlement Systems Act, 2007",
+"act_id": "AC_CEN_2_33_00005_200751_1517807326929"
+},
+{
+"title": "The Pension Fund Regulatory and Development Authority Act, 2013",
+"act_id": "AC_CEN_2_45_00007_201323_1517807327819"
+},
+{
+"title": "The Pensions Act, 1871",
+"act_id": "AC_CEN_26_89_00001_187123_1523268761051"
+},
+{
+"title": "The Petroleum Act, 1934",
+"act_id": "AC_CEN_32_0_000010_193430_1523351268465"
+},
+{
+"title": "The Petroleum and Minerals Pipelines (Acquisition of Right of User in Land) Act, 1962",
+"act_id": "AC_CEN_32_50_00004_196250_1517807322318"
+},
+{
+"title": "The Petroleum and Natural Gas Regulatory Board Act, 2006",
+"act_id": "AC_CEN_32_50_00006_200619_1517807324867"
+},
+{
+"title": "The Pharmacy Act, 1948",
+"act_id": "AC_CEN_12_13_00008_194808_1517807321458"
+},
+{
+"title": "The Places of Worship (Special Provisions) Act, 1991",
+"act_id": "AC_CEN_5_5_00036_199142_1517807323144"
+},
+{
+"title": "The Poisons Act, 1919",
+"act_id": "AC_CEN_5_40_00020_191912_1523343031904"
+},
+{
+"title": "The Police Act, 1861",
+"act_id": "AC_CEN_5_23_00038_186105_1523266889428"
+},
+{
+"title": "The Police Act, 1949",
+"act_id": "AC_CEN_5_23_00012_194964_1517807321847"
+},
+{
+"title": "The Police, Agra Act, 1854",
+"act_id": "AC_CEN_5_5_00083_185416_1660111267890"
+},
+{
+"title": "The Police-Forces (Restriction of Rights) Act, 1966",
+"act_id": "AC_CEN_5_23_00017_196633_1517807324758"
+},
+{
+"title": "The Pondicherry (Administration)  Act, 1962",
+"act_id": "AC_CEN_5_5_00005_196249_1517807318076"
+},
+{
+"title": "The Pondicherry (Alteration of Name) Act, 2006",
+"act_id": "AC_CEN_5_5_00038_200644_1517807323490"
+},
+{
+"title": "The Pondicherry (Extension of Laws) Act, 1968",
+"act_id": "AC_CEN_5_5_00018_196826_1517807320284"
+},
+{
+"title": "The Pondicherry University Act, 1985",
+"act_id": "AC_CEN_9_30_00025_198553_1517807326790"
+},
+{
+"title": "The Post Office Act, 2023",
+"act_id": "AC_CEN_37_95_00003_2023-43_1718954617340"
+},
+{
+"title": "The Post Office Cash Certificates Act, 1917",
+"act_id": "AC_CEN_37_95_00002_191718_1523342769327"
+},
+{
+"title": "The Post-Graduate Institute of Medical Education and Research, Chandigarh, Act 1966",
+"act_id": "AC_CEN_9_30_00015_196651_1517807324310"
+},
+{
+"title": "The Powers-of Attorney Act, 1882",
+"act_id": "AC_CEN_3_20_00044_188207_1523272415955"
+},
+{
+"title": "The Prasar Bharati (Broadcasting Corporation of India) Act, 1990",
+"act_id": "AC_CEN_29_41_00005_199025_1517807323084"
+},
+{
+"title": "The Pre-conception and Pre-natal Diagnostic Techniques (Prohibition of Sex Selection) Act, 1994",
+"act_id": "AC_CEN_12_13_00013_199457_1517807323443"
+},
+{
+"title": "The Preference Shares (Regulation of Dividends) Act, 1960",
+"act_id": "AC_CEN_22_0_00013_196063_1528788920819"
+},
+{
+"title": "The Presidency Small Cause Courts Act, 1882",
+"act_id": "AC_CEN_3_3_00025_188215_1523272578725"
+},
+{
+"title": "The Presidency-Towns Insolvency Act, 1909",
+"act_id": "AC_CEN_22_0_00013_190903_1704968403887"
+},
+{
+"title": "The President (Discharge of Functions) Act, 1969",
+"act_id": "AC_CEN_5_40_00005_196916_1517807321216"
+},
+{
+"title": "The President's Emoluments and Pension Act, 1951",
+"act_id": "AC_CEN_5_40_00009_195130_1517807327831"
+},
+{
+"title": "The Presidential and Vice-Presidential Elections Act, 1952",
+"act_id": "AC_CEN_3_20_00036_195231_1517807328441"
+},
+{
+"title": "The Press and Registration of Periodicals Act, 2023",
+"act_id": "AC_CEN_29_0_00007_202351_1724412396961"
+},
+{
+"title": "The Press Council Act, 1978",
+"act_id": "AC_CEN_29_41_00008_197837_1517807325006"
+},
+{
+"title": "The Prevention and Control of Infectious and Contagious Diseases in Animals Act, 2009",
+"act_id": "AC_CEN_23_62_00007_200927_1517807327569"
+},
+{
+"title": "The Prevention of Blackmarketing and Maintenance of Supplies of Essential Commodities Act, 1980",
+"act_id": "AC_CEN_21_44_00004_198007_1517807325992"
+},
+{
+"title": "The Prevention of Corruption Act, 1988",
+"act_id": "AC_CEN_26_36_00001_198849_1517807318890"
+},
+{
+"title": "The Prevention of Cruelty to Animals Act, 1960",
+"act_id": "AC_CEN_16_18_00001_196059_1517807317734"
+},
+{
+"title": "The Prevention of Damage to Public Property Act, 1984",
+"act_id": "AC_CEN_5_23_00018_198403_1517807325229"
+},
+{
+"title": "The Prevention of Illicit Traffic in Narcotic Drugs and Psychotropic Substances Act, 1988",
+"act_id": "AC_CEN_2_2_00002_198846_1517807317905"
+},
+{
+"title": "The Prevention of Insults to National Honour Act, 1971",
+"act_id": "AC_CEN_5_40_00004_197169_1517807320345"
+},
+{
+"title": "The Prevention of Money-Laundering Act, 2002",
+"act_id": "AC_CEN_2_2_00035_200315_1517807326550"
+},
+{
+"title": "The Prevention of Terrorism (Repeal) Act, 2004",
+"act_id": "AC_CEN_5_23_00053_200426_1528449133329"
+},
+{
+"title": "The Prisoners (Attendance in Courts) Act, 1955",
+"act_id": "AC_CEN_5_40_00003_195532_1517807319528"
+},
+{
+"title": "The Prisoners Act, 1900",
+"act_id": "AC_CEN_5_40_00018_190003_1523339448591"
+},
+{
+"title": "The Prisons Act, 1894",
+"act_id": "AC_CEN_5_5_00063_189409_1523337412866"
+},
+{
+"title": "The Private Security Agencies (Regulation) Act, 2005",
+"act_id": "AC_CEN_5_23_00022_200529_1517807325940"
+},
+{
+"title": "The Prize Chits and Money Circulation Schemes (Banning) Act, 1978",
+"act_id": "AC_CEN_2_11_00016_197843_1517807320451"
+},
+{
+"title": "The Prize Competitions Act, 1955",
+"act_id": "AC_CEN_2_11_00011_195542_1517807319341"
+},
+{
+"title": "The Probation of Offenders Act, 1958",
+"act_id": "AC_CEN_5_24_00003_195820_1517807319214"
+},
+{
+"title": "The Prohibition of Benami Property Transactions Act, 1988",
+"act_id": "AC_CEN_2_2_00032_198845_1517807326369"
+},
+{
+"title": "The Prohibition of Child Marriage Act, 2006",
+"act_id": "AC_CEN_13_14_00001_200706_1517807317592"
+},
+{
+"title": "The Prohibition of Electronic Cigarettes (Production, Manufacture, Import, Export, Transport, Sale, Distribution, Storage and Advertisement) Act, 2019",
+"act_id": "AC_CEN_3_20_00077_201942_1576735296048"
+},
+{
+"title": "The Prohibition of Employment as Manual Scavengers and their Rehabilitation Act, 2013",
+"act_id": "AC_CEN_25_35_00008_201325_1517807327789"
+},
+{
+"title": "The Promotion and Regulation of Online Gaming Act, 2025",
+"act_id": "AC_CEN_45_0_00004_2025-32_1778133559220"
+},
+{
+"title": "The Protection of Children from Sexual Offences Act, 2012",
+"act_id": "AC_CEN_13_14_00005_201232_1517807323686"
+},
+{
+"title": "The Protection of Civil Rights Act, 1955",
+"act_id": "AC_CEN_5_23_00002_195522_1517807318156"
+},
+{
+"title": "The Protection of Human Rights Act, 1993",
+"act_id": "AC_CEN_5_24_000010_199410_1517807322704"
+},
+{
+"title": "The Protection of Interests in Aircraft Objects Act, 2025",
+"act_id": "AC_CEN_36_0_000010_202517_1746601226831"
+},
+{
+"title": "The Protection of Plant Varieties and Farmers Rights Act, 2001",
+"act_id": "AC_CEN_23_31_00002_200153_1517807322692"
+},
+{
+"title": "The Protection of Women from Domestic Violence Act, 2005",
+"act_id": "AC_CEN_13_14_00008_200543_1517807325788"
+},
+{
+"title": "The Provident Funds Act, 1925",
+"act_id": "AC_CEN_6_0_00042_1925_1523349607668"
+},
+{
+"title": "The Provincial Insolvency Act, 1920",
+"act_id": "AC_CEN_22_0_00012_192005_1704696404205"
+},
+{
+"title": "The Provincial Small Cause Courts Act, 1887",
+"act_id": "AC_CEN_3_3_00026_188709_1523273740812"
+},
+{
+"title": "The Provisional collection of Taxes Act, 2023",
+"act_id": "AC_CEN_3_20_00079_202350_1704347596085"
+},
+{
+"title": "The Provisions of the Panchayats (Extension to the Scheduled Areas) Act, 1996",
+"act_id": "AC_CEN_18_21_00007_199640_1517807323053"
+},
+{
+"title": "The Public Debt Act, 1944",
+"act_id": "AC_CEN_2_11_00030_194418_1523354333018"
+},
+{
+"title": "The Public Employment (Requirement as to Residence) Act, 1957",
+"act_id": "AC_CEN_26_36_00003_195744_1517807322306"
+},
+{
+"title": "The Public Examinations (Prevention of Unfair Means) Act, 2024",
+"act_id": "AC_CEN_26_36_00009_A2024-01_1719556801892"
+},
+{
+"title": "The Public Financial Institutions (Obligation as to Fidelity and Secrecy) Act, 1983",
+"act_id": "AC_CEN_2_11_00051_198348_1517807326456"
+},
+{
+"title": "The Public Gambling Act, 1867",
+"act_id": "AC_CEN_5_23_00039_186703_1523267566863"
+},
+{
+"title": "The Public Liability Insurance Act, 1991",
+"act_id": "AC_CEN_16_18_00006_199106_1517807323502"
+},
+{
+"title": "The Public Premises (Eviction of Unauthorised Occupants) Act, 1971",
+"act_id": "AC_CEN_17_19_00004_197140_1517807320037"
+},
+{
+"title": "The Public Records Act, 1993",
+"act_id": "AC_CEN_27_37_00007_199369_1517807323041"
+},
+{
+"title": "The Public Sector Iron and Steel Companies (Restructuring) and Miscellaneous Provisions Act, 1978",
+"act_id": "AC_CEN_4_4_00006_197816_1517807324263"
+},
+{
+"title": "The Punjab Disturbed Areas Act, 1983",
+"act_id": "AC_CEN_5_5_00049_198332_1517807325645"
+},
+{
+"title": "The Punjab Land-Revenue Act, 1887",
+"act_id": "AC_CEN_18_43_00005_188717_1667972973751"
+},
+{
+"title": "The Punjab Laws Act, 1872",
+"act_id": "AC_CEN_5_5_00101_187204_1663830323109"
+},
+{
+"title": "The Punjab Municipal Corporation Law (Extension to Chandigarh) Act, 1994",
+"act_id": "AC_CEN_17_19_00012_199445_1517807322850"
+},
+{
+"title": "The Punjab Reorganisation Act, 1966",
+"act_id": "AC_CEN_5_5_00014_196631_1517807319807"
+},
+{
+"title": "The Punjab Tenancy Act, 1887.",
+"act_id": "AC_CEN_18_43_00006_188716_1667986253328"
+},
+{
+"title": "The Railway Claims Tribunal Act, 1987",
+"act_id": "AC_CEN_1_1_00006_198754_1517807325410"
+},
+{
+"title": "The Railway Property (Unlawful Possession) Act, 1966",
+"act_id": "AC_CEN_1_1_00005_196629_1517807324593"
+},
+{
+"title": "The Railway Protection Force Act, 1957",
+"act_id": "AC_CEN_1_1_00001_195723_1517807317103"
+},
+{
+"title": "The Railways (Employment of Members of the Armed Forces) Act, 1965",
+"act_id": "AC_CEN_1_1_00002_196540_1517807319909"
+},
+{
+"title": "The Railways Act, 1989",
+"act_id": "AC_CEN_1_1_00003_198924_1517807322596"
+},
+{
+"title": "The Rajasthan and Madhya Pradesh (Transfer of Territories) Act, 1959",
+"act_id": "AC_CEN_5_5_00027_195947_1517807321690"
+},
+{
+"title": "The Rajghat Samadhi Act, 1951",
+"act_id": "AC_CEN_17_19_00034_195141_1517807328535"
+},
+{
+"title": "The Rajiv Gandhi Institute of Petroleum Technology Act, 2007",
+"act_id": "AC_CEN_32_50_00005_200754_1517807322639"
+},
+{
+"title": "The Rajiv Gandhi National Aviation University Act, 2013",
+"act_id": "AC_CEN_36_56_000010_201326_1517807327939"
+},
+{
+"title": "The Rajiv Gandhi National Institute of Youth Development Act, 2012",
+"act_id": "AC_CEN_34_53_00002_201235_1517807327912"
+},
+{
+"title": "The Rajiv Gandhi University Act, 2006",
+"act_id": "AC_CEN_9_30_00032_200708_1517807327650"
+},
+{
+"title": "The Rampur Raza Library  Act, 1975",
+"act_id": "AC_CEN_27_37_000010_197522_1517807324473"
+},
+{
+"title": "The Rashtriya Raksha University Act, 2020.",
+"act_id": "AC_CEN_5_23_00048_202031_1602487878914"
+},
+{
+"title": "The Readjustment of Representation of Scheduled Tribes in Assembly Constituencies of the State of Goa Act, 2025",
+"act_id": "AC_CEN_3_20_00075_2025-21_1786951607239"
+},
+{
+"title": "The Real Estate (Regulation and Development) Act, 2016.",
+"act_id": "AC_CEN_17_19_00033_201616_1517807328405"
+},
+{
+"title": "The Reciprocity Act, 1943",
+"act_id": "AC_CEN_10_0_00019_194309_1523353991604"
+},
+{
+"title": "The Recovery Of Debts And Bankruptcy Act, 1993",
+"act_id": "AC_CEN_2_33_00045_199351_1524048948493"
+},
+{
+"title": "The Recycling of Ships Act, 2019",
+"act_id": "AC_CEN_7_0_00023_201949_1604576474487"
+},
+{
+"title": "The Regional Centre for Biotechnology Act, 2016.",
+"act_id": "AC_CEN_31_84_00001_201636_1517807328236"
+},
+{
+"title": "The Regional Rural Banks Act, 1976",
+"act_id": "AC_CEN_2_11_00009_197621_1517807318838"
+},
+{
+"title": "The Registration Act, 1908",
+"act_id": "AC_CEN_18_43_00004_190816_1523340837338"
+},
+{
+"title": "The Registration of Births and Deaths Act, 1969",
+"act_id": "AC_CEN_5_40_00006_196918_1517807324141"
+},
+{
+"title": "The Rehabilitation Council of India Act, 1992",
+"act_id": "AC_CEN_12_13_00015_199234_1517807323807"
+},
+{
+"title": "The Rehabilitation Finance Administration Act, 1948",
+"act_id": "AC_CEN_18_21_00011_194812_1517807326634"
+},
+{
+"title": "The Religious endowments act, 1863",
+"act_id": "AC_CEN_3_20_00032_186320_1523267123192"
+},
+{
+"title": "The Religious Institutions (Prevention of Misuse) Act, 1988",
+"act_id": "AC_CEN_5_24_00019_198841_1517807326149"
+},
+{
+"title": "The Religious Societies Act, 1880",
+"act_id": "AC_CEN_3_20_00039_188001_1523270795707"
+},
+{
+"title": "The Remittances of Foreign Exchange and Investment in Foreign Exchange Bonds (Immunities and Exemptions) Act, 1991",
+"act_id": "AC_CEN_2_11_00017_199141_1517807320780"
+},
+{
+"title": "The Rent Recovery Act, 1853",
+"act_id": "AC_CEN_5_5_00080_185306_1660110752050"
+},
+{
+"title": "The Repatriation of Prisoners Act, 2003",
+"act_id": "AC_CEN_5_24_00018_200349_1517807324830"
+},
+{
+"title": "The Repealing and Amending (Second) Act, 2015",
+"act_id": "AC_CEN_3_20_00074_201519_1571722895859"
+},
+{
+"title": "The Repealing and Amending Act (Second) Act, 2017",
+"act_id": "AC_CEN_3_20_00068_201804_1523879885682"
+},
+{
+"title": "The Repealing and Amending Act, 2015",
+"act_id": "AC_CEN_3_20_00072_201517_1571392199791"
+},
+{
+"title": "The Repealing and Amending Act, 2016",
+"act_id": "AC_CEN_3_20_00073_201623_1571395848757"
+},
+{
+"title": "The Repealing and Amending Act, 2017",
+"act_id": "AC_CEN_3_20_00067_201802_1523879770599"
+},
+{
+"title": "The Repealing and Amending Act, 2019",
+"act_id": "AC_CEN_3_20_00072_2_1568963149894"
+},
+{
+"title": "The Repealing and Amending Act, 2023",
+"act_id": "AC_CEN_3_20_00079_202337_1703224004767"
+},
+{
+"title": "The Repealing and Amending Act, 2025",
+"act_id": "AC_CEN_3_20_00074_2025-37_1768215915280"
+},
+{
+"title": "The Representation of the People Act, 1950",
+"act_id": "AC_CEN_3_20_00016_195043_1517807321506"
+},
+{
+"title": "The Representation of the People Act, 1951",
+"act_id": "AC_CEN_3_81_00001_195143_1517807327542"
+},
+{
+"title": "The Requisitioning and Acquisition of Immovable Property Act, 1952",
+"act_id": "AC_CEN_17_19_00032_195230_1517807328394"
+},
+{
+"title": "The Reserve and Auxiliary Air Forces Act, 1952",
+"act_id": "AC_CEN_28_38_00021_195262_1517807328498"
+},
+{
+"title": "The Reserve Bank (Transfer to Public Ownership) Act, 1948",
+"act_id": "AC_CEN_2_11_00027_194862_1517807322244"
+},
+{
+"title": "The Reserve Bank of India Act, 1934",
+"act_id": "AC_CEN_2_33_00043_193402_1523351015027"
+},
+{
+"title": "The Revenue Commissioners, Bombay Act, 1842",
+"act_id": "AC_CEN_5_5_00069_184217_1658139760681"
+},
+{
+"title": "The Revenue Recovery Act, 1890",
+"act_id": "AC_CEN_2_2_00035_189001_1523274075507"
+},
+{
+"title": "The Revenue, Bombay, 1842",
+"act_id": "AC_CEN_5_5_00070_184213_1658139989903"
+},
+{
+"title": "The Richardson and Cruddas Limited (Acquisition and Transfer of Undertaking) Act, 1972",
+"act_id": "AC_CEN_14_15_00008_197278_1517807325191"
+},
+{
+"title": "The Right of Children to Free and Compulsory Education Act, 2009",
+"act_id": "AC_CEN_9_9_00006_200935_1517807327595"
+},
+{
+"title": "The Right to Fair Compensation and Transparency in Land Acquisition, Rehabilitation and Resettlement Act, 2013",
+"act_id": "AC_CEN_18_43_00003_201330_1517807327433"
+},
+{
+"title": "The Right to Information Act, 2005",
+"act_id": "AC_CEN_26_36_00004_200522_1517807322955"
+},
+{
+"title": "The Rights of Persons with Disabilities Act, 2016.",
+"act_id": "AC_CEN_25_54_00002_201649_1517807328299"
+},
+{
+"title": "The River Boards Act, 1956",
+"act_id": "AC_CEN_24_32_00002_195649_1517807321201"
+},
+{
+"title": "The Road Transport Corporations Act, 1950",
+"act_id": "AC_CEN_30_42_00001_195064_1517807319645"
+},
+{
+"title": "The Rubber Act, 1947",
+"act_id": "AC_CEN_11_12_00003_194724_1517807319195"
+},
+{
+"title": "The SAARC Convention (Suppression of Terrorism) Act, 1993",
+"act_id": "AC_CEN_10_10_00012_199336_1517807323030"
+},
+{
+"title": "The Salar Jung Museum Act, 1961",
+"act_id": "AC_CEN_27_37_00005_196126_1517807321037"
+},
+{
+"title": "The Salaries and Allowances of Ministers Act, 1952",
+"act_id": "AC_CEN_33_52_00006_195258_1517807327976"
+},
+{
+"title": "The Salaries and Allowances of Officers of Parliament Act, 1953",
+"act_id": "AC_CEN_33_52_00007_195320_1517807328417"
+},
+{
+"title": "The Salary and Allowances of Leaders of Opposition in Parliament Act, 1977",
+"act_id": "AC_CEN_33_52_00002_197733_1517807320974"
+},
+{
+"title": "The Salary, Allowances and Pension of Members of Parliament Act, 1954",
+"act_id": "AC_CEN_33_52_00003_195430_1517807322476"
+},
+{
+"title": "The Sale of Goods Act, 1930",
+"act_id": "AC_CEN_3_20_00059_193003_1523350185738"
+},
+{
+"title": "The Sarais' Act, 1867",
+"act_id": "AC_CEN_5_5_00089_186722_1661253567439"
+},
+{
+"title": "The Sashastra Seema Bal Act, 2007",
+"act_id": "AC_CEN_5_24_00022_200753_1517807327089"
+},
+{
+"title": "The Scheduled Areas (Assimilation of Laws) Act, 1951",
+"act_id": "AC_CEN_5_5_00059_195137_1517807328013"
+},
+{
+"title": "The Scheduled Areas (Assimilation of Laws) Act, 1953",
+"act_id": "AC_CEN_5_24_00025_195316_1517807328382"
+},
+{
+"title": "The Scheduled Castes and the Scheduled Tribes (Prevention of Atrocities) Act, 1989",
+"act_id": "AC_CEN_25_35_00002_198933_1517807322896"
+},
+{
+"title": "The Scheduled Securities (Hyderabad) Act,1949",
+"act_id": "AC_CEN_5_5_00061_194907_1657709588894"
+},
+{
+"title": "The Scheduled Tribes and Other Traditional Forest Dwellers (Recognition of Forest Rights) Act, 2006",
+"act_id": "AC_CEN_42_71_00001_200702_1517807323238"
+},
+{
+"title": "The School of Planning and Architecture Act, 2014",
+"act_id": "AC_CEN_9_30_00034_201437_1517807328037"
+},
+{
+"title": "The Seamen's Provident Fund Act, 1966",
+"act_id": "AC_CEN_6_6_00013_196604_1517807320985"
+},
+{
+"title": "The Seaward Artillery Practice Act, 1949",
+"act_id": "AC_CEN_28_38_00017_194908_1517807325444"
+},
+{
+"title": "The Securities and Exchange Board of India Act, 1992",
+"act_id": "AC_CEN_2_11_00014_199215_1517807319932"
+},
+{
+"title": "The Securities Contracts (Regulation) Act, 1956",
+"act_id": "AC_CEN_2_11_00019_195642_1517807321094"
+},
+{
+"title": "The Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act, 2002",
+"act_id": "AC_CEN_2_11_00037_200254_1517807324604"
+},
+{
+"title": "The Seeds Act, 1966",
+"act_id": "AC_CEN_23_47_00004_196654_1517807324995"
+},
+{
+"title": "The Semiconductor Integrated Circuits Layout-Design Act, 2000",
+"act_id": "AC_CEN_45_75_00001_200037_1517807324048"
+},
+{
+"title": "The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+"act_id": "AC_CEN_13_14_00009_201314_1517807327213"
+},
+{
+"title": "The Shillong (Rifle Range and Umlong) Cantonments Assimilation of Laws Act, 1954",
+"act_id": "AC_CEN_28_38_000010_195431_1517807322550"
+},
+{
+"title": "The Shore Nuisances (Bombay and Kotaba) Act, 1853",
+"act_id": "AC_CEN_5_5_00081_185311_1660110880018"
+},
+{
+"title": "The Sick Industrial Companies (Special Provisions) Repeal Act, 2003",
+"act_id": "AC_CEN_2_11_00026_200401_1517807322103"
+},
+{
+"title": "The Sick Textile Undertakings (Nationalisation) Act, 1974",
+"act_id": "AC_CEN_20_25_00003_197457_1517807320752"
+},
+{
+"title": "The Sikh Gurdwaras (Supplementary) Act, 1925.",
+"act_id": "AC_CEN_3_20_00080_192424_1623833765446"
+},
+{
+"title": "The Sikkim University Act, 2006",
+"act_id": "AC_CEN_9_30_00030_200710_1517807327488"
+},
+{
+"title": "The Sir Dinshaw Manockjee Petit Act, 1893",
+"act_id": "AC_CEN_5_5_00112_189306_1666334662312"
+},
+{
+"title": "The Sir Jamsetjee Jejeebhoy Baronetcy Act, 1915",
+"act_id": "AC_CEN_5_40_00019_191510_1523342223455"
+},
+{
+"title": "The Slum Areas (Improvement and Clearance) Act, 1956",
+"act_id": "AC_CEN_17_19_00019_195696_1517807324555"
+},
+{
+"title": "The Small Industries Development Bank of India Act, 1989",
+"act_id": "AC_CEN_2_11_00035_198939_1517807323587"
+},
+{
+"title": "The Smugglers and Foreign Exchange Manipulators (Forfeiture of Property) Act, 1976",
+"act_id": "AC_CEN_2_2_00005_197613_1517807318406"
+},
+{
+"title": "The Societies Registration Act, 1860",
+"act_id": "AC_CEN_22_0_00011_186021_1523266592429"
+},
+{
+"title": "The South Asian University Act, 2008",
+"act_id": "AC_CEN_10_10_00018_200908_1517807327343"
+},
+{
+"title": "The Special Court (Trial of Offences Relating to Transactions in Securities) Act, 1992",
+"act_id": "AC_CEN_2_11_00036_199227_1517807323830"
+},
+{
+"title": "The Special Criminal Courts (Jurisdiction) Act, 1950",
+"act_id": "AC_CEN_5_23_00026_195018_1517807327302"
+},
+{
+"title": "The Special Economic Zones Act, 2005",
+"act_id": "AC_CEN_11_12_000010_200528_1517807327464"
+},
+{
+"title": "The Special Marriage Act, 1954",
+"act_id": "AC_CEN_3_20_00019_195443_1517807321908"
+},
+{
+"title": "The Special Protection Group Act, 1988",
+"act_id": "AC_CEN_26_79_00001_198834_1517807325970"
+},
+{
+"title": "The Specific Relief Act, 1963",
+"act_id": "AC_CEN_3_20_00009_196347_1517807320084"
+},
+{
+"title": "The Specified Bank Notes (Cessation of Liabilities) Act, 2017",
+"act_id": "AC_CEN_2_11_00054_201702_1517807327901"
+},
+{
+"title": "The Spices Board Act, 1986",
+"act_id": "AC_CEN_11_12_00009_198610_1517807327250"
+},
+{
+"title": "The Sports Broadcasting Signals (Mandatory Sharing with PrasarBharati) Act, 2007",
+"act_id": "AC_CEN_29_41_00007_200711_1517807323539"
+},
+{
+"title": "The Sree Chitra Tirunal Institute for Medical Sciences and Technology, Trivandrum Act, 1980",
+"act_id": "AC_CEN_12_72_00002_198052_1517807326343"
+},
+{
+"title": "The Stage-Carriages Act, 1861",
+"act_id": "AC_CEN_30_0_000010_186116_1523267005446"
+},
+{
+"title": "The State Armed Police Forces (Extension of Laws) Act, 1952",
+"act_id": "AC_CEN_5_23_00044_195263_1673588820692"
+},
+{
+"title": "The State Bank of India Act, 1955",
+"act_id": "AC_CEN_2_11_00007_195523_1517807318520"
+},
+{
+"title": "The State Bank of Sikkim (Acquisition of Shares) and Miscellaneous Provisions Act, 1982",
+"act_id": "AC_CEN_2_11_00042_198262_1517807325433"
+},
+{
+"title": "The State Emblem of India (Prohibition of Improper Use) Act, 2005",
+"act_id": "AC_CEN_5_5_00052_200550_1517807327011"
+},
+{
+"title": "The State Financial Corporations Act, 1951",
+"act_id": "AC_CEN_2_11_00043_195163_1517807325456"
+},
+{
+"title": "The State of Arunachal Pradesh Act, 1986",
+"act_id": "AC_CEN_5_5_00055_198669_1517807327057"
+},
+{
+"title": "The State of Himachal Pradesh Act, 1970",
+"act_id": "AC_CEN_5_5_00004_197053_1517807317961"
+},
+{
+"title": "The State of Mizoram Act, 1986",
+"act_id": "AC_CEN_5_5_00054_198634_1517807327034"
+},
+{
+"title": "The State of Nagaland Act, 1962",
+"act_id": "AC_CEN_5_5_00025_196227_1517807321413"
+},
+{
+"title": "The State-Associated Banks (Miscellaneous Provisions) Act, 1962",
+"act_id": "AC_CEN_2_11_00030_196256_1517807322465"
+},
+{
+"title": "The States Reorganisation Act, 1956",
+"act_id": "AC_CEN_5_5_00035_195637_1517807322742"
+},
+{
+"title": "The Street Vendors (Protection of Livelihood and Regulation of Street Vending) Act, 2014",
+"act_id": "AC_CEN_47_83_00001_201407_1517807327761"
+},
+{
+"title": "The Sugar Development Fund Act, 1982",
+"act_id": "AC_CEN_21_78_00002_198204_1517807325916"
+},
+{
+"title": "The Sugar Export Promotion Act, 1958",
+"act_id": "AC_CEN_5_5_00121_195830_1675935991337"
+},
+{
+"title": "The Suits Valuation Act, 1887",
+"act_id": "AC_CEN_3_46_00009_188707_1523273588317"
+},
+{
+"title": "The Suppression of Unlawful Acts against Safety of Civil Aviation Act, 1982",
+"act_id": "AC_CEN_36_56_00008_198266_1517807325893"
+},
+{
+"title": "The Suppression of Unlawful Acts Against Safety of Maritime Navigation and Fixed Platforms on Continental Shelf Act, 2002",
+"act_id": "AC_CEN_7_7_00006_200269_1517807324733"
+},
+{
+"title": "The Supreme Court (Enlargement of Criminal Appellate Jurisdiction) Act, 1970",
+"act_id": "AC_CEN_3_3_00001_197028_1517807317180"
+},
+{
+"title": "The Supreme Court (Number of Judges) Act, 1956",
+"act_id": "AC_CEN_3_3_00012_195655_1517807322161"
+},
+{
+"title": "The Supreme Court Judges (Salaries and Conditions of Service) Act, 1958",
+"act_id": "AC_CEN_3_3_00002_195841_1517807317514"
+},
+{
+"title": "The Surrogacy (Regulation) Act, 2021",
+"act_id": "AC_CEN_12_72_00002_202147_1643711958603"
+},
+{
+"title": "The Swadeshi Cotton Mills Company Limited (Acquisition and Transfer of Undertakings) Act, 1986",
+"act_id": "AC_CEN_20_25_00015_198630_1517807327189"
+},
+{
+"title": "The Tamil Nadu Legislative Council Act, 2010",
+"act_id": "AC_CEN_3_20_00032_201016_1517807325032"
+},
+{
+"title": "The Taxation Laws (Continuation and Validation of Recovery Proceedings) Act, 1964",
+"act_id": "AC_CEN_2_2_00021_196411_1517807322392"
+},
+{
+"title": "The Taxation Laws (Extension to Jammu and Kashmir) Act, 1972",
+"act_id": "AC_CEN_2_2_00037_197225_1673603101397"
+},
+{
+"title": "The Tea Act, 1953",
+"act_id": "AC_CEN_11_12_00012_195329_1517807328472"
+},
+{
+"title": "The Technology Development Board Act, 1995",
+"act_id": "AC_CEN_31_49_00001_199544_1517807320530"
+},
+{
+"title": "The Telecom Regulatory Authority of India Act, 1997",
+"act_id": "AC_CEN_37_58_00002_199724_1517807323214"
+},
+{
+"title": "The Telecommunications Act, 2023.",
+"act_id": "AC_CEN_37_58_00002_202344_1721027001853"
+},
+{
+"title": "The Territorial Army Act, 1948",
+"act_id": "AC_CEN_28_38_00001_194856_1517807318980"
+},
+{
+"title": "The Territorial Waters, Continental Shelf, Exclusive Economic Zone and Other Maritime Zones Act, 1976",
+"act_id": "AC_CEN_10_10_00002_197680_1517807318455"
+},
+{
+"title": "The Terrorist Affected Areas (Special Courts) Act, 1984",
+"act_id": "AC_CEN_5_23_00024_198461_1517807326597"
+},
+{
+"title": "The Textile Undertakings (Nationalisation) Act, 1995",
+"act_id": "AC_CEN_20_25_00006_199539_1517807323431"
+},
+{
+"title": "The Textiles Committee Act, 1963",
+"act_id": "AC_CEN_20_25_00001_196341_1517807318207"
+},
+{
+"title": "The Tezpur University Act, 1993",
+"act_id": "AC_CEN_9_67_00002_199345_1517807323599"
+},
+{
+"title": "The Tobacco Board Act, 1975",
+"act_id": "AC_CEN_11_12_00006_197504_1517807324189"
+},
+{
+"title": "The Tokyo Convention Act, 1975",
+"act_id": "AC_CEN_10_10_00013_197520_1517807324487"
+},
+{
+"title": "The Trade Marks Act, 1999",
+"act_id": "AC_CEN_11_60_00004_199947_1517807323972"
+},
+{
+"title": "The Transfer of Prisoners Act, 1950",
+"act_id": "AC_CEN_5_23_00007_195029_1517807319979"
+},
+{
+"title": "The Transfer of Property Act, 1882",
+"act_id": "AC_CEN_3_20_00042_188204_1523272233671"
+},
+{
+"title": "The Transgender Persons (Protection of Rights) Act, 2019.",
+"act_id": "AC_CEN_25_35_00007_201940_1579157374013"
+},
+{
+"title": "The Transplantation of Human Organs and Tissues Act, 1994",
+"act_id": "AC_CEN_12_13_00014_199442_1517807323753"
+},
+{
+"title": "The Tribunals Reforms Act, 2026",
+"act_id": "AC_CEN_3_46_202617_1788240133650"
+},
+{
+"title": "The Tripura Land Revenue and Land Reforms Act, 1960",
+"act_id": "AC_CEN_18_21_00012_196043_1528449863803"
+},
+{
+"title": "The Tripura University Act, 2006",
+"act_id": "AC_CEN_9_30_00028_200709_1517807327114"
+},
+{
+"title": "The Tyre Corporation of India Limited (Disinvestment of Ownership) Act, 2007",
+"act_id": "AC_CEN_14_15_00006_200750_1517807323337"
+},
+{
+"title": "The Unified Waqf Management, Empowerment, Efficiency and Development Act, 1995",
+"act_id": "AC_CEN_44_74_00001_199543_1517807323904"
+},
+{
+"title": "The Union Duties of Excise (Distribution) Act, 1979",
+"act_id": "AC_CEN_2_2_00041_197924_1528449325673"
+},
+{
+"title": "The Union Territories (Direct Election to the House of the People) Act, 1965",
+"act_id": "AC_CEN_3_20_00007_196549_1517807319766"
+},
+{
+"title": "The Union Territories (Laws) Act, 1950",
+"act_id": "AC_CEN_5_5_00057_195030_1517807327422"
+},
+{
+"title": "The Union Territories (Separation of Judicial and Executive Functions) Act, 1969",
+"act_id": "AC_CEN_5_5_00042_196919_1517807324103"
+},
+{
+"title": "The Union Territories (Stamp and Court-fees Laws) Act, 1961",
+"act_id": "AC_CEN_3_3_00028_196133_1673601905242"
+},
+{
+"title": "The Union Territory Goods and Services Tax Act, 2017",
+"act_id": "AC_CEN_2_2_00044_201714_1517807328128"
+},
+{
+"title": "The Unit Trust of India (Transfer of Undertaking and Repeal) Act, 2002",
+"act_id": "AC_CEN_2_11_00012_200258_1517807319709"
+},
+{
+"title": "The United Nations (Privileges and Immunities) Act, 1947",
+"act_id": "AC_CEN_10_10_00015_194746_1517807324722"
+},
+{
+"title": "The United Nations (Security Council) Act, 1947",
+"act_id": "AC_CEN_10_10_00007_194743_1517807321027"
+},
+{
+"title": "The University Grants Commission Act, 1956",
+"act_id": "AC_CEN_9_9_00004_195603_1517807319834"
+},
+{
+"title": "The University of Allahabad Act, 2005",
+"act_id": "AC_CEN_9_30_00023_200526_1517807325721"
+},
+{
+"title": "The University of Hyderabad Act, 1974",
+"act_id": "AC_CEN_9_30_00004_197439_1517807320322"
+},
+{
+"title": "The Unlawful Activities (Prevention) Act, 1967",
+"act_id": "AC_CEN_5_23_00001_196737_1517807318055"
+},
+{
+"title": "The Urban Land (Ceiling and Regulation) Repeal Act, 1999",
+"act_id": "AC_CEN_17_0_00036_1999_1657709827568"
+},
+{
+"title": "The Usurious Loans Act, 1918",
+"act_id": "AC_CEN_2_11_00028_191810_1523342873787"
+},
+{
+"title": "The Uttar Pradesh Reorganisation Act, 2000",
+"act_id": "AC_CEN_5_5_00044_200029_1517807324321"
+},
+{
+"title": "The Uttaranchal (Alteration of Name) Act, 2006",
+"act_id": "AC_CEN_5_5_00056_200652_1517807327263"
+},
+{
+"title": "The Van (Sanrakshan Evam Samvardhan) Adhiniyam, 1980",
+"act_id": "AC_CEN_16_18_00008_198069_1517807325332"
+},
+{
+"title": "The Vice-President's Pension Act, 1997",
+"act_id": "AC_CEN_5_24_00015_199730_1517807323326"
+},
+{
+"title": "The Victoria Memorial Act, 1903",
+"act_id": "AC_CEN_27_0_00012_190310_1523339874358"
+},
+{
+"title": "The Viksit Bharat—Guarantee for Rozgar And Ajeevika Mission (Gramin): Vb—G Ram G (विकसित भारत—जी राम जी)Act, 2025",
+"act_id": "AC_CEN_18_21_00003_2025-36_1782898495903"
+},
+{
+"title": "The Visva-Bharati Act, 1951",
+"act_id": "AC_CEN_9_30_00005_195129_1517807321189"
+},
+{
+"title": "The Voluntary Surrender of Salaries (Exemption from Taxation) Act, 1961",
+"act_id": "AC_CEN_2_2_00019_196146_1517807321153"
+},
+{
+"title": "The Warehousing (Development and Regulation) Act, 2007",
+"act_id": "AC_CEN_21_28_00009_200737_1517807325670"
+},
+{
+"title": "The Warehousing Corporations (Supplementary) Act, 1965",
+"act_id": "AC_CEN_21_28_00002_196520_1517807319565"
+},
+{
+"title": "The Warehousing Corporations Act, 1962",
+"act_id": "AC_CEN_21_28_00005_196258_1517807321370"
+},
+{
+"title": "The Waste-Lands (Claims) Act, 1863",
+"act_id": "AC_CEN_5_5_00079_186323_1659589575506"
+},
+{
+"title": "The Water (Prevention and Control of Pollution) Act, 1974",
+"act_id": "AC_CEN_16_18_00003_197606_1517807320722"
+},
+{
+"title": "The Wealth-tax Act, 1957",
+"act_id": "AC_CEN_2_2_00039_195727_1542022456413"
+},
+{
+"title": "The Weapons of Mass Destruction and their Delivery Systems (Prohibition of Unlawful Activities) Act, 2005",
+"act_id": "AC_CEN_10_10_00016_200521_1517807325143"
+},
+{
+"title": "The West Godavari District (Assimilation of Laws on Federal Subjects) Act, 1949",
+"act_id": "AC_CEN_5_5_00041_194920_1517807323713"
+},
+{
+"title": "The White Phosphorus Matches Prohibition Act, 1913",
+"act_id": "AC_CEN_5_5_00064_191305_1523341916175"
+},
+{
+"title": "The Wild Life (Protection) Act, 1972",
+"act_id": "AC_CEN_16_18_00007_197253_1517807324579"
+},
+{
+"title": "The Women’s and Children’s Institutions (Licensing) Act, 1956.",
+"act_id": "AC_CEN_13_0_00014_1956105_1675763662048"
+},
+{
+"title": "The Works of Defence Act, 1903",
+"act_id": "AC_CEN_28_38_00020_190307_1523340006572"
+},
+{
+"title": "Tobacco Duty (Town of Bombay) Act, 1857",
+"act_id": "AC_CEN_5_5_00090_185704_1661923082394"
+}
+],
+"amending": [
+{
+"title": "Finance Act 2023",
+"amends": "The Unit Trust of India (Transfer of Undertaking and Repeal) Act, 2002"
+},
+{
+"title": "Finance Act, 2008",
+"amends": "The Unit Trust of India (Transfer of Undertaking and Repeal) Act, 2002"
+},
+{
+"title": "Finance Act, 2021",
+"amends": "The Industrial Development Bank (Transfer of Undertaking and Repeal) Act, 2003"
+},
+{
+"title": "Finance Act, 2021",
+"amends": "The Unit Trust of India (Transfer of Undertaking and Repeal) Act, 2002"
+},
+{
+"title": "Finance Act, 2025",
+"amends": "The Unit Trust of India (Transfer of Undertaking and Repeal) Act, 2002"
+},
+{
+"title": "Industrial Relations Code (Amendment) Act, 2026.",
+"amends": "The Industrial Relations Code, 2020"
+},
+{
+"title": "Notification 9th October 2018 -- S.O. No.--5194 (E)",
+"amends": "The Prohibition of Benami Property Transactions Act, 1988"
+},
+{
+"title": "Notification No.-- S.O. 2695 (E)",
+"amends": "The National Commission for Homoeopathy Act, 2020."
+},
+{
+"title": "Notification S.O. -1683(E).",
+"amends": "The Sick Industrial Companies (Special Provisions) Repeal Act, 2003"
+},
+{
+"title": "The Airports Economic Regulatory Authority of India Act, 2008",
+"amends": "The Airports Authority of India Act, 1994"
+},
+{
+"title": "The Assam University (Amendment) Act, 1995",
+"amends": "The Assam University Act, 1989"
+},
+{
+"title": "The Banking Laws (Amendment) Act, 2012",
+"amends": "The Industrial Reconstruction Bank (Transfer of Undertakings and Repeal) Act, 1997"
+},
+{
+"title": "The Banning of Unregulated Deposit Schemes Act, 2019",
+"amends": "The Securities and Exchange Board of India Act, 1992"
+},
+{
+"title": "The Benami Transactions (Prohibition) Amendment Act, 2016",
+"amends": "The Prohibition of Benami Property Transactions Act, 1988"
+},
+{
+"title": "The Central Road Fund (Amendment) Act, 2007",
+"amends": "The Central Road and Infrastructure Fund Act, 2000"
+},
+{
+"title": "The Central Universities (Amendment) Act, 2019",
+"amends": "The Central Universities Act, 2009"
+},
+{
+"title": "The Central Universities (Amendment) Act, 2021",
+"amends": "The Central Universities Act, 2009"
+},
+{
+"title": "The Central Vigilance Commission (Amendment) Act, 2021",
+"amends": "The Central Vigilance Commission Act, 2003"
+},
+{
+"title": "The Chit Funds (Amendment) Act, 2019",
+"amends": "The Chit Funds Act, 1982"
+},
+{
+"title": "The Collection of Statistics (Amendment) Act, 2017.",
+"amends": "The Collection of Statistics Act, 2008"
+},
+{
+"title": "The Commissions for Protection of Child Rights (Amendment) Act, 2006",
+"amends": "The Commissions for Protection of Child Rights Act, 2005"
+},
+{
+"title": "The Companies (Second Amendment) Act, 2003 (11 of 2003)",
+"amends": "The Insurance Act, 1938"
+},
+{
+"title": "The Credit Information Companies (Regulation) Act, 2005",
+"amends": "The National Housing Bank Act, 1987"
+},
+{
+"title": "The Delegated Legislation Provision (Amendment) Act, 1983 (20 of 1983)",
+"amends": "The Insurance Act, 1938"
+},
+{
+"title": "The Delimitation (Amendment) Act, 2008",
+"amends": "The Delimitation Act, 2002"
+},
+{
+"title": "The Digital Personal Data Protection Act, 2023",
+"amends": "The Right to Information Act, 2005"
+},
+{
+"title": "The Digital Personal Data Protection Act, 2023",
+"amends": "The Telecom Regulatory Authority of India Act, 1997"
+},
+{
+"title": "The Energy Conservation (Amendment) Act, 2010",
+"amends": "The Energy Conservation Act, 2001"
+},
+{
+"title": "The Finance (No. 2) Act, 2004",
+"amends": "The Fiscal Responsibility and Budget Management Act, 2003"
+},
+{
+"title": "The Finance (No. 2) Act, 2019",
+"amends": "The Central Road and Infrastructure Fund Act, 2000"
+},
+{
+"title": "The Finance (No. 2) Act, 2019",
+"amends": "The Prohibition of Benami Property Transactions Act, 1988"
+},
+{
+"title": "The Finance (No. 2) Act, 2019",
+"amends": "The Payment and Settlement Systems Act, 2007"
+},
+{
+"title": "The Finance (No. 2) Act, 2019",
+"amends": "The Integrated Goods and Services Tax Act, 2017"
+},
+{
+"title": "The Finance (No. 2) Act, 2024",
+"amends": "The Prohibition of Benami Property Transactions Act, 1988"
+},
+{
+"title": "The Finance (No. 2) Act, 2024",
+"amends": "The Integrated Goods and Services Tax Act, 2017"
+},
+{
+"title": "The Finance (No. 2) Act, 2024",
+"amends": "The Union Territory Goods and Services Tax Act, 2017"
+},
+{
+"title": "The Finance (No. 2)Act, 2019",
+"amends": "The Securities and Exchange Board of India Act, 1992"
+},
+{
+"title": "The Finance Act, 2001",
+"amends": "The Small Industries Development Bank of India Act, 1989"
+},
+{
+"title": "The Finance Act, 2001",
+"amends": "The National Housing Bank Act, 1987"
+},
+{
+"title": "The Finance Act, 2002",
+"amends": "The National Dairy Development Board Act, 1987"
+},
+{
+"title": "The Finance Act, 2005",
+"amends": "The Central Road and Infrastructure Fund Act, 2000"
+},
+{
+"title": "The Finance Act, 2012",
+"amends": "The Fiscal Responsibility and Budget Management Act, 2003"
+},
+{
+"title": "The Finance Act, 2015",
+"amends": "The Fiscal Responsibility and Budget Management Act, 2003"
+},
+{
+"title": "The Finance Act, 2015",
+"amends": "The Foreign Exchange Management Act, 1999"
+},
+{
+"title": "The Finance Act, 2016",
+"amends": "The Foreign Exchange Management Act, 1999"
+},
+{
+"title": "The Finance Act, 2016",
+"amends": "The Foreign Contribution (Regulation) Act, 2010"
+},
+{
+"title": "The Finance Act, 2017",
+"amends": "The Competition Act, 2002"
+},
+{
+"title": "The Finance Act, 2017",
+"amends": "The National Green Tribunal Act, 2010"
+},
+{
+"title": "The Finance Act, 2017",
+"amends": "The Trade Marks Act, 1999"
+},
+{
+"title": "The Finance Act, 2017",
+"amends": "The Electricity Act, 2003"
+},
+{
+"title": "The Finance Act, 2017",
+"amends": "The Armed Forces Tribunal Act, 2007"
+},
+{
+"title": "The Finance Act, 2017",
+"amends": "The Foreign Exchange Management Act, 1999"
+},
+{
+"title": "The Finance Act, 2017",
+"amends": "The Control of National Highways (Land and Traffic) Act, 2002"
+},
+{
+"title": "The Finance Act, 2017",
+"amends": "The Payment and Settlement Systems Act, 2007"
+},
+{
+"title": "THE FINANCE ACT, 2017",
+"amends": "The Recovery Of Debts And Bankruptcy Act, 1993"
+},
+{
+"title": "The Finance Act, 2017",
+"amends": "The Railways Act, 1989"
+},
+{
+"title": "The Finance Act, 2017",
+"amends": "The Railway Claims Tribunal Act, 1987"
+},
+{
+"title": "The Finance Act, 2017",
+"amends": "The Securities and Exchange Board of India Act, 1992"
+},
+{
+"title": "The Finance Act, 2017",
+"amends": "The Administrative Tribunals Act, 1985"
+},
+{
+"title": "The Finance Act, 2017",
+"amends": "The Airports Economic Regulatory Authority of India Act, 2008"
+},
+{
+"title": "The Finance Act, 2017",
+"amends": "The Telecom Regulatory Authority of India Act, 1997"
+},
+{
+"title": "The Finance Act, 2017",
+"amends": "The Depositories Act, 1996"
+},
+{
+"title": "The Finance Act, 2017",
+"amends": "The Airports Authority of India Act, 1994"
+},
+{
+"title": "The Finance Act, 2018",
+"amends": "The Depositories Act, 1996"
+},
+{
+"title": "The Finance Act, 2018",
+"amends": "The Securities and Exchange Board of India Act, 1992"
+},
+{
+"title": "The Finance Act, 2018",
+"amends": "The President's Emoluments and Pension Act, 1951"
+},
+{
+"title": "The Finance Act, 2018",
+"amends": "The Central Road and Infrastructure Fund Act, 2000"
+},
+{
+"title": "The Finance Act, 2018",
+"amends": "The Vice-President's Pension Act, 1997"
+},
+{
+"title": "The Finance Act, 2018",
+"amends": "The Fiscal Responsibility and Budget Management Act, 2003"
+},
+{
+"title": "The Finance Act, 2018",
+"amends": "The National Housing Bank Act, 1987"
+},
+{
+"title": "The Finance Act, 2020",
+"amends": "The Prohibition of Benami Property Transactions Act, 1988"
+},
+{
+"title": "The Finance Act, 2020",
+"amends": "The Integrated Goods and Services Tax Act, 2017"
+},
+{
+"title": "The Finance Act, 2020",
+"amends": "The Union Territory Goods and Services Tax Act, 2017"
+},
+{
+"title": "The Finance Act, 2021",
+"amends": "The Securities and Exchange Board of India Act, 1992"
+},
+{
+"title": "The Finance Act, 2021",
+"amends": "The Prohibition of Benami Property Transactions Act, 1988"
+},
+{
+"title": "THE FINANCE ACT, 2021",
+"amends": "The Recovery Of Debts And Bankruptcy Act, 1993"
+},
+{
+"title": "The Finance Act, 2021",
+"amends": "The Direct Tax Vivad se Vishwas Act, 2020"
+},
+{
+"title": "The Finance Act, 2021",
+"amends": "The Integrated Goods and Services Tax Act, 2017"
+},
+{
+"title": "The Finance Act, 2023",
+"amends": "The Prohibition of Benami Property Transactions Act, 1988"
+},
+{
+"title": "The Finance Act, 2023",
+"amends": "The Integrated Goods and Services Tax Act, 2017"
+},
+{
+"title": "The Finance Act, 2026",
+"amends": "The Integrated Goods and Services Tax Act, 2017"
+},
+{
+"title": "The Food Safety and Standards (Amendment) Act, 2008",
+"amends": "The Food Safety and Standards Act, 2006"
+},
+{
+"title": "The Indian Institutes of Management (Amendment) Act, 2025.",
+"amends": "The Indian Institute of Management Act, 2017"
+},
+{
+"title": "The Indira Gandhi National Open University (Amendment) Act, 1997",
+"amends": "The Indira Gandhi National Open University Act, 1985"
+},
+{
+"title": "The Industrial Development Bank (Transfer of Undertaking and Repeal) Act,2003",
+"amends": "The Small Industries Development Bank of India Act, 1989"
+},
+{
+"title": "The Insolvency and Bankruptcy Code (Amendment) Act, 2018.",
+"amends": "The Insolvency and Bankruptcy Code, 2016."
+},
+{
+"title": "The Insolvency and Bankruptcy Code (Amendment) Act, 2026.",
+"amends": "The Insolvency and Bankruptcy Code, 2016."
+},
+{
+"title": "The Insolvency and Bankruptcy Code (Second Amendment) Act, 2018",
+"amends": "The Insolvency and Bankruptcy Code, 2016."
+},
+{
+"title": "The Insolvency and Bankruptcy code, 2016",
+"amends": "The Sick Industrial Companies (Special Provisions) Repeal Act, 2003"
+},
+{
+"title": "The Insolvency and Bankruptcy Code, 2016",
+"amends": "The Payment and Settlement Systems Act, 2007"
+},
+{
+"title": "The Insolvency and Bankruptcy code, 2016",
+"amends": "The Limited Liability Partnership Act, 2008"
+},
+{
+"title": "The Insurance (Amendment) Act, 1950 (47 of 1950)",
+"amends": "The Insurance Act, 1938"
+},
+{
+"title": "The Insurance (Amendment) Act, 1955 (18 of 1955)",
+"amends": "The Insurance Act, 1938"
+},
+{
+"title": "The Insurance (Amendment) Act, 1961 (11 of 1961)",
+"amends": "The Insurance Act, 1938"
+},
+{
+"title": "The Insurance (Amendment) Act, 1965 (32 of 1965)",
+"amends": "The Insurance Act, 1938"
+},
+{
+"title": "The Insurance (Amendment) Act, 1968 (62 of 1968)",
+"amends": "The Insurance Act, 1938"
+},
+{
+"title": "The Insurance Laws (Amendment) Act, 2015 (5 of 2015)",
+"amends": "The Insurance Act, 1938"
+},
+{
+"title": "The Integrated Goods and Services Tax (Extension to Jammu and Kashmir) Act, 2017",
+"amends": "The Integrated Goods and Services Tax Act, 2017"
+},
+{
+"title": "The International Financial Services Central Authority Act, 2019",
+"amends": "The Securities and Exchange Board of India Act, 1992"
+},
+{
+"title": "The International Financial Services Centres Authority Act, 2019",
+"amends": "The Foreign Exchange Management Act, 1999"
+},
+{
+"title": "The International Financial Services Centres Authority Act, 2019",
+"amends": "The Payment and Settlement Systems Act, 2007"
+},
+{
+"title": "The International Financial Services Centres Authority Act, 2019",
+"amends": "The Insurance Regulatory and Development Authority Act, 1999"
+},
+{
+"title": "the International Financial Services Centres Authority Act, 2019",
+"amends": "The Government Securities Act, 2006"
+},
+{
+"title": "The International Financial Services Centres Authority Act, 2019.",
+"amends": "The Pension Fund Regulatory and Development Authority Act, 2013"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Chit Funds Act, 1982"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Protection of Human Rights Act, 1993"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Food Safety and Standards Act, 2006"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Right to Information Act, 2005"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The National Trust for Welfare of Persons with Autism, Cerebral Palsy, Mental Retardation and Multiple Disabilities Act, 1999"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Energy Conservation Act, 2001"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Gram Nyayalayas Act, 2008"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The National Commission for Women Act, 1990"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Prohibition of Child Marriage Act, 2006"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Governors (Emoluments, Allowances and Privileges) Act, 1982"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Religious Institutions (Prevention of Misuse) Act, 1988"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The National Commission for Safai Karamcharis Act, 1993"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Commissions for Protection of Child Rights Act, 2005"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Prohibition of Benami Property Transactions Act, 1988"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Judges (Protection) Act, 1985"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Private Security Agencies (Regulation) Act, 2005"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Prevention of Corruption Act, 1988"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Scheduled Castes and the Scheduled Tribes (Prevention of Atrocities) Act, 1989"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Pre-conception and Pre-natal Diagnostic Techniques (Prohibition of Sex Selection) Act, 1994"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Protection of Women from Domestic Violence Act, 2005"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Electricity Act, 2003"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Prohibition of Employment as Manual Scavengers and their Rehabilitation Act, 2013"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Right to Fair Compensation and Transparency in Land Acquisition, Rehabilitation and Resettlement Act, 2013"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019",
+"amends": "The Commercial Courts Act, 2015"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019.",
+"amends": "The Aadhaar (Targeted Delivery of Financial and Other Subsidies, Benefits and Services) Act, 2016."
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019.",
+"amends": "The Protection of Children from Sexual Offences Act, 2012"
+},
+{
+"title": "The Jammu and Kashmir Reorganisation Act, 2019.",
+"amends": "The Right of Children to Free and Compulsory Education Act, 2009"
+},
+{
+"title": "The Jan Vishwas (Amending of Provisions) Act, 2026",
+"amends": "The Handlooms (Reservation of Articles for Production) Act, 1985"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provision) Act, 2026.",
+"amends": "The Real Estate (Regulation and Development) Act, 2016."
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2023",
+"amends": "The Government Securities Act, 2006"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2023",
+"amends": "The Cantonments Act, 2006"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026",
+"amends": "The Maritime Zones of India (Regulation of Fishing by Foreign Vessels) Act, 1981"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026",
+"amends": "The Inchek Tyres Limited and National Rubber Manufacturers Limited (Nationalisation) Act, 1984"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026",
+"amends": "The Offshore Areas Mineral (Development and Regulation) Act, 2002"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026",
+"amends": "The Dalmia Dadri Cement Limited (Acquisition and Transfer of Undertakings) Act, 1981"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026",
+"amends": "The Calcutta Metro Railway (Operation and Maintenance) Temporary Provisions Act, 1985"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026",
+"amends": "The Cantonments Act, 2006"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026",
+"amends": "The British India Corporation Limited (Acquisition of Shares) Act, 1981"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026",
+"amends": "The Petroleum and Natural Gas Regulatory Board Act, 2006"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026",
+"amends": "The Carriage by Road Act, 2007"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026",
+"amends": "The Food Safety and Standards Act, 2006"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026",
+"amends": "The Legal Metrology Act, 2009"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026",
+"amends": "The Control of National Highways (Land and Traffic) Act, 2002"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026",
+"amends": "The Recycling of Ships Act, 2019"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026.",
+"amends": "The Indian Ports Act 2025"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026.",
+"amends": "The Pension Fund Regulatory and Development Authority Act, 2013"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026.",
+"amends": "The Merchant Shipping Act, 2025"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026.",
+"amends": "The Major Port Authorities Act, 2021"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026.",
+"amends": "The Inland Vessels Act, 2021"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026.",
+"amends": "The Coastal Shipping Act, 2025"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026.",
+"amends": "The National Commission for Allied and Healthcare Professions Act, 2021"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026.",
+"amends": "The Clinical Establishments (Registration and Regulation) Act, 2010"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026.",
+"amends": "The Indian Antarctic Act, 2022"
+},
+{
+"title": "The Jan Vishwas (Amendment of Provisions) Act, 2026.",
+"amends": "The Prevention and Control of Infectious and Contagious Diseases in Animals Act, 2009"
+},
+{
+"title": "The Jan Vishwas(Amendment of Provisions) Act, 2026.",
+"amends": "The Marine Aids to Navigation Act, 2021."
+},
+{
+"title": "The Lokpal and Lokayuktas Act, 2013",
+"amends": "The Prevention of Corruption Act, 1988"
+},
+{
+"title": "The Lokpal and Lokayuktas Act, 2013",
+"amends": "The Central Vigilance Commission Act, 2003"
+},
+{
+"title": "The Merchant Shipping Act, 2025.",
+"amends": "The Marine Aids to Navigation Act, 2021."
+},
+{
+"title": "The Micro, Small and Medium Enterprises Development (Amendment) Act, 2026",
+"amends": "The Micro, Small and Medium Enterprises Development Act, 2006"
+},
+{
+"title": "The Motor Vehicles (Amendment) Act, 2015",
+"amends": "The Motor Vehicles Act, 1988"
+},
+{
+"title": "The Nation Green Tribunal Act, 2010",
+"amends": "The Biological Diversity Act, 2002"
+},
+{
+"title": "The National Anti-Doping (Amendment) Act, 2025",
+"amends": "The National Anti-Doping Act, 2022"
+},
+{
+"title": "The National Institutes of Technology, Science Education and Research (Amendment)  Act, 2017",
+"amends": "The National Institutes of Technology, Science Education and Research Act, 2007"
+},
+{
+"title": "The New Delhi International Arbitration Centre (Amendment) Act, 2022",
+"amends": "The India International Arbitration Centre Act, 2019"
+},
+{
+"title": "The Persons with Disabilities (Equal Opportunities,Protection of Rights and Full Participation) Act,1995",
+"amends": "The Legal Services Authorities Act, 1987"
+},
+{
+"title": "The President's Emoluments and Pension (Amendment) Act, 1993",
+"amends": "The President's Emoluments and Pension Act, 1951"
+},
+{
+"title": "The President’s Emoluments and Pension (Amendment) Act, 2008",
+"amends": "The President's Emoluments and Pension (Amendment) Act, 1993"
+},
+{
+"title": "The Presidential and Vice- President Elections (Amendment) Act, 1997",
+"amends": "The Presidential and Vice-Presidential Elections Act, 1952"
+},
+{
+"title": "The Prevention of Illicit Traffic in Narcotic Drugs and Psychotropic Substances (Amendment) Act, 1993",
+"amends": "The Prevention of Illicit Traffic in Narcotic Drugs and Psychotropic Substances Act, 1988"
+},
+{
+"title": "The Prevention of Illicit Traffic in Narcotic Drugs and Psychotropic Substances (Amendment)Act, 1990",
+"amends": "The Prevention of Illicit Traffic in Narcotic Drugs and Psychotropic Substances Act, 1988"
+},
+{
+"title": "The Public Examinations (Prevention of Unfair Means) Amendment Act, 2026.",
+"amends": "The Public Examinations (Prevention of Unfair Means) Act, 2024"
+},
+{
+"title": "The Railways (Amendment) Act, 1994",
+"amends": "The Railways Act, 1989"
+},
+{
+"title": "The Railways (Amendment) Act, 2008",
+"amends": "The Railways Act, 1989"
+},
+{
+"title": "The Repealing and Amending Act, 2001",
+"amends": "The Prevention of Illicit Traffic in Narcotic Drugs and Psychotropic Substances Act, 1988"
+},
+{
+"title": "The Repealing and Amending Act, 2001",
+"amends": "The National Housing Bank Act, 1987"
+},
+{
+"title": "The Repealing and Amending Act, 2001",
+"amends": "The Commission of Sati (Prevention ) Act, 1987"
+},
+{
+"title": "The Repealing and Amending Act, 2001",
+"amends": "The Nagaland University Act, 1989"
+},
+{
+"title": "The Repealing and Amending Act, 2001",
+"amends": "The Railway Claims Tribunal Act, 1987"
+},
+{
+"title": "THE REPEALING AND AMENDING ACT, 2001",
+"amends": "The Multimodal Transportation of Goods Act, 1993"
+},
+{
+"title": "The Repealing and Amending Act, 2001",
+"amends": "The Small Industries Development Bank of India Act, 1989"
+},
+{
+"title": "The Repealing and Amending Act, 2001",
+"amends": "The Prevention of Corruption Act, 1988"
+},
+{
+"title": "The Repealing and Amending Act, 2019.",
+"amends": "The Indian Institute of Management Act, 2017"
+},
+{
+"title": "The Repealing and Amending Act, 2023.",
+"amends": "The Factoring Regulation Act, 2011"
+},
+{
+"title": "The Repealing and Amending Act, 2025",
+"amends": "The Disaster Management Act, 2005"
+},
+{
+"title": "The Repealing and Amending Act,2001",
+"amends": "The Places of Worship (Special Provisions) Act, 1991"
+},
+{
+"title": "the Right of Children to Free and Compulsory Education (Amendment) Act, 2017.",
+"amends": "The Right of Children to Free and Compulsory Education Act, 2009"
+},
+{
+"title": "The Sabka Bima Sabki Raksha (Amendment of Insurance Laws) Act, 2025 (40 of 2025)",
+"amends": "The Insurance Act, 1938"
+},
+{
+"title": "The Scheduled Castes and the Scheduled Tribes (Prevention of Atrocities) Amendment Act, 2018",
+"amends": "The Scheduled Castes and the Scheduled Tribes (Prevention of Atrocities) Act, 1989"
+},
+{
+"title": "The Securities and Insurance Laws (Amendment and Validation) Act, 2010 (26 of 2010)",
+"amends": "The Insurance Act, 1938"
+},
+{
+"title": "The Special Economic Zones (Amendment) Act, 2019",
+"amends": "The Special Economic Zones Act, 2005"
+},
+{
+"title": "The Special Protection Group (Amendment) Act, 1991",
+"amends": "The Special Protection Group Act, 1988"
+},
+{
+"title": "The Special Protection Group (Amendment) Act, 1991",
+"amends": ""
+},
+{
+"title": "The Special Protection Group (Amendment) Act, 2019",
+"amends": "The Special Protection Group Act, 1988"
+},
+{
+"title": "The Special Protection Group(Amendment) Act, 1995",
+"amends": "The Special Protection Group Act, 1988"
+},
+{
+"title": "The Taxation and Other Laws (Amendment) Act, 2026",
+"amends": "The Payment and Settlement Systems Act, 2007"
+},
+{
+"title": "The Telecommunications Act, 2023",
+"amends": "The Telecom Regulatory Authority of India Act, 1997"
+},
+{
+"title": "The Transgender Persons (Protection of Rights) Amendment Act, 2026.",
+"amends": "The Transgender Persons (Protection of Rights) Act, 2019."
+},
+{
+"title": "The Tribunal Reforms Act, 2021",
+"amends": "The Securities and Exchange Board of India Act, 1992"
+},
+{
+"title": "The Tribunal Reforms Act, 2026",
+"amends": "The Securities and Exchange Board of India Act, 1992"
+},
+{
+"title": "The Tribunals Reforms Act, 2021",
+"amends": "The Telecom Regulatory Authority of India Act, 1997"
+},
+{
+"title": "The Tribunals Reforms Act, 2021",
+"amends": "The Geographical Indications of Goods (Registration and Protection) Act, 1999"
+},
+{
+"title": "The Tribunals Reforms Act, 2021",
+"amends": "The National Green Tribunal Act, 2010"
+},
+{
+"title": "The Tribunals Reforms Act, 2021",
+"amends": "The Protection of Plant Varieties and Farmers Rights Act, 2001"
+},
+{
+"title": "THE TRIBUNALS REFORMS ACT, 2021",
+"amends": "The Recovery Of Debts And Bankruptcy Act, 1993"
+},
+{
+"title": "The Tribunals Reforms Act, 2021",
+"amends": "The Airports Authority of India Act, 1994"
+},
+{
+"title": "The Tribunals Reforms Act, 2021",
+"amends": "The Trade Marks Act, 1999"
+},
+{
+"title": "The Tribunals Reforms Act, 2021",
+"amends": "The Electricity Act, 2003"
+},
+{
+"title": "The Tribunals Reforms Act, 2021",
+"amends": "The Control of National Highways (Land and Traffic) Act, 2002"
+},
+{
+"title": "The Tribunals Reforms Act, 2021",
+"amends": "The Armed Forces Tribunal Act, 2007"
+},
+{
+"title": "The Tribunals Reforms Act, 2021",
+"amends": "The Administrative Tribunals Act, 1985"
+},
+{
+"title": "The Tribunals Reforms Act, 2026",
+"amends": "The Administrative Tribunals Act, 1985"
+},
+{
+"title": "The Tribunals Reforms Act, 2026",
+"amends": "The Armed Forces Tribunal Act, 2007"
+},
+{
+"title": "The Tribunals Reforms Act, 2026",
+"amends": "The Electricity Act, 2003"
+},
+{
+"title": "The Tribunals Reforms Act, 2026",
+"amends": "The National Green Tribunal Act, 2010"
+},
+{
+"title": "The Tribunals Reforms Act, 2026",
+"amends": "The Consumer Protection Act, 2019"
+},
+{
+"title": "The Tribunals Reforms Act, 2026.",
+"amends": "The Industrial Relations Code, 2020"
+},
+{
+"title": "The Turbinal Reforms Act, 2021",
+"amends": "The Consumer Protection Act, 2019"
+},
+{
+"title": "The Union Territories Laws (Amendment) Act, 2026",
+"amends": "The Government of National Capital Territory of Delhi Act, 1991"
+},
+{
+"title": "The Union Territories Laws (Amendment) Act, 2026.",
+"amends": "The Government of Union Territories Act, 1963"
+},
+{
+"title": "The Union Territories Laws (Amendment)Act, 2026",
+"amends": "The Jammu and Kashmir Reorganisation Act, 2019"
+},
+{
+"title": "The Union Territory Goods and Services Tax (Amendment) Act, 2017",
+"amends": "The Union Territory Goods and Services Tax Act, 2017"
+},
+{
+"title": "TheDepositories Act, 1996",
+"amends": "The Prohibition of Benami Property Transactions Act, 1988"
+},
+{
+"title": "TheJan Vishwas(Amendment of Provisions) Act, 2026",
+"amends": "The Motor Vehicles Act, 1988"
+},
+{
+"title": "TheJan Vishwas(Amendment of Provisions) Act, 2026",
+"amends": "The Railways Act, 1989"
+},
+{
+"title": "TheTribunals Reforms Act, 2021",
+"amends": "The Railway Claims Tribunal Act, 1987"
+},
+{
+"title": "TheTribunals Reforms Act, 2026",
+"amends": "The Railway Claims Tribunal Act, 1987"
+},
+{
+"title": "TRIBUNALS REFORMS BILL, 2026",
+"amends": "The Recovery Of Debts And Bankruptcy Act, 1993"
+}
+]
+}

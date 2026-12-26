@@ -56,6 +56,9 @@ def create_query_analysis_task(agent: Agent) -> Task:
         ),
         agent=agent,
         output_pydantic=ResearchPlan,
+        # Sent to Groq as response_format. Setting it also stops CrewAI pasting the
+        # same schema into the prompt text.
+        response_model=ResearchPlan,
         guardrail=research_plan_guardrail,
         guardrail_max_retries=1,
     )

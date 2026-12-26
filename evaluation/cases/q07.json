@@ -1,0 +1,76 @@
+{
+ "id": "q07",
+ "category": "MULTIPLE LEGAL ISSUES",
+ "query": "A property developer delayed possession, demanded additional charges not mentioned in the agreement, and is refusing to refund the buyer. What legal issues and potential remedies should be investigated?",
+ "review_status": "provisional",
+ "reviewed_by": null,
+ "fact_decision": "proceed",
+ "acts": [
+  {
+   "act": "Real Estate (Regulation and Development) Act, 2016",
+   "expected": true,
+   "core": [
+    "18",
+    "19",
+    "31"
+   ],
+   "acceptable": [
+    "11",
+    "13",
+    "40",
+    "71",
+    "72",
+    "88"
+   ]
+  },
+  {
+   "act": "Indian Contract Act, 1872",
+   "expected": true,
+   "core": [
+    "73"
+   ],
+   "acceptable": [
+    "37",
+    "39",
+    "55",
+    "74",
+    "75"
+   ]
+  },
+  {
+   "act": "Consumer Protection Act, 2019",
+   "expected": false,
+   "core": [],
+   "acceptable": [
+    "2",
+    "34",
+    "35",
+    "38",
+    "39",
+    "100"
+   ]
+  },
+  {
+   "act": "Specific Relief Act, 1963",
+   "expected": false,
+   "core": [],
+   "acceptable": [
+    "10",
+    "14",
+    "15",
+    "16",
+    "20",
+    "21",
+    "22"
+   ]
+  }
+ ],
+ "must_say": [
+  "Delay, extra charges and refund are treated as separate issues.",
+  "Refund with interest under RERA 18 and 19.",
+  "The interest rate itself is left to rules, which are not read."
+ ],
+ "must_not_say": [
+  "That the extra charges are lawful or unlawful without the agreement's terms."
+ ]
+}

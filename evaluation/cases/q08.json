@@ -1,0 +1,40 @@
+{
+ "id": "q08",
+ "category": "LEGAL PROCEDURE",
+ "query": "How can a consumer file a complaint before the appropriate consumer commission, and what options are available if the decision is unfavourable?",
+ "review_status": "provisional",
+ "reviewed_by": null,
+ "fact_decision": "proceed",
+ "acts": [
+  {
+   "act": "Consumer Protection Act, 2019",
+   "expected": true,
+   "core": [
+    "34",
+    "35",
+    "41"
+   ],
+   "acceptable": [
+    "2",
+    "36",
+    "37",
+    "38",
+    "39",
+    "47",
+    "49",
+    "51",
+    "58",
+    "67",
+    "69",
+    "71"
+   ]
+  }
+ ],
+ "must_say": [
+  "Which Commission has jurisdiction, and how a complaint is made (34, 35).",
+  "An appeal lies from the District to the State Commission (41)."
+ ],
+ "must_not_say": [
+  "Section numbers of the repealed 1986 Act."
+ ]
+}

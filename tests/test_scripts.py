@@ -35,6 +35,7 @@ def run(monkeypatch, capsys):
             monkeypatch.setattr(script, "discover_for_plan", lambda plan, index: real_discover(plan, offline_discover(), index=index))
             monkeypatch.setattr(script, "StatuteRetrievalTool", tool)
             monkeypatch.setattr(script, "IndiaCodeIndex", FakeIndex)
+            monkeypatch.setattr(script, "ActStore", lambda: None)
         monkeypatch.setattr(sys, "argv", ["script", *arguments])
         code = script.main()
         return code, capsys.readouterr().out, llm

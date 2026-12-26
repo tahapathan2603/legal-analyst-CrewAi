@@ -1,0 +1,41 @@
+{
+ "picks": {
+  "picks": [
+   {
+    "question_id": "Q1",
+    "core": [
+     "A1-106",
+     "A1-111"
+    ],
+    "supporting": [
+     "A1-113"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "core": [
+     "A1-111",
+     "A1-115",
+     "A1-116"
+    ],
+    "supporting": [
+     "A1-112"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "core": [
+     "A1-114"
+    ],
+    "supporting": [
+     "A1-112",
+     "A1-113"
+    ]
+   }
+  ]
+ },
+ "prompt_tokens": 1137,
+ "completion_tokens": 319,
+ "seconds": 0.7,
+ "requests": 1
+}

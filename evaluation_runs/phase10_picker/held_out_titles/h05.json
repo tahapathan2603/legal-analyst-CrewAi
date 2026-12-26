@@ -1,0 +1,44 @@
+{
+ "picks": {
+  "picks": [
+   {
+    "question_id": "Q1",
+    "core": [
+     "A1-164",
+     "A1-165",
+     "A1-166"
+    ],
+    "supporting": [
+     "A1-134",
+     "A1-161"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "core": [
+     "A1-134",
+     "A1-149",
+     "A1-150"
+    ],
+    "supporting": [
+     "A1-161"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "core": [
+     "A1-161",
+     "A1-164",
+     "A1-164A"
+    ],
+    "supporting": [
+     "A1-155"
+    ]
+   }
+  ]
+ },
+ "prompt_tokens": 1125,
+ "completion_tokens": 461,
+ "seconds": 1.1,
+ "requests": 1
+}

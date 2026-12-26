@@ -1,5 +1,5 @@
 """Phase 9 live validation: observe ONE live Flow run, nothing injected, so every real check runs. Records; changes no behaviour.
-Usage: run_query.py q01   -> saves q01/attemptN/ (never overwrites). Exit 1 if the flow did not complete.
+Usage: run_query.py q01 [FOLDER]  -> saves FOLDER/q01/attemptN/ (default: beside this file; never overwrites). Exit 1 if the flow did not complete.
 Request headers are never recorded; API keys and Groq organisation ids are redacted before writing."""
 import os, sys, time, json, contextlib, datetime, hashlib, io, re
 os.environ.update(CREWAI_DISABLE_TELEMETRY="true", OTEL_SDK_DISABLED="true", CREWAI_TRACING_ENABLED="false")
@@ -7,12 +7,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.path.insert(0, str(ROOT))
 import httpx
 import src.tasks.legal_research as lr
+from src.config.llm_errors import redact
+from src.config.settings import get_settings
 from src.flows.legal_research_flow import LegalResearchFlow
 
 item = next(q for q in json.loads((ROOT / "evaluation_runs/phase8_ten_query/queries.json").read_text()) if q["id"] == sys.argv[1])
 n = 1
-while (HERE / item["id"] / f"attempt{n}").exists(): n += 1
-OUT = HERE / item["id"] / f"attempt{n}"; OUT.mkdir(parents=True)
+SAVE = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else HERE
+MODEL_HOST = httpx.URL(get_settings().base_url).host  # the "groq" fields below hold whichever provider is configured
+while (SAVE / item["id"] / f"attempt{n}").exists(): n += 1
+OUT = SAVE / item["id"] / f"attempt{n}"; OUT.mkdir(parents=True)
 fingerprint = hashlib.sha256(b"".join(p.read_bytes() for p in sorted((ROOT / "src").rglob("*.py")))).hexdigest()
 
 http, checks, in_guardrail = [], [], [False]
@@ -23,7 +27,7 @@ def logged_send(self, request, **kw):
     e = {"n": len(http) + 1, "start": now(), "stage": flow.state.status, "in_guardrail": in_guardrail[0],
          "method": request.method, "host": request.url.host, "path": request.url.path, "params": dict(request.url.params)}
     http.append(e)
-    groq = "groq" in request.url.host
+    groq = request.url.host == MODEL_HOST
     if groq: e["request_body"] = json.loads(request.content or b"{}")
     try: r = send(self, request, **kw)
     except Exception as x:
@@ -53,17 +57,17 @@ error, log, started = None, io.StringIO(), datetime.datetime.now().isoformat()
 with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
     try: flow.kickoff(inputs={"query": item["query"]})
     except BaseException as x: error = f"{type(x).__name__}: {x}"
-signal.alarm(0); total = now(); key = os.environ.get("GROQ_API_KEY") or "\0"
-def clean(t): return re.sub(r"\borg_[A-Za-z0-9]+", "[ORG REDACTED]", re.sub(r"gsk_[A-Za-z0-9]+", "[KEY REDACTED]", t.replace(key, "[KEY REDACTED]")))
+signal.alarm(0); total = now()
+clean = redact
 def save(name, text): (OUT / name).write_text(clean(text))
 save("state.json", flow.state.model_dump_json(indent=1))
 save("http.json", json.dumps(http, indent=1, ensure_ascii=False))
 save("console.log", log.getvalue())
-groq = [e for e in http if "groq" in e["host"]]; ic = [e for e in http if "indiacode" in e["host"]]
+groq = [e for e in http if e["host"] == MODEL_HOST]; ic = [e for e in http if "indiacode" in e["host"]]
 def usage(e): return (e["response_body"].get("usage") or {}) if isinstance(e.get("response_body"), dict) else {}
-summary = {**item, "attempt": n, "started": started, "source_sha256": fingerprint, "status": flow.state.status, "error": error,
+summary = {**item, "attempt": n, "provider": get_settings().provider, "started": started, "source_sha256": fingerprint, "status": flow.state.status, "error": error,
   "total_seconds": total, "india_code_requests": len(ic), "india_code_errors": [[e["n"], e.get("status"), e.get("error")] for e in ic if e.get("status") != 200],
-  "groq_requests": [{"stage": e["stage"], "status": e.get("status"), "seconds": e.get("seconds"), "error": e.get("error"), "retry_after": e.get("rate_headers", {}).get("retry-after"),
+  "groq_requests": [{"stage": e["stage"], "status": e.get("status"), "seconds": e.get("seconds"), "error": e.get("error"), "retry_after": e.get("rate_headers", {}).get("retry-after"), "rate_headers": e.get("rate_headers"),
       **{k: usage(e).get(k) for k in ("prompt_tokens", "completion_tokens", "total_tokens")}} for e in groq],
   "calls_by_app": [c.model_dump() for c in flow.calls.calls], "waited_seconds": flow.calls.waited, "guardrail_checks": checks}
 save("run.json", json.dumps(summary, indent=1, ensure_ascii=False))

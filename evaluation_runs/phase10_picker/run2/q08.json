@@ -1,0 +1,89 @@
+{
+ "picks": {
+  "picks": [
+   {
+    "question_id": "Q1",
+    "core": [
+     "A1-35",
+     "A1-36"
+    ],
+    "supporting": [
+     "A1-34",
+     "A1-69"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "core": [
+     "A1-34",
+     "A1-47",
+     "A1-58"
+    ],
+    "supporting": []
+   },
+   {
+    "question_id": "Q3",
+    "core": [
+     "A1-35",
+     "A1-69"
+    ],
+    "supporting": [
+     "A1-34"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "core": [
+     "A1-39"
+    ],
+    "supporting": [
+     "A1-40",
+     "A1-41"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "core": [
+     "A1-41",
+     "A1-51",
+     "A1-67",
+     "A1-71"
+    ],
+    "supporting": [
+     "A1-60"
+    ]
+   },
+   {
+    "question_id": "Q6",
+    "core": [
+     "A1-41",
+     "A1-51",
+     "A1-67",
+     "A1-69"
+    ],
+    "supporting": [
+     "A1-60"
+    ]
+   },
+   {
+    "question_id": "Q7",
+    "core": [
+     "A1-74",
+     "A1-79",
+     "A1-80"
+    ],
+    "supporting": [
+     "A1-37"
+    ]
+   }
+  ]
+ },
+ "prompt_tokens": 3012,
+ "completion_tokens": 828,
+ "seconds": 1.6,
+ "requests": 1,
+ "provider": "openrouter",
+ "outcomes": [
+  "ok"
+ ]
+}

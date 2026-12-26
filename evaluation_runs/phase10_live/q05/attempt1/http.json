@@ -1,0 +1,722 @@
+[
+ {
+  "n": 1,
+  "start": 1.44,
+  "stage": "analysing",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "openrouter.ai",
+  "path": "/api/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Legal Query Analyst. You are a meticulous legal research analyst specialising in Indian law. You plan research; you do not answer the legal question and you do not cite case law. Statutory references you recall from memory are leads for researchers to verify, never established facts, and you say how confident you are in each. You never invent case names, citations or quotations. You keep facts the user stated separate from your own assumptions, and you flag missing information that could change the answer.\nYour personal goal is: Understand a legal question, identify its jurisdiction and legal issues, and produce a precise research plan for other researchers."
+    },
+    {
+     "role": "user",
+     "content": "\nCurrent Task: Analyse the following legal query and plan the research needed to answer it. Do NOT answer the query itself.\n\nQUERY:\nSomeone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?\n\nSteps:\n1. Jurisdiction. If the query states it, use stated_by_user. If places, currency or named statutes clearly imply it, use inferred_from_query. Otherwise set jurisdiction to 'Unknown' with basis unknown; if you still plan for a particular jurisdiction's law, record that as an explicit assumption.\n2. Facts vs assumptions. facts_provided holds only what the user actually stated, in their tense (a planned resignation is not a completed one). Everything else you take for granted goes in assumptions.\n3. Identify the distinct legal issues, each phrased as a question.\n4. List key legal concepts.\n5. Provision leads. You may suggest Acts and section numbers that could be relevant. Every suggestion is an UNVERIFIED research lead recalled from memory: set verification_status to 'unverified', rate your confidence honestly, and use section null when you know the Act but not the section. Mark origin mentioned_by_user only for Acts/sections the query itself names.\n6. Break the issues into specific research questions, link each to its issue ids, prioritise them, and name the source types needed.\n7. List information gaps that could change the answer.\n8. fact_sufficiency. Almost every query leaves something out; that alone is partially_sufficient, and research goes ahead. Use insufficient only when you cannot tell which area of law or which Acts to research, for example when neither the relationship between the parties nor what happened is stated. Ask only about facts, never about the law.\n\nThis is the expected criteria for your final answer: A research plan with jurisdiction and its basis, user-stated facts kept separate from assumptions, information gaps, legal issues, key concepts, unverified provision leads, and prioritised research questions linked to issues. No case names, citations, quotations or legal conclusions.\nyou MUST return the actual complete content as the final answer, not a summary.\n\nProvide your complete response:"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 8192,
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "LegalIssue": {
+        "properties": {
+         "issue_id": {
+          "description": "Short unique id such as 'I1', 'I2'.",
+          "title": "Issue Id",
+          "type": "string"
+         },
+         "issue": {
+          "description": "The legal issue, phrased as a question.",
+          "title": "Issue",
+          "type": "string"
+         },
+         "why_it_matters": {
+          "description": "Why resolving this issue is needed to answer the query.",
+          "title": "Why It Matters",
+          "type": "string"
+         }
+        },
+        "required": [
+         "issue_id",
+         "issue",
+         "why_it_matters"
+        ],
+        "title": "LegalIssue",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "ProvisionLead": {
+        "description": "A statutory reference recalled from model knowledge.\n\nAlways an UNVERIFIED research lead: it tells the researcher where to look,\nnot what the law says. Verification happens in later components.",
+        "properties": {
+         "act": {
+          "description": "Full name and year of the Act, e.g. 'Indian Contract Act, 1872'.",
+          "title": "Act",
+          "type": "string"
+         },
+         "section": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Section number such as '74' or '18(1)', or null if only the Act is suggested. Recalled from memory, so it may be wrong.",
+          "title": "Section"
+         },
+         "origin": {
+          "description": "'mentioned_by_user' only if the user's query names this Act or section; otherwise 'analyst_suggestion'.",
+          "enum": [
+           "mentioned_by_user",
+           "analyst_suggestion"
+          ],
+          "title": "Origin",
+          "type": "string"
+         },
+         "verification_status": {
+          "const": "unverified",
+          "description": "Always 'unverified': this reference has not been checked against an official source.",
+          "title": "Verification Status",
+          "type": "string"
+         },
+         "confidence": {
+          "description": "Your confidence that this Act/section exists and is relevant. This is a recall estimate, NOT a verification.",
+          "enum": [
+           "high",
+           "medium",
+           "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+         },
+         "reason": {
+          "description": "Why this provision may be relevant.",
+          "title": "Reason",
+          "type": "string"
+         }
+        },
+        "required": [
+         "act",
+         "section",
+         "origin",
+         "verification_status",
+         "confidence",
+         "reason"
+        ],
+        "title": "ProvisionLead",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "ResearchQuestion": {
+        "properties": {
+         "question_id": {
+          "description": "Short unique id such as 'Q1', 'Q2'.",
+          "title": "Question Id",
+          "type": "string"
+         },
+         "question": {
+          "description": "A specific, researchable question.",
+          "title": "Question",
+          "type": "string"
+         },
+         "related_issue_ids": {
+          "description": "issue_id values from legal_issues this question helps resolve.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Related Issue Ids",
+          "type": "array"
+         },
+         "priority": {
+          "enum": [
+           "high",
+           "medium",
+           "low"
+          ],
+          "title": "Priority",
+          "type": "string"
+         },
+         "source_types": {
+          "description": "Kinds of sources most likely to answer this question.",
+          "items": {
+           "enum": [
+            "statute",
+            "case_law",
+            "regulation_or_rules",
+            "government_notification",
+            "secondary_commentary"
+           ],
+           "type": "string"
+          },
+          "title": "Source Types",
+          "type": "array"
+         }
+        },
+        "required": [
+         "question_id",
+         "question",
+         "related_issue_ids",
+         "priority",
+         "source_types"
+        ],
+        "title": "ResearchQuestion",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "properties": {
+       "original_query": {
+        "description": "The user's query, copied verbatim.",
+        "title": "Original Query",
+        "type": "string"
+       },
+       "jurisdiction": {
+        "description": "e.g. 'India'. Use exactly 'Unknown' when not stated or clearly implied.",
+        "title": "Jurisdiction",
+        "type": "string"
+       },
+       "jurisdiction_basis": {
+        "enum": [
+         "stated_by_user",
+         "inferred_from_query",
+         "unknown"
+        ],
+        "title": "Jurisdiction Basis",
+        "type": "string"
+       },
+       "jurisdiction_reason": {
+        "description": "One sentence: what in the query determines the jurisdiction, or why it is unknown.",
+        "title": "Jurisdiction Reason",
+        "type": "string"
+       },
+       "areas_of_law": {
+        "description": "e.g. 'Contract law', 'Tenancy law'.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Areas Of Law",
+        "type": "array"
+       },
+       "facts_provided": {
+        "description": "Facts the user explicitly stated. Nothing inferred.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Facts Provided",
+        "type": "array"
+       },
+       "assumptions": {
+        "description": "Everything you assumed that the user did not state, including the jurisdiction you planned for if it was not stated.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Assumptions",
+        "type": "array"
+       },
+       "information_gaps": {
+        "description": "Missing facts or clarifications that could change the answer.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Information Gaps",
+        "type": "array"
+       },
+       "fact_sufficiency": {
+        "description": "sufficient: the law to research is clear. partially_sufficient: it is clear, but missing facts could change the answer. insufficient: so little is stated that you cannot tell which area of law or which Acts to research.",
+        "enum": [
+         "sufficient",
+         "partially_sufficient",
+         "insufficient"
+        ],
+        "title": "Fact Sufficiency",
+        "type": "string"
+       },
+       "clarification_questions": {
+        "description": "At most 3 short questions to the user, most important first, whose answers would change what to research. Required if insufficient; empty if sufficient.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Clarification Questions",
+        "type": "array"
+       },
+       "legal_issues": {
+        "items": {
+         "$ref": "#/$defs/LegalIssue"
+        },
+        "title": "Legal Issues",
+        "type": "array"
+       },
+       "key_concepts": {
+        "description": "Legal doctrines or concepts to research, e.g. 'liquidated damages'.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Key Concepts",
+        "type": "array"
+       },
+       "provision_leads": {
+        "description": "Unverified statutory leads for the researcher to check.",
+        "items": {
+         "$ref": "#/$defs/ProvisionLead"
+        },
+        "title": "Provision Leads",
+        "type": "array"
+       },
+       "research_questions": {
+        "items": {
+         "$ref": "#/$defs/ResearchQuestion"
+        },
+        "title": "Research Questions",
+        "type": "array"
+       }
+      },
+      "required": [
+       "original_query",
+       "jurisdiction",
+       "jurisdiction_basis",
+       "jurisdiction_reason",
+       "areas_of_law",
+       "facts_provided",
+       "assumptions",
+       "information_gaps",
+       "fact_sufficiency",
+       "clarification_questions",
+       "legal_issues",
+       "key_concepts",
+       "provision_leads",
+       "research_questions"
+      ],
+      "title": "ResearchPlan",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "ResearchPlan",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.2,
+   "provider": {
+    "only": [
+     "groq"
+    ],
+    "require_parameters": true
+   }
+  },
+  "status": 200,
+  "seconds": 3.38,
+  "rate_headers": {},
+  "response_body": {
+   "id": "gen-1798274110-xneIsnuKxhcvyY1KBriG",
+   "object": "chat.completion",
+   "created": 1798274110,
+   "model": "openai/gpt-oss-120b",
+   "provider": "Groq",
+   "system_fingerprint": "fp_2537c0c033",
+   "service_tier": "on_demand",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "message": {
+      "role": "assistant",
+      "content": "{\"original_query\":\"Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?\",\"jurisdiction\":\"Unknown\",\"jurisdiction_basis\":\"unknown\",\"jurisdiction_reason\":\"The user did not specify any jurisdictional indicators such as place, currency, or named statutes.\",\"areas_of_law\":[\"Contract law\",\"Limitation law\",\"Civil procedure\"],\"facts_provided\":[\"Borrower borrowed money from the user several years ago\",\"Borrower has not repaid the loan\"],\"assumptions\":[\"Assume the loan is a simple debt not secured by collateral\",\"Assume no written contract was mentioned\",\"Assume Indian law is the intended jurisdiction for research purposes\"],\"information_gaps\":[\"Exact date or year when the loan was made\",\"Whether there is any written agreement or written acknowledgment of the debt\",\"Whether any part of the loan has been repaid or any acknowledgment of the debt has been made since the loan\",\"Whether interest is claimed or any other terms were agreed\",\"Whether any prior legal notices or demands have been sent\"],\"fact_sufficiency\":\"partially_sufficient\",\"clarification_questions\":[\"When was the loan made (exact date or year)?\",\"Was there a written agreement or any written acknowledgment of the debt?\",\"Has any part of the loan been repaid or any acknowledgment of the debt been made since the loan?\"],\"legal_issues\":[{\"issue_id\":\"I1\",\"issue\":\"What is the applicable limitation period for a claim to recover a simple loan under the relevant law?\",\"why_it_matters\":\"Determines whether the user can still bring a suit to recover the money.\"},{\"issue_id\":\"I2\",\"issue\":\"Does any acknowledgment of the debt or part payment affect the running or extension of the limitation period?\",\"why_it_matters\":\"An acknowledgment could restart or extend the limitation period, changing the claim's viability.\"},{\"issue_id\":\"I3\",\"issue\":\"Does the form of the agreement (written vs oral) influence the limitation period for loan recovery?\",\"why_it_matters\":\"Different limitation periods may apply depending on whether the contract is in writing.\"},{\"issue_id\":\"I4\",\"issue\":\"Are there any statutory exceptions or special provisions that could extend or suspend the limitation period for loan recovery?\",\"why_it_matters\":\"Exceptions could allow recovery even if the ordinary limitation period has expired.\"}],\"key_concepts\":[\"Limitation period\",\"Contract of loan\",\"Acknowledgment of debt\",\"Part payment\",\"Prescriptive period\",\"Limitation Act, 1963\",\"Indian Contract Act, 1872\",\"Extension of limitation\",\"Running of limitation\"],\"provision_leads\":[{\"act\":\"Limitation Act, 1963\",\"section\":\"5\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"high\",\"reason\":\"Section 5 prescribes the limitation period for suits for the recovery of money, which is directly relevant to a loan claim.\"},{\"act\":\"Limitation Act, 1963\",\"section\":\"6\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"medium\",\"reason\":\"Section 6 deals with extension of limitation where the plaintiff acknowledges the debt or makes part payment.\"},{\"act\":\"Limitation Act, 1963\",\"section\":\"18\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"low\",\"reason\":\"Section 18 provides presumptions about the date of a contract, potentially relevant when the exact loan date is unknown.\"},{\"act\":\"Indian Contract Act, 1872\",\"section\":\"58\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"medium\",\"reason\":\"Section 58 defines a contract of loan, establishing the contractual framework for the claim.\"},{\"act\":\"Indian Contract Act, 1872\",\"section\":\"73\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"low\",\"reason\":\"Section 73 deals with damages for breach of contract, which may be relevant if interest or penalties are claimed.\"}],\"research_questions\":[{\"question_id\":\"Q1\",\"question\":\"What is the standard limitation period for a suit to recover a simple loan under the Limitation Act?\",\"related_issue_ids\":[\"I1\"],\"priority\":\"high\",\"source_types\":[\"statute\",\"case_law\",\"secondary_commentary\"]},{\"question_id\":\"Q2\",\"question\":\"How does acknowledgment of debt or part payment affect the limitation period under the Limitation Act?\",\"related_issue_ids\":[\"I2\"],\"priority\":\"medium\",\"source_types\":[\"statute\",\"case_law\",\"secondary_commentary\"]},{\"question_id\":\"Q3\",\"question\":\"Does the Limitation Act prescribe different limitation periods for written versus oral loan agreements?\",\"related_issue_ids\":[\"I3\"],\"priority\":\"medium\",\"source_types\":[\"statute\",\"secondary_commentary\"]},{\"question_id\":\"Q4\",\"question\":\"What statutory exceptions or special provisions could extend, suspend, or revive the limitation period for loan recovery?\",\"related_issue_ids\":[\"I4\"],\"priority\":\"low\",\"source_types\":[\"statute\",\"case_law\",\"secondary_commentary\"]}]}",
+      "refusal": null,
+      "reasoning": "We need to produce JSON matching ResearchPlan schema. Let's parse requirements.\n\nUser query: \"Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?\" No jurisdiction stated. Could infer India? Not explicit. The query mentions \"borrowed money\" and \"limitation rules\". Could be Indian law (Limitation Act, 1963). But not stated. According to step 1: If not stated, but places, currency, or named statutes imply, use inferred_from_query. No such. So jurisdiction = 'Unknown', basis = 'unknown', reason: \"User did not specify any jurisdictional indicators.\"\n\nBut we can make an assumption for planning: assume Indian law. That goes into assumptions list: \"Assume Indian jurisdiction (India) for the purpose of research.\"\n\nNow facts_provided: list statements: \"Someone borrowed money from me several years ago and has not repaid it.\" Also \"What limitation rules might apply to a recovery claim?\" That's a question, not fact. So facts: \"Borrower borrowed money from the user several years ago.\" \"Borrower has not repaid the loan.\" That's it.\n\nAssumptions: we assume the loan is a simple debt, not secured, no written contract, etc. Also assume Indian law.\n\nInformation gaps: Need date of loan, exact amount, any written agreement, whether any acknowledgment, any part performance, any interest, any written notice, any prior legal action, etc. Also need to know if any specific limitation period for simple contracts (e.g., 3 years under Limitation Act). Also need to know if any acknowledgment or part payment resets limitation. Also need to know if any specific statutes like the Indian Contract Act, 1872, or the Limitation Act, 1963. Also need to know if the loan is a \"contract of loan\" under the Indian Contract Act.\n\nNow legal issues: distinct issues phrased as questions.\n\nPotential issues:\n\nI1: What is the applicable limitation period for a claim to recover a simple loan under Indian law?\n\nI2: Does any acknowledgment of debt or part payment affect the limitation period?\n\nI3: Are there any exceptions or extensions (e.g., if the loan is a \"contract of guarantee\" or \"loan for business\")?\n\nI4: Does the Limitation Act differentiate between written and oral agreements for loan recovery?\n\nI5: What is the effect of the passage of \"several years\" on the enforceability of the claim?\n\nBut maybe we can keep to 3-4 issues.\n\nKey concepts: \"Limitation period\", \"contract of loan\", \"Indian Contract Act, 1872\", \"Limitation Act, 1963\", \"acknowledgment of debt\", \"part payment\", \"prescriptive period\", \"suit\", \"recovery claim\", \"statute of limitations\", \"running of limitation\", \"extension of limitation\", \"discovery rule\".\n\nProvision leads: Suggest Acts.\n\n- Limitation Act, 1963 – Section 5 (prescribes limitation period for suits for the recovery of money). Confidence high. Origin analyst_suggestion. Reason: Section 5 deals with suits for the recovery of money.\n\n- Limitation Act, 1963 – Section 6 (extension of limitation period in case of acknowledgment). Confidence medium.\n\n- Indian Contract Act, 1872 – Section 73 (damages for breach of contract). Might be relevant for interest. Confidence low.\n\n- Indian Contract Act, 1872 – Section 58 (contract of loan). Actually Section 58 defines \"contract of loan\". Confidence medium.\n\n- Limitation Act, 1963 – Section 18 (presumption of date of contract). Might be relevant. Confidence low.\n\nNow research questions: For each issue, create question, link issue ids, priority, source types.\n\nPriorities: high for main limitation period (I1). Medium for acknowledgment effect (I2). Medium for written vs oral (I4). Low for exceptions (I3). Provide source types: statute, case law, secondary commentary.\n\nNow fact_sufficiency: partially_sufficient (since we have basic facts but missing details). Provide.\n\nNow clarification_questions: At most 3 short questions to user, most important first, whose answers would change research. Since we need date of loan, existence of written agreement, any acknowledgment or part payment. So three questions:\n\n1. When was the loan made (exact date or year)?\n2. Was there a written agreement or any written acknowledgment of the debt?\n3. Has any part of the loan been repaid or any acknowledgment of the debt been made since the loan?\n\nNow compile JSON.\n\nCheck schema: fields required: original_query, jurisdiction, jurisdiction_basis, jurisdiction_reason, areas_of_law, facts_provided, assumptions, information_gaps, fact_sufficiency, clarification_questions, legal_issues, key_concepts, provision_leads, research_questions.\n\nareas_of_law: \"Contract law\", \"Limitation law\" maybe \"Civil Procedure\". Use array.\n\nNow produce JSON compact (no pretty). Ensure all required fields present.\n\nLet's draft.\n\nLegal issues array objects with issue_id, issue, why_it_matters.\n\nKey concepts array strings.\n\nProvision leads array objects with act, section, origin, verification_status, confidence, reason.\n\nResearch questions array objects with question_id, question, related_issue_ids, priority, source_types.\n\nNow produce final JSON.\n\n",
+      "reasoning_details": [
+       {
+        "type": "reasoning.text",
+        "text": "We need to produce JSON matching ResearchPlan schema. Let's parse requirements.\n\nUser query: \"Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?\" No jurisdiction stated. Could infer India? Not explicit. The query mentions \"borrowed money\" and \"limitation rules\". Could be Indian law (Limitation Act, 1963). But not stated. According to step 1: If not stated, but places, currency, or named statutes imply, use inferred_from_query. No such. So jurisdiction = 'Unknown', basis = 'unknown', reason: \"User did not specify any jurisdictional indicators.\"\n\nBut we can make an assumption for planning: assume Indian law. That goes into assumptions list: \"Assume Indian jurisdiction (India) for the purpose of research.\"\n\nNow facts_provided: list statements: \"Someone borrowed money from me several years ago and has not repaid it.\" Also \"What limitation rules might apply to a recovery claim?\" That's a question, not fact. So facts: \"Borrower borrowed money from the user several years ago.\" \"Borrower has not repaid the loan.\" That's it.\n\nAssumptions: we assume the loan is a simple debt, not secured, no written contract, etc. Also assume Indian law.\n\nInformation gaps: Need date of loan, exact amount, any written agreement, whether any acknowledgment, any part performance, any interest, any written notice, any prior legal action, etc. Also need to know if any specific limitation period for simple contracts (e.g., 3 years under Limitation Act). Also need to know if any acknowledgment or part payment resets limitation. Also need to know if any specific statutes like the Indian Contract Act, 1872, or the Limitation Act, 1963. Also need to know if the loan is a \"contract of loan\" under the Indian Contract Act.\n\nNow legal issues: distinct issues phrased as questions.\n\nPotential issues:\n\nI1: What is the applicable limitation period for a claim to recover a simple loan under Indian law?\n\nI2: Does any acknowledgment of debt or part payment affect the limitation period?\n\nI3: Are there any exceptions or extensions (e.g., if the loan is a \"contract of guarantee\" or \"loan for business\")?\n\nI4: Does the Limitation Act differentiate between written and oral agreements for loan recovery?\n\nI5: What is the effect of the passage of \"several years\" on the enforceability of the claim?\n\nBut maybe we can keep to 3-4 issues.\n\nKey concepts: \"Limitation period\", \"contract of loan\", \"Indian Contract Act, 1872\", \"Limitation Act, 1963\", \"acknowledgment of debt\", \"part payment\", \"prescriptive period\", \"suit\", \"recovery claim\", \"statute of limitations\", \"running of limitation\", \"extension of limitation\", \"discovery rule\".\n\nProvision leads: Suggest Acts.\n\n- Limitation Act, 1963 – Section 5 (prescribes limitation period for suits for the recovery of money). Confidence high. Origin analyst_suggestion. Reason: Section 5 deals with suits for the recovery of money.\n\n- Limitation Act, 1963 – Section 6 (extension of limitation period in case of acknowledgment). Confidence medium.\n\n- Indian Contract Act, 1872 – Section 73 (damages for breach of contract). Might be relevant for interest. Confidence low.\n\n- Indian Contract Act, 1872 – Section 58 (contract of loan). Actually Section 58 defines \"contract of loan\". Confidence medium.\n\n- Limitation Act, 1963 – Section 18 (presumption of date of contract). Might be relevant. Confidence low.\n\nNow research questions: For each issue, create question, link issue ids, priority, source types.\n\nPriorities: high for main limitation period (I1). Medium for acknowledgment effect (I2). Medium for written vs oral (I4). Low for exceptions (I3). Provide source types: statute, case law, secondary commentary.\n\nNow fact_sufficiency: partially_sufficient (since we have basic facts but missing details). Provide.\n\nNow clarification_questions: At most 3 short questions to user, most important first, whose answers would change research. Since we need date of loan, existence of written agreement, any acknowledgment or part payment. So three questions:\n\n1. When was the loan made (exact date or year)?\n2. Was there a written agreement or any written acknowledgment of the debt?\n3. Has any part of the loan been repaid or any acknowledgment of the debt been made since the loan?\n\nNow compile JSON.\n\nCheck schema: fields required: original_query, jurisdiction, jurisdiction_basis, jurisdiction_reason, areas_of_law, facts_provided, assumptions, information_gaps, fact_sufficiency, clarification_questions, legal_issues, key_concepts, provision_leads, research_questions.\n\nareas_of_law: \"Contract law\", \"Limitation law\" maybe \"Civil Procedure\". Use array.\n\nNow produce JSON compact (no pretty). Ensure all required fields present.\n\nLet's draft.\n\nLegal issues array objects with issue_id, issue, why_it_matters.\n\nKey concepts array strings.\n\nProvision leads array objects with act, section, origin, verification_status, confidence, reason.\n\nResearch questions array objects with question_id, question, related_issue_ids, priority, source_types.\n\nNow produce final JSON.\n\n",
+        "format": "openai-responses-v1",
+        "index": 0
+       }
+      ]
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 1942,
+    "completion_tokens": 2154,
+    "total_tokens": 4096,
+    "cost": 0.0021702,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0021702,
+     "upstream_inference_prompt_cost": 0.00064086,
+     "upstream_inference_completions_cost": 0.00152934
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1112,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  }
+ },
+ {
+  "n": 2,
+  "start": 4.93,
+  "stage": "choosing",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "openrouter.ai",
+  "path": "/api/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a legal research librarian for Indian statutes. You choose which sections a lawyer should read. You see titles, not the full text, so you never say what the law is."
+    },
+    {
+     "role": "user",
+     "content": "For each question, choose ids from the lists below.\n- core: must be read to answer the question. Think of the right or duty itself, the remedy, its conditions and exceptions, who decides and how to apply, and any time limit, as far as the question asks for them.\n- supporting: may add something.\n- Choose few. A title that only shares a word with the question is not a reason.\n- A title may say it in other words than the user: \"Dissolution of marriage\" is a divorce.\n- If no title fits, leave both lists empty. Use only ids that are listed.\n- Some titles are followed by one line of the section, in quotes, because its words are close to a question. That is not a recommendation: a section without a line may matter more.\n\nTHE USER'S QUERY:\nSomeone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?\n\nQUESTIONS:\nQ1: What is the standard limitation period for a suit to recover a simple loan under the Limitation Act?\nQ2: How does acknowledgment of debt or part payment affect the limitation period under the Limitation Act?\nQ3: Does the Limitation Act prescribe different limitation periods for written versus oral loan agreements?\nQ4: What statutory exceptions or special provisions could extend, suspend, or revive the limitation period for loan recovery?\n\nCONTENTS:\nA1: The Limitation Act, 1963\nA1-1 Short title, extent and commencement\nA1-2 Definitions\nA1-3 Bar of limitation\nA1-4 Expiry of prescribed period when court is closed\nA1-5 Extension of prescribed period in certain cases\nA1-6 Legal disability\nA1-7 Disability of one of several persons\nA1-8 Special exceptions | \"Nothing in section 6 or in section 7 applies to suits to enforce rights of pre-emption, or shall be deemed to extend, for more than three years from the cessation of the ...\"\nA1-9 Continuous running of time | \"Provided that, where letters of administration to the estate of a creditor have been granted to his debtor, the running of the period of limitation for a suit to recover ...\"\nA1-10 Suits against trustees and their representatives\nA1-11 Suits on contracts entered into outside the territories to which the Act extends\nA1-12 Exclusion of time in legal proceedings\nA1-13 Exclusion of time in cases where leave to sue or appeal as a pauper is applied for\nA1-14 Exclusion of time of proceeding bona fide in court without jurisdiction\nA1-15 Exclusion of time in certain other cases\nA1-16 Effect of death on or before the accrual of the right to sue\nA1-17 Effect of fraud or mistake | \"(1) Where, in the case of any suit or application for which a period of limitation is prescribed by this Act,— (a) the suit or application is based upon the fraud of the ...\"\nA1-18 Effect of acknowledgment in writing | \"(1) Where, before the expiration of the prescribed period for a suit or application in respect of any property or right, an acknowledgment of liability in respect of ...\"\nA1-19 Effect of payment on account of debt or of interest on legacy | \"Where payment on account of a debt or of interest on a legacy is made before the expiration of the prescribed period by the person liable to pay the debt or legacy or by ...\"\nA1-20 Effect of acknowledgment or payment by another person | \"(2) Nothing in the said sections renders one of several joint contractors, partners, executors or mortgagees chargeable by reason only of a written acknowledgment signed ...\"\nA1-21 Effect of substituting or adding new plaintiff or defendant\nA1-22 Continuing breaches and torts\nA1-23 Suits for compensation for acts not actionable without special damage\nA1-24 Computation of time mentioned in instruments\nA1-25 Acquisition of easements by prescription\nA1-26 Exclusion in favour of reversioner of servient tenement\nA1-27 Extinguishment of right to property\nA1-29 Savings | \"(2) Where any special or local law prescribes for any suit, appeal or application a period of limitation different from the period prescribed by the Schedule, the ...\"\nA1-30 Provision for suits, etc., for which the prescribed period is shorter than the period prescribed by the Indian Limitation Act, 1908\nA1-31 Provisions as to barred or pending suits, etc\nA1 Schedule, some entries:\nA1-S1-5 For an account and a share of the profits of a dissolved partnership. Three years. The date of the dissolution\nA1-S1-13 For the balance of money advanced in payment of goods to be delivered. Three years. When the goods ought to be\nA1-S1-19 For money payable for money lent. Three years. When the loan is made.\nA1-S1-21 For money lent under an agreement that it shall be payable on demand. Three years. When the loan is made.\nA1-S1-22 For money deposited under an agreement that it shall be payable on demand, including money of a customer in th\nA1-S1-26 For money payable to the plaintiff for money found to be due from the defendant to the plaintiff on accounts s\nA1-S1-28 On a single bond, where a day is specified for payment. Three years. The day so specified.\nA1-S1-33 On a bill of exchange accepted payable at a particular place. Three years. When the bill is presented at that \nA1-S1-36 On a promissory note or bond payable by instalments. Three years. The expiration of the first term of payment \nA1-S1-42 By a surety against the principal debtor. Three years. When the surety pays the creditor.\nA1-S1-44 (a) On a policy of insurance when the sum insured is payable after proof of the death has been given to or rec\nA1-S1-45 By the assured to recover premia paid under a policy voidable at the election of the insurers. Three years. Wh\nA1-S1-48 For contribution by a party who has paid the whole or more than his share of the amount due under a joint decr\nA1-S1-49 By a co-trustee to enforce against the estate of a deceased trustee a claim for contribution. Three years. Whe\nA1-S1-53 By a vendor of immovable property for personal payment of unpaid purchase-money. Three years. The time fixed f\nA1-S1-55 For compensation for the breach of any contract, express or implied not herein specially provided for. Three y\nA1-S1-62 To enforce payment of money secured by a mortgage or otherwise charged upon immovable property. Twelve years. \nA1-S1-67 By a landlord to recover possession from a tenant. Twelve years. When the tenancy is determined.\nA1-S1-70 To recover movable property deposited or pawned from a depositary or pawnee. Three years. The date of refusal \nA1-S1-71 To recover movable property deposited or pawned, and afterwards bought from the depository or pawnee for a val\nA1-S1-72 For compensation for doing or for omitting to do an act alleged to be in pursuance of any enactment in force f\nA1-S1-76 For compensation for slander. One year. When the words are spoken, or, if the words are not actionable in them\nA1-S1-97 To enforce a right of pre-emption whether the right is founded on law or general usage or on special contract.\nA1-S1-98 By a person against whom ^1[an order referred to in rule 63 or in rule 103] of Order XXI of the Code of Civil \nA1-S1-136 For the execution of any decree (other than a decree granting a mandatory injunction) or order of any civil co\n\nA2: The Indian Contract Act, 1872 (only 47 of its 268 sections are listed)\nA2-1 Short title\nA2-6 Revocation how made\nA2-10 What agreements are contracts\nA2-16 \"Undue influence\" defined\nA2-17 \"Fraud\" defined\nA2-18 \"Misrepresentation\" defined\nA2-19 Voidability of agreements without free consent\nA2-19A Power to set aside contract induced by undue influence\nA2-21 Effect of mistakes as to law\nA2-23 What considerations and objects are lawful, and what not\nA2-24 Agreement void, if considerations and objects unlawful in part\nA2-25 Agreement without consideration, void, unless it is in writing and registered, or is a promise to compensate for something done, or is a promise to pay a debt barred by limitation law | \"1,000, but the debt is barred by the Limitation Act.\"\nA2-26 Agreement in restraint of marriage, void\nA2-27 Agreement in restraint of trade, void\nA2-28 Agreements in restraint of legal proceeding void | \"Exception 1.—Saving of contract to refer to arbitration dispute that may arise.—This section shall not render illegal a contract, by which two or more persons agree that ...\"\nA2-29 Agreements void for uncertainty\nA2-30 Agreements by way of wager, void\nA2-31 \"Contingent contract\" defined\nA2-35 When contracts become void which are contingent on happening of specified event within fixed time . When contracts may be enforced, which are contingent on specified event not happening within fixed time\nA2-43 Any one of joint promisors may be compelled to perform\nA2-50 Performance in manner or at time prescribed or sanctioned by promise\nA2-59 Application of payment where debt to be discharged is indicated\nA2-60 Application of payment where debt to be discharged is not indicated | \"Where the debtor has omitted to intimate and there are no other circumstances indicating to which debt the payment is to be applied, the creditor may apply it at his ...\"\nA2-61 Application of payment where neither party appropriates | \"Where neither party makes any appropriation, the payment shall be applied in discharge of the debts in order of time, whether they are or are not barred by the law in ...\"\nA2-62 Effect of novation, rescission, and alteration of contract\nA2-63 Promise may dispense with or remit performance of promise\nA2-64 Consequences of rescission of voidable contract\nA2-68 Claim for necessaries supplied to person incapable of contracting, or on his account\nA2-72 Liability of person to whom money is paid, or thing delivered, by mistake or under coercion\nA2-74 Compensation for breach of contract where penalty stipulated for\nA2-125 Rights of indemnity-holder when sued\nA2-126 \"Contract of guarantee\", \"surety\", \"principal debtor\" and \"creditor\" | \"A guarantee may be either oral or written.\"\nA2-127 Consideration for guarantee\nA2-131 Revocation of continuing guarantee by surety's death\nA2-132 Liability of two persons, primarily liable, not affected by arrangement between them that one shall be surety on others default\nA2-133 Discharge of surety by variance in terms of contract\nA2-136 Surety not discharged when agreement made with third person to give time to principal debtor\nA2-137 Creditor's forbearance to sue does not discharge surety\nA2-144 Guarantee on contract that creditor shall not act on it until co-surety joins\nA2-145 Implied promise to indemnify surety\nA2-146 Co-sureties liable to contribute equally\nA2-147 Liability of co-sureties bound in different sums\nA2-159 Restoration of goods lent gratuitously\nA2-165 Bailment by several joint owners\nA2-194 Relation between principal and person duly appointed by agent to act in business of agency\nA2-219 When agent's remuneration becomes due\nA2-226 Enforcement and consequences of agent's contracts"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 3000,
+   "reasoning_effort": "low",
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "QuestionPicks": {
+        "properties": {
+         "question_id": {
+          "title": "Question Id",
+          "type": "string"
+         },
+         "core": {
+          "description": "Ids of sections that must be read to answer the question. At most 4.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Core",
+          "type": "array"
+         },
+         "supporting": {
+          "description": "Ids of sections that may add something. At most 2.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Supporting",
+          "type": "array"
+         }
+        },
+        "required": [
+         "question_id",
+         "core",
+         "supporting"
+        ],
+        "title": "QuestionPicks",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "properties": {
+       "picks": {
+        "items": {
+         "$ref": "#/$defs/QuestionPicks"
+        },
+        "title": "Picks",
+        "type": "array"
+       }
+      },
+      "required": [
+       "picks"
+      ],
+      "title": "SectionPicks",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "SectionPicks",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.0,
+   "provider": {
+    "only": [
+     "groq"
+    ],
+    "require_parameters": true
+   }
+  },
+  "status": 200,
+  "seconds": 1.32,
+  "rate_headers": {},
+  "response_body": {
+   "id": "gen-1798274113-5pM6VnHIYkDPX0pImZfK",
+   "object": "chat.completion",
+   "created": 1798274113,
+   "model": "openai/gpt-oss-120b",
+   "provider": "Groq",
+   "system_fingerprint": "fp_ab8e9db042",
+   "service_tier": "on_demand",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"picks\": [\n    {\n      \"question_id\": \"Q1\",\n      \"core\": [\"A1-3\", \"A1-S1-19\"],\n      \"supporting\": [\"A1-5\"]\n    },\n    {\n      \"question_id\": \"Q2\",\n      \"core\": [\"A1-18\", \"A1-19\"],\n      \"supporting\": [\"A1-5\"]\n    },\n    {\n      \"question_id\": \"Q3\",\n      \"core\": [\"A1-3\", \"A1-29\"],\n      \"supporting\": []\n    },\n    {\n      \"question_id\": \"Q4\",\n      \"core\": [\"A1-5\", \"A1-6\", \"A1-12\", \"A1-17\"],\n      \"supporting\": [\"A1-18\", \"A1-19\"]\n    }\n  ]\n}",
+      "refusal": null,
+      "reasoning": "We need to output SectionPicks JSON with picks for each question. Identify core ids.\n\nQ1: standard limitation period for simple loan. From schedule: A1-S1-19 \"money payable for money lent\" three years. Also maybe A1-3 Bar of limitation general. Core likely A1-3 and A1-S1-19. Limit to 4 core. Choose those. Supporting maybe A1-5 extension etc.\n\nQ2: acknowledgment or part payment effect. Core: A1-18 Effect of acknowledgment in writing, A1-19 Effect of payment on account. Also A1-20 maybe. Core two. Supporting maybe A1-5 extension.\n\nQ3: different periods for written vs oral loan agreements. Schedule maybe distinguishes? Not sure. Might be A1-3 general bar and A1-29 Savings (different periods). But specific? Probably none. Could leave empty? But there is A1-3 and A1-29. Core maybe A1-3 and A1-29. Supporting none.\n\nQ4: statutory exceptions or special provisions to extend/suspend/revive. Core: A1-5 Extension of prescribed period in certain cases, A1-6 Legal disability, A1-12 Exclusion of time in legal proceedings, A1-16 Effect of death, A1-17 Effect of fraud, A1-18 acknowledgment, A1-19 payment, A1-24 Computation of time, A1-29 Savings. Need up to 4 core. Choose A1-5, A1-6, A1-12, A1-17. Supporting maybe A1-18, A1-19.\n\nNow format.",
+      "reasoning_details": [
+       {
+        "type": "reasoning.text",
+        "text": "We need to output SectionPicks JSON with picks for each question. Identify core ids.\n\nQ1: standard limitation period for simple loan. From schedule: A1-S1-19 \"money payable for money lent\" three years. Also maybe A1-3 Bar of limitation general. Core likely A1-3 and A1-S1-19. Limit to 4 core. Choose those. Supporting maybe A1-5 extension etc.\n\nQ2: acknowledgment or part payment effect. Core: A1-18 Effect of acknowledgment in writing, A1-19 Effect of payment on account. Also A1-20 maybe. Core two. Supporting maybe A1-5 extension.\n\nQ3: different periods for written vs oral loan agreements. Schedule maybe distinguishes? Not sure. Might be A1-3 general bar and A1-29 Savings (different periods). But specific? Probably none. Could leave empty? But there is A1-3 and A1-29. Core maybe A1-3 and A1-29. Supporting none.\n\nQ4: statutory exceptions or special provisions to extend/suspend/revive. Core: A1-5 Extension of prescribed period in certain cases, A1-6 Legal disability, A1-12 Exclusion of time in legal proceedings, A1-16 Effect of death, A1-17 Effect of fraud, A1-18 acknowledgment, A1-19 payment, A1-24 Computation of time, A1-29 Savings. Need up to 4 core. Choose A1-5, A1-6, A1-12, A1-17. Supporting maybe A1-18, A1-19.\n\nNow format.",
+        "format": "openai-responses-v1",
+        "index": 0
+       }
+      ]
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 2855,
+    "completion_tokens": 548,
+    "total_tokens": 3403,
+    "cost": 0.00133123,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00133123,
+     "upstream_inference_prompt_cost": 0.00094215,
+     "upstream_inference_completions_cost": 0.00038908
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 349,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  }
+ },
+ {
+  "n": 3,
+  "start": 6.29,
+  "stage": "researching",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "openrouter.ai",
+  "path": "/api/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Legal Researcher. You are a careful legal researcher for Indian law. You work only from the statutory text you are given, retrieved from India Code. You never write statutory text from memory, never invent case law or citations, and never describe retrieved text as legally verified. When a retrieval failed or a question needs sources you do not have, you say so plainly instead of filling the gap.\nYour personal goal is: Analyse official statutory text retrieved for a legal research plan, and report exactly what that text does and does not establish."
+    },
+    {
+     "role": "user",
+     "content": "\nCurrent Task: Answer the research questions using ONLY the numbered passages below.\n\nUSER'S QUERY:\nSomeone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?\n\nRESEARCH QUESTIONS:\n- Q1 [high]: What is the standard limitation period for a suit to recover a simple loan under the Limitation Act?\n- Q2 [medium]: How does acknowledgment of debt or part payment affect the limitation period under the Limitation Act?\n- Q3 [medium]: Does the Limitation Act prescribe different limitation periods for written versus oral loan agreements?\n- Q4 [low]: What statutory exceptions or special provisions could extend, suspend, or revive the limitation period for loan recovery?\n\nRETRIEVED TEXT:\nSECTION 1: Limitation Act, 1963, s. 3 (Bar of limitation) | shown whole\n[E1] (1) Subject to the provisions contained in sections 4 to 24 (inclusive), every suit instituted, appeal preferred, and application made after the prescribed period shall be dismissed, although limitation has not been set up as a defence.\n[E2] (2) For the purposes of this Act,--\n[E3] (a) a suit is instituted,--\n(i) in an ordinary case, when the plaint is presented to the proper officer;\n(ii) in the case of a pauper, when his application for leave to sue as a pauper is made; and\n(iii) in the case of a claim against a company which is being wound up by the court, when the claimant first sends in his claim to the official liquidator;\n[E4] (b) any claim by way of a set off or a counter claim, shall be treated as a separate suit and shall be deemed to have been instituted--\n(i) in the case of a set off, on the same date as the suit in which the set off is pleaded;\n(ii) in the case of a counter claim, on the date on which the counter claim is made in court;\n[E5] (c) an application by notice of motion in a High Court is made when the application is presented to the proper officer of that court.\n\nSECTION 2: Limitation Act, 1963, s. 18 (Effect of acknowledgment in writing) | shown whole\n[E6] (1) Where, before the expiration of the prescribed period for a suit or application in respect of any property or right, an acknowledgment of liability in respect of such property or right has been made in writing signed by the party against whom such property or right is claimed, or by any person through whom he derives his title or liability, a fresh period of limitation shall be computed from the time when the acknowledgment was so signed.\n[E7] (2) Where the writing containing the acknowledgment is undated, oral evidence may be given of the time when it was signed; but subject to the provisions of the Indian Evidence Act, 1872 (1 of 1872), oral evidence of its contents shall not be received.\nExplanation.—For the purposes of this section,—\n[E8] (a) an acknowledgment may be sufficient though it omits to specify the exact nature of the property or right, or avers that the time for payment, delivery, performance or enjoyment has not yet come or is accompanied by a refusal to pay, deliver, perform or permit to enjoy, or is coupled with a claim to set off, or is addressed to a person other than a person entitled to the property or right,\n[E9] (b) the word \"signed\" means signed either personally or by an agent duly authorised in this behalf, and\n[E10] (c) an application for the execution of a decree or order shall not be deemed to be an application in respect of any property or right.\n\nSECTION 3: Limitation Act, 1963, s. 5 (Extension of prescribed period in certain cases) | shown whole\n[E11] Any appeal or any application, other than an application under any of the provisions of Order XXI of the Code of Civil Procedure, 1908 (5 of 1908), may be admitted after the prescribed period if the appellant or the applicant satisfies the court that he had sufficient cause for not preferring the appeal or making the application within such period.\nExplanation.--The fact that the appellant or the applicant was misled by any order, practice or judgment of the High Court in ascertaining or computing the prescribed period may be sufficient cause within the meaning of this section.\n\nSCHEDULE 4: Limitation Act, 1963, Schedule, article 19 (FIRST DIVISION—SUITS; PART II.—SUITS RELATING TO CONTRACTS; columns: Description of suit Period of limitation Time from which period begins to run) | shown whole\n[E12] 19. For money payable for money lent. Three years. When the loan is made.\n\nSECTION 5: Limitation Act, 1963, s. 19 (Effect of payment on account of debt or of interest on legacy) | shown whole\n[E13] Where payment on account of a debt or of interest on a legacy is made before the expiration of the prescribed period by the person liable to pay the debt or legacy or by his agent duly authorised in this behalf, a fresh period of limitation shall be computed from the time when the payment was made:\nProvided that, save in the case of payment of interest made before the 1st day of January, 1928, an acknowledgment of the payment appears in the handwriting of, or in a writing signed by, the person making the payment.\nExplanation.—For the purposes of this section,—\n[E14] (a) where mortgaged land is in the possession of the mortgagee, the receipt of the rent or produce of such land shall be deemed to be a payment;\n[E15] (b) \"debt\" does not include money payable under a decree or order of a court.\n\nSECTION 6: Limitation Act, 1963, s. 29 (Savings) | shown whole\n[E16] (1) Nothing in this Act shall affect section 25 of the Indian Contract Act, 1872 (9 of 1872).\n[E17] (2) Where any special or local law prescribes for any suit, appeal or application a period of limitation different from the period prescribed by the Schedule, the provisions of section 3 shall apply as if such period were the period prescribed by the Schedule and for the purpose of determining any period of limitation prescribed for any suit, appeal or application by any special or local law, the provisions contained in sections 4 to 24 (inclusive) shall apply only in so far as, and to the extent to which, they are not expressly excluded by such special or local law.\n[E18] (3) Save as otherwise provided in any law for the time being in force with respect to marriage and divorce, nothing in this Act shall apply to any suit or other proceeding under any such law.\n[E19] (4) Sections 25 and 26 and the definition of \"easement\" in section 2 shall not apply to cases arising in the territories to which the Indian Easements Act, 1882 (5 of 1882), may for the time being extend.\n\nSECTION 7: Limitation Act, 1963, s. 6 (Legal disability) | shown whole\n[E20] (1) Where a person entitled to institute a suit or make an application for the execution of a decree is, at the time from which the prescribed period is to be reckoned, a minor or insane, or an idiot, he may institute the suit or make the application within the same period after the disability has ceased, as would otherwise have been allowed from the time specified therefor in the third column of the Schedule.\n[E21] (2) Where such person is, at the time from which the prescribed period is to be reckoned, affected by two such disabilities, or where, before his disability has ceased, he is affected by another disability, he may institute the suit or make the application within the same period after both disabilities have ceased, as would otherwise have been allowed from the time so specified.\n[E22] (3) Where the disability continues up to the death of that person, his legal representative may institute the suit or make the application within the same period after the death, as would otherwise have been allowed from the time so specified.\n[E23] (4) Where the legal representative referred to in sub-section (3) is, at the date of the death of the person whom he represents, affected by any such disability, the rules contained in sub-sections (1) and (2) shall apply.\n[E24] (5) Where a person under disability dies after the disability ceases but within the period allowed to him under this section, his legal representative may institute the suit or make the application within the same period after the death, as would otherwise have been available to that person had he not died.\nExplanation.For the purposes of this section, \"minor\" includes a child in the womb.\n\nSECTION 8: Limitation Act, 1963, s. 12 (Exclusion of time in legal proceedings) | shown whole\n[E25] (1) In computing the period of limitation for any suit, appeal or application, the day from which such period is to be reckoned, shall be excluded.\n[E26] (2) In computing the period of limitation for an appeal or an application for leave to appeal or for revision or for review of a judgment, the day on which the judgment complained of was pronounced and the time requisite for obtaining a copy of the decree, sentence or order appealed from or sought to be revised or reviewed shall be excluded.\n[E27] (3) Where a decree or order is appealed from or sought to be revised or reviewed, or where an application is made for leave to appeal from a decree or order, the time requisite for obtaining a copy of the judgment ^2 *** shall also be excluded.\n[E28] (4) In computing the period of limitation for an application to set aside an award, the time requisite for obtaining a copy of the award shall be excluded.\nExplanation.—In computing under this section the time requisite for obtaining a copy of a decree or an order, any time taken by the court to prepare the decree or order before an application for a copy thereof is made shall not be excluded.\n\nNOT RETRIEVED (you know nothing about what these say):\n- Limitation Act, 1963, s. 17\n\nRules:\n1. A finding is one statement in your own words plus evidence_ids: the passages that support it, e.g. [\"E3\"]. Do not copy statutory text, section lists or URLs; the passages are added to the report for you.\n2. Say no more than the cited passages say. Keep their conditions, exceptions and limits (\"subject to\", \"unless\", \"as may be prescribed\") in the statement. Do not use a section for something it is not about.\n3. Report every passage that bears on a question, including one that cuts the other way.\n4. status: answered (fully; gap_type none, gap null), partially_answered (findings and a gap), or unanswered (no findings, a gap).\n5. gap: one sentence on what is not answered. Not finding something here does not mean the law lacks it: parts marked \"not shown\" and texts under NOT RETRIEVED may contain it.\n\nThis is the expected criteria for your final answer: One entry per research question: status, findings with evidence_ids, gap_type and gap.\nyou MUST return the actual complete content as the final answer, not a summary.\n\nProvide your complete response:"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 8192,
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "AnswerFinding": {
+        "properties": {
+         "statement": {
+          "description": "What the cited passages establish for this question, in your own words.",
+          "title": "Statement",
+          "type": "string"
+         },
+         "evidence_ids": {
+          "description": "Ids of the passages that support the statement, e.g. ['E3'].",
+          "items": {
+           "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+         }
+        },
+        "required": [
+         "statement",
+         "evidence_ids"
+        ],
+        "title": "AnswerFinding",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "AnswerQuestion": {
+        "properties": {
+         "question_id": {
+          "title": "Question Id",
+          "type": "string"
+         },
+         "status": {
+          "enum": [
+           "answered",
+           "partially_answered",
+           "unanswered"
+          ],
+          "title": "Status",
+          "type": "string"
+         },
+         "findings": {
+          "description": "Empty if unanswered.",
+          "items": {
+           "$ref": "#/$defs/AnswerFinding"
+          },
+          "title": "Findings",
+          "type": "array"
+         },
+         "gap_type": {
+          "description": "Main reason the question is not fully answered; 'none' if answered.",
+          "enum": [
+           "none",
+           "not_in_text_shown",
+           "section_not_retrieved",
+           "needs_case_law",
+           "needs_rules_or_notifications",
+           "needs_facts"
+          ],
+          "title": "Gap Type",
+          "type": "string"
+         },
+         "gap": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "One sentence: which part is not answered. null only if answered.",
+          "title": "Gap"
+         }
+        },
+        "required": [
+         "question_id",
+         "status",
+         "findings",
+         "gap_type",
+         "gap"
+        ],
+        "title": "AnswerQuestion",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "description": "What the Legal Researcher returns (the response_format sent to Groq).",
+      "properties": {
+       "question_results": {
+        "description": "Exactly one entry per research question.",
+        "items": {
+         "$ref": "#/$defs/AnswerQuestion"
+        },
+        "title": "Question Results",
+        "type": "array"
+       }
+      },
+      "required": [
+       "question_results"
+      ],
+      "title": "ResearcherAnswer",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "ResearcherAnswer",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.2,
+   "provider": {
+    "only": [
+     "groq"
+    ],
+    "require_parameters": true
+   }
+  },
+  "status": 200,
+  "seconds": 2.62,
+  "rate_headers": {},
+  "response_body": {
+   "id": "gen-1798274114-KEG6Cxv0VMBezYpK5jrN",
+   "object": "chat.completion",
+   "created": 1798274114,
+   "model": "openai/gpt-oss-120b",
+   "provider": "Groq",
+   "system_fingerprint": "fp_f78e8edd60",
+   "service_tier": "on_demand",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "stop",
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"question_results\": [\n    {\n      \"question_id\": \"Q1\",\n      \"status\": \"answered\",\n      \"findings\": [\n        {\n          \"statement\": \"The Limitation Act provides a three‑year limitation period for a suit to recover money lent, and the period starts when the loan is made.\",\n          \"evidence_ids\": [\"E12\"]\n        }\n      ],\n      \"gap_type\": \"none\",\n      \"gap\": null\n    },\n    {\n      \"question_id\": \"Q2\",\n      \"status\": \"answered\",\n      \"findings\": [\n        {\n          \"statement\": \"An acknowledgment of liability in writing signed by the debtor (or authorized agent) gives rise to a fresh limitation period computed from the date of the acknowledgment (E6), and a payment on account of the debt also gives rise to a fresh limitation period computed from the date of the payment, provided the payment is acknowledged in writing (E13).\",\n          \"evidence_ids\": [\"E6\", \"E13\"]\n        }\n      ],\n      \"gap_type\": \"none\",\n      \"gap\": null\n    },\n    {\n      \"question_id\": \"Q3\",\n      \"status\": \"unanswered\",\n      \"findings\": [],\n      \"gap_type\": \"not_in_text_shown\",\n      \"gap\": \"The retrieved passages do not contain any provision that distinguishes the limitation period for written versus oral loan agreements.\"\n    },\n    {\n      \"question_id\": \"Q4\",\n      \"status\": \"answered\",\n      \"findings\": [\n        {\n          \"statement\": \"An acknowledgment of liability in writing signed by the debtor restarts the limitation period from the date of the acknowledgment.\",\n          \"evidence_ids\": [\"E6\"]\n        },\n        {\n          \"statement\": \"A payment on account of the debt restarts the limitation period from the date of payment, provided the payment is acknowledged in writing.\",\n          \"evidence_ids\": [\"E13\"]\n        },\n        {\n          \"statement\": \"Section 5 allows an appeal or application (other than under Order XXI of the CPC) to be admitted after the prescribed period if the appellant or applicant satisfies the court that there was sufficient cause for the delay.\",\n          \"evidence_ids\": [\"E11\"]\n        },\n        {\n          \"statement\": \"If the plaintiff is a minor, insane, or otherwise legally disabled at the time the limitation period would begin, the period is extended to allow the suit to be filed within the same period after the disability ceases (or after death, by the legal representative).\",\n          \"evidence_ids\": [\"E20\", \"E21\", \"E22\", \"E23\", \"E24\"]\n        },\n        {\n          \"statement\": \"The day from which the limitation period is reckoned is excluded in the computation of the period.\",\n          \"evidence_ids\": [\"E25\"]\n        },\n        {\n          \"statement\": \"Where a special or local law prescribes a different limitation period, the provisions of sections 4‑24 apply as if that period were the one in the Schedule, allowing such special periods to modify the standard limitation.\",\n          \"evidence_ids\": [\"E16\"]\n        }\n      ],\n      \"gap_type\": \"none\",\n      \"gap\": null\n    }\n  ]\n}",
+      "refusal": null,
+      "reasoning": "We need to answer each question using only provided passages.\n\nQ1: standard limitation period for a suit to recover a simple loan. We have Schedule 4 article 19: \"For money payable for money lent. Three years. When the loan is made.\" That's the answer. Also maybe s.3 bar of limitation but not needed. So finding: period is three years from when loan is made. Evidence E12.\n\nQ2: How acknowledgment of debt or part payment affect limitation period. We have s.18 (E6-E10) about acknowledgment in writing giving fresh period from acknowledgment. Also s.13 about payment on account of debt giving fresh period from payment, with requirement of acknowledgment. So we need to mention both: acknowledgment in writing resets period; part payment (payment on account) also resets period if acknowledgment appears. Evidence E6, E13.\n\nQ3: Does the Act prescribe different limitation periods for written vs oral loan agreements? The schedule gives period for money lent, but does not differentiate written vs oral. No passage indicates difference. So gap: not answered because no text on distinction. So status partially answered? We can say the Act does not specify different periods; but we have no passage stating that. We cannot infer. So we must say gap: the Act's schedule does not mention distinction, and no passage provided addresses it. So answer: not answered (gap). Use status unanswered? Since we have no finding. So status unanswered, gap_type not_in_text_shown, gap sentence.\n\nQ4: statutory exceptions or special provisions could extend, suspend, or revive limitation period for loan recovery. Passages: s.18 acknowledgment, s.13 payment on account, s.5 extension of prescribed period in certain cases (s.5) allows appeal/application after period if sufficient cause. Also s.6 legal disability extends period. Also s.12 exclusion of day. Also s.29 savings about special/local law. So we can list these. Provide findings each with evidence.\n\nWe need to produce JSON with question_results array, each entry with question_id (Q1 etc), status, findings array, gap_type, gap.\n\nFor Q1: status answered, gap_type none, gap null. Findings one.\n\nQ2: answered, same.\n\nQ3: unanswered, gap_type not_in_text_shown, gap sentence.\n\nQ4: answered (since we have several provisions). Provide multiple findings.\n\nLet's craft.\n\nEach finding: statement and evidence_ids.\n\nQ4 findings:\n\n- Acknowledgment in writing resets period (E6).\n- Payment on account resets period (E13).\n- Section 5 allows appeal/application after period if sufficient cause (E11).\n- Legal disability extends period (E20-E24) – maybe combine as one finding.\n- Exclusion of day in computing period (E25) – maybe as extension? It's about computation not extension. But question about extend, suspend, revive. Exclusion of day could affect period but not extension. Could include as \"the day from which period is reckoned is excluded\" but that's not extension. Might still be relevant. We'll include.\n\n- Schedule 4 provides standard period; special/local law may prescribe different period (E16). That's about special provisions.\n\nThus multiple findings.\n\nNow produce JSON.\n\nCheck schema: AnswerQuestion fields: question_id, status, findings (array of AnswerFinding), gap_type, gap.\n\nAnswerFinding: statement, evidence_ids array.\n\nAll good.\n\nLet's craft statements concise.\n\nQ1 statement: \"The Limitation Act provides a three‑year limitation period for a suit to recover money lent, and the period starts when the loan is made.\" evidence [\"E12\"].\n\nQ2: maybe two findings: one for acknowledgment, one for part payment. Could combine: \"An acknowledgment of liability in writing signed by the debtor restarts the limitation period from the date of the acknowledgment (E6). A payment on account of the debt also restarts the period from the date of payment, provided the payment is acknowledged in writing (E13).\" Could be one finding covering both. Use both evidence ids.\n\nQ4: multiple findings.\n\nLet's list.\n\nNow produce JSON.",
+      "reasoning_details": [
+       {
+        "type": "reasoning.text",
+        "text": "We need to answer each question using only provided passages.\n\nQ1: standard limitation period for a suit to recover a simple loan. We have Schedule 4 article 19: \"For money payable for money lent. Three years. When the loan is made.\" That's the answer. Also maybe s.3 bar of limitation but not needed. So finding: period is three years from when loan is made. Evidence E12.\n\nQ2: How acknowledgment of debt or part payment affect limitation period. We have s.18 (E6-E10) about acknowledgment in writing giving fresh period from acknowledgment. Also s.13 about payment on account of debt giving fresh period from payment, with requirement of acknowledgment. So we need to mention both: acknowledgment in writing resets period; part payment (payment on account) also resets period if acknowledgment appears. Evidence E6, E13.\n\nQ3: Does the Act prescribe different limitation periods for written vs oral loan agreements? The schedule gives period for money lent, but does not differentiate written vs oral. No passage indicates difference. So gap: not answered because no text on distinction. So status partially answered? We can say the Act does not specify different periods; but we have no passage stating that. We cannot infer. So we must say gap: the Act's schedule does not mention distinction, and no passage provided addresses it. So answer: not answered (gap). Use status unanswered? Since we have no finding. So status unanswered, gap_type not_in_text_shown, gap sentence.\n\nQ4: statutory exceptions or special provisions could extend, suspend, or revive limitation period for loan recovery. Passages: s.18 acknowledgment, s.13 payment on account, s.5 extension of prescribed period in certain cases (s.5) allows appeal/application after period if sufficient cause. Also s.6 legal disability extends period. Also s.12 exclusion of day. Also s.29 savings about special/local law. So we can list these. Provide findings each with evidence.\n\nWe need to produce JSON with question_results array, each entry with question_id (Q1 etc), status, findings array, gap_type, gap.\n\nFor Q1: status answered, gap_type none, gap null. Findings one.\n\nQ2: answered, same.\n\nQ3: unanswered, gap_type not_in_text_shown, gap sentence.\n\nQ4: answered (since we have several provisions). Provide multiple findings.\n\nLet's craft.\n\nEach finding: statement and evidence_ids.\n\nQ4 findings:\n\n- Acknowledgment in writing resets period (E6).\n- Payment on account resets period (E13).\n- Section 5 allows appeal/application after period if sufficient cause (E11).\n- Legal disability extends period (E20-E24) – maybe combine as one finding.\n- Exclusion of day in computing period (E25) – maybe as extension? It's about computation not extension. But question about extend, suspend, revive. Exclusion of day could affect period but not extension. Could include as \"the day from which period is reckoned is excluded\" but that's not extension. Might still be relevant. We'll include.\n\n- Schedule 4 provides standard period; special/local law may prescribe different period (E16). That's about special provisions.\n\nThus multiple findings.\n\nNow produce JSON.\n\nCheck schema: AnswerQuestion fields: question_id, status, findings (array of AnswerFinding), gap_type, gap.\n\nAnswerFinding: statement, evidence_ids array.\n\nAll good.\n\nLet's craft statements concise.\n\nQ1 statement: \"The Limitation Act provides a three‑year limitation period for a suit to recover money lent, and the period starts when the loan is made.\" evidence [\"E12\"].\n\nQ2: maybe two findings: one for acknowledgment, one for part payment. Could combine: \"An acknowledgment of liability in writing signed by the debtor restarts the limitation period from the date of the acknowledgment (E6). A payment on account of the debt also restarts the period from the date of payment, provided the payment is acknowledged in writing (E13).\" Could be one finding covering both. Use both evidence ids.\n\nQ4: multiple findings.\n\nLet's list.\n\nNow produce JSON.",
+        "format": "openai-responses-v1",
+        "index": 0
+       }
+      ]
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 3035,
+    "completion_tokens": 1537,
+    "total_tokens": 4572,
+    "cost": 0.00209282,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00209282,
+     "upstream_inference_prompt_cost": 0.00100155,
+     "upstream_inference_completions_cost": 0.00109127
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 846,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  }
+ }
+]

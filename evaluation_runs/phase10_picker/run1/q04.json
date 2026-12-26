@@ -1,0 +1,60 @@
+{
+ "picks": {
+  "picks": [
+   {
+    "question_id": "Q1",
+    "core": [
+     "A2-55"
+    ],
+    "supporting": [
+     "A2-73"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "core": [
+     "A1-S1-8"
+    ],
+    "supporting": [
+     "A1-70"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "core": [
+     "A1-50"
+    ],
+    "supporting": [
+     "A1-55"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "core": [],
+    "supporting": []
+   },
+   {
+    "question_id": "Q5",
+    "core": [
+     "A2-73"
+    ],
+    "supporting": [
+     "A2-74"
+    ]
+   },
+   {
+    "question_id": "Q6",
+    "core": [
+     "A1-74"
+    ],
+    "supporting": [
+     "A1-75"
+    ]
+   }
+  ]
+ },
+ "prompt_tokens": 3624,
+ "completion_tokens": 554,
+ "seconds": 1.3,
+ "requests": 1
+}

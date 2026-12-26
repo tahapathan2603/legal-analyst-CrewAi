@@ -1,0 +1,42 @@
+{
+ "picks": {
+  "picks": [
+   {
+    "question_id": "Q1",
+    "core": [
+     "A1-7",
+     "A1-43",
+     "A1-39"
+    ],
+    "supporting": [
+     "A1-40"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "core": [
+     "A1-48",
+     "A1-49"
+    ],
+    "supporting": [
+     "A1-36",
+     "A1-37"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "core": [
+     "A1-69",
+     "A1-44"
+    ],
+    "supporting": [
+     "A1-46"
+    ]
+   }
+  ]
+ },
+ "prompt_tokens": 1401,
+ "completion_tokens": 445,
+ "seconds": 0.8,
+ "requests": 1
+}

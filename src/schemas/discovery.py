@@ -193,6 +193,7 @@ class ScheduleNotice(BaseModel):
     entry_word: str = ""  # "article" or "item"
     entries: int = 0
     shown: list[int] = Field(default_factory=list)
+    chosen_by: Literal["words", "model"] = "words"
     note: str = ""
 
 

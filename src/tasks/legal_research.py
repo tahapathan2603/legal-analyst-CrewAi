@@ -58,7 +58,7 @@ from src.tasks.evidence_selection import (  # noqa: F401  (allocate_text_budget,
     cut_text,
     prepare_evidence,
 )
-from src.tasks.provision_discovery import act_question_words, act_terms
+from src.tasks.provision_discovery import _words, act_question_words, act_terms
 from src.tasks.retrieval_queue import retrieval_limitations, retrieve_for_plan
 from src.tasks.statute_structure import compact_labels
 from src.tools.statute_retrieval_tool import StatuteRetrievalTool
@@ -111,7 +111,7 @@ def shown_results(
     used: dict[LookupKey, StatuteRetrievalResult] = {}
     for r in results:
         key = lookup_key(r.requested_act, r.requested_section)
-        if key in allowed or r.source_type == "schedule":
+        if key in allowed or r.selected_by:
             used.setdefault(key, r)  # first result per lookup
     retrieved = [key for key, r in used.items() if r.retrieval_status == "retrieved" and r.text]
     # A section of a replacement Act is read with the terms of the Act the plan named.
@@ -119,10 +119,19 @@ def shown_results(
              for name in (d.lead_act, d.candidate.act_name)}
 
     def plan_act(key: LookupKey) -> str:
-        return named.get(key[0], used[key].requested_act)
+        return used[key].plan_act or named.get(key[0], used[key].requested_act)
+
+    def scope(key: LookupKey) -> tuple[list[str], dict[str, list[str]]]:
+        """The words that decide which parts matter: of the questions the section was
+        picked for, or else of the Act's part of the plan."""
+        if wanted := used[key].for_questions:
+            by_question = {q.question_id: list(dict.fromkeys(_words(q.question, set())))
+                           for q in plan.research_questions if q.question_id in wanted}
+            return list(dict.fromkeys(w for words in by_question.values() for w in words)), by_question
+        return act_terms(plan, plan_act(key)), act_question_words(plan, plan_act(key))
 
     selected = prepare_evidence(
-        [(used[key].text, act_terms(plan, plan_act(key)), act_question_words(plan, plan_act(key))) for key in retrieved],
+        [(used[key].text, *scope(key)) for key in retrieved],
         text_budget,
     )
     chosen = dict(zip(retrieved, selected))
@@ -195,7 +204,12 @@ class MissingLead(NamedTuple):
 
 def missing_leads(plan: ResearchPlan, looked_up: set[LookupKey], discovery: PlanDiscovery | None = None,
                   retrieval: RetrievalRun | None = None) -> list[MissingLead]:
-    """Every lead without a result, with code's reason."""
+    """Every lead without a result, with code's reason. If the sections were chosen from
+    the Acts' contents lists, the analyst's section numbers were only guesses about what
+    is there, so they are not reported as missing."""
+    if retrieval is not None and retrieval.picker is not None:
+        return [MissingLead(k.act_name, k.section, k.reason) for k in retrieval.queue.skipped] + [
+            MissingLead(act, "none given", why) for act, why in retrieval.picker.unread_acts.items()]
     discovered = discovery.provisions if discovery else []
     reasons: dict[LookupKey, str] = {}
     if retrieval is not None:
@@ -380,8 +394,7 @@ def evidence_refs(plan, results, text_budget, discovery) -> list[EvidenceRef]:
         refs.append(EvidenceRef(
             act_name=s.result.requested_act, section=s.result.requested_section,
             retrieval_status=s.result.retrieval_status, source_url=s.result.source_url,
-            text_complete=s.complete, origin="schedule_match" if s.result.source_type == "schedule"
-            else origin_of(s.result.requested_act, s.result.requested_section)[0],
+            text_complete=s.complete, origin=s.result.selected_by or origin_of(s.result.requested_act, s.result.requested_section)[0],
             total_chars=len(s.result.text or ""), shown_chars=len(s.text),
             shown_units=list(e.included) if e else [], omitted_units=list(e.omitted) if e else [],
             selection_reason=e.reason if e else None, question_ids=list(e.question_ids) if e else [],
@@ -561,7 +574,8 @@ def run_legal_research(
     if problems := find_evidence_problems(draft, plan, evidence, discovered):
         raise ReportIntegrityError("The assembled report failed its evidence check: " + "; ".join(problems)[:600])
     held_back = held_back_notes(discovery)
+    over_limit = {lookup_key(k.act_name, k.section) for k in retrieval.queue.skipped if k.origin == "section_picker"}
     findings = attach_provenance(draft, plan, discovered, held_back | lead_notes(missing) | lookup_notes(retrieval),
-                                 held_back, evidence)
+                                 held_back, evidence, over_limit)
     findings = findings.model_copy(update={"outcome": report_outcome(review), "withheld": review.withheld})
     return ResearchRun(retrieval, task, findings, budget, attempts)

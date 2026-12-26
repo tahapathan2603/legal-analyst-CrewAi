@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 F, R, E = "src/guardrails/research_findings.py", "src/guardrails/findings_review.py", "src/config/llm_errors.py"
 S = "src/legislation/schedules.py"
 Q, I = "src/tasks/retrieval_queue.py", "src/tools/india_code_index.py"
+P, L = "src/tasks/section_picker.py", "src/flows/legal_research_flow.py"
 MUTATIONS = {
     "nothing changed (must pass)": (F, "", ""),
     "unknown passage id accepted": (R, "if unknown := [i for i in ids if i not in index]:", "ids = [i for i in ids if i in index] or list(index)[:1]\n    if unknown := []:"),
@@ -30,7 +31,7 @@ MUTATIONS = {
     "daily quota retried": (E, "if failure.kind not in RETRYABLE or", "if failure.kind not in RETRYABLE | {'quota_exhausted'} or"),
     "error cause cycle followed forever": (E, "while current is not None and not any(current is seen for seen in chain):", "while current is not None and len(chain) < 10**7:"),
     "CrewAI's hidden retries left on": (E, "token = flag.set(True)", "token = flag.set(False)"),
-    "no cap on requests": (E, "MAX_CALLS = 6", "MAX_CALLS = 600"),
+    "no cap on requests": (E, "MAX_CALLS = 8", "MAX_CALLS = 600"),
     "no cap on waiting": (E, "if self.waited + wait > self.max_wait or", "if"),
     "insufficient facts ignored": ("src/flows/legal_research_flow.py", 'return "clarify" if stop else "research"', 'return "research"'),
     "partial repeal read as a replacement": (I, r're.search(r"\b(?:of|in|under|to)\s+(?:the\s+)?$", opening[:m.start()], re.IGNORECASE)', "False"),
@@ -50,7 +51,20 @@ MUTATIONS = {
     "repeated headings read as law": (S, "if columns and (n :=", "if False and (n :="),
     "old copy not marked": ("src/legislation/store.py", 'update={"stale": True}', "update={}"),
     "Schedule not read, not reported": (Q, "for group in not_read.values():", "for group in ():"),
-    "Schedule entry's origin lost": (F, 'origin = "schedule_match"', "pass"),
+    "Schedule entry's origin lost": (F, 'origin = shown.result.selected_by', "pass"),
+    "made-up section id accepted": (P, "if pick_id not in known or qid not in order:", "if pick_id.split('-')[0] not in {a.key for a in contents}:"),
+    "section the user named not read": (P, "for i in sorted(user_explicit_leads(plan)):", "for i in ():"),
+    "old Act's number used in its replacement": (P, "if act is None or lookup_key(act.plan_act, None) != lookup_key(act.name, None):", "if act is None:"),
+    "one of two replacements chosen for the list": (P, "if len(found) == 1:", "if found:"),
+    "sections over the limit not named": (P, "            skipped.append(SkippedLookup(act_name=p.act_name", "            [].append(SkippedLookup(act_name=p.act_name"),
+    "failed choice stops the run": (L, "        except LLMStopped as stopped:\n            problem =", "        except ZeroDivisionError as stopped:\n            problem ="),
+    "error while choosing stops the run": (L, "        except Exception as error:\n            problem =", "        except ZeroDivisionError as error:\n            problem ="),
+    "failed choice not reported": (L, "+ self._picker_limitations()", ""),
+    "unread Act not reported": (Q, "for name, why in picker.unread_acts.items() if name not in found]", "for name, why in ()]"),
+    "shortened list not reported": (Q, "for title, total in picker.shortened.items()]", "for title, total in ()]"),
+    "used-up day on SambaNova retried": (E, "or _day_used_up(chain) or", "or"),
+    "key without a known prefix saved": (E, "for key in configured_keys():", "for key in ():"),
+    "missing key falls back to Groq": ("src/config/settings.py", 'if not api_key or api_key.startswith("your_"):', "if False:"),
     "weak hits compete with strong ones": (Q, "for tier in ([c for c in candidates if c[3]], [c for c in candidates if not c[3]]):", "for tier in (list(candidates),):"),
 }
 

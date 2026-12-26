@@ -157,7 +157,11 @@ def show_retrieval(run: RetrievalRun) -> None:
     for skip in run.queue.skipped:
         print(f"    not looked up: {skip.act_name}, s.{skip.section} ({skip.origin}): {skip.reason}")
     for s in run.schedules:
-        print(f"    not readable: {s.act_name}, {s.title} | {s.source_url}")
+        print(f"    {s.act_name}, {s.title}: {s.outcome} | {s.source_url}")
+    if run.picker is not None:
+        print(f"    offered to the model: {run.picker.offered}")
+        if run.picker.not_on_the_list:
+            print(f"    ids the model made up, dropped: {run.picker.not_on_the_list}")
 
 
 def main() -> int:

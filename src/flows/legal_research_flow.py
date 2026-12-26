@@ -1,4 +1,4 @@
-"""Legal Research Flow: query -> plan -> discovery -> retrieval -> findings.
+"""Legal Research Flow: query -> plan -> choice of sections -> findings.
 
 Steps:
   analyse_query        Query Analyst (LLM) turns the query into a ResearchPlan.
@@ -8,7 +8,11 @@ Steps:
                        ends the run. Nothing is searched, retrieved or analysed. Run
                        again with inputs clarifications="..." (added facts) or
                        proceed_without_clarification=True.
-  discover_provisions  Code only: India Code search finds sections of the Acts
+  choose_sections      Router. Loads the plan's Acts whole; the model chooses sections from
+                       their contents lists (src/tasks/section_picker.py) and code reads
+                       them: "picked". If that is not possible: "search", the two steps
+                       below, and the report says so.
+  discover_provisions  The "search" branch. Code only: India Code search finds sections of the Acts
                        in the plan (src/tasks/provision_discovery.py). Never stops
                        the flow: failures are recorded and research carries on.
   retrieve_provisions  Code only: builds the lookup queue (sections the user named,
@@ -42,7 +46,7 @@ readable on the flow object, so the caller can see what was done before the fail
 
 from typing import Literal, NoReturn
 
-from crewai.flow.flow import Flow, FlowState, listen, router, start
+from crewai.flow.flow import Flow, FlowState, listen, or_, router, start
 from crewai.llms.base_llm import BaseLLM
 from pydantic import Field
 
@@ -60,6 +64,7 @@ from src.tasks.legal_research import FindingsRejectedError, run_legal_research
 from src.tasks.provision_discovery import Discover, discover_for_plan
 from src.tasks.retrieval_queue import retrieve_for_plan
 from src.tasks.section_check import check_suggested_sections
+from src.tasks.section_picker import create_picker_llm, load_contents, pick_sections, picked_retrieval
 from src.tasks.query_analysis import create_query_analysis_task
 from src.legislation.registry import saved_registry
 from src.legislation.resolver import ResolvedAct, resolve_plan_acts
@@ -68,7 +73,7 @@ from src.schemas.statute import cite
 from src.tools.india_code_index import IndiaCodeIndex
 from src.tools.statute_retrieval_tool import StatuteRetrievalTool
 
-FlowStatus = Literal["pending", "analysing", "needs_clarification", "discovering", "retrieving", "researching",
+FlowStatus = Literal["pending", "analysing", "needs_clarification", "choosing", "discovering", "retrieving", "researching",
                      "completed", "failed"]
 
 
@@ -81,6 +86,7 @@ class LegalResearchState(FlowState):
     clarification: ClarificationRequest | None = None  # set when the run stopped to ask
     plan: ResearchPlan | None = None
     resolved_acts: list[ResolvedAct] = []  # what each Act name of the plan was matched to
+    picker_problem: str | None = None  # why sections could not be chosen from the contents lists
     discovery: PlanDiscovery | None = None
     discovery_error: str | None = None
     retrieval: RetrievalRun | None = None  # the lookup queue and every result
@@ -108,6 +114,7 @@ class LegalResearchFlow(Flow[LegalResearchState]):
     discover: Discover | None = Field(default=None, exclude=True)  # None: live India Code search
     index: IndiaCodeIndex | None = Field(default=None, exclude=True)  # None: live, unless the two above are injected
     store: ActStore | None = Field(default=None, exclude=True)  # None: as for index
+    use_picker: bool | None = Field(default=None, exclude=True)  # None: as for index
     verbose_agents: bool = Field(default=False, exclude=True)
     calls: LLMCallBudget = Field(default_factory=LLMCallBudget, exclude=True)  # one budget for the whole run
 
@@ -127,6 +134,12 @@ class LegalResearchFlow(Flow[LegalResearchState]):
     def _store(self) -> ActStore | None:
         live = self.discover is None and self.statute_tool is None
         return self.store or (ActStore() if live else None)
+
+    def _picker_limitations(self) -> list[str]:
+        if self.state.picker_problem is None:
+            return []
+        return ["Sections were found by keyword search, because they could not be chosen from the Acts' own lists of "
+                f"sections ({self.state.picker_problem.rstrip('.')}). Relevant sections are more likely to be missing."]
 
     def _failure_report(self, step: str, message: str, cause: Exception | None) -> FailureReport:
         state = self.state
@@ -190,9 +203,36 @@ class LegalResearchFlow(Flow[LegalResearchState]):
         self.state.status = "needs_clarification"
         return self.state.clarification
 
-    @listen("research")
+    @router("research")
+    def choose_sections(self) -> Literal["picked", "search"]:
+        """Step 2: the model chooses sections from the Acts' own contents lists and code reads
+        them. Any problem here leads to the older keyword search, never to a failed run."""
+        live = self.discover is None and self.statute_tool is None
+        store, plan = self._store(), self.state.plan
+        if store is None or not (live if self.use_picker is None else self.use_picker):
+            return "search"
+        self.state.status = "choosing"
+        problem = "none of the Acts named in the plan could be read"
+        try:
+            index = self._index()
+            contents, record = load_contents(plan, self.state.resolved_acts, store, index.replacements if index else None)
+            if contents:
+                record = pick_sections(self.llm or create_picker_llm(), plan, contents, record, self.calls)
+                run = picked_retrieval(plan, contents, record)
+                if run.results:
+                    self.state.retrieval, self.state.statute_lookups = run, run.lookups_made
+                    return "picked"
+                problem = "the model found no fitting section in the lists"
+        except LLMStopped as stopped:
+            problem = EXPLANATIONS[stopped.failure.kind]
+        except Exception as error:
+            problem = redact(f"{type(error).__name__}: {error}")[:300]
+        self.state.picker_problem = problem
+        return "search"
+
+    @listen("search")
     def discover_provisions(self, plan: ResearchPlan | None = None) -> ResearchPlan:
-        """Step 2 (code, no LLM): find sections of the plan's Acts on India Code.
+        """Step 2b (code, no LLM): find sections of the plan's Acts on India Code.
 
         Discovery only adds leads, so a failure here must not stop the research:
         per-lead failures are statuses inside state.discovery, and anything
@@ -211,7 +251,7 @@ class LegalResearchFlow(Flow[LegalResearchState]):
 
     @listen(discover_provisions)
     def retrieve_provisions(self, plan: ResearchPlan | None) -> ResearchPlan:
-        """Step 3 (code, no LLM): look up the plan's provisions in a fixed order.
+        """Step 2c (code, no LLM): look up the plan's provisions in a fixed order.
 
         Individual failed lookups are results (retrieval_status), not errors;
         only an unexpected failure of the step itself stops the flow.
@@ -229,10 +269,11 @@ class LegalResearchFlow(Flow[LegalResearchState]):
         self.state.section_checks = check_suggested_sections(plan, run)
         return plan
 
-    @listen(retrieve_provisions)
-    def research_plan(self, plan: ResearchPlan | None) -> ResearchFindings:
-        """Step 4: the Legal Researcher analyses the retrieved statutory text."""
-        if not isinstance(plan, ResearchPlan):
+    @listen(or_("picked", retrieve_provisions))
+    def research_plan(self, plan: ResearchPlan | None = None) -> ResearchFindings:
+        """Step 3: the Legal Researcher analyses the retrieved statutory text."""
+        plan = plan if isinstance(plan, ResearchPlan) else self.state.plan  # after a router, the plan is in the state
+        if plan is None:
             self._fail("research_plan", "No valid research plan to research.")
 
         self.state.status = "researching"
@@ -244,7 +285,7 @@ class LegalResearchFlow(Flow[LegalResearchState]):
                 researcher, plan, discovery=self.state.discovery,
                 diagnostics=diagnostics, retrieval=self.state.retrieval,
                 tool=self.statute_tool or StatuteRetrievalTool(),
-                calls=self.calls, limitations=fact_limitations(plan),
+                calls=self.calls, limitations=fact_limitations(plan) + self._picker_limitations(),
             )
             if self.state.retrieval is None:  # step called on its own: it retrieved itself
                 self.state.retrieval = run.retrieval

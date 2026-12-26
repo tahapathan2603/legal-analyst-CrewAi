@@ -153,8 +153,8 @@ def find_evidence_problems(
     problems: list[str] = []
     evidence, discovered = list(evidence), list(discovered)
     allowed = eligible_leads(plan, discovered)
-    # Schedule entries are picked by code from the Act's own Schedule, not from a lead.
-    allowed |= {name for l in evidence if l.result.source_type == "schedule" for name in l.names}
+    # Chosen from the Act's own contents, not from a lead.
+    allowed |= {name for l in evidence if l.result.selected_by for name in l.names}
 
     # 1. Every plan question answered or explicitly marked unanswered, once.
     plan_ids = [q.question_id for q in plan.research_questions]
@@ -371,6 +371,7 @@ def attach_provenance(
     notes: dict[LookupKey, str] | None = None,
     held_back: Iterable[LookupKey] = (),
     evidence: Iterable[RecordedLookup] = (),
+    picked_not_read: Iterable[LookupKey] = (),
 ) -> ResearchFindings:
     """Add provenance to every reported provision (provenance_lookup), code's
     `notes` on what happened to each lookup, and, from `evidence` (what Task 2
@@ -378,13 +379,16 @@ def attach_provenance(
     the model."""
     origin_of, plan_keys = provenance_lookup(plan, discovered, held_back), plan_section_leads(plan)
     recorded = {name: lookup for lookup in evidence for name in lookup.names}
+    over_limit = set(picked_not_read)
     provisions = []
     for p in findings.provisions:
         key = lookup_key(p.act_name, p.section)
         origin, d = origin_of(p.act_name, p.section)
         shown = recorded.get(key)
-        if shown is not None and shown.result.source_type == "schedule":
-            origin = "schedule_match"
+        if shown is not None and shown.result.selected_by:
+            origin = shown.result.selected_by
+        elif key in over_limit and origin != "user_explicit":
+            origin = "section_picker"
         if p.retrieval_status == "not_attempted" or shown is None:
             coverage, included, omitted = ("not_attempted" if p.retrieval_status == "not_attempted" else None), [], []
         elif shown.result.retrieval_status != "retrieved" or not shown.shown_text:

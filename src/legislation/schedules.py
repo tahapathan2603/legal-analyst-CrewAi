@@ -182,6 +182,6 @@ def _result(name, title, act_id, label, schedule, split, entry, retrieved_at, st
     return StatuteRetrievalResult(
         requested_act=name, requested_section=label, retrieval_status="retrieved", source_identified=True,
         message=f"Read from the text India Code holds for this Schedule ({len(split.entries)} entries).",
-        source_type="schedule", act_name=title, act_id=act_id, section_number=label, section_title="; ".join(about),
+        source_type="schedule", selected_by="schedule_match", act_name=title, act_id=act_id, section_number=label, section_title="; ".join(about),
         text=entry.text, footnotes=entry.footnotes, jurisdiction="CENTRAL", source_institution="India Code",
         source_url=schedule.source_url, web_url=schedule.pdf_url, retrieved_at=retrieved_at, limitations=limits)

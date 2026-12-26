@@ -285,7 +285,8 @@ def retrieval_limitations(discovery: PlanDiscovery | None, retrieval: RetrievalR
     """What the report must say about the Acts themselves."""
     notes = []
     found: dict[str, list] = {}
-    for r in (discovery.replacements if discovery else []):
+    picker = retrieval.picker
+    for r in (discovery.replacements if discovery else picker.replacements if picker else []):
         found.setdefault(r.old_act, []).append(r)
     for old, new in found.items():
         repealed_by = " and ".join(f"{r.new_act}, s. {r.repeal_section} ({r.source_url})" for r in new)
@@ -300,6 +301,13 @@ def retrieval_limitations(discovery: PlanDiscovery | None, retrieval: RetrievalR
     unmatched = {key: name for name in reversed(names) if (key := lookup_key(name, None)[0]) not in replaced}
     for name in reversed(unmatched.values()):
         notes.append(f"{name} was not read: no central Act on India Code was matched to this name. {NOT_MATCHED_MEANS}")
+    if picker is not None:
+        notes += [f"{name} was not read: {why}" for name, why in picker.unread_acts.items() if name not in found]
+        notes += [f"{title.strip().rstrip('.')} has {total} sections. Only the {picker.offered[title]} that seem closest to the "
+                  "question were considered. Another one may matter." for title, total in picker.shortened.items()]
+        read = {o.result.act_name for o in retrieval.outcomes if o.result is not None}
+        if unused := [title.strip().rstrip(".") for title in picker.offered if title not in read]:
+            notes.append(f"No section was chosen from the list of sections of: {'; '.join(unused)}.")
     not_read: dict[str, list[ScheduleNotice]] = {}
     for s in retrieval.schedules:
         if s.outcome == "not_read":
@@ -318,6 +326,7 @@ def _schedule_note(s: ScheduleNotice) -> str:
     if s.outcome == "unavailable":
         return f"Whether {s.act_name.strip().rstrip('.')} has a Schedule that matters could not be checked: {s.note}"
     if s.outcome == "none_matched":
-        return f"{name} has {s.entries} {s.entry_word}s. None shares enough words with the question, so none was shown. It may still matter: {s.source_url}"
+        why = "None was chosen as relevant" if s.chosen_by == "model" else "None shares enough words with the question"
+        return f"{name} has {s.entries} {s.entry_word}s. {why}, so none was shown. It may still matter: {s.source_url}"
     return (f"{name} has {s.entries} {s.entry_word}s. Only {s.entry_word}{'s' * (len(s.shown) > 1)} {', '.join(map(str, sorted(s.shown)))} "
-            f"{'was' if len(s.shown) == 1 else 'were'} shown, picked by shared words. Another may fit the facts better: {s.source_url}")
+            f"{'was' if len(s.shown) == 1 else 'were'} shown, {'chosen by the model' if s.chosen_by == 'model' else 'picked by shared words'}. Another may fit the facts better: {s.source_url}")

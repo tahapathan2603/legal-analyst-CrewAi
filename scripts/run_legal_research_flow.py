@@ -1,13 +1,13 @@
 """LIVE demo of the Legal Research Flow (Groq + India Code).
 
-One kickoff runs: Query Analyst -> ResearchPlan -> enough facts? -> India Code
-discovery and retrieval (code, no LLM) -> Legal Researcher.
+One kickoff runs: Query Analyst -> ResearchPlan -> enough facts? -> sections chosen from
+the Acts' contents lists (LLM) and read (code) -> Legal Researcher.
 Offline tests are in tests/test_legal_research_flow.py.
 
 Run from the project root:
     .venv/bin/python -m scripts.run_legal_research_flow                     # default query
     .venv/bin/python -m scripts.run_legal_research_flow "your legal question"
-Options: --facts TEXT, --proceed-anyway, --save-state FILE (final flow state as JSON), --verbose
+Options: --facts TEXT, --proceed-anyway, --old-search (keyword search instead of the choice), --save-state FILE (final flow state as JSON), --verbose
 Exit code: 0 findings, 1 failed, 2 more facts needed.
 """
 
@@ -46,11 +46,12 @@ def main() -> int:
     parser.add_argument("query", nargs="?", default=DEFAULT_QUERY)
     parser.add_argument("--facts", default="", help="Facts to add to the query, e.g. answers to the questions asked")
     parser.add_argument("--proceed-anyway", action="store_true", help="Research even if the facts are insufficient")
+    parser.add_argument("--old-search", action="store_true", help="Find sections by keyword search, as before Phase 10.3")
     parser.add_argument("--save-state", type=Path)
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
 
-    flow = LegalResearchFlow(verbose_agents=args.verbose)
+    flow = LegalResearchFlow(verbose_agents=args.verbose, use_picker=False if args.old_search else None)
     print(f"=== Legal Research Flow (state id {flow.state.id})\n  query: {args.query}")
     started = time.perf_counter()
     try:
@@ -68,6 +69,8 @@ def main() -> int:
     if state.plan:
         print("\n  RESEARCH PLAN (from analyse_query)")
         show_plan(state.plan)
+    if state.picker_problem:
+        print(f"\n  SECTIONS COULD NOT BE CHOSEN FROM THE CONTENTS LISTS: {state.picker_problem}")
     if state.discovery or state.discovery_error:
         print("\n  INDIA CODE DISCOVERY (from discover_provisions)")
         if state.discovery:

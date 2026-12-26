@@ -91,6 +91,11 @@ class StatuteRetrievalResult(BaseModel):
     verification_status: Literal["unverified"] = "unverified"
     message: str = Field(description="Plain-language summary of what happened.")
     source_type: Literal["section", "schedule"] = "section"
+    # Set when code or the section picker chose this from the Act's own contents, rather
+    # than looking up a section the plan or a search named.
+    selected_by: Literal["schedule_match", "section_picker"] | None = None
+    for_questions: list[str] = Field(default_factory=list, description="The questions it was picked for.")
+    plan_act: str | None = Field(default=None, description="The plan's name for this Act, if this Act replaced it.")
 
     act_name: str | None = None
     act_id: str | None = None

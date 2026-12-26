@@ -1,0 +1,1704 @@
+{
+ "id": "4d2f5716-f263-465b-a572-1c8fa6ed487d",
+ "query": "How can a consumer file a complaint before the appropriate consumer commission, and what options are available if the decision is unfavourable?",
+ "clarifications": "",
+ "proceed_without_clarification": false,
+ "facts": {
+  "enough": true,
+  "reason": "The connection (consumer) and what happened (file complaint before appropriate consumer commission) are stated.",
+  "missing": []
+ },
+ "clarification": null,
+ "plan": {
+  "original_query": "How can a consumer file a complaint before the appropriate consumer commission, and what options are available if the decision is unfavourable?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "User did not specify jurisdiction and the term \"consumer commission\" is generic, so jurisdiction cannot be determined from the query alone.",
+  "areas_of_law": [
+   "Consumer law",
+   "Administrative law"
+  ],
+  "facts_provided": [],
+  "assumptions": [
+   "Assume the consumer is located in India and the relevant consumer commission is the District/State/National Consumer Disputes Redressal Commission established under the Consumer Protection Act, 2019.",
+   "Assume the consumer seeks redress for a dispute relating to goods or services."
+  ],
+  "information_gaps": [
+   "Exact monetary value of the claim to determine the appropriate level of commission (district, state, or national).",
+   "Specific nature of the dispute (goods, services, deficiency, unfair trade practice, etc.).",
+   "Whether any prior notice or demand letter has been sent to the opposite party.",
+   "Time elapsed since the cause of action arose (relevant limitation period).",
+   "Whether the consumer has already approached any other forum or mediation mechanism."
+  ],
+  "key_facts": {
+   "relationship": "consumer",
+   "event": "file a complaint before the appropriate consumer commission",
+   "topic": "complaint filing and options after unfavourable decision"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What is the procedure for a consumer to file a complaint before the appropriate consumer commission?",
+    "why_it_matters": "Understanding the filing steps is essential to guide the consumer on how to initiate redressal."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What remedies or options are available to a consumer if the decision of the consumer commission is unfavourable?",
+    "why_it_matters": "Identifying post‑decision remedies enables the consumer to pursue further relief when the initial outcome is unsatisfactory."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "Which consumer commission (district, state, or national) has jurisdiction based on the value of the claim?",
+    "why_it_matters": "Correct jurisdiction ensures the complaint is filed before the proper forum, avoiding dismissal on jurisdictional grounds."
+   }
+  ],
+  "key_concepts": [
+   "Consumer complaint filing",
+   "Consumer Disputes Redressal Commission",
+   "Consumer Protection Act, 2019",
+   "Appeal against commission order",
+   "Revision and review of order",
+   "Execution of commission order",
+   "Alternative dispute resolution for consumer disputes"
+  ],
+  "provision_leads": [
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "12",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 12 deals with the procedure for filing complaints before consumer commissions."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "14",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 14 outlines the jurisdictional limits for district, state and national commissions based on the value of the goods/services."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "20",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 20 provides for appeal to the next higher commission against an order."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "21",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 21 deals with revision of orders by the Supreme Court."
+   },
+   {
+    "act": "Limitation Act, 1963",
+    "section": "5",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 5 prescribes the limitation period for filing consumer complaints."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What are the steps, required documents, and filing fees for a consumer to lodge a complaint before the appropriate consumer commission under the Consumer Protection Act, 2019?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "How is the appropriate consumer commission (district, state, or national) determined based on the monetary value of the claim?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What remedies are available to a consumer after an unfavourable decision by the consumer commission, including appeal, revision, and execution of the order, under the Consumer Protection Act, 2019?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Are there alternative dispute resolution mechanisms or other forums that a consumer can approach if dissatisfied with the commission's decision?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ },
+ "resolved_acts": [
+  {
+   "requested": "Consumer Protection Act, 2019",
+   "status": "matched",
+   "act": {
+    "title": "The Consumer Protection Act, 2019",
+    "act_id": "AC_CEN_21_44_00007_201935_1596441164903"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "Limitation Act, 1963",
+   "status": "matched",
+   "act": {
+    "title": "The Limitation Act, 1963",
+    "act_id": "AC_CEN_3_20_00005_196336_1517807319297"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  }
+ ],
+ "picker_problem": null,
+ "discovery": null,
+ "discovery_error": null,
+ "retrieval": {
+  "queue": {
+   "lookups": [
+    {
+     "position": 1,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "35",
+     "origin": "section_picker",
+     "lead_act": null,
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "core for Q1"
+    },
+    {
+     "position": 2,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "41",
+     "origin": "section_picker",
+     "lead_act": null,
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "core for Q3"
+    },
+    {
+     "position": 3,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "34",
+     "origin": "section_picker",
+     "lead_act": null,
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "core for Q2"
+    },
+    {
+     "position": 4,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "74",
+     "origin": "section_picker",
+     "lead_act": null,
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "core for Q4"
+    },
+    {
+     "position": 5,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "38",
+     "origin": "section_picker",
+     "lead_act": null,
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "core for Q1"
+    },
+    {
+     "position": 6,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "51",
+     "origin": "section_picker",
+     "lead_act": null,
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "core for Q3"
+    },
+    {
+     "position": 7,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "79",
+     "origin": "section_picker",
+     "lead_act": null,
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "core for Q4"
+    },
+    {
+     "position": 8,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "71",
+     "origin": "section_picker",
+     "lead_act": null,
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "core for Q3"
+    }
+   ],
+   "skipped": [
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "17",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 8 sections"
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "60",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 8 sections"
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "47",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 8 sections"
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "37",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 8 sections"
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "68",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 8 sections"
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "58",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 8 sections"
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "80",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 8 sections"
+    }
+   ],
+   "max_lookups": 8
+  },
+  "outcomes": [
+   {
+    "lookup": {
+     "position": 1,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "35",
+     "origin": "section_picker",
+     "lead_act": null,
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "core for Q1"
+    },
+    "result": {
+     "requested_act": "Consumer Protection Act, 2019",
+     "requested_section": "35",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 35 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q1"
+     ],
+     "plan_act": "Consumer Protection Act, 2019",
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "35",
+     "section_title": "Manner in which complaint shall be made.",
+     "text": "(1) A complaint, in relation to any goods sold or delivered or agreed to be sold or delivered or any service provided or agreed to be provided, may be filed with a District Commission by--\n(a) the consumer,--\n(i) to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided; or\n(ii) who alleges unfair trade practice in respect of such goods or service;\n(b) any recognised consumer association, whether the consumer to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided, or who alleges unfair trade practice in respect of such goods or service, is a member of such association or not;\n(c) one or more consumers, where there are numerous consumers having the same interest, with the permission of the District Commission, on behalf of, or for the benefit of, all consumers so interested; or\n(d) the Central Government, the Central Authority or the State Government, as the case may be:\nProvided that the complaint under this sub-section may be filed electronically in such manner as may be prescribed.\nExplanation.--For the purposes of this sub-section, \"recognised consumer association\" means any voluntary consumer association registered under any law for the time being in force.\n(2) Every complaint filed under sub-section (1) shall be accompanied with such fee and payable in such manner, including electronic form, as may be prescribed.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/da5b95cd-d5e7-49b6-8c3a-b7a28266b13a",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:48.132143Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 2,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "41",
+     "origin": "section_picker",
+     "lead_act": null,
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "core for Q3"
+    },
+    "result": {
+     "requested_act": "Consumer Protection Act, 2019",
+     "requested_section": "41",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 41 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q3"
+     ],
+     "plan_act": "Consumer Protection Act, 2019",
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "41",
+     "section_title": "Appeal against order of District Commission.",
+     "text": "Any person aggrieved by an order made by the District Commission may prefer an appeal against such order to the State Commission on the grounds of facts or law within a period of forty-five days from the date of the order, in such form and manner, as may be prescribed:\nProvided that the State Commission may entertain an appeal after the expiry of the said period of forty-five days, if it is satisfied that there was sufficient cause for not filing it within that period:\nProvided further that no appeal by a person, who is required to pay any amount in terms of an order of the District Commission, shall be entertained by the State Commission unless the appellant has deposited fifty per cent. of that amount in the manner as may be prescribed:\nProvided also that no appeal shall lie from any order passed under sub-section (1) of section 81 by the District Commission pursuant to a settlement by mediation under section 80.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/6e5d7fb8-0524-40e0-a0dc-132f2fcdb877",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:48.132143Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 3,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "34",
+     "origin": "section_picker",
+     "lead_act": null,
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "core for Q2"
+    },
+    "result": {
+     "requested_act": "Consumer Protection Act, 2019",
+     "requested_section": "34",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 34 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q2"
+     ],
+     "plan_act": "Consumer Protection Act, 2019",
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "34",
+     "section_title": "Jurisdiction of District Commission.",
+     "text": "(1) Subject to the other provisions of this Act, the District Commission shall have jurisdiction to entertain complaints where the value of the goods or services paid as consideration does not exceed one crore rupees:\nProvided that where the Central Government deems it necessary so to do, it may prescribe such other value, as it deems fit.\n(2) A complaint shall be instituted in a District Commission within the local limits of whose jurisdiction,--\n(a) the opposite party or each of the opposite parties, where there are more than one, at the time of the institution of the complaint, ordinarily resides or carries on business or has a branch office or personally works for gain; or\n(b) any of the opposite parties, where there are more than one, at the time of the institution of the complaint, actually and voluntarily resides, or carries on business or has a branch office, or personally works for gain, provided that in such case the permission of the District Commission is given; or\n(c) the cause of action, wholly or in part, arises; or\n(d) the complainant resides or personally works for gain.\n(3) The District Commission shall ordinarily function in the district headquarters and may perform its functions at such other place in the district, as the State Government may, in consultation with the State Commission, notify in the Official Gazette from time to time.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c4a8f150-07c4-4c24-990e-214f83c1c68c",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:48.132143Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 4,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "74",
+     "origin": "section_picker",
+     "lead_act": null,
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "core for Q4"
+    },
+    "result": {
+     "requested_act": "Consumer Protection Act, 2019",
+     "requested_section": "74",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 74 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q4"
+     ],
+     "plan_act": "Consumer Protection Act, 2019",
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "74",
+     "section_title": "Establishment of consumer mediation cell.",
+     "text": "(1) The State Government shall establish, by notification, a consumer mediation cell to be attached to each of the District Commissions and the State Commissions of that State.\n(2) The Central Government shall establish, by notification, a consumer mediation cell to be attached to the National Commission and each of the regional Benches.\n(3) A consumer mediation cell shall consist of such persons as may be prescribed.\n(4) Every consumer mediation cell shall maintain--\n(a) a list of empanelled mediators;\n(b) a list of cases handled by the cell;\n(c) record of proceeding; and\n(d) any other information as may be specified by regulations.\n(5) Every consumer mediation cell shall submit a quarterly report to the District Commission, State Commission or the National Commission to which it is attached, in the manner specified by regulations.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/06558f27-7a52-4df6-8fe3-0c0808f5ba02",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:48.132143Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 5,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "38",
+     "origin": "section_picker",
+     "lead_act": null,
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "core for Q1"
+    },
+    "result": {
+     "requested_act": "Consumer Protection Act, 2019",
+     "requested_section": "38",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 38 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q1"
+     ],
+     "plan_act": "Consumer Protection Act, 2019",
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "38",
+     "section_title": "Procedure on admission of complaint.",
+     "text": "(1) The District Commission shall, on admission of a complaint, or in respect of cases referred for mediation on failure of settlement by mediation, proceed with such complaint.\n(2) Where the complaint relates to any goods, the District Commission shall,--\n(a) refer a copy of the admitted complaint, within twenty-one days from the date of its admission to the opposite party mentioned in the complaint directing him to give his version of the case within a period of thirty days or such extended period not exceeding fifteen days as may be granted by it;\n(b) if the opposite party on receipt of a complaint referred to him under clause (a) denies or disputes the allegations contained in the complaint, or omits or fails to take any action to represent his case within the time given by the District Commission, proceed to settle the consumer dispute in the manner specified in clauses (c) to (g);\n(c) if the complaint alleges a defect in the goods which cannot be determined without proper analysis or test of the goods, obtain a sample of the goods from the complainant, seal it and authenticate it in the manner as may be prescribed and refer the sample so sealed to the appropriate laboratory along with a direction that such laboratory to make an analysis or test, whichever may be necessary, with a view to finding out whether such goods suffer from any defect alleged in the complaint or from any other defect and to report its findings thereon to the District Commission within a period of forty-five days of the receipt of the reference or within such extended period as may be granted by it;\n(d) before any sample of the goods is referred to any appropriate laboratory under clause (c), require the complainant to deposit to the credit of the Commission such fees as may be specified, for payment to the appropriate laboratory for carrying out the necessary analysis or test in relation to the goods in question;\n(e) remit the amount deposited to its credit under clause (d) to the appropriate laboratory to enable it to carry out the analysis or test mentioned in clause (c) and on receipt of the report from the appropriate laboratory, it shall forward a copy of the report along with such remarks as it may feel appropriate to the opposite party;\n(f) if any of the parties disputes the correctness of the findings of the appropriate laboratory, or disputes the correctness of the methods of analysis or test adopted by the appropriate laboratory, require the opposite party or the complainant to submit in writing his objections with regard to the report made by the appropriate laboratory;\n(g) give a reasonable opportunity to the complainant as well as the opposite party of being heard as to the correctness or otherwise of the report made by the appropriate laboratory and also as to the objection made in relation thereto under clause (f) and issue an appropriate order under section 39.\n(3) The District Commission shall, if the complaint admitted by it under sub-section (2) of section 36 relates to goods in respect of which the procedure specified in sub-section (2) cannot be followed, or if the complaint relates to any services,--\n(a) refer a copy of such complaint to the opposite party directing him to give his version of the case within a period of thirty days or such extended period not exceeding fifteen days as may be granted by the District Commission;\n(b) if the opposite party, on receipt of a copy of the complaint, referred to him under clause (a) denies or disputes the allegations contained in the complaint, or omits or fails to take any action to represent his case within the time given by the District Commission, it shall proceed to settle the consumer dispute--\n(i) on the basis of evidence brought to its notice by the complainant and the opposite party, if the opposite party denies or disputes the allegations contained in the complaint, or\n(ii) ex parte on the basis of evidence brought to its notice by the complainant, where the opposite party omits or fails to take any action to represent his case within the time given by the Commission;\n(c) decide the complaint on merits if the complainant fails to appear on the date of hearing.\n(4) For the purposes of sub-sections (2) and (3), the District Commission may, by order, require an electronic service provider to provide such information, documents or records, as may be specified in that order.\n(5) No proceedings complying with the procedure laid down in [sub-sections (2) and (3)] shall be called in question in any court on the ground that the principles of natural justice have not been complied with.\n(6) Every complaint shall be heard by the District Commission on the basis of affidavit and documentary evidence placed on record:\nProvided that where an application is made for hearing or for examination of parties in person or through video conferencing, the District Commission may, on sufficient cause being shown, and after recording its reasons in writing, allow the same.\n(7) Every complaint shall be disposed of as expeditiously as possible and endeavour shall be made to decide the complaint within a period of three months from the date of receipt of notice by opposite party where the complaint does not require analysis or testing of commodities and within five months if it requires analysis or testing of commodities:\nProvided that no adjournment shall ordinarily be granted by the District Commission unless sufficient cause is shown and the reasons for grant of adjournment have been recorded in writing by the Commission:\nProvided further that the District Commission shall make such orders as to the costs occasioned by the adjournment as may be specified by regulations:\nProvided also that in the event of a complaint being disposed of after the period so specified, the District Commission shall record in writing, the reasons for the same at the time of disposing of the said complaint.\n(8) Where during the pendency of any proceeding before the District Commission, if it appears necessary, it may pass such interim order as is just and proper in the facts and circumstances of the case.\n(9) For the purposes of this section, the District Commission shall have the same powers as are vested in a civil court under the Code of Civil Procedure, 1908 (5 of 1908) while trying a suit in respect of the following matters, namely:--\n(a) the summoning and enforcing the attendance of any defendant or witness and examining the witness on oath;\n(b) requiring the discovery and production of any document or other material object as evidence;\n(c) receiving of evidence on affidavits;\n(d) the requisitioning of the report of the concerned analysis or test from the appropriate laboratory or from any other relevant source;\n(e) issuing of commissions for the examination of any witness, or document; and\n(f) any other matter which may be prescribed by the Central Government.\n(10) Every proceeding before the District Commission shall be deemed to be a judicial proceeding within the meaning of section 193 and 228 of the Indian Penal Code (45 of 1860), and the District Commission shall be deemed to be a criminal court for the purposes of section 195 and Chapter XXVI of the Code of Criminal Procedure, 1973 (2 of 1974).\n(11) Where the complainant is a consumer referred to in sub-clause (v) of clause (5) of section 2, the provisions of Order I Rule 8 of the First Schedule to the Code of Civil Procedure, 1908 (5 of 1908) shall apply subject to the modification that every reference therein to a suit or decree shall be construed as a reference to a complaint or the order of the District Commission thereon.\n(12) In the event of death of a complainant who is a consumer or of the opposite party against whom the complaint has been filed, the provisions of Order XXII of the First Schedule to the Code of Civil Procedure, 1908 (5 of 1908) shall apply subject to the modification that every reference therein to the plaintiff and the defendant shall be construed as reference to a complainant or the opposite party, as the case may be.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/9e61d0ea-2bf7-4eb5-93a7-ec2a95b1c6ed",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:48.132143Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 6,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "51",
+     "origin": "section_picker",
+     "lead_act": null,
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "core for Q3"
+    },
+    "result": {
+     "requested_act": "Consumer Protection Act, 2019",
+     "requested_section": "51",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 51 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q3"
+     ],
+     "plan_act": "Consumer Protection Act, 2019",
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "51",
+     "section_title": "Appeal to National Commission.",
+     "text": "(1) Any person aggrieved by an order made by the State Commission in exercise of its powers conferred by sub-clause (i) or (ii) of clause (a) of sub-section (1) of section 47 may prefer an appeal against such order to the National Commission within a period of thirty days from the date of the order in such form and manner as may be prescribed:\nProvided that the National Commission shall not entertain the appeal after the expiry of the said period of thirty days unless it is satisfied that there was sufficient cause for not filing it within that period:\nProvided further that no appeal by a person, who is required to pay any amount in terms of an order of the State Commission, shall be entertained by the National Commission unless the appellant has deposited fifty per cent. of that amount in the manner as may be prescribed.\n(2) Save as otherwise expressly provided under this Act or by any other law for the time being in force, an appeal shall lie to the National Commission from any order passed in appeal by any State Commission, if the National Commission is satisfied that the case involves a substantial question of law.\n(3) In an appeal involving a question of law, the memorandum of appeal shall precisely state the substantial question of law involved in the appeal.\n(4) Where the National Commission is satisfied that a substantial question of law is involved in any case, it shall formulate that question and hear the appeal on that question:\nProvided that nothing in this sub-section shall be deemed to take away or abridge the power of the National Commission to hear, for reasons to be recorded in writing, the appeal on any other substantial question of law, if it is satisfied that the case involves such question of law.\n(5) An appeal may lie to the National Commission under this section from an order passed ex parte by the State Commission.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/944db21d-2def-46b9-a8b6-082cd0f995e5",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:48.132143Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 7,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "79",
+     "origin": "section_picker",
+     "lead_act": null,
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "core for Q4"
+    },
+    "result": {
+     "requested_act": "Consumer Protection Act, 2019",
+     "requested_section": "79",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 79 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q4"
+     ],
+     "plan_act": "Consumer Protection Act, 2019",
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "79",
+     "section_title": "Procedure for mediation.",
+     "text": "(1) The mediation shall be held in the consumer mediation cell attached to the District Commission, the State Commission or the National Commission, as the case may be.\n(2) Where a consumer dispute is referred for mediation by the District Commission or the State Commission or the National Commission, as the case may be, the mediator nominated by such Commission shall have regard to the rights and obligations of the parties, the usages of trade, if any, the circumstances giving rise to the consumer dispute and such other relevant factors, as he may deem necessary and shall be guided by the principles of natural justice while carrying out mediation.\n(3) The mediator so nominated shall conduct mediation within such time and in such manner as may be specified by regulations.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/ecb08d6e-96e0-4144-8554-094637b35919",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:48.132143Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 8,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "71",
+     "origin": "section_picker",
+     "lead_act": null,
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "core for Q3"
+    },
+    "result": {
+     "requested_act": "Consumer Protection Act, 2019",
+     "requested_section": "71",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 71 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q3"
+     ],
+     "plan_act": "Consumer Protection Act, 2019",
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "71",
+     "section_title": "Enforcement of orders of District Commission, State Commission and National Commission.",
+     "text": "Every order made by a District Commission, State Commission or the National Commission shall be enforced by it in the same manner as if it were a decree made by a Court in a suit before it and the provisions of Order XXI of the First Schedule to the Code of Civil Procedure, 1908 (5 of 1908) shall, as far as may be, applicable, subject to the modification that every reference therein to the decree shall be construed as reference to the order made under this Act",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/5ca07bbc-d7f2-4a5a-848d-3a65d7bd1678",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:48.132143Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   }
+  ],
+  "schedules": [
+   {
+    "act_name": "The Limitation Act, 1963",
+    "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+    "title": "THE SCHEDULE",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/ad4711f7-2ef9-41c3-8b7a-30050493cbb2/content",
+    "outcome": "none_matched",
+    "entry_word": "article",
+    "entries": 137,
+    "shown": [],
+    "chosen_by": "model",
+    "note": ""
+   }
+  ],
+  "picker": {
+   "offered": {
+    "The Consumer Protection Act, 2019": 107,
+    "The Limitation Act, 1963": 31
+   },
+   "shortened": {},
+   "picked": [
+    {
+     "pick_id": "A1-35",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "35",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-41",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "41",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-34",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "34",
+     "question_ids": [
+      "Q2"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-74",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "74",
+     "question_ids": [
+      "Q4"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-38",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "38",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-51",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "51",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-79",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "79",
+     "question_ids": [
+      "Q4"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-71",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "71",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-17",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "17",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A1-60",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "60",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A1-47",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "47",
+     "question_ids": [
+      "Q2"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A1-37",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "37",
+     "question_ids": [
+      "Q4"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A1-68",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "68",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A1-58",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "58",
+     "question_ids": [
+      "Q2"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A1-80",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "80",
+     "question_ids": [
+      "Q4"
+     ],
+     "level": "supporting"
+    }
+   ],
+   "not_on_the_list": [],
+   "unread_acts": {},
+   "replacements": []
+  }
+ },
+ "section_checks": [],
+ "findings_diagnostics": [
+  {
+   "attempt": 1,
+   "outcome": "accepted",
+   "estimated_tokens": 3959,
+   "text_budget": 9000,
+   "evidence": [
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "35",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/da5b95cd-d5e7-49b6-8c3a-b7a28266b13a",
+     "text_complete": true,
+     "origin": "section_picker",
+     "total_chars": 1482,
+     "shown_chars": 1482,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "41",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/6e5d7fb8-0524-40e0-a0dc-132f2fcdb877",
+     "text_complete": true,
+     "origin": "section_picker",
+     "total_chars": 928,
+     "shown_chars": 928,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q3"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "34",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c4a8f150-07c4-4c24-990e-214f83c1c68c",
+     "text_complete": true,
+     "origin": "section_picker",
+     "total_chars": 1376,
+     "shown_chars": 1376,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)",
+      "sub-section (3)"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q2"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "74",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/06558f27-7a52-4df6-8fe3-0c0808f5ba02",
+     "text_complete": true,
+     "origin": "section_picker",
+     "total_chars": 844,
+     "shown_chars": 844,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)",
+      "sub-section (3)",
+      "sub-section (4)",
+      "sub-section (5)"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q4"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "38",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/9e61d0ea-2bf7-4eb5-93a7-ec2a95b1c6ed",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 8063,
+     "shown_chars": 1790,
+     "shown_units": [
+      "clause (b) of sub-section (2)",
+      "clause (c) of sub-section (2)",
+      "clause (d) of sub-section (2)",
+      "clause (f) of sub-section (2)",
+      "the opening and closing words of sub-section (2)"
+     ],
+     "omitted_units": [
+      "sub-section (1)",
+      "clause (a) of sub-section (2)",
+      "clause (e) of sub-section (2)",
+      "clause (g) of sub-section (2)",
+      "sub-section (3)",
+      "sub-section (4)",
+      "sub-section (5)",
+      "sub-section (6)",
+      "sub-section (7)",
+      "sub-section (8)",
+      "sub-section (9)",
+      "sub-section (10)",
+      "sub-section (11)",
+      "sub-section (12)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-section (2)); terms matched in the text shown: requir, fees, consumer, complaint, appropriate, commission",
+     "question_ids": [
+      "Q1"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "51",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/944db21d-2def-46b9-a8b6-082cd0f995e5",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 1870,
+     "shown_chars": 1408,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)",
+      "sub-section (3)",
+      "sub-section (5)"
+     ],
+     "omitted_units": [
+      "sub-section (4)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-sections (1)-(3), (5)); terms matched in the text shown: commission, appeal, order",
+     "question_ids": [
+      "Q3"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "79",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/ecb08d6e-96e0-4144-8554-094637b35919",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 782,
+     "shown_chars": 656,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)"
+     ],
+     "omitted_units": [
+      "sub-section (3)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-sections (1), (2)); terms matched in the text shown: dispute, consumer, commission",
+     "question_ids": [
+      "Q4"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "71",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/5ca07bbc-d7f2-4a5a-848d-3a65d7bd1678",
+     "text_complete": true,
+     "origin": "section_picker",
+     "total_chars": 464,
+     "shown_chars": 464,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q3"
+     ],
+     "structure_known": true
+    }
+   ],
+   "corrections_sent": [],
+   "feedback": [],
+   "rejected_output": null,
+   "calls": [
+    {
+     "step": "research_plan",
+     "outcome": "rate_limited",
+     "status_code": 429,
+     "waited_seconds": 21.0,
+     "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6774, Requested 3816. Please try again in 19.424999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+     "step": "research_plan",
+     "outcome": "rate_limited",
+     "status_code": 429,
+     "waited_seconds": 19.0,
+     "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3950, Requested 6322. Please try again in 17.04s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+     "step": "research_plan",
+     "outcome": "ok",
+     "status_code": null,
+     "waited_seconds": 0.0,
+     "error": null
+    }
+   ],
+   "error": null
+  }
+ ],
+ "findings": {
+  "original_query": "How can a consumer file a complaint before the appropriate consumer commission, and what options are available if the decision is unfavourable?",
+  "question_results": [
+   {
+    "question_id": "Q1",
+    "question": "What are the steps, required documents, and filing fees for a consumer to lodge a complaint before the appropriate consumer commission under the Consumer Protection Act, 2019?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "status": "partially_answered",
+    "findings": [
+     {
+      "statement": "A consumer may file a complaint relating to goods sold or delivered or services provided with the District Commission.",
+      "act_name": "Consumer Protection Act, 2019",
+      "section": "35",
+      "supporting_excerpt": "(1) A complaint, in relation to any goods sold or delivered or agreed to be sold or delivered or any service provided or agreed to be provided, may be filed with a District Commission by--",
+      "further_passages": [],
+      "evidence_ids": [
+       "E1"
+      ],
+      "source_part": "opening words of sub-section (1)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/da5b95cd-d5e7-49b6-8c3a-b7a28266b13a",
+      "notes": []
+     },
+     {
+      "statement": "The consumer is one of the persons entitled to file such a complaint under the Act.",
+      "act_name": "Consumer Protection Act, 2019",
+      "section": "35",
+      "supporting_excerpt": "(a) the consumer,--\n(i) to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided; or\n(ii) who alleges unfair trade practice in respect of such goods or service;",
+      "further_passages": [],
+      "evidence_ids": [
+       "E2"
+      ],
+      "source_part": "clause (a) of sub-section (1)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/da5b95cd-d5e7-49b6-8c3a-b7a28266b13a",
+      "notes": []
+     },
+     {
+      "statement": "The complaint may be filed electronically in the manner prescribed.",
+      "act_name": "Consumer Protection Act, 2019",
+      "section": "35",
+      "supporting_excerpt": "(d) the Central Government, the Central Authority or the State Government, as the case may be:\nProvided that the complaint under this sub-section may be filed electronically in such manner as may be prescribed.\nExplanation.--For the purposes of this sub-section, \"recognised consumer association\" means any voluntary consumer association registered under any law for the time being in force.",
+      "further_passages": [],
+      "evidence_ids": [
+       "E5"
+      ],
+      "source_part": "clause (d) of sub-section (1)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/da5b95cd-d5e7-49b6-8c3a-b7a28266b13a",
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "condition_not_mentioned",
+        "message": "The cited text is conditional (\"Provided that\"), and the statement does not say so."
+       }
+      ]
+     },
+     {
+      "statement": "Every complaint must be accompanied by a fee payable in the manner, including electronic form, as may be prescribed.",
+      "act_name": "Consumer Protection Act, 2019",
+      "section": "35",
+      "supporting_excerpt": "(2) Every complaint filed under sub-section (1) shall be accompanied with such fee and payable in such manner, including electronic form, as may be prescribed.",
+      "further_passages": [],
+      "evidence_ids": [
+       "E6"
+      ],
+      "source_part": "sub-section (2)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/da5b95cd-d5e7-49b6-8c3a-b7a28266b13a",
+      "notes": []
+     }
+    ],
+    "unanswered_reason": "The retrieved text does not specify the detailed procedural steps, the list of documents required to be filed, or the exact amount or schedule of the filing fee. A section that was not retrieved may answer this. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "section_not_retrieved",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "absence_partly_shown",
+      "message": "This says something is missing, but part of the text was not reviewed: Consumer Protection Act, 2019, s. 38: sub-sections (1), (3)-(12); clauses (a), (e), (g) of sub-section (2)."
+     }
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "How is the appropriate consumer commission (district, state, or national) determined based on the monetary value of the claim?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "status": "partially_answered",
+    "findings": [
+     {
+      "statement": "The District Commission has jurisdiction to entertain complaints where the value of the goods or services does not exceed one crore rupees, subject to any other value prescribed by the Central Government.",
+      "act_name": "Consumer Protection Act, 2019",
+      "section": "34",
+      "supporting_excerpt": "(1) Subject to the other provisions of this Act, the District Commission shall have jurisdiction to entertain complaints where the value of the goods or services paid as consideration does not exceed one crore rupees:\nProvided that where the Central Government deems it necessary so to do, it may prescribe such other value, as it deems fit.",
+      "further_passages": [],
+      "evidence_ids": [
+       "E8"
+      ],
+      "source_part": "sub-section (1)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/c4a8f150-07c4-4c24-990e-214f83c1c68c",
+      "notes": []
+     }
+    ],
+    "unanswered_reason": "The monetary thresholds for filing with the State Commission or the National Commission are not provided in the retrieved passages. A section that was not retrieved may answer this. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "section_not_retrieved",
+    "notes": []
+   },
+   {
+    "question_id": "Q3",
+    "question": "What remedies are available to a consumer after an unfavourable decision by the consumer commission, including appeal, revision, and execution of the order, under the Consumer Protection Act, 2019?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "status": "partially_answered",
+    "findings": [
+     {
+      "statement": "A person aggrieved by an order of the District Commission may appeal to the State Commission within forty‑five days, and must deposit fifty percent of any amount payable under the order before the appeal is entertained.",
+      "act_name": "Consumer Protection Act, 2019",
+      "section": "41",
+      "supporting_excerpt": "Any person aggrieved by an order made by the District Commission may prefer an appeal against such order to the State Commission on the grounds of facts or law within a period of forty-five days from the date of the order, in such form and manner, as may be prescribed:\nProvided that the State Commission may entertain an appeal after the expiry of the said period of forty-five days, if it is satisfied that there was sufficient cause for not filing it within that period:\nProvided further that no appeal by a person, who is required to pay any amount in terms of an order of the District Commission, shall be entertained by the State Commission unless the appellant has deposited fifty per cent. of that amount in the manner as may be prescribed:\nProvided also that no appeal shall lie from any order passed under sub-section (1) of section 81 by the District Commission pursuant to a settlement by mediation under section 80.",
+      "further_passages": [],
+      "evidence_ids": [
+       "E7"
+      ],
+      "source_part": "the operative text",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/6e5d7fb8-0524-40e0-a0dc-132f2fcdb877",
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "number_not_in_passage",
+        "message": "The statement uses 5, 40, which the cited text does not contain."
+       },
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "left_to_rules",
+        "message": "The cited text leaves a detail to rules or a notification, which were not retrieved."
+       },
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "condition_not_mentioned",
+        "message": "The cited text is conditional (\"Provided that\"), and the statement does not say so."
+       }
+      ]
+     },
+     {
+      "statement": "A person aggrieved by an order of the State Commission may appeal to the National Commission within thirty days, and must deposit fifty percent of any amount payable under the order before the appeal is entertained.",
+      "act_name": "Consumer Protection Act, 2019",
+      "section": "51",
+      "supporting_excerpt": "(1) Any person aggrieved by an order made by the State Commission in exercise of its powers conferred by sub-clause (i) or (ii) of clause (a) of sub-section (1) of section 47 may prefer an appeal against such order to the National Commission within a period of thirty days from the date of the order in such form and manner as may be prescribed:\nProvided that the National Commission shall not entertain the appeal after the expiry of the said period of thirty days unless it is satisfied that there was sufficient cause for not filing it within that period:\nProvided further that no appeal by a person, who is required to pay any amount in terms of an order of the State Commission, shall be entertained by the National Commission unless the appellant has deposited fifty per cent. of that amount in the manner as may be prescribed.",
+      "further_passages": [],
+      "evidence_ids": [
+       "E25"
+      ],
+      "source_part": "sub-section (1)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/944db21d-2def-46b9-a8b6-082cd0f995e5",
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "left_to_rules",
+        "message": "The cited text leaves a detail to rules or a notification, which were not retrieved."
+       },
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "condition_not_mentioned",
+        "message": "The cited text is conditional (\"Provided that\"), and the statement does not say so."
+       }
+      ]
+     },
+     {
+      "statement": "Every order made by a District, State or National Commission is enforceable as if it were a decree of a court, with the provisions of Order XXI of the First Schedule to the Code of Civil Procedure, 1908, applying as far as may be, subject to modification.",
+      "act_name": "Consumer Protection Act, 2019",
+      "section": "71",
+      "supporting_excerpt": "Every order made by a District Commission, State Commission or the National Commission shall be enforced by it in the same manner as if it were a decree made by a Court in a suit before it and the provisions of Order XXI of the First Schedule to the Code of Civil Procedure, 1908 (5 of 1908) shall, as far as may be, applicable, subject to the modification that every reference therein to the decree shall be construed as reference to the order made under this Act",
+      "further_passages": [],
+      "evidence_ids": [
+       "E31"
+      ],
+      "source_part": "the operative text",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/5ca07bbc-d7f2-4a5a-848d-3a65d7bd1678",
+      "notes": []
+     }
+    ],
+    "unanswered_reason": "The provisions relating to revision of commission orders are not included in the retrieved text. A section that was not retrieved may answer this. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "section_not_retrieved",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "absence_partly_shown",
+      "message": "This says something is missing, but part of the text was not reviewed: Consumer Protection Act, 2019, s. 51: sub-section (4)."
+     }
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Are there alternative dispute resolution mechanisms or other forums that a consumer can approach if dissatisfied with the commission's decision?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "status": "partially_answered",
+    "findings": [
+     {
+      "statement": "The State Government shall, by notification, establish a consumer mediation cell attached to each District and State Commission; the Central Government shall establish a consumer mediation cell attached to the National Commission and its regional benches.",
+      "act_name": "Consumer Protection Act, 2019",
+      "section": "74",
+      "supporting_excerpt": "(1) The State Government shall establish, by notification, a consumer mediation cell to be attached to each of the District Commissions and the State Commissions of that State.",
+      "further_passages": [
+       {
+        "evidence_id": "E16",
+        "act_name": "Consumer Protection Act, 2019",
+        "section": "74",
+        "part": "sub-section (2)",
+        "text": "(2) The Central Government shall establish, by notification, a consumer mediation cell to be attached to the National Commission and each of the regional Benches."
+       }
+      ],
+      "evidence_ids": [
+       "E15",
+       "E16"
+      ],
+      "source_part": "sub-section (1)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/06558f27-7a52-4df6-8fe3-0c0808f5ba02",
+      "notes": []
+     },
+     {
+      "statement": "Mediation of consumer disputes is conducted in the consumer mediation cell attached to the relevant commission.",
+      "act_name": "Consumer Protection Act, 2019",
+      "section": "79",
+      "supporting_excerpt": "(1) The mediation shall be held in the consumer mediation cell attached to the District Commission, the State Commission or the National Commission, as the case may be.",
+      "further_passages": [],
+      "evidence_ids": [
+       "E29"
+      ],
+      "source_part": "sub-section (1)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/ecb08d6e-96e0-4144-8554-094637b35919",
+      "notes": []
+     },
+     {
+      "statement": "The mediator must consider the rights and obligations of the parties, trade usages, the circumstances giving rise to the dispute, and must be guided by principles of natural justice.",
+      "act_name": "Consumer Protection Act, 2019",
+      "section": "79",
+      "supporting_excerpt": "(2) Where a consumer dispute is referred for mediation by the District Commission or the State Commission or the National Commission, as the case may be, the mediator nominated by such Commission shall have regard to the rights and obligations of the parties, the usages of trade, if any, the circumstances giving rise to the consumer dispute and such other relevant factors, as he may deem necessary and shall be guided by the principles of natural justice while carrying out mediation.",
+      "further_passages": [],
+      "evidence_ids": [
+       "E30"
+      ],
+      "source_part": "sub-section (2)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/ecb08d6e-96e0-4144-8554-094637b35919",
+      "notes": []
+     }
+    ],
+    "unanswered_reason": "The retrieved passages do not mention any other alternative dispute resolution mechanisms or forums that a consumer may approach if dissatisfied with the commission's decision. A section that was not retrieved may answer this. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "section_not_retrieved",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "absence_partly_shown",
+      "message": "This says something is missing, but part of the text was not reviewed: Consumer Protection Act, 2019, s. 79: sub-section (3)."
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "35",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/da5b95cd-d5e7-49b6-8c3a-b7a28266b13a",
+    "section_title": "Manner in which complaint shall be made.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "discovery_rank": null,
+    "note": "Section 35 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "41",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/6e5d7fb8-0524-40e0-a0dc-132f2fcdb877",
+    "section_title": "Appeal against order of District Commission.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "discovery_rank": null,
+    "note": "Section 41 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "34",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/c4a8f150-07c4-4c24-990e-214f83c1c68c",
+    "section_title": "Jurisdiction of District Commission.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "discovery_rank": null,
+    "note": "Section 34 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)",
+     "sub-section (3)"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "74",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/06558f27-7a52-4df6-8fe3-0c0808f5ba02",
+    "section_title": "Establishment of consumer mediation cell.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "discovery_rank": null,
+    "note": "Section 74 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)",
+     "sub-section (3)",
+     "sub-section (4)",
+     "sub-section (5)"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "38",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/9e61d0ea-2bf7-4eb5-93a7-ec2a95b1c6ed",
+    "section_title": "Procedure on admission of complaint.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "discovery_rank": null,
+    "note": "Section 38 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "clause (b) of sub-section (2)",
+     "clause (c) of sub-section (2)",
+     "clause (d) of sub-section (2)",
+     "clause (f) of sub-section (2)",
+     "the opening and closing words of sub-section (2)"
+    ],
+    "omitted_units": [
+     "sub-section (1)",
+     "clause (a) of sub-section (2)",
+     "clause (e) of sub-section (2)",
+     "clause (g) of sub-section (2)",
+     "sub-section (3)",
+     "sub-section (4)",
+     "sub-section (5)",
+     "sub-section (6)",
+     "sub-section (7)",
+     "sub-section (8)",
+     "sub-section (9)",
+     "sub-section (10)",
+     "sub-section (11)",
+     "sub-section (12)"
+    ],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "51",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/944db21d-2def-46b9-a8b6-082cd0f995e5",
+    "section_title": "Appeal to National Commission.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "discovery_rank": null,
+    "note": "Section 51 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)",
+     "sub-section (3)",
+     "sub-section (5)"
+    ],
+    "omitted_units": [
+     "sub-section (4)"
+    ],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "79",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/ecb08d6e-96e0-4144-8554-094637b35919",
+    "section_title": "Procedure for mediation.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "discovery_rank": null,
+    "note": "Section 79 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)"
+    ],
+    "omitted_units": [
+     "sub-section (3)"
+    ],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "71",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/5ca07bbc-d7f2-4a5a-848d-3a65d7bd1678",
+    "section_title": "Enforcement of orders of District Commission, State Commission and National Commission.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "discovery_rank": null,
+    "note": "Section 71 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "17",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "discovery_rank": null,
+    "note": "Not looked up: chosen from the contents list, but over the limit of 8 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "60",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "discovery_rank": null,
+    "note": "Not looked up: chosen from the contents list, but over the limit of 8 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "47",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "discovery_rank": null,
+    "note": "Not looked up: chosen from the contents list, but over the limit of 8 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "37",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "discovery_rank": null,
+    "note": "Not looked up: chosen from the contents list, but over the limit of 8 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "68",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "discovery_rank": null,
+    "note": "Not looked up: chosen from the contents list, but over the limit of 8 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "58",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "discovery_rank": null,
+    "note": "Not looked up: chosen from the contents list, but over the limit of 8 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "80",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "discovery_rank": null,
+    "note": "Not looked up: chosen from the contents list, but over the limit of 8 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   }
+  ],
+  "limitations": [
+   "The statutory text comes from India Code and is not legally verified. Whether it is currently in force, and whether it applies to the user's facts, is not established.",
+   "Automatic checks confirm that every quoted passage is official text that was retrieved. They cannot confirm that a statement interprets it correctly. A lawyer should check each statement against its passage.",
+   "Facts not given that could change the answer: Exact monetary value of the claim to determine the appropriate level of commission (district, state, or national). | Specific nature of the dispute (goods, services, deficiency, unfair trade practice, etc.). | Whether any prior notice or demand letter has been sent to the opposite party. | Time elapsed since the cause of action arose (relevant limitation period). | Whether the consumer has already approached any other forum or mediation mechanism.",
+   "No section was chosen from the list of sections of: The Limitation Act, 1963.",
+   "The Limitation Act, 1963: THE SCHEDULE has 137 articles. None was chosen as relevant, so none was shown. It may still matter: https://indiacode.gov.in/server/api/core/bitstreams/ad4711f7-2ef9-41c3-8b7a-30050493cbb2/content",
+   "Only part of a section was reviewed. Not reviewed: Consumer Protection Act, 2019, s. 38: sub-sections (1), (3)-(12); clauses (a), (e), (g) of sub-section (2).",
+   "Only part of a section was reviewed. Not reviewed: Consumer Protection Act, 2019, s. 51: sub-section (4).",
+   "Only part of a section was reviewed. Not reviewed: Consumer Protection Act, 2019, s. 79: sub-section (3)."
+  ],
+  "outcome": "WARNING",
+  "withheld": []
+ },
+ "status": "completed",
+ "failed_step": null,
+ "error": null,
+ "failure": null,
+ "statute_lookups": 8
+}

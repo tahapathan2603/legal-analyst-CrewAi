@@ -1,0 +1,173 @@
+{
+ "provider": "groq",
+ "prompt_tokens": 1995,
+ "completion_tokens": 2630,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "Is an oral agreement valid?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "User did not specify any jurisdiction or contextual clues indicating a particular jurisdiction.",
+  "areas_of_law": [
+   "Contract law",
+   "Property law"
+  ],
+  "facts_provided": [],
+  "assumptions": [
+   "Assume Indian law applies for analysis of the oral agreement."
+  ],
+  "information_gaps": [
+   "Nature and subject matter of the agreement",
+   "Parties involved and their legal capacity",
+   "Whether any statutory writing requirement applies to this type of agreement",
+   "Existence of consideration and free consent",
+   "Any written evidence, witnesses or corroborating documents",
+   "Jurisdiction of the dispute"
+  ],
+  "key_facts": {
+   "relationship": null,
+   "event": null,
+   "topic": null
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Is an oral agreement enforceable under Indian contract law?",
+    "why_it_matters": "Determines whether the agreement can be legally binding."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Are there statutory provisions in Indian law that require certain agreements to be in writing?",
+    "why_it_matters": "Identifies categories where oral agreements are invalid."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What evidentiary rules apply to proving an oral agreement in Indian courts?",
+    "why_it_matters": "Ensures the party can meet the burden of proof."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "Does the doctrine of part performance allow enforcement of oral agreements concerning immovable property?",
+    "why_it_matters": "May provide a remedy despite a writing requirement."
+   }
+  ],
+  "key_concepts": [
+   "Oral contract",
+   "Statute of Frauds",
+   "Section 10 Indian Contract Act",
+   "Writing requirement",
+   "Doctrine of part performance",
+   "Indian Evidence Act",
+   "Consideration",
+   "Free consent",
+   "Capacity",
+   "Specific performance"
+  ],
+  "provision_leads": [
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "10",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Defines agreement and contract, indicating oral agreements can be valid."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "General provisions on enforceability of contracts."
+   },
+   {
+    "act": "Sale of Goods Act, 1930",
+    "section": "4",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Specifies that contracts of sale may be oral."
+   },
+   {
+    "act": "Transfer of Property Act, 1882",
+    "section": "54",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Requires sale of immovable property to be in writing."
+   },
+   {
+    "act": "Specific Relief Act, 1963",
+    "section": "10",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Deals with specific performance of contracts, relevant to oral agreements."
+   },
+   {
+    "act": "Indian Evidence Act, 1872",
+    "section": "5",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Sets out relevance of oral evidence."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "Under the Indian Contract Act, 1872, are oral agreements generally valid and enforceable?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Which categories of contracts under Indian law must be in writing?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What evidentiary standards apply to proving the existence and terms of an oral agreement in Indian courts?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Does the doctrine of part performance permit enforcement of oral agreements relating to immovable property under the Transfer of Property Act?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

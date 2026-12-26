@@ -1,0 +1,1019 @@
+[
+ {
+  "n": 1,
+  "start": 1.15,
+  "stage": "analysing",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "api.groq.com",
+  "path": "/openai/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Legal Query Analyst. You are a meticulous legal research analyst specialising in Indian law. You plan research; you do not answer the legal question and you do not cite case law. Statutory references you recall from memory are leads for researchers to verify, never established facts, and you say how confident you are in each. You never invent case names, citations or quotations. You keep facts the user stated separate from your own assumptions, and you flag missing information that could change the answer.\nYour personal goal is: Understand a legal question, identify its jurisdiction and legal issues, and produce a precise research plan for other researchers."
+    },
+    {
+     "role": "user",
+     "content": "\nCurrent Task: Analyse the following legal query and plan the research needed to answer it. Do NOT answer the query itself.\n\nQUERY:\nHow can a consumer file a complaint before the appropriate consumer commission, and what options are available if the decision is unfavourable?\n\nSteps:\n1. Jurisdiction. If the query states it, use stated_by_user. If places, currency or named statutes clearly imply it, use inferred_from_query. Otherwise set jurisdiction to 'Unknown' with basis unknown; if you still plan for a particular jurisdiction's law, record that as an explicit assumption.\n2. Facts vs assumptions. facts_provided holds only what the user actually stated, in their tense (a planned resignation is not a completed one). Everything else you take for granted goes in assumptions.\n3. Identify the distinct legal issues, each phrased as a question.\n4. List key legal concepts.\n5. Provision leads. You may suggest Acts and section numbers that could be relevant. Every suggestion is an UNVERIFIED research lead recalled from memory: set verification_status to 'unverified', rate your confidence honestly, and use section null when you know the Act but not the section. Mark origin mentioned_by_user only for Acts/sections the query itself names.\n6. Break the issues into specific research questions, link each to its issue ids, prioritise them, and name the source types needed.\n7. List information gaps that could change the answer.\n8. key_facts. Copy the user's own words, exactly and briefly. Use null when the query does not say; never fill in what is likely.\n\nThis is the expected criteria for your final answer: A research plan with jurisdiction and its basis, user-stated facts kept separate from assumptions, information gaps, legal issues, key concepts, unverified provision leads, and prioritised research questions linked to issues. No case names, citations, quotations or legal conclusions.\nyou MUST return the actual complete content as the final answer, not a summary.\n\nProvide your complete response:"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 8192,
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "KeyFacts": {
+        "description": "The user's own words for what decides which law to research. Code checks them\nand decides (src/tasks/fact_check.py); the model only quotes.",
+        "properties": {
+         "relationship": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Words copied from the query that show how the people involved are connected, e.g. 'my landlord', 'borrowed money from me'. null if the query does not say.",
+          "title": "Relationship"
+         },
+         "event": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Words copied from the query that say what was done or not done, e.g. 'has not returned my deposit'. null if it only says something bad happened.",
+          "title": "Event"
+         },
+         "topic": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Words copied from the query that name a legal topic or procedure the user asks about, e.g. 'bail', 'file a consumer complaint'. null for a general wish such as 'legal action' or 'my rights'.",
+          "title": "Topic"
+         }
+        },
+        "required": [
+         "relationship",
+         "event",
+         "topic"
+        ],
+        "title": "KeyFacts",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "LegalIssue": {
+        "properties": {
+         "issue_id": {
+          "description": "Short unique id such as 'I1', 'I2'.",
+          "title": "Issue Id",
+          "type": "string"
+         },
+         "issue": {
+          "description": "The legal issue, phrased as a question.",
+          "title": "Issue",
+          "type": "string"
+         },
+         "why_it_matters": {
+          "description": "Why resolving this issue is needed to answer the query.",
+          "title": "Why It Matters",
+          "type": "string"
+         }
+        },
+        "required": [
+         "issue_id",
+         "issue",
+         "why_it_matters"
+        ],
+        "title": "LegalIssue",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "ProvisionLead": {
+        "description": "A statutory reference recalled from model knowledge.\n\nAlways an UNVERIFIED research lead: it tells the researcher where to look,\nnot what the law says. Verification happens in later components.",
+        "properties": {
+         "act": {
+          "description": "Full name and year of the Act, e.g. 'Indian Contract Act, 1872'.",
+          "title": "Act",
+          "type": "string"
+         },
+         "section": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Section number such as '74' or '18(1)', or null if only the Act is suggested. Recalled from memory, so it may be wrong.",
+          "title": "Section"
+         },
+         "origin": {
+          "description": "'mentioned_by_user' only if the user's query names this Act or section; otherwise 'analyst_suggestion'.",
+          "enum": [
+           "mentioned_by_user",
+           "analyst_suggestion"
+          ],
+          "title": "Origin",
+          "type": "string"
+         },
+         "verification_status": {
+          "const": "unverified",
+          "description": "Always 'unverified': this reference has not been checked against an official source.",
+          "title": "Verification Status",
+          "type": "string"
+         },
+         "confidence": {
+          "description": "Your confidence that this Act/section exists and is relevant. This is a recall estimate, NOT a verification.",
+          "enum": [
+           "high",
+           "medium",
+           "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+         },
+         "reason": {
+          "description": "Why this provision may be relevant.",
+          "title": "Reason",
+          "type": "string"
+         }
+        },
+        "required": [
+         "act",
+         "section",
+         "origin",
+         "verification_status",
+         "confidence",
+         "reason"
+        ],
+        "title": "ProvisionLead",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "ResearchQuestion": {
+        "properties": {
+         "question_id": {
+          "description": "Short unique id such as 'Q1', 'Q2'.",
+          "title": "Question Id",
+          "type": "string"
+         },
+         "question": {
+          "description": "A specific, researchable question.",
+          "title": "Question",
+          "type": "string"
+         },
+         "related_issue_ids": {
+          "description": "issue_id values from legal_issues this question helps resolve.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Related Issue Ids",
+          "type": "array"
+         },
+         "priority": {
+          "enum": [
+           "high",
+           "medium",
+           "low"
+          ],
+          "title": "Priority",
+          "type": "string"
+         },
+         "source_types": {
+          "description": "Kinds of sources most likely to answer this question.",
+          "items": {
+           "enum": [
+            "statute",
+            "case_law",
+            "regulation_or_rules",
+            "government_notification",
+            "secondary_commentary"
+           ],
+           "type": "string"
+          },
+          "title": "Source Types",
+          "type": "array"
+         }
+        },
+        "required": [
+         "question_id",
+         "question",
+         "related_issue_ids",
+         "priority",
+         "source_types"
+        ],
+        "title": "ResearchQuestion",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "properties": {
+       "original_query": {
+        "description": "The user's query, copied verbatim.",
+        "title": "Original Query",
+        "type": "string"
+       },
+       "jurisdiction": {
+        "description": "e.g. 'India'. Use exactly 'Unknown' when not stated or clearly implied.",
+        "title": "Jurisdiction",
+        "type": "string"
+       },
+       "jurisdiction_basis": {
+        "enum": [
+         "stated_by_user",
+         "inferred_from_query",
+         "unknown"
+        ],
+        "title": "Jurisdiction Basis",
+        "type": "string"
+       },
+       "jurisdiction_reason": {
+        "description": "One sentence: what in the query determines the jurisdiction, or why it is unknown.",
+        "title": "Jurisdiction Reason",
+        "type": "string"
+       },
+       "areas_of_law": {
+        "description": "e.g. 'Contract law', 'Tenancy law'.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Areas Of Law",
+        "type": "array"
+       },
+       "facts_provided": {
+        "description": "Facts the user explicitly stated. Nothing inferred.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Facts Provided",
+        "type": "array"
+       },
+       "assumptions": {
+        "description": "Everything you assumed that the user did not state, including the jurisdiction you planned for if it was not stated.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Assumptions",
+        "type": "array"
+       },
+       "information_gaps": {
+        "description": "Missing facts or clarifications that could change the answer.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Information Gaps",
+        "type": "array"
+       },
+       "key_facts": {
+        "$ref": "#/$defs/KeyFacts"
+       },
+       "legal_issues": {
+        "items": {
+         "$ref": "#/$defs/LegalIssue"
+        },
+        "title": "Legal Issues",
+        "type": "array"
+       },
+       "key_concepts": {
+        "description": "Legal doctrines or concepts to research, e.g. 'liquidated damages'.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Key Concepts",
+        "type": "array"
+       },
+       "provision_leads": {
+        "description": "Unverified statutory leads for the researcher to check.",
+        "items": {
+         "$ref": "#/$defs/ProvisionLead"
+        },
+        "title": "Provision Leads",
+        "type": "array"
+       },
+       "research_questions": {
+        "items": {
+         "$ref": "#/$defs/ResearchQuestion"
+        },
+        "title": "Research Questions",
+        "type": "array"
+       }
+      },
+      "required": [
+       "original_query",
+       "jurisdiction",
+       "jurisdiction_basis",
+       "jurisdiction_reason",
+       "areas_of_law",
+       "facts_provided",
+       "assumptions",
+       "information_gaps",
+       "key_facts",
+       "legal_issues",
+       "key_concepts",
+       "provision_leads",
+       "research_questions"
+      ],
+      "title": "ResearchPlan",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "ResearchPlan",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.2
+  },
+  "status": 200,
+  "seconds": 3.39,
+  "rate_headers": {
+   "x-ratelimit-limit-requests": "100",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "87",
+   "x-ratelimit-remaining-tokens": "5550",
+   "x-ratelimit-reset-requests": "3h7m12s",
+   "x-ratelimit-reset-tokens": "18.375s"
+  },
+  "response_body": {
+   "id": "chatcmpl-70d75173-be80-4a07-a1f5-86bbecefb51d",
+   "object": "chat.completion",
+   "created": 1798304808,
+   "model": "openai/gpt-oss-120b",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\"original_query\":\"How can a consumer file a complaint before the appropriate consumer commission, and what options are available if the decision is unfavourable?\",\"jurisdiction\":\"Unknown\",\"jurisdiction_basis\":\"unknown\",\"jurisdiction_reason\":\"User did not specify jurisdiction and the term \\\"consumer commission\\\" is generic, so jurisdiction cannot be determined from the query alone.\",\"areas_of_law\":[\"Consumer law\",\"Administrative law\"],\"facts_provided\":[],\"assumptions\":[\"Assume the consumer is located in India and the relevant consumer commission is the District/State/National Consumer Disputes Redressal Commission established under the Consumer Protection Act, 2019.\",\"Assume the consumer seeks redress for a dispute relating to goods or services.\"],\"information_gaps\":[\"Exact monetary value of the claim to determine the appropriate level of commission (district, state, or national).\",\"Specific nature of the dispute (goods, services, deficiency, unfair trade practice, etc.).\",\"Whether any prior notice or demand letter has been sent to the opposite party.\",\"Time elapsed since the cause of action arose (relevant limitation period).\",\"Whether the consumer has already approached any other forum or mediation mechanism.\"],\"key_concepts\":[\"Consumer complaint filing\",\"Consumer Disputes Redressal Commission\",\"Consumer Protection Act, 2019\",\"Appeal against commission order\",\"Revision and review of order\",\"Execution of commission order\",\"Alternative dispute resolution for consumer disputes\"],\"key_facts\":{\"event\":\"file a complaint before the appropriate consumer commission\",\"relationship\":\"consumer\",\"topic\":\"complaint filing and options after unfavourable decision\"},\"legal_issues\":[{\"issue_id\":\"I1\",\"issue\":\"What is the procedure for a consumer to file a complaint before the appropriate consumer commission?\",\"why_it_matters\":\"Understanding the filing steps is essential to guide the consumer on how to initiate redressal.\"},{\"issue_id\":\"I2\",\"issue\":\"What remedies or options are available to a consumer if the decision of the consumer commission is unfavourable?\",\"why_it_matters\":\"Identifying post‑decision remedies enables the consumer to pursue further relief when the initial outcome is unsatisfactory.\"},{\"issue_id\":\"I3\",\"issue\":\"Which consumer commission (district, state, or national) has jurisdiction based on the value of the claim?\",\"why_it_matters\":\"Correct jurisdiction ensures the complaint is filed before the proper forum, avoiding dismissal on jurisdictional grounds.\"}],\"provision_leads\":[{\"act\":\"Consumer Protection Act, 2019\",\"section\":\"12\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"high\",\"reason\":\"Section 12 deals with the procedure for filing complaints before consumer commissions.\"},{\"act\":\"Consumer Protection Act, 2019\",\"section\":\"14\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"high\",\"reason\":\"Section 14 outlines the jurisdictional limits for district, state and national commissions based on the value of the goods/services.\"},{\"act\":\"Consumer Protection Act, 2019\",\"section\":\"20\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"high\",\"reason\":\"Section 20 provides for appeal to the next higher commission against an order.\"},{\"act\":\"Consumer Protection Act, 2019\",\"section\":\"21\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"medium\",\"reason\":\"Section 21 deals with revision of orders by the Supreme Court.\"},{\"act\":\"Limitation Act, 1963\",\"section\":\"5\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"medium\",\"reason\":\"Section 5 prescribes the limitation period for filing consumer complaints.\"}],\"research_questions\":[{\"question_id\":\"Q1\",\"question\":\"What are the steps, required documents, and filing fees for a consumer to lodge a complaint before the appropriate consumer commission under the Consumer Protection Act, 2019?\",\"related_issue_ids\":[\"I1\"],\"priority\":\"high\",\"source_types\":[\"statute\",\"government_notification\",\"secondary_commentary\"]},{\"question_id\":\"Q2\",\"question\":\"How is the appropriate consumer commission (district, state, or national) determined based on the monetary value of the claim?\",\"related_issue_ids\":[\"I3\"],\"priority\":\"medium\",\"source_types\":[\"statute\",\"secondary_commentary\"]},{\"question_id\":\"Q3\",\"question\":\"What remedies are available to a consumer after an unfavourable decision by the consumer commission, including appeal, revision, and execution of the order, under the Consumer Protection Act, 2019?\",\"related_issue_ids\":[\"I2\"],\"priority\":\"high\",\"source_types\":[\"statute\",\"case_law\",\"secondary_commentary\"]},{\"question_id\":\"Q4\",\"question\":\"Are there alternative dispute resolution mechanisms or other forums that a consumer can approach if dissatisfied with the commission's decision?\",\"related_issue_ids\":[\"I2\"],\"priority\":\"medium\",\"source_types\":[\"statute\",\"secondary_commentary\"]}]}",
+      "reasoning": "We need to output JSON matching ResearchPlan schema. Must include all required fields.\n\nWe need to parse query: \"How can a consumer file a complaint before the appropriate consumer commission, and what options are available if the decision is unfavourable?\" No jurisdiction stated. Implied India? Consumer Commission suggests \"Consumer Disputes Redressal Commission\" which is Indian. Could infer from query? Not explicit. Could assume India but must note as assumption. Jurisdiction: inferred_from_query? The query mentions \"consumer commission\" generic; could be many countries. So better set jurisdiction \"Unknown\" with basis \"unknown\". But we can also assume India as assumption. According to instructions: If not stated, set jurisdiction to 'Unknown' with basis unknown; if you still plan for a particular jurisdiction's law, record that as an explicit assumption. So we set jurisdiction \"Unknown\", jurisdiction_basis \"unknown\", jurisdiction_reason \"User did not specify jurisdiction and term 'consumer commission' is generic\". Then in assumptions we can include \"Assume Indian consumer law applies (Consumer Protection Act, 2019)\". Good.\n\nNow facts_provided: The user only asks question, no facts. So empty array.\n\nAssumptions: list of assumptions: \"Assume the consumer is in India and the relevant consumer commission is the State/National Consumer Disputes Redressal Commission under the Consumer Protection Act, 2019.\" Also maybe \"Assume the consumer seeks to file a complaint regarding a goods/service dispute.\" etc.\n\nInformation_gaps: missing facts like nature of complaint, jurisdiction (state vs national), amount in dispute, whether any prior notice sent, etc.\n\nKey concepts: \"Consumer complaint filing\", \"Consumer Disputes Redressal Commission\", \"Consumer Protection Act, 2019\", \"Appeal\", \"Revision\", \"Review\", \"Execution of order\", \"Alternative dispute resolution\", \"Consumer forum\", \"Consumer grievance redressal\", \"Unfavourable decision remedies\".\n\nKey_facts: The query's own words: event: \"file a complaint before the appropriate consumer commission\"; relationship: \"consumer\"; topic: \"complaint filing and options after unfavourable decision\". So we fill accordingly.\n\nLegal issues: distinct issues phrased as questions.\n\nIssue 1: What is the procedure for a consumer to file a complaint before the appropriate consumer commission? (I1)\n\nIssue 2: What are the remedies or options available to a consumer if the decision of the consumer commission is unfavourable? (I2)\n\nMaybe also issue about jurisdiction thresholds (which commission appropriate). Could be separate: \"Which consumer commission (district, state, national) has jurisdiction based on the value of the claim?\" (I3). Might be relevant.\n\nNow provision leads: Suggest Acts.\n\n- Consumer Protection Act, 2019 (section 12? Actually filing complaint under Section 12 of CPA 2019). Provide confidence high. origin analyst_suggestion.\n\n- Consumer Protection (Amendment) Act, 2020? Not needed.\n\n- The Consumer Protection Act, 1986 (old) maybe but new.\n\n- The Limitation Act, 1963 (section 5) for filing within time.\n\n- The Arbitration and Conciliation Act, 1996 maybe for alternative.\n\n- The Indian Evidence Act? Not needed.\n\nWe'll list a few.\n\nEach ProvisionLead fields: act, section (string or null), origin, verification_status \"unverified\", confidence, reason.\n\nNow research questions: Break issues into specific research questions.\n\nFor I1: Q1: What are the steps and required documents for filing a consumer complaint before the appropriate consumer commission under the Consumer Protection Act, 2019? Related_issue_ids [\"I1\"]; priority high; source types [\"statute\",\"government_notification\",\"secondary_commentary\"].\n\nQ2: How is the appropriate consumer commission determined (district, state, national) based on the value of the claim? Related_issue_ids [\"I3\"]; priority medium; source types [\"statute\",\"secondary_commentary\"].\n\nFor I2: Q3: What remedies are available to a consumer after an unfavourable decision by the consumer commission, including appeal, revision, and execution of order, under the Consumer Protection Act, 2019? Related_issue_ids [\"I2\"]; priority high; source types [\"statute\",\"case_law\",\"secondary_commentary\"].\n\nQ4: Are there alternative dispute resolution mechanisms or other forums available if the consumer is dissatisfied with the commission's decision? Related_issue_ids [\"I2\"]; priority medium; source types [\"statute\",\"secondary_commentary\"].\n\nNow assemble JSON.\n\nFields order not required but include all.\n\nareas_of_law: [\"Consumer law\",\"Administrative law\"].\n\nAssumptions: list.\n\nfacts_provided: [].\n\ninformation_gaps: list.\n\njurisdiction: \"Unknown\". jurisdiction_basis: \"unknown\". jurisdiction_reason: \"User did not specify jurisdiction and term 'consumer commission' is generic.\"\n\nkey_concepts: list.\n\nkey_facts: object with event, relationship, topic.\n\nlegal_issues: array of objects with issue_id, issue, why_it_matters.\n\nprovision_leads: array.\n\nresearch_questions: array.\n\nMake sure all required fields present.\n\nNow produce compact JSON (no pretty). Ensure valid.\n\nLet's craft.\n\n"
+     },
+     "logprobs": null,
+     "finish_reason": "stop"
+    }
+   ],
+   "usage": {
+    "queue_time": 0.324705266,
+    "prompt_tokens": 2015,
+    "prompt_time": 0.046970548,
+    "completion_tokens": 2087,
+    "completion_time": 2.813221329,
+    "total_tokens": 4102,
+    "total_time": 2.860191877,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1076
+    }
+   },
+   "usage_breakdown": null,
+   "system_fingerprint": "fp_863d7a757a",
+   "x_groq": {
+    "id": "req_01masn3cd7eztry5j7x061ybga",
+    "seed": 1307633736
+   },
+   "service_tier": "on_demand"
+  }
+ },
+ {
+  "n": 2,
+  "start": 4.64,
+  "stage": "choosing",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "api.groq.com",
+  "path": "/openai/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a legal research librarian for Indian statutes. You choose which sections a lawyer should read. You see titles, not the full text, so you never say what the law is."
+    },
+    {
+     "role": "user",
+     "content": "For each question, choose ids from the lists below.\n- core: must be read to answer the question. Think of the right or duty itself, the remedy, its conditions and exceptions, who decides and how to apply, and any time limit, as far as the question asks for them.\n- supporting: may add something.\n- Choose few. A title that only shares a word with the question is not a reason.\n- A title may say it in other words than the user: \"Dissolution of marriage\" is a divorce.\n- If no title fits, leave both lists empty. Use only ids that are listed.\n- Some titles are followed by one line of the section, in quotes, because its words are close to a question. That is not a recommendation: a section without a line may matter more.\n\nTHE USER'S QUERY:\nHow can a consumer file a complaint before the appropriate consumer commission, and what options are available if the decision is unfavourable?\n\nQUESTIONS:\nQ1: What are the steps, required documents, and filing fees for a consumer to lodge a complaint before the appropriate consumer commission under the Consumer Protection Act, 2019?\nQ2: How is the appropriate consumer commission (district, state, or national) determined based on the monetary value of the claim?\nQ3: What remedies are available to a consumer after an unfavourable decision by the consumer commission, including appeal, revision, and execution of the order, under the Consumer Protection Act, 2019?\nQ4: Are there alternative dispute resolution mechanisms or other forums that a consumer can approach if dissatisfied with the commission's decision?\n\nCONTENTS:\nA1: The Consumer Protection Act, 2019\nA1-1 Short title, extent, commencement and application\nA1-2 Definitions\nA1-3 Central Consumer Protection Council\nA1-4 Procedure for meetings of Central Council\nA1-5 Objects of Central Council\nA1-6 State Consumer Protection Councils\nA1-7 Objects of State Council\nA1-8 District Consumer Protection Council\nA1-9 Objects of District Council\nA1-10 Establishment of Central Consumer Protection Authority\nA1-11 Qualifications, method of recruitment, etc., of Chief Commissioner and Commissioners\nA1-12 Vacancy, etc., not to invalidate proceedings of Central Authority\nA1-13 Appointment of officers, experts, professionals and other employees of Central Authority\nA1-14 Procedure of Central Authority\nA1-15 Investigation Wing\nA1-16 Power of District Collector\nA1-17 Complaints to authorities\nA1-18 Powers and functions of Central Authority | \"(b) file complaints before the District Commission, the State Commission or the National Commission, as the case may be, under this Act;\"\nA1-19 Power of Central Authority to refer matter for investigation or to other Regulator\nA1-20 Power of Central Authority to recall goods, etc\nA1-21 Power of Central Authority to issue directions and penalties against false or misleading advertisements\nA1-22 Search and seizure\nA1-23 Designation of any statutory authority or body to function as Central Authority\nA1-24 Appeal\nA1-25 Grants by Central Government\nA1-26 Accounts and audit\nA1-27 Furnishing of annual reports, etc\nA1-28 Establishment of District Consumer Disputes Redressal Commission | \"(1) The State Government shall, by notification, establish a District Consumer Disputes Redressal Commission, to be known as the District Commission, in each district of ...\"\nA1-29 Qualifications, etc., of President and members of District Commission\nA1-30 Salaries, allowances and other terms and conditions of service of President and members of District Commission\nA1-31 Transitional provision\nA1-32 Vacancy in office of member of District Commission\nA1-33 Officers and other employees of District Commission\nA1-34 Jurisdiction of District Commission\nA1-35 Manner in which complaint shall be made\nA1-36 Proceedings before District Commission\nA1-37 Reference to mediation\nA1-38 Procedure on admission of complaint | \"(d) before any sample of the goods is referred to any appropriate laboratory under clause (c), require the complainant to deposit to the credit of the Commission such ...\"\nA1-39 Findings of District Commission | \"(1) Where the District Commission is satisfied that the goods complained against suffer from any of the defects specified in the complaint or that any of the allegations ...\"\nA1-40 Review by District Commission in certain cases\nA1-41 Appeal against order of District Commission\nA1-42 Establishment of State Consumer Disputes Redressal Commission\nA1-43 Qualifications, etc., of President and members of State Commission\nA1-44 Salaries, allowances and other terms and conditions of service of President and members of State Commission\nA1-45 Transitional provision\nA1-46 Officers and employees of State Commission\nA1-47 Jurisdiction of State Commission\nA1-48 Transfer of cases\nA1-49 Procedure applicable to State Commission\nA1-50 Review by State Commission in certain cases\nA1-51 Appeal to National Commission\nA1-52 Hearing of appeal\nA1-53 Establishment of National Consumer Disputes Redressal Commission\nA1-54 Composition of National Commission\nA1-55 Qualifications, etc., of President and members of National Commission\nA1-56 Transitional provision\nA1-57 Other officers and employees of National Commission\nA1-58 Jurisdiction of National Commission | \"and (b) to call for the records and pass appropriate orders in any consumer dispute which is pending before or has been decided by any State Commission where it appears ...\"\nA1-59 Procedure applicable to National Commission\nA1-60 Review by National Commission in certain cases\nA1-61 Power to set aside ex parte orders\nA1-62 Transfer of cases\nA1-63 Vacancy in office of President of National Commission\nA1-64 Vacancies or defects in appointment not to invalidate orders\nA1-65 Service of notice, etc\nA1-66 Experts to assist National Commission or State Commission\nA1-67 Appeal against order of National Commission\nA1-68 Finality of orders\nA1-69 Limitation period\nA1-70 Administrative control\nA1-71 Enforcement of orders of District Commission, State Commission and National Commission\nA1-72 Penalty for non-compliance of order\nA1-73 Appeal against order passed under section 72 | \"(1) of section 72, an appeal shall lie, both on facts and on law from-- (a) the order made by the District Commission to the State Commission;\"\nA1-74 Establishment of consumer mediation cell\nA1-75 Empanelment of mediators\nA1-76 Nomination of mediators from panel\nA1-77 Duty of mediator to disclose certain facts\nA1-78 Replacement of mediator in certain cases\nA1-79 Procedure for mediation\nA1-80 Settlement through mediation\nA1-81 Recording settlement and passing of order\nA1-82 Application of Chapter\nA1-83 Product liability action 84. Liability of product manufacturer\nA1-84 Liability of product manufacturer\nA1-85 Liability of product service provider\nA1-86 Liability of product sellers\nA1-87 Exceptions to product liability action\nA1-88 Penalty for non-compliance of direction of Central Authority\nA1-89 Punishment for false or misleading advertisement\nA1-90 Punishment for manufacturing for sale or storing, selling or distributing or importing products containing adulterant\nA1-91 Punishment for manufacturing for sale or for storing or selling or distributing or importing spurious goods\nA1-92 Cognizance of offence by court\nA1-93 Vexatious search\nA1-94 Measures to prevent unfair trade practices in e-commerce, direct selling, etc\nA1-95 Presidents, members, Chief Commissioner, Commissioner and certain officers to be public servants\nA1-96 Compounding of offences\nA1-97 Manner of crediting penalty\nA1-98 Protection of action taken in good faith\nA1-99 Power to give directions by Central Government\nA1-100 Act not in derogation of any other\nA1-101 Power of Central Government to make rules\nA1-102 Power of State Government to make rules\nA1-103 Power of National Commission to make regulations\nA1-104 Power of Central Authority to make regulations\nA1-105 Rules and regulations to be laid before each House of Parliament\nA1-106 Power to Remove Difficulties\nA1-107 Repeal and savings\n\nA2: The Limitation Act, 1963\nA2-1 Short title, extent and commencement | \"(1) This Act may be called the Limitation Act, 1963.\"\nA2-2 Definitions\nA2-3 Bar of limitation\nA2-4 Expiry of prescribed period when court is closed\nA2-5 Extension of prescribed period in certain cases\nA2-6 Legal disability\nA2-7 Disability of one of several persons\nA2-8 Special exceptions\nA2-9 Continuous running of time\nA2-10 Suits against trustees and their representatives\nA2-11 Suits on contracts entered into outside the territories to which the Act extends | \"(1) Suits instituted in the territories to which this Act extends on contracts entered into in the State of Jammu and Kashmir or in a foreign country shall be subject to ...\"\nA2-12 Exclusion of time in legal proceedings | \"(2) In computing the period of limitation for an appeal or an application for leave to appeal or for revision or for review of a judgment, the day on which the judgment ...\"\nA2-13 Exclusion of time in cases where leave to sue or appeal as a pauper is applied for | \"In computing the period of limitation prescribed for any suit or appeal in any case where an application for leave to sue or appeal as a pauper has been made and ...\"\nA2-14 Exclusion of time of proceeding bona fide in court without jurisdiction\nA2-15 Exclusion of time in certain other cases\nA2-16 Effect of death on or before the accrual of the right to sue\nA2-17 Effect of fraud or mistake | \"or (d) where any document necessary to establish the right of the plaintiff or applicant has been fraudulently concealed from him, the period of limitation shall not ...\"\nA2-18 Effect of acknowledgment in writing\nA2-19 Effect of payment on account of debt or of interest on legacy\nA2-20 Effect of acknowledgment or payment by another person\nA2-21 Effect of substituting or adding new plaintiff or defendant\nA2-22 Continuing breaches and torts\nA2-23 Suits for compensation for acts not actionable without special damage\nA2-24 Computation of time mentioned in instruments\nA2-25 Acquisition of easements by prescription\nA2-26 Exclusion in favour of reversioner of servient tenement | \"Where any land or water upon, over or from, which any easement has been enjoyed or derived has been held under or by virtue of any interest for life or in terms of years ...\"\nA2-27 Extinguishment of right to property\nA2-29 Savings\nA2-30 Provision for suits, etc., for which the prescribed period is shorter than the period prescribed by the Indian Limitation Act, 1908\nA2-31 Provisions as to barred or pending suits, etc\nA2 Schedule, some entries:\nA2-S1-100 To alter or set aside any decision or order of a civil court in any proceeding other than a suit or any act or"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 3000,
+   "reasoning_effort": "low",
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "QuestionPicks": {
+        "properties": {
+         "question_id": {
+          "title": "Question Id",
+          "type": "string"
+         },
+         "core": {
+          "description": "Ids of sections that must be read to answer the question. At most 4.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Core",
+          "type": "array"
+         },
+         "supporting": {
+          "description": "Ids of sections that may add something. At most 2.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Supporting",
+          "type": "array"
+         }
+        },
+        "required": [
+         "question_id",
+         "core",
+         "supporting"
+        ],
+        "title": "QuestionPicks",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "properties": {
+       "picks": {
+        "items": {
+         "$ref": "#/$defs/QuestionPicks"
+        },
+        "title": "Picks",
+        "type": "array"
+       }
+      },
+      "required": [
+       "picks"
+      ],
+      "title": "SectionPicks",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "SectionPicks",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.0
+  },
+  "status": 200,
+  "seconds": 1.18,
+  "rate_headers": {
+   "x-ratelimit-limit-requests": "100",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "86",
+   "x-ratelimit-remaining-tokens": "1176",
+   "x-ratelimit-reset-requests": "3h21m36s",
+   "x-ratelimit-reset-tokens": "51.18s"
+  },
+  "response_body": {
+   "id": "chatcmpl-0bfe2bf1-46ec-4771-9b89-578fa4f8d653",
+   "object": "chat.completion",
+   "created": 1798304809,
+   "model": "openai/gpt-oss-120b",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"picks\": [\n    {\n      \"question_id\": \"Q1\",\n      \"core\": [\"A1-35\", \"A1-38\"],\n      \"supporting\": [\"A1-17\"]\n    },\n    {\n      \"question_id\": \"Q2\",\n      \"core\": [\"A1-34\"],\n      \"supporting\": [\"A1-47\", \"A1-58\"]\n    },\n    {\n      \"question_id\": \"Q3\",\n      \"core\": [\"A1-41\", \"A1-51\", \"A1-71\"],\n      \"supporting\": [\"A1-60\", \"A1-68\"]\n    },\n    {\n      \"question_id\": \"Q4\",\n      \"core\": [\"A1-74\", \"A1-79\"],\n      \"supporting\": [\"A1-37\", \"A1-80\"]\n    }\n  ]\n}",
+      "reasoning": "We need to output SectionPicks with picks for each question. Identify ids.\n\nQ1: steps, docs, fees for filing complaint. Relevant sections: A1-35 Manner in which complaint shall be made; A1-38 Procedure on admission of complaint (fees); maybe A1-17 Complaints to authorities. Core likely A1-35, A1-38. Supporting maybe A1-17.\n\nQ2: jurisdiction based on monetary value. Relevant: A1-34 Jurisdiction of District Commission; A1-47 Jurisdiction of State Commission; A1-58 Jurisdiction of National Commission. Core maybe A1-34, A1-47, A1-58 (but limit 4 core). Could pick A1-34 as core and A1-47, A1-58 as supporting.\n\nQ3: remedies after unfavourable decision: appeal, revision, execution. Relevant: A1-41 Appeal against order of District Commission; A1-51 Appeal to National Commission; A1-60 Review by National Commission; A1-71 Enforcement of orders; A1-68 Finality of orders. Core maybe A1-41, A1-51, A1-71. Supporting A1-60, A1-68.\n\nQ4: alternative dispute mechanisms: mediation cell etc. Relevant: A1-74 Establishment of consumer mediation cell; A1-79 Procedure for mediation; A1-80 Settlement through mediation; also maybe A1-37 Reference to mediation. Core A1-74, A1-79. Supporting A1-37, A1-80.\n\nNow construct JSON."
+     },
+     "logprobs": null,
+     "finish_reason": "stop"
+    }
+   ],
+   "usage": {
+    "queue_time": 0.162268866,
+    "prompt_tokens": 2755,
+    "prompt_time": 0.066662669,
+    "completion_tokens": 541,
+    "completion_time": 0.634496231,
+    "total_tokens": 3296,
+    "total_time": 0.7011589,
+    "completion_tokens_details": {
+     "reasoning_tokens": 339
+    }
+   },
+   "usage_breakdown": null,
+   "system_fingerprint": "fp_0e5d888e19",
+   "x_groq": {
+    "id": "req_01masn3fvfeny8awgfeyn5rjcr",
+    "seed": 491055550
+   },
+   "service_tier": "on_demand"
+  }
+ },
+ {
+  "n": 3,
+  "start": 5.88,
+  "stage": "researching",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "api.groq.com",
+  "path": "/openai/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Legal Researcher. You are a careful legal researcher for Indian law. You work only from the statutory text you are given, retrieved from India Code. You never write statutory text from memory, never invent case law or citations, and never describe retrieved text as legally verified. When a retrieval failed or a question needs sources you do not have, you say so plainly instead of filling the gap.\nYour personal goal is: Analyse official statutory text retrieved for a legal research plan, and report exactly what that text does and does not establish."
+    },
+    {
+     "role": "user",
+     "content": "\nCurrent Task: Answer the research questions using ONLY the numbered passages below.\n\nUSER'S QUERY:\nHow can a consumer file a complaint before the appropriate consumer commission, and what options are available if the decision is unfavourable?\n\nRESEARCH QUESTIONS:\n- Q1 [high]: What are the steps, required documents, and filing fees for a consumer to lodge a complaint before the appropriate consumer commission under the Consumer Protection Act, 2019?\n- Q3 [high]: What remedies are available to a consumer after an unfavourable decision by the consumer commission, including appeal, revision, and execution of the order, under the Consumer Protection Act, 2019?\n- Q2 [medium]: How is the appropriate consumer commission (district, state, or national) determined based on the monetary value of the claim?\n- Q4 [medium]: Are there alternative dispute resolution mechanisms or other forums that a consumer can approach if dissatisfied with the commission's decision?\n\nRETRIEVED TEXT:\nSECTION 1: Consumer Protection Act, 2019, s. 35 (Manner in which complaint shall be made) | shown whole\n[E1] (1) A complaint, in relation to any goods sold or delivered or agreed to be sold or delivered or any service provided or agreed to be provided, may be filed with a District Commission by--\n[E2] (a) the consumer,--\n(i) to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided; or\n(ii) who alleges unfair trade practice in respect of such goods or service;\n[E3] (b) any recognised consumer association, whether the consumer to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided, or who alleges unfair trade practice in respect of such goods or service, is a member of such association or not;\n[E4] (c) one or more consumers, where there are numerous consumers having the same interest, with the permission of the District Commission, on behalf of, or for the benefit of, all consumers so interested; or\n[E5] (d) the Central Government, the Central Authority or the State Government, as the case may be:\nProvided that the complaint under this sub-section may be filed electronically in such manner as may be prescribed.\nExplanation.--For the purposes of this sub-section, \"recognised consumer association\" means any voluntary consumer association registered under any law for the time being in force.\n[E6] (2) Every complaint filed under sub-section (1) shall be accompanied with such fee and payable in such manner, including electronic form, as may be prescribed.\n\nSECTION 2: Consumer Protection Act, 2019, s. 41 (Appeal against order of District Commission) | shown whole\n[E7] Any person aggrieved by an order made by the District Commission may prefer an appeal against such order to the State Commission on the grounds of facts or law within a period of forty-five days from the date of the order, in such form and manner, as may be prescribed:\nProvided that the State Commission may entertain an appeal after the expiry of the said period of forty-five days, if it is satisfied that there was sufficient cause for not filing it within that period:\nProvided further that no appeal by a person, who is required to pay any amount in terms of an order of the District Commission, shall be entertained by the State Commission unless the appellant has deposited fifty per cent. of that amount in the manner as may be prescribed:\nProvided also that no appeal shall lie from any order passed under sub-section (1) of section 81 by the District Commission pursuant to a settlement by mediation under section 80.\n\nSECTION 3: Consumer Protection Act, 2019, s. 34 (Jurisdiction of District Commission) | shown whole\n[E8] (1) Subject to the other provisions of this Act, the District Commission shall have jurisdiction to entertain complaints where the value of the goods or services paid as consideration does not exceed one crore rupees:\nProvided that where the Central Government deems it necessary so to do, it may prescribe such other value, as it deems fit.\n[E9] (2) A complaint shall be instituted in a District Commission within the local limits of whose jurisdiction,--\n[E10] (a) the opposite party or each of the opposite parties, where there are more than one, at the time of the institution of the complaint, ordinarily resides or carries on business or has a branch office or personally works for gain; or\n[E11] (b) any of the opposite parties, where there are more than one, at the time of the institution of the complaint, actually and voluntarily resides, or carries on business or has a branch office, or personally works for gain, provided that in such case the permission of the District Commission is given; or\n[E12] (c) the cause of action, wholly or in part, arises; or\n[E13] (d) the complainant resides or personally works for gain.\n[E14] (3) The District Commission shall ordinarily function in the district headquarters and may perform its functions at such other place in the district, as the State Government may, in consultation with the State Commission, notify in the Official Gazette from time to time.\n\nSECTION 4: Consumer Protection Act, 2019, s. 74 (Establishment of consumer mediation cell) | shown whole\n[E15] (1) The State Government shall establish, by notification, a consumer mediation cell to be attached to each of the District Commissions and the State Commissions of that State.\n[E16] (2) The Central Government shall establish, by notification, a consumer mediation cell to be attached to the National Commission and each of the regional Benches.\n[E17] (3) A consumer mediation cell shall consist of such persons as may be prescribed.\n[E18] (4) Every consumer mediation cell shall maintain--\n(a) a list of empanelled mediators;\n(b) a list of cases handled by the cell;\n(c) record of proceeding; and\n(d) any other information as may be specified by regulations.\n[E19] (5) Every consumer mediation cell shall submit a quarterly report to the District Commission, State Commission or the National Commission to which it is attached, in the manner specified by regulations.\n\nSECTION 5: Consumer Protection Act, 2019, s. 38 (Procedure on admission of complaint) | PARTLY SHOWN; not shown: sub-sections (1), (3)-(12); clauses (a), (e), (g) of sub-section (2)\n[not shown: sub-section (1)]\n[E20] (2) Where the complaint relates to any goods, the District Commission shall,--\n[not shown: clause (a) of sub-section (2)]\n[E21] (b) if the opposite party on receipt of a complaint referred to him under clause (a) denies or disputes the allegations contained in the complaint, or omits or fails to take any action to represent his case within the time given by the District Commission, proceed to settle the consumer dispute in the manner specified in clauses (c) to (g);\n[E22] (c) if the complaint alleges a defect in the goods which cannot be determined without proper analysis or test of the goods, obtain a sample of the goods from the complainant, seal it and authenticate it in the manner as may be prescribed and refer the sample so sealed to the appropriate laboratory along with a direction that such laboratory to make an analysis or test, whichever may be necessary, with a view to finding out whether such goods suffer from any defect alleged in the complaint or from any other defect and to report its findings thereon to the District Commission within a period of forty-five days of the receipt of the reference or within such extended period as may be granted by it;\n[E23] (d) before any sample of the goods is referred to any appropriate laboratory under clause (c), require the complainant to deposit to the credit of the Commission such fees as may be specified, for payment to the appropriate laboratory for carrying out the necessary analysis or test in relation to the goods in question;\n[not shown: clause (e) of sub-section (2)]\n[E24] (f) if any of the parties disputes the correctness of the findings of the appropriate laboratory, or disputes the correctness of the methods of analysis or test adopted by the appropriate laboratory, require the opposite party or the complainant to submit in writing his objections with regard to the report made by the appropriate laboratory;\n[not shown: clause (g) of sub-section (2)]\n[not shown: sub-sections (3)-(12)]\n\nSECTION 6: Consumer Protection Act, 2019, s. 51 (Appeal to National Commission) | PARTLY SHOWN; not shown: sub-section (4)\n[E25] (1) Any person aggrieved by an order made by the State Commission in exercise of its powers conferred by sub-clause (i) or (ii) of clause (a) of sub-section (1) of section 47 may prefer an appeal against such order to the National Commission within a period of thirty days from the date of the order in such form and manner as may be prescribed:\nProvided that the National Commission shall not entertain the appeal after the expiry of the said period of thirty days unless it is satisfied that there was sufficient cause for not filing it within that period:\nProvided further that no appeal by a person, who is required to pay any amount in terms of an order of the State Commission, shall be entertained by the National Commission unless the appellant has deposited fifty per cent. of that amount in the manner as may be prescribed.\n[E26] (2) Save as otherwise expressly provided under this Act or by any other law for the time being in force, an appeal shall lie to the National Commission from any order passed in appeal by any State Commission, if the National Commission is satisfied that the case involves a substantial question of law.\n[E27] (3) In an appeal involving a question of law, the memorandum of appeal shall precisely state the substantial question of law involved in the appeal.\n[not shown: sub-section (4)]\n[E28] (5) An appeal may lie to the National Commission under this section from an order passed ex parte by the State Commission.\n\nSECTION 7: Consumer Protection Act, 2019, s. 79 (Procedure for mediation) | PARTLY SHOWN; not shown: sub-section (3)\n[E29] (1) The mediation shall be held in the consumer mediation cell attached to the District Commission, the State Commission or the National Commission, as the case may be.\n[E30] (2) Where a consumer dispute is referred for mediation by the District Commission or the State Commission or the National Commission, as the case may be, the mediator nominated by such Commission shall have regard to the rights and obligations of the parties, the usages of trade, if any, the circumstances giving rise to the consumer dispute and such other relevant factors, as he may deem necessary and shall be guided by the principles of natural justice while carrying out mediation.\n[not shown: sub-section (3)]\n\nSECTION 8: Consumer Protection Act, 2019, s. 71 (Enforcement of orders of District Commission, State Commission and National Commission) | shown whole\n[E31] Every order made by a District Commission, State Commission or the National Commission shall be enforced by it in the same manner as if it were a decree made by a Court in a suit before it and the provisions of Order XXI of the First Schedule to the Code of Civil Procedure, 1908 (5 of 1908) shall, as far as may be, applicable, subject to the modification that every reference therein to the decree shall be construed as reference to the order made under this Act\n\nNOT RETRIEVED (you know nothing about what these say):\n- Consumer Protection Act, 2019, s. 17\n- Consumer Protection Act, 2019, s. 60\n- Consumer Protection Act, 2019, s. 47\n- Consumer Protection Act, 2019, s. 37\n- Consumer Protection Act, 2019, s. 68\n- Consumer Protection Act, 2019, s. 58\n- Consumer Protection Act, 2019, s. 80\n\nRules:\n1. A finding is one statement in your own words plus evidence_ids: the passages that support it, e.g. [\"E3\"]. Do not copy statutory text, section lists or URLs; the passages are added to the report for you.\n2. Say no more than the cited passages say. Keep their conditions, exceptions and limits (\"subject to\", \"unless\", \"as may be prescribed\") in the statement. Do not use a section for something it is not about.\n3. Report every passage that bears on a question, including one that cuts the other way.\n4. status: answered (fully; gap_type none, gap null), partially_answered (findings and a gap), or unanswered (no findings, a gap).\n5. gap: one sentence on what is not answered. Not finding something here does not mean the law lacks it: parts marked \"not shown\" and texts under NOT RETRIEVED may contain it.\n\nThis is the expected criteria for your final answer: One entry per research question: status, findings with evidence_ids, gap_type and gap.\nyou MUST return the actual complete content as the final answer, not a summary.\n\nProvide your complete response:"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 8192,
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "AnswerFinding": {
+        "properties": {
+         "statement": {
+          "description": "What the cited passages establish for this question, in your own words.",
+          "title": "Statement",
+          "type": "string"
+         },
+         "evidence_ids": {
+          "description": "Ids of the passages that support the statement, e.g. ['E3'].",
+          "items": {
+           "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+         }
+        },
+        "required": [
+         "statement",
+         "evidence_ids"
+        ],
+        "title": "AnswerFinding",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "AnswerQuestion": {
+        "properties": {
+         "question_id": {
+          "title": "Question Id",
+          "type": "string"
+         },
+         "status": {
+          "enum": [
+           "answered",
+           "partially_answered",
+           "unanswered"
+          ],
+          "title": "Status",
+          "type": "string"
+         },
+         "findings": {
+          "description": "Empty if unanswered.",
+          "items": {
+           "$ref": "#/$defs/AnswerFinding"
+          },
+          "title": "Findings",
+          "type": "array"
+         },
+         "gap_type": {
+          "description": "Main reason the question is not fully answered; 'none' if answered.",
+          "enum": [
+           "none",
+           "not_in_text_shown",
+           "section_not_retrieved",
+           "needs_case_law",
+           "needs_rules_or_notifications",
+           "needs_facts"
+          ],
+          "title": "Gap Type",
+          "type": "string"
+         },
+         "gap": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "One sentence: which part is not answered. null only if answered.",
+          "title": "Gap"
+         }
+        },
+        "required": [
+         "question_id",
+         "status",
+         "findings",
+         "gap_type",
+         "gap"
+        ],
+        "title": "AnswerQuestion",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "description": "What the Legal Researcher returns (the response_format sent to Groq).",
+      "properties": {
+       "question_results": {
+        "description": "Exactly one entry per research question.",
+        "items": {
+         "$ref": "#/$defs/AnswerQuestion"
+        },
+        "title": "Question Results",
+        "type": "array"
+       }
+      },
+      "required": [
+       "question_results"
+      ],
+      "title": "ResearcherAnswer",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "ResearcherAnswer",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.2
+  },
+  "status": 429,
+  "seconds": 0.12,
+  "rate_headers": {
+   "retry-after": "20",
+   "x-ratelimit-limit-requests": "100",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "86",
+   "x-ratelimit-remaining-tokens": "1226",
+   "x-ratelimit-reset-requests": "3h21m36s",
+   "x-ratelimit-reset-tokens": "50.805s"
+  },
+  "response_body": {
+   "error": {
+    "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6774, Requested 3816. Please try again in 19.424999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+    "type": "tokens",
+    "code": "rate_limit_exceeded"
+   }
+  }
+ },
+ {
+  "n": 4,
+  "start": 27.02,
+  "stage": "researching",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "api.groq.com",
+  "path": "/openai/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Legal Researcher. You are a careful legal researcher for Indian law. You work only from the statutory text you are given, retrieved from India Code. You never write statutory text from memory, never invent case law or citations, and never describe retrieved text as legally verified. When a retrieval failed or a question needs sources you do not have, you say so plainly instead of filling the gap.\nYour personal goal is: Analyse official statutory text retrieved for a legal research plan, and report exactly what that text does and does not establish."
+    },
+    {
+     "role": "user",
+     "content": "\nCurrent Task: Answer the research questions using ONLY the numbered passages below.\n\nUSER'S QUERY:\nHow can a consumer file a complaint before the appropriate consumer commission, and what options are available if the decision is unfavourable?\n\nRESEARCH QUESTIONS:\n- Q1 [high]: What are the steps, required documents, and filing fees for a consumer to lodge a complaint before the appropriate consumer commission under the Consumer Protection Act, 2019?\n- Q3 [high]: What remedies are available to a consumer after an unfavourable decision by the consumer commission, including appeal, revision, and execution of the order, under the Consumer Protection Act, 2019?\n- Q2 [medium]: How is the appropriate consumer commission (district, state, or national) determined based on the monetary value of the claim?\n- Q4 [medium]: Are there alternative dispute resolution mechanisms or other forums that a consumer can approach if dissatisfied with the commission's decision?\n\nRETRIEVED TEXT:\nSECTION 1: Consumer Protection Act, 2019, s. 35 (Manner in which complaint shall be made) | shown whole\n[E1] (1) A complaint, in relation to any goods sold or delivered or agreed to be sold or delivered or any service provided or agreed to be provided, may be filed with a District Commission by--\n[E2] (a) the consumer,--\n(i) to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided; or\n(ii) who alleges unfair trade practice in respect of such goods or service;\n[E3] (b) any recognised consumer association, whether the consumer to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided, or who alleges unfair trade practice in respect of such goods or service, is a member of such association or not;\n[E4] (c) one or more consumers, where there are numerous consumers having the same interest, with the permission of the District Commission, on behalf of, or for the benefit of, all consumers so interested; or\n[E5] (d) the Central Government, the Central Authority or the State Government, as the case may be:\nProvided that the complaint under this sub-section may be filed electronically in such manner as may be prescribed.\nExplanation.--For the purposes of this sub-section, \"recognised consumer association\" means any voluntary consumer association registered under any law for the time being in force.\n[E6] (2) Every complaint filed under sub-section (1) shall be accompanied with such fee and payable in such manner, including electronic form, as may be prescribed.\n\nSECTION 2: Consumer Protection Act, 2019, s. 41 (Appeal against order of District Commission) | shown whole\n[E7] Any person aggrieved by an order made by the District Commission may prefer an appeal against such order to the State Commission on the grounds of facts or law within a period of forty-five days from the date of the order, in such form and manner, as may be prescribed:\nProvided that the State Commission may entertain an appeal after the expiry of the said period of forty-five days, if it is satisfied that there was sufficient cause for not filing it within that period:\nProvided further that no appeal by a person, who is required to pay any amount in terms of an order of the District Commission, shall be entertained by the State Commission unless the appellant has deposited fifty per cent. of that amount in the manner as may be prescribed:\nProvided also that no appeal shall lie from any order passed under sub-section (1) of section 81 by the District Commission pursuant to a settlement by mediation under section 80.\n\nSECTION 3: Consumer Protection Act, 2019, s. 34 (Jurisdiction of District Commission) | shown whole\n[E8] (1) Subject to the other provisions of this Act, the District Commission shall have jurisdiction to entertain complaints where the value of the goods or services paid as consideration does not exceed one crore rupees:\nProvided that where the Central Government deems it necessary so to do, it may prescribe such other value, as it deems fit.\n[E9] (2) A complaint shall be instituted in a District Commission within the local limits of whose jurisdiction,--\n[E10] (a) the opposite party or each of the opposite parties, where there are more than one, at the time of the institution of the complaint, ordinarily resides or carries on business or has a branch office or personally works for gain; or\n[E11] (b) any of the opposite parties, where there are more than one, at the time of the institution of the complaint, actually and voluntarily resides, or carries on business or has a branch office, or personally works for gain, provided that in such case the permission of the District Commission is given; or\n[E12] (c) the cause of action, wholly or in part, arises; or\n[E13] (d) the complainant resides or personally works for gain.\n[E14] (3) The District Commission shall ordinarily function in the district headquarters and may perform its functions at such other place in the district, as the State Government may, in consultation with the State Commission, notify in the Official Gazette from time to time.\n\nSECTION 4: Consumer Protection Act, 2019, s. 74 (Establishment of consumer mediation cell) | shown whole\n[E15] (1) The State Government shall establish, by notification, a consumer mediation cell to be attached to each of the District Commissions and the State Commissions of that State.\n[E16] (2) The Central Government shall establish, by notification, a consumer mediation cell to be attached to the National Commission and each of the regional Benches.\n[E17] (3) A consumer mediation cell shall consist of such persons as may be prescribed.\n[E18] (4) Every consumer mediation cell shall maintain--\n(a) a list of empanelled mediators;\n(b) a list of cases handled by the cell;\n(c) record of proceeding; and\n(d) any other information as may be specified by regulations.\n[E19] (5) Every consumer mediation cell shall submit a quarterly report to the District Commission, State Commission or the National Commission to which it is attached, in the manner specified by regulations.\n\nSECTION 5: Consumer Protection Act, 2019, s. 38 (Procedure on admission of complaint) | PARTLY SHOWN; not shown: sub-sections (1), (3)-(12); clauses (a), (e), (g) of sub-section (2)\n[not shown: sub-section (1)]\n[E20] (2) Where the complaint relates to any goods, the District Commission shall,--\n[not shown: clause (a) of sub-section (2)]\n[E21] (b) if the opposite party on receipt of a complaint referred to him under clause (a) denies or disputes the allegations contained in the complaint, or omits or fails to take any action to represent his case within the time given by the District Commission, proceed to settle the consumer dispute in the manner specified in clauses (c) to (g);\n[E22] (c) if the complaint alleges a defect in the goods which cannot be determined without proper analysis or test of the goods, obtain a sample of the goods from the complainant, seal it and authenticate it in the manner as may be prescribed and refer the sample so sealed to the appropriate laboratory along with a direction that such laboratory to make an analysis or test, whichever may be necessary, with a view to finding out whether such goods suffer from any defect alleged in the complaint or from any other defect and to report its findings thereon to the District Commission within a period of forty-five days of the receipt of the reference or within such extended period as may be granted by it;\n[E23] (d) before any sample of the goods is referred to any appropriate laboratory under clause (c), require the complainant to deposit to the credit of the Commission such fees as may be specified, for payment to the appropriate laboratory for carrying out the necessary analysis or test in relation to the goods in question;\n[not shown: clause (e) of sub-section (2)]\n[E24] (f) if any of the parties disputes the correctness of the findings of the appropriate laboratory, or disputes the correctness of the methods of analysis or test adopted by the appropriate laboratory, require the opposite party or the complainant to submit in writing his objections with regard to the report made by the appropriate laboratory;\n[not shown: clause (g) of sub-section (2)]\n[not shown: sub-sections (3)-(12)]\n\nSECTION 6: Consumer Protection Act, 2019, s. 51 (Appeal to National Commission) | PARTLY SHOWN; not shown: sub-section (4)\n[E25] (1) Any person aggrieved by an order made by the State Commission in exercise of its powers conferred by sub-clause (i) or (ii) of clause (a) of sub-section (1) of section 47 may prefer an appeal against such order to the National Commission within a period of thirty days from the date of the order in such form and manner as may be prescribed:\nProvided that the National Commission shall not entertain the appeal after the expiry of the said period of thirty days unless it is satisfied that there was sufficient cause for not filing it within that period:\nProvided further that no appeal by a person, who is required to pay any amount in terms of an order of the State Commission, shall be entertained by the National Commission unless the appellant has deposited fifty per cent. of that amount in the manner as may be prescribed.\n[E26] (2) Save as otherwise expressly provided under this Act or by any other law for the time being in force, an appeal shall lie to the National Commission from any order passed in appeal by any State Commission, if the National Commission is satisfied that the case involves a substantial question of law.\n[E27] (3) In an appeal involving a question of law, the memorandum of appeal shall precisely state the substantial question of law involved in the appeal.\n[not shown: sub-section (4)]\n[E28] (5) An appeal may lie to the National Commission under this section from an order passed ex parte by the State Commission.\n\nSECTION 7: Consumer Protection Act, 2019, s. 79 (Procedure for mediation) | PARTLY SHOWN; not shown: sub-section (3)\n[E29] (1) The mediation shall be held in the consumer mediation cell attached to the District Commission, the State Commission or the National Commission, as the case may be.\n[E30] (2) Where a consumer dispute is referred for mediation by the District Commission or the State Commission or the National Commission, as the case may be, the mediator nominated by such Commission shall have regard to the rights and obligations of the parties, the usages of trade, if any, the circumstances giving rise to the consumer dispute and such other relevant factors, as he may deem necessary and shall be guided by the principles of natural justice while carrying out mediation.\n[not shown: sub-section (3)]\n\nSECTION 8: Consumer Protection Act, 2019, s. 71 (Enforcement of orders of District Commission, State Commission and National Commission) | shown whole\n[E31] Every order made by a District Commission, State Commission or the National Commission shall be enforced by it in the same manner as if it were a decree made by a Court in a suit before it and the provisions of Order XXI of the First Schedule to the Code of Civil Procedure, 1908 (5 of 1908) shall, as far as may be, applicable, subject to the modification that every reference therein to the decree shall be construed as reference to the order made under this Act\n\nNOT RETRIEVED (you know nothing about what these say):\n- Consumer Protection Act, 2019, s. 17\n- Consumer Protection Act, 2019, s. 60\n- Consumer Protection Act, 2019, s. 47\n- Consumer Protection Act, 2019, s. 37\n- Consumer Protection Act, 2019, s. 68\n- Consumer Protection Act, 2019, s. 58\n- Consumer Protection Act, 2019, s. 80\n\nRules:\n1. A finding is one statement in your own words plus evidence_ids: the passages that support it, e.g. [\"E3\"]. Do not copy statutory text, section lists or URLs; the passages are added to the report for you.\n2. Say no more than the cited passages say. Keep their conditions, exceptions and limits (\"subject to\", \"unless\", \"as may be prescribed\") in the statement. Do not use a section for something it is not about.\n3. Report every passage that bears on a question, including one that cuts the other way.\n4. status: answered (fully; gap_type none, gap null), partially_answered (findings and a gap), or unanswered (no findings, a gap).\n5. gap: one sentence on what is not answered. Not finding something here does not mean the law lacks it: parts marked \"not shown\" and texts under NOT RETRIEVED may contain it.\n\nThis is the expected criteria for your final answer: One entry per research question: status, findings with evidence_ids, gap_type and gap.\nyou MUST return the actual complete content as the final answer, not a summary.\n\nProvide your complete response:"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 8192,
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "AnswerFinding": {
+        "properties": {
+         "statement": {
+          "description": "What the cited passages establish for this question, in your own words.",
+          "title": "Statement",
+          "type": "string"
+         },
+         "evidence_ids": {
+          "description": "Ids of the passages that support the statement, e.g. ['E3'].",
+          "items": {
+           "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+         }
+        },
+        "required": [
+         "statement",
+         "evidence_ids"
+        ],
+        "title": "AnswerFinding",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "AnswerQuestion": {
+        "properties": {
+         "question_id": {
+          "title": "Question Id",
+          "type": "string"
+         },
+         "status": {
+          "enum": [
+           "answered",
+           "partially_answered",
+           "unanswered"
+          ],
+          "title": "Status",
+          "type": "string"
+         },
+         "findings": {
+          "description": "Empty if unanswered.",
+          "items": {
+           "$ref": "#/$defs/AnswerFinding"
+          },
+          "title": "Findings",
+          "type": "array"
+         },
+         "gap_type": {
+          "description": "Main reason the question is not fully answered; 'none' if answered.",
+          "enum": [
+           "none",
+           "not_in_text_shown",
+           "section_not_retrieved",
+           "needs_case_law",
+           "needs_rules_or_notifications",
+           "needs_facts"
+          ],
+          "title": "Gap Type",
+          "type": "string"
+         },
+         "gap": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "One sentence: which part is not answered. null only if answered.",
+          "title": "Gap"
+         }
+        },
+        "required": [
+         "question_id",
+         "status",
+         "findings",
+         "gap_type",
+         "gap"
+        ],
+        "title": "AnswerQuestion",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "description": "What the Legal Researcher returns (the response_format sent to Groq).",
+      "properties": {
+       "question_results": {
+        "description": "Exactly one entry per research question.",
+        "items": {
+         "$ref": "#/$defs/AnswerQuestion"
+        },
+        "title": "Question Results",
+        "type": "array"
+       }
+      },
+      "required": [
+       "question_results"
+      ],
+      "title": "ResearcherAnswer",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "ResearcherAnswer",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.2
+  },
+  "status": 429,
+  "seconds": 0.16,
+  "rate_headers": {
+   "retry-after": "18",
+   "x-ratelimit-limit-requests": "100",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "86",
+   "x-ratelimit-remaining-tokens": "4050",
+   "x-ratelimit-reset-requests": "3h21m36s",
+   "x-ratelimit-reset-tokens": "29.625s"
+  },
+  "response_body": {
+   "error": {
+    "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3950, Requested 6322. Please try again in 17.04s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+    "type": "tokens",
+    "code": "rate_limit_exceeded"
+   }
+  }
+ },
+ {
+  "n": 5,
+  "start": 46.21,
+  "stage": "researching",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "api.groq.com",
+  "path": "/openai/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Legal Researcher. You are a careful legal researcher for Indian law. You work only from the statutory text you are given, retrieved from India Code. You never write statutory text from memory, never invent case law or citations, and never describe retrieved text as legally verified. When a retrieval failed or a question needs sources you do not have, you say so plainly instead of filling the gap.\nYour personal goal is: Analyse official statutory text retrieved for a legal research plan, and report exactly what that text does and does not establish."
+    },
+    {
+     "role": "user",
+     "content": "\nCurrent Task: Answer the research questions using ONLY the numbered passages below.\n\nUSER'S QUERY:\nHow can a consumer file a complaint before the appropriate consumer commission, and what options are available if the decision is unfavourable?\n\nRESEARCH QUESTIONS:\n- Q1 [high]: What are the steps, required documents, and filing fees for a consumer to lodge a complaint before the appropriate consumer commission under the Consumer Protection Act, 2019?\n- Q3 [high]: What remedies are available to a consumer after an unfavourable decision by the consumer commission, including appeal, revision, and execution of the order, under the Consumer Protection Act, 2019?\n- Q2 [medium]: How is the appropriate consumer commission (district, state, or national) determined based on the monetary value of the claim?\n- Q4 [medium]: Are there alternative dispute resolution mechanisms or other forums that a consumer can approach if dissatisfied with the commission's decision?\n\nRETRIEVED TEXT:\nSECTION 1: Consumer Protection Act, 2019, s. 35 (Manner in which complaint shall be made) | shown whole\n[E1] (1) A complaint, in relation to any goods sold or delivered or agreed to be sold or delivered or any service provided or agreed to be provided, may be filed with a District Commission by--\n[E2] (a) the consumer,--\n(i) to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided; or\n(ii) who alleges unfair trade practice in respect of such goods or service;\n[E3] (b) any recognised consumer association, whether the consumer to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided, or who alleges unfair trade practice in respect of such goods or service, is a member of such association or not;\n[E4] (c) one or more consumers, where there are numerous consumers having the same interest, with the permission of the District Commission, on behalf of, or for the benefit of, all consumers so interested; or\n[E5] (d) the Central Government, the Central Authority or the State Government, as the case may be:\nProvided that the complaint under this sub-section may be filed electronically in such manner as may be prescribed.\nExplanation.--For the purposes of this sub-section, \"recognised consumer association\" means any voluntary consumer association registered under any law for the time being in force.\n[E6] (2) Every complaint filed under sub-section (1) shall be accompanied with such fee and payable in such manner, including electronic form, as may be prescribed.\n\nSECTION 2: Consumer Protection Act, 2019, s. 41 (Appeal against order of District Commission) | shown whole\n[E7] Any person aggrieved by an order made by the District Commission may prefer an appeal against such order to the State Commission on the grounds of facts or law within a period of forty-five days from the date of the order, in such form and manner, as may be prescribed:\nProvided that the State Commission may entertain an appeal after the expiry of the said period of forty-five days, if it is satisfied that there was sufficient cause for not filing it within that period:\nProvided further that no appeal by a person, who is required to pay any amount in terms of an order of the District Commission, shall be entertained by the State Commission unless the appellant has deposited fifty per cent. of that amount in the manner as may be prescribed:\nProvided also that no appeal shall lie from any order passed under sub-section (1) of section 81 by the District Commission pursuant to a settlement by mediation under section 80.\n\nSECTION 3: Consumer Protection Act, 2019, s. 34 (Jurisdiction of District Commission) | shown whole\n[E8] (1) Subject to the other provisions of this Act, the District Commission shall have jurisdiction to entertain complaints where the value of the goods or services paid as consideration does not exceed one crore rupees:\nProvided that where the Central Government deems it necessary so to do, it may prescribe such other value, as it deems fit.\n[E9] (2) A complaint shall be instituted in a District Commission within the local limits of whose jurisdiction,--\n[E10] (a) the opposite party or each of the opposite parties, where there are more than one, at the time of the institution of the complaint, ordinarily resides or carries on business or has a branch office or personally works for gain; or\n[E11] (b) any of the opposite parties, where there are more than one, at the time of the institution of the complaint, actually and voluntarily resides, or carries on business or has a branch office, or personally works for gain, provided that in such case the permission of the District Commission is given; or\n[E12] (c) the cause of action, wholly or in part, arises; or\n[E13] (d) the complainant resides or personally works for gain.\n[E14] (3) The District Commission shall ordinarily function in the district headquarters and may perform its functions at such other place in the district, as the State Government may, in consultation with the State Commission, notify in the Official Gazette from time to time.\n\nSECTION 4: Consumer Protection Act, 2019, s. 74 (Establishment of consumer mediation cell) | shown whole\n[E15] (1) The State Government shall establish, by notification, a consumer mediation cell to be attached to each of the District Commissions and the State Commissions of that State.\n[E16] (2) The Central Government shall establish, by notification, a consumer mediation cell to be attached to the National Commission and each of the regional Benches.\n[E17] (3) A consumer mediation cell shall consist of such persons as may be prescribed.\n[E18] (4) Every consumer mediation cell shall maintain--\n(a) a list of empanelled mediators;\n(b) a list of cases handled by the cell;\n(c) record of proceeding; and\n(d) any other information as may be specified by regulations.\n[E19] (5) Every consumer mediation cell shall submit a quarterly report to the District Commission, State Commission or the National Commission to which it is attached, in the manner specified by regulations.\n\nSECTION 5: Consumer Protection Act, 2019, s. 38 (Procedure on admission of complaint) | PARTLY SHOWN; not shown: sub-sections (1), (3)-(12); clauses (a), (e), (g) of sub-section (2)\n[not shown: sub-section (1)]\n[E20] (2) Where the complaint relates to any goods, the District Commission shall,--\n[not shown: clause (a) of sub-section (2)]\n[E21] (b) if the opposite party on receipt of a complaint referred to him under clause (a) denies or disputes the allegations contained in the complaint, or omits or fails to take any action to represent his case within the time given by the District Commission, proceed to settle the consumer dispute in the manner specified in clauses (c) to (g);\n[E22] (c) if the complaint alleges a defect in the goods which cannot be determined without proper analysis or test of the goods, obtain a sample of the goods from the complainant, seal it and authenticate it in the manner as may be prescribed and refer the sample so sealed to the appropriate laboratory along with a direction that such laboratory to make an analysis or test, whichever may be necessary, with a view to finding out whether such goods suffer from any defect alleged in the complaint or from any other defect and to report its findings thereon to the District Commission within a period of forty-five days of the receipt of the reference or within such extended period as may be granted by it;\n[E23] (d) before any sample of the goods is referred to any appropriate laboratory under clause (c), require the complainant to deposit to the credit of the Commission such fees as may be specified, for payment to the appropriate laboratory for carrying out the necessary analysis or test in relation to the goods in question;\n[not shown: clause (e) of sub-section (2)]\n[E24] (f) if any of the parties disputes the correctness of the findings of the appropriate laboratory, or disputes the correctness of the methods of analysis or test adopted by the appropriate laboratory, require the opposite party or the complainant to submit in writing his objections with regard to the report made by the appropriate laboratory;\n[not shown: clause (g) of sub-section (2)]\n[not shown: sub-sections (3)-(12)]\n\nSECTION 6: Consumer Protection Act, 2019, s. 51 (Appeal to National Commission) | PARTLY SHOWN; not shown: sub-section (4)\n[E25] (1) Any person aggrieved by an order made by the State Commission in exercise of its powers conferred by sub-clause (i) or (ii) of clause (a) of sub-section (1) of section 47 may prefer an appeal against such order to the National Commission within a period of thirty days from the date of the order in such form and manner as may be prescribed:\nProvided that the National Commission shall not entertain the appeal after the expiry of the said period of thirty days unless it is satisfied that there was sufficient cause for not filing it within that period:\nProvided further that no appeal by a person, who is required to pay any amount in terms of an order of the State Commission, shall be entertained by the National Commission unless the appellant has deposited fifty per cent. of that amount in the manner as may be prescribed.\n[E26] (2) Save as otherwise expressly provided under this Act or by any other law for the time being in force, an appeal shall lie to the National Commission from any order passed in appeal by any State Commission, if the National Commission is satisfied that the case involves a substantial question of law.\n[E27] (3) In an appeal involving a question of law, the memorandum of appeal shall precisely state the substantial question of law involved in the appeal.\n[not shown: sub-section (4)]\n[E28] (5) An appeal may lie to the National Commission under this section from an order passed ex parte by the State Commission.\n\nSECTION 7: Consumer Protection Act, 2019, s. 79 (Procedure for mediation) | PARTLY SHOWN; not shown: sub-section (3)\n[E29] (1) The mediation shall be held in the consumer mediation cell attached to the District Commission, the State Commission or the National Commission, as the case may be.\n[E30] (2) Where a consumer dispute is referred for mediation by the District Commission or the State Commission or the National Commission, as the case may be, the mediator nominated by such Commission shall have regard to the rights and obligations of the parties, the usages of trade, if any, the circumstances giving rise to the consumer dispute and such other relevant factors, as he may deem necessary and shall be guided by the principles of natural justice while carrying out mediation.\n[not shown: sub-section (3)]\n\nSECTION 8: Consumer Protection Act, 2019, s. 71 (Enforcement of orders of District Commission, State Commission and National Commission) | shown whole\n[E31] Every order made by a District Commission, State Commission or the National Commission shall be enforced by it in the same manner as if it were a decree made by a Court in a suit before it and the provisions of Order XXI of the First Schedule to the Code of Civil Procedure, 1908 (5 of 1908) shall, as far as may be, applicable, subject to the modification that every reference therein to the decree shall be construed as reference to the order made under this Act\n\nNOT RETRIEVED (you know nothing about what these say):\n- Consumer Protection Act, 2019, s. 17\n- Consumer Protection Act, 2019, s. 60\n- Consumer Protection Act, 2019, s. 47\n- Consumer Protection Act, 2019, s. 37\n- Consumer Protection Act, 2019, s. 68\n- Consumer Protection Act, 2019, s. 58\n- Consumer Protection Act, 2019, s. 80\n\nRules:\n1. A finding is one statement in your own words plus evidence_ids: the passages that support it, e.g. [\"E3\"]. Do not copy statutory text, section lists or URLs; the passages are added to the report for you.\n2. Say no more than the cited passages say. Keep their conditions, exceptions and limits (\"subject to\", \"unless\", \"as may be prescribed\") in the statement. Do not use a section for something it is not about.\n3. Report every passage that bears on a question, including one that cuts the other way.\n4. status: answered (fully; gap_type none, gap null), partially_answered (findings and a gap), or unanswered (no findings, a gap).\n5. gap: one sentence on what is not answered. Not finding something here does not mean the law lacks it: parts marked \"not shown\" and texts under NOT RETRIEVED may contain it.\n\nThis is the expected criteria for your final answer: One entry per research question: status, findings with evidence_ids, gap_type and gap.\nyou MUST return the actual complete content as the final answer, not a summary.\n\nProvide your complete response:"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 8192,
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "AnswerFinding": {
+        "properties": {
+         "statement": {
+          "description": "What the cited passages establish for this question, in your own words.",
+          "title": "Statement",
+          "type": "string"
+         },
+         "evidence_ids": {
+          "description": "Ids of the passages that support the statement, e.g. ['E3'].",
+          "items": {
+           "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+         }
+        },
+        "required": [
+         "statement",
+         "evidence_ids"
+        ],
+        "title": "AnswerFinding",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "AnswerQuestion": {
+        "properties": {
+         "question_id": {
+          "title": "Question Id",
+          "type": "string"
+         },
+         "status": {
+          "enum": [
+           "answered",
+           "partially_answered",
+           "unanswered"
+          ],
+          "title": "Status",
+          "type": "string"
+         },
+         "findings": {
+          "description": "Empty if unanswered.",
+          "items": {
+           "$ref": "#/$defs/AnswerFinding"
+          },
+          "title": "Findings",
+          "type": "array"
+         },
+         "gap_type": {
+          "description": "Main reason the question is not fully answered; 'none' if answered.",
+          "enum": [
+           "none",
+           "not_in_text_shown",
+           "section_not_retrieved",
+           "needs_case_law",
+           "needs_rules_or_notifications",
+           "needs_facts"
+          ],
+          "title": "Gap Type",
+          "type": "string"
+         },
+         "gap": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "One sentence: which part is not answered. null only if answered.",
+          "title": "Gap"
+         }
+        },
+        "required": [
+         "question_id",
+         "status",
+         "findings",
+         "gap_type",
+         "gap"
+        ],
+        "title": "AnswerQuestion",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "description": "What the Legal Researcher returns (the response_format sent to Groq).",
+      "properties": {
+       "question_results": {
+        "description": "Exactly one entry per research question.",
+        "items": {
+         "$ref": "#/$defs/AnswerQuestion"
+        },
+        "title": "Question Results",
+        "type": "array"
+       }
+      },
+      "required": [
+       "question_results"
+      ],
+      "title": "ResearcherAnswer",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "ResearcherAnswer",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.2
+  },
+  "status": 200,
+  "seconds": 2.88,
+  "rate_headers": {
+   "x-ratelimit-limit-requests": "100",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "85",
+   "x-ratelimit-remaining-tokens": "282",
+   "x-ratelimit-reset-requests": "3h36m0s",
+   "x-ratelimit-reset-tokens": "57.885s"
+  },
+  "response_body": {
+   "id": "chatcmpl-d4415ba6-c436-498d-8597-1eb4d7e59615",
+   "object": "chat.completion",
+   "created": 1798304853,
+   "model": "openai/gpt-oss-120b",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\"question_results\":[{\"question_id\":\"Q1\",\"status\":\"partially_answered\",\"findings\":[{\"statement\":\"A consumer may file a complaint relating to goods sold or delivered or services provided with the District Commission.\",\"evidence_ids\":[\"E1\"]},{\"statement\":\"The consumer is one of the persons entitled to file such a complaint under the Act.\",\"evidence_ids\":[\"E2\"]},{\"statement\":\"The complaint may be filed electronically in the manner prescribed.\",\"evidence_ids\":[\"E5\"]},{\"statement\":\"Every complaint must be accompanied by a fee payable in the manner, including electronic form, as may be prescribed.\",\"evidence_ids\":[\"E6\"]}],\"gap_type\":\"section_not_retrieved\",\"gap\":\"The retrieved text does not specify the detailed procedural steps, the list of documents required to be filed, or the exact amount or schedule of the filing fee.\"},{\"question_id\":\"Q2\",\"status\":\"partially_answered\",\"findings\":[{\"statement\":\"The District Commission has jurisdiction to entertain complaints where the value of the goods or services does not exceed one crore rupees, subject to any other value prescribed by the Central Government.\",\"evidence_ids\":[\"E8\"]}],\"gap_type\":\"section_not_retrieved\",\"gap\":\"The monetary thresholds for filing with the State Commission or the National Commission are not provided in the retrieved passages.\"},{\"question_id\":\"Q3\",\"status\":\"partially_answered\",\"findings\":[{\"statement\":\"A person aggrieved by an order of the District Commission may appeal to the State Commission within forty‑five days, and must deposit fifty percent of any amount payable under the order before the appeal is entertained.\",\"evidence_ids\":[\"E7\"]},{\"statement\":\"A person aggrieved by an order of the State Commission may appeal to the National Commission within thirty days, and must deposit fifty percent of any amount payable under the order before the appeal is entertained.\",\"evidence_ids\":[\"E25\"]},{\"statement\":\"Every order made by a District, State or National Commission is enforceable as if it were a decree of a court, with the provisions of Order XXI of the First Schedule to the Code of Civil Procedure, 1908, applying as far as may be, subject to modification.\",\"evidence_ids\":[\"E31\"]}],\"gap_type\":\"section_not_retrieved\",\"gap\":\"The provisions relating to revision of commission orders are not included in the retrieved text.\"},{\"question_id\":\"Q4\",\"status\":\"partially_answered\",\"findings\":[{\"statement\":\"The State Government shall, by notification, establish a consumer mediation cell attached to each District and State Commission; the Central Government shall establish a consumer mediation cell attached to the National Commission and its regional benches.\",\"evidence_ids\":[\"E15\",\"E16\"]},{\"statement\":\"Mediation of consumer disputes is conducted in the consumer mediation cell attached to the relevant commission.\",\"evidence_ids\":[\"E29\"]},{\"statement\":\"The mediator must consider the rights and obligations of the parties, trade usages, the circumstances giving rise to the dispute, and must be guided by principles of natural justice.\",\"evidence_ids\":[\"E30\"]}],\"gap_type\":\"section_not_retrieved\",\"gap\":\"The retrieved passages do not mention any other alternative dispute resolution mechanisms or forums that a consumer may approach if dissatisfied with the commission's decision.\"}]}",
+      "reasoning": "We need to answer each question using only provided passages. Determine what can be answered.\n\nQ1: steps, required documents, filing fees for consumer to lodge complaint before appropriate commission. Passages: s.35 (E1-E6) gives who can file, that complaint may be filed electronically, and that every complaint shall be accompanied with such fee as may be prescribed. No detailed steps, documents, fee amounts. So we can state that complaint may be filed by consumer etc, must be accompanied by fee as prescribed, may be electronic. That's all. So partially answered: steps not fully detailed, documents not specified. Gap: details of steps, documents, fee amounts not in retrieved text.\n\nQ2: How is appropriate commission determined based on monetary value. Passage E8 gives jurisdiction of District Commission up to 1 crore rupees. No info on State or National thresholds. So partially answered: district up to 1 crore; beyond that presumably state or national but not in text. Gap: thresholds for State and National commissions.\n\nQ3: Remedies after unfavourable decision, including appeal, revision, execution. Passages: E7 (appeal from District to State), E25 (appeal from State to National), E31 (enforcement of orders). No revision provision. So we can state appeals as per those sections, and enforcement as per E31. Partially answered: revision not covered. Gap: revision mechanism.\n\nQ4: Alternative dispute resolution mechanisms or other forums if dissatisfied with commission's decision. Passages: E15-E19 (consumer mediation cell), E29-E30 (mediation procedure). Also maybe mediation before decision? Also mention that mediation settlement may preclude appeal (E7 mentions no appeal from order passed under sub-section (1) of section 81 by District Commission pursuant to settlement by mediation under section 80 – but section 80 not retrieved). We can note mediation cell exists, but not other forums. So partially answered: mediation cell is alternative, but other forums not in text. Gap: other ADR mechanisms beyond mediation cell.\n\nNow construct JSON with question_results array, each entry with question_id (Q1 etc), status, findings array, gap_type, gap.\n\nFindings: each finding is statement + evidence_ids.\n\nWe need to include all relevant passages.\n\nLet's craft findings:\n\nQ1 findings:\n- A consumer may file a complaint relating to goods or services with the District Commission. (E1)\n- The complaint may be filed electronically as prescribed. (E5)\n- Every complaint must be accompanied by a fee payable in the manner prescribed. (E6)\n\nWe could also note who can file (consumer, association, etc) but question about steps for consumer. Could include that consumer is eligible (E2). Provide.\n\nFindings list maybe multiple.\n\nQ2 findings:\n- District Commission has jurisdiction for complaints where value does not exceed one crore rupees. (E8)\n- Complaint must be instituted in District Commission within local limits where opposite party resides, etc. (E9-E13) but that's about venue not jurisdiction. Might include but not needed. We'll include jurisdiction threshold.\n\nQ3 findings:\n- An aggrieved person may appeal a District Commission order to the State Commission within 45 days, subject to deposit of 50% of amount payable. (E7)\n- An aggrieved person may appeal a State Commission order to the National Commission within 30 days, subject to deposit of 50% of amount payable. (E25)\n- Every order of a Commission is enforceable as a decree, with CPC provisions applicable. (E31)\n\nQ4 findings:\n- Each District and State Commission has an attached consumer mediation cell established by notification. (E15, E16)\n- Mediation is conducted in the consumer mediation cell attached to the relevant commission. (E29)\n- Mediator considers rights, obligations, etc., guided by natural justice. (E30)\n\nNow gaps:\n\nQ1 gap: specific procedural steps, list of required documents, and exact fee amounts are not provided in retrieved text. gap_type: not_in_text_shown? The options: \"not_in_text_shown\", \"section_not_retrieved\", \"needs_case_law\", \"needs_rules_or_notifications\", \"needs_facts\". Here the info is not in retrieved text; could be in other sections not retrieved. So gap_type \"section_not_retrieved\". Gap sentence accordingly.\n\nQ2 gap: thresholds for State and National commissions not in retrieved text. gap_type \"section_not_retrieved\".\n\nQ3 gap: provision for revision of commission orders not in retrieved text. gap_type \"section_not_retrieved\".\n\nQ4 gap: other alternative dispute resolution mechanisms or forums beyond mediation cell not in retrieved text. gap_type \"section_not_retrieved\".\n\nNow produce JSON.\n\nCheck schema: AnswerQuestion fields: question_id, status, findings (array of AnswerFinding), gap_type, gap.\n\nAnswerFinding: statement, evidence_ids array.\n\nAll good.\n\nNow produce final JSON compact."
+     },
+     "logprobs": null,
+     "finish_reason": "stop"
+    }
+   ],
+   "usage": {
+    "queue_time": 0.283815643,
+    "prompt_tokens": 3415,
+    "prompt_time": 0.097596176,
+    "completion_tokens": 1704,
+    "completion_time": 2.350270184,
+    "total_tokens": 5119,
+    "total_time": 2.44786636,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1022
+    }
+   },
+   "usage_breakdown": null,
+   "system_fingerprint": "fp_81398fd456",
+   "x_groq": {
+    "id": "req_01masn4rcje1z8d9fhjanevpaz",
+    "seed": 652738310
+   },
+   "service_tier": "on_demand"
+  }
+ }
+]

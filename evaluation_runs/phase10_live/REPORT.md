@@ -24,3 +24,24 @@ This is the problem planned for Phase 10.5 (conditions stated with each finding)
 # Phase 10.4: q09, a query without enough facts
 
 26 December 2026, Groq directly, one run. The Flow stopped with `needs_clarification` after one request (4,121 tokens, 4.7 s). It asked who the other person is to the user, what happened, and when. India Code was not asked and no findings were written. Before this change q09 went on to research five guessed Acts.
+
+# Phase 10.4: q08, a query with enough facts
+
+26 December 2026, Groq directly, one run, on commit e528513. Completed.
+
+| | |
+|---|---|
+| Needed sections found and shown | 3 of 3 (34, 35, 41) |
+| Quotes exact | 12 of 12 |
+| Questions with findings | 4 of 4, all marked partly answered |
+| Tokens | 12,517 (analyst 4,102, picker 3,296, researcher 5,119) |
+| Requests | 5: 3 answered, 2 refused by the per-minute limit and repeated |
+| Seconds | 49.1, of which 40 were waiting |
+
+## Read by hand, not by a lawyer
+
+- Right and useful: where to file (s.35), appeal to the State Commission within 45 days (s.41) and to the National Commission within 30 days (s.51).
+- **Out of date in practice, without a warning.** The report says the District Commission hears complaints up to one crore rupees, "subject to any other value prescribed by the Central Government" (s.34). Rules of 30 December 2021 lowered this to fifty lakh ([press release](https://pib.gov.in/PressReleasePage.aspx?PRID=1786342)). The quote is exact and the Act does say one crore, but the platform reads Acts, not rules. The check for details left to rules looks for "prescribed", not "prescribe", and stays silent when the finding itself mentions prescribing.
+- Missing: appeal from the National Commission. The picker did not choose s.67. The report says for revision, but not for this, that something was not found.
+- Weak: question 4 (other forums) is answered with how mediation cells are set up.
+- One false alarm: "forty-five", written with a special hyphen, was read as 40 and 5.

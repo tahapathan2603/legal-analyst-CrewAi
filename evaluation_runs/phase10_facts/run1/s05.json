@@ -1,0 +1,197 @@
+{
+ "provider": "groq",
+ "prompt_tokens": 2005,
+ "completion_tokens": 2907,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "I lent my friend Rs 50,000 and he won't pay it back.",
+  "jurisdiction": "India",
+  "jurisdiction_basis": "inferred_from_query",
+  "jurisdiction_reason": "Use of Indian rupee (Rs) suggests Indian law.",
+  "areas_of_law": [
+   "Contract Law",
+   "Debt Recovery",
+   "Civil Procedure"
+  ],
+  "facts_provided": [
+   "I lent my friend Rs 50,000",
+   "He won't pay it back"
+  ],
+  "assumptions": [
+   "The loan was made without a written agreement",
+   "No interest was expressly agreed",
+   "Both parties are adults and competent",
+   "The loan was for personal purposes",
+   "No prior legal notice has been sent",
+   "The loan was not evidenced by a promissory note or cheque"
+  ],
+  "information_gaps": [
+   "Whether any written agreement or promissory note exists",
+   "Whether any interest rate was agreed",
+   "Exact date of loan and any agreed repayment date",
+   "Any communications demanding repayment",
+   "Whether the borrower is a minor or insolvent",
+   "Whether any security was provided",
+   "Whether any part of the loan has been repaid",
+   "Whether any statutory limitation period has elapsed"
+  ],
+  "key_facts": {
+   "relationship": "my friend",
+   "event": "lent my friend Rs 50,000",
+   "topic": "loan repayment"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Does an oral loan of Rs 50,000 between friends constitute a valid and enforceable contract under Indian law?",
+    "why_it_matters": "Determines whether the lender can seek legal enforcement."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What remedies are available to a lender to recover the loan amount if the borrower refuses to pay?",
+    "why_it_matters": "Guides the appropriate legal action to obtain the debt."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What is the limitation period for filing a suit to recover a monetary loan in India?",
+    "why_it_matters": "Ensures the claim is filed within the permissible time."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "How does the absence of a written agreement affect the enforceability of the loan?",
+    "why_it_matters": "Affects evidentiary burden and choice of remedy."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "Can the lender claim interest on the unpaid loan, and what rate is permissible under Indian law?",
+    "why_it_matters": "Impacts total recoverable amount."
+   }
+  ],
+  "key_concepts": [
+   "Loan",
+   "Contract",
+   "Consideration",
+   "Offer and Acceptance",
+   "Breach of Contract",
+   "Damages",
+   "Specific Performance",
+   "Money Recovery",
+   "Limitation Period",
+   "Interest",
+   "Promissory Note",
+   "Negotiable Instruments",
+   "Civil Suit",
+   "Execution of Decree"
+  ],
+  "provision_leads": [
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Defines contracts, consideration, enforceability, and remedies for breach."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Provides for damages for breach of contract."
+   },
+   {
+    "act": "Limitation Act, 1963",
+    "section": "25",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Specifies limitation period for suits to recover money."
+   },
+   {
+    "act": "Negotiable Instruments Act, 1881",
+    "section": "138",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "May apply if loan was evidenced by a promissory note or cheque."
+   },
+   {
+    "act": "Code of Civil Procedure, 1908",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Governs procedure for filing suit and execution of decree for recovery of money."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "Is an oral loan between friends enforceable as a contract under the Indian Contract Act, 1872?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What civil remedies are available to recover an unpaid loan in India?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What is the limitation period for filing a money recovery suit under the Limitation Act, 1963?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "How does the lack of a written agreement affect evidentiary requirements and enforceability of an oral loan?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "Can interest be claimed on an unpaid loan and what rate is permissible under Indian law?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

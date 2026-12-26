@@ -1,0 +1,198 @@
+{
+ "provider": "groq",
+ "prompt_tokens": 2001,
+ "completion_tokens": 3093,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "My husband has left me and pays nothing for our children.",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "User did not specify jurisdiction or any indicators.",
+  "areas_of_law": [
+   "Family law",
+   "Maintenance law",
+   "Child support",
+   "Domestic violence law"
+  ],
+  "facts_provided": [
+   "My husband has left me",
+   "pays nothing for our children"
+  ],
+  "assumptions": [
+   "Assume Indian jurisdiction (personal law applicable)",
+   "Assume the wife seeks maintenance for herself and children",
+   "Assume husband is resident in India and has financial capacity",
+   "Assume no prior maintenance or custody orders exist"
+  ],
+  "information_gaps": [
+   "Marital personal law applicable (e.g., Hindu, Muslim, etc.)",
+   "Husband's income and assets",
+   "State or jurisdiction within India",
+   "Age of the children",
+   "Whether any prior court orders exist",
+   "Whether wife has filed any complaint or petition",
+   "Custody arrangements",
+   "Exact date of separation"
+  ],
+  "key_facts": {
+   "relationship": "husband",
+   "event": "has left me and pays nothing for our children",
+   "topic": "paying for our children"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Is the husband legally obligated to provide maintenance for his wife and children under applicable personal law or statutory provisions?",
+    "why_it_matters": "Determines the wife's right to claim financial support."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What legal remedies are available to enforce child support and maintenance?",
+    "why_it_matters": "Identifies the appropriate court or mechanism to obtain relief."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What factors does the court consider in determining the amount of maintenance for children?",
+    "why_it_matters": "Helps estimate potential award and prepare evidence."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "Can the wife claim maintenance without filing for divorce or legal separation?",
+    "why_it_matters": "Clarifies procedural requirements and options."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "What are the procedural steps and required documentation to obtain a maintenance order?",
+    "why_it_matters": "Guides the wife on how to initiate and pursue the claim."
+   }
+  ],
+  "key_concepts": [
+   "maintenance",
+   "child support",
+   "Section 125 CrPC",
+   "Protection of Women from Domestic Violence Act",
+   "Hindu Marriage Act",
+   "Family Courts Act",
+   "Alimony",
+   "Custody",
+   "Best interests of the child",
+   "Legal separation"
+  ],
+  "provision_leads": [
+   {
+    "act": "Code of Criminal Procedure, 1973",
+    "section": "125",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Provides statutory right to maintenance for wife and children."
+   },
+   {
+    "act": "Protection of Women from Domestic Violence Act, 2005",
+    "section": "12",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Contains provisions for maintenance and residence for women."
+   },
+   {
+    "act": "Hindu Marriage Act, 1955",
+    "section": "24",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Mandates maintenance for wife and children under Hindu personal law."
+   },
+   {
+    "act": "Family Courts Act, 1984",
+    "section": "9",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "Empowers family courts to grant maintenance orders."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What does Section 125 of the Code of Criminal Procedure, 1973 stipulate regarding maintenance for a wife and children?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Under the Hindu Marriage Act, 1955, what are the provisions for maintenance of wife and children?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What remedies are available under Indian law to enforce child support and maintenance, including filing in family court or under Section 125 CrPC?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What criteria do Indian courts use to calculate the amount of maintenance for children?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "Is it necessary to file for divorce to claim maintenance, or can a separate maintenance petition be filed?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q6",
+    "question": "What documents and procedural steps are required to file a maintenance petition in a family court in India?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "regulation_or_rules",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "provider": "groq",
+ "prompt_tokens": 2002,
+ "completion_tokens": 2544,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "The shop sold me an expired medicine. What can I do?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query does not specify any location, currency, or statutory reference.",
+  "areas_of_law": [
+   "Consumer law",
+   "Pharmaceutical law",
+   "Product liability"
+  ],
+  "facts_provided": [
+   "The shop sold me an expired medicine."
+  ],
+  "assumptions": [
+   "Assume the transaction occurred in India.",
+   "Assume the consumer is a resident of India.",
+   "Assume the shop is a retail pharmacy or drugstore.",
+   "Assume the medicine was intended for personal consumption by the consumer."
+  ],
+  "information_gaps": [
+   "Date of purchase and how long the medicine had been expired.",
+   "Whether the consumer suffered any injury or loss from using the medicine.",
+   "Whether the consumer has a receipt or other proof of purchase.",
+   "Whether the shop is a licensed pharmacy under the Drugs and Cosmetics Act.",
+   "Whether the consumer has already lodged a complaint with any authority.",
+   "Desired remedy (refund, replacement, compensation, criminal action)."
+  ],
+  "key_facts": {
+   "relationship": "shop and consumer",
+   "event": "sold me an expired medicine",
+   "topic": "sale of expired medicine"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Does the sale of an expired medicine constitute a deficiency of goods or service under the Consumer Protection Act, 2019?",
+    "why_it_matters": "Establishes whether the consumer can invoke consumer protection remedies."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What remedies are available to a consumer under the Consumer Protection Act for purchase of an expired medicine?",
+    "why_it_matters": "Identifies the specific relief the consumer can seek (refund, compensation, replacement, etc.)."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What civil or criminal liabilities does the Drugs and Cosmetics Act, 1940 impose on a retailer for selling an expired medicine?",
+    "why_it_matters": "Determines if the shop faces statutory penalties beyond consumer‑forum relief."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What is the procedural route for a consumer to file a complaint against the shop (consumer forum, drug authority, police)?",
+    "why_it_matters": "Guides the consumer on the correct forum and steps to initiate action."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "What is the limitation period for filing a consumer complaint or civil suit regarding the sale of an expired medicine?",
+    "why_it_matters": "Ensures the consumer acts within the legally prescribed time frame."
+   },
+   {
+    "issue_id": "I6",
+    "issue": "If the consumer suffered injury, can they claim damages for harm caused by the expired medicine?",
+    "why_it_matters": "Addresses potential additional compensation for personal injury or loss."
+   }
+  ],
+  "key_concepts": [
+   "deficiency of goods",
+   "consumer rights",
+   "remedies under Consumer Protection Act",
+   "expired drug",
+   "Drugs and Cosmetics Act",
+   "criminal liability for adulterated drugs",
+   "civil liability",
+   "consumer forum complaint procedure",
+   "statutory limitation period"
+  ],
+  "provision_leads": [
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "2(1)(g)",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Defines 'deficiency of goods' which may cover expired medicines."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "18",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Provides the right of a consumer to file a complaint before a consumer forum."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "20",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Lists the reliefs (refund, compensation, replacement) available to consumers."
+   },
+   {
+    "act": "Drugs and Cosmetics Act, 1940",
+    "section": "20",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Prohibits sale of adulterated or misbranded drugs, which may include expired medicines."
+   },
+   {
+    "act": "Drugs and Cosmetics Rules, 1945",
+    "section": "71",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Specifies labeling and expiry date requirements for drugs."
+   },
+   {
+    "act": "Indian Penal Code, 1860",
+    "section": "420",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "Potentially applicable if the sale is deemed cheating, though consumer law is primary."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "Does the sale of an expired medicine constitute a deficiency of goods or service under the Consumer Protection Act, 2019?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What remedies are available to a consumer under the Consumer Protection Act for purchase of an expired medicine?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What civil or criminal liabilities does the Drugs and Cosmetics Act, 1940 impose on a retailer for selling an expired medicine?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What is the procedural route for a consumer to file a complaint against the shop (consumer forum, drug authority, police)?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "regulation_or_rules",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "What is the limitation period for filing a consumer complaint or civil suit regarding the sale of an expired medicine?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "case_law"
+    ]
+   },
+   {
+    "question_id": "Q6",
+    "question": "If the consumer suffered injury, can they claim damages for harm caused by the expired medicine?",
+    "related_issue_ids": [
+     "I6"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

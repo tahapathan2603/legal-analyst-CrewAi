@@ -1,0 +1,173 @@
+{
+ "provider": "groq",
+ "prompt_tokens": 2007,
+ "completion_tokens": 2850,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "A stranger's car hit me while I was crossing the road. Can I get compensation?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "User did not specify any location, currency, or statutory reference.",
+  "areas_of_law": [
+   "Tort law",
+   "Motor vehicle accident law",
+   "Personal injury law"
+  ],
+  "facts_provided": [
+   "A stranger's car hit me while I was crossing the road."
+  ],
+  "assumptions": [
+   "Assume the incident occurred in India.",
+   "Assume the pedestrian suffered personal injury.",
+   "Assume the driver was at fault.",
+   "Assume no prior settlement has been reached."
+  ],
+  "information_gaps": [
+   "Exact location of the accident.",
+   "Date and time of the accident.",
+   "Nature and extent of injuries suffered.",
+   "Whether a police FIR was filed.",
+   "Identity and insurance details of the driver.",
+   "Whether the driver was violating any traffic rules.",
+   "Presence of any witnesses.",
+   "Whether any claim has already been made with insurer or tribunal.",
+   "Any medical reports or bills."
+  ],
+  "key_facts": {
+   "relationship": "stranger's car and me (pedestrian)",
+   "event": "car hit me while I was crossing the road",
+   "topic": "compensation"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Is a pedestrian entitled to claim compensation from a driver who hits them while crossing the road?",
+    "why_it_matters": "Determines the legal basis for any claim."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Which statutory provisions govern compensation for road traffic accidents involving a motor vehicle and a pedestrian?",
+    "why_it_matters": "Identifies the relevant Acts and sections to rely on."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What procedural steps must a pedestrian follow to obtain compensation for injuries caused by a motor vehicle?",
+    "why_it_matters": "Guides the claimant on filing claims, tribunals, or courts."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What possible defenses or limitations could the driver raise against a compensation claim?",
+    "why_it_matters": "Helps assess the likelihood of success and potential challenges."
+   }
+  ],
+  "key_concepts": [
+   "Negligence",
+   "Motor vehicle liability",
+   "Personal injury compensation",
+   "Motor Vehicles Act, 1988",
+   "Section 140",
+   "Section 138",
+   "Motor Accident Claims Tribunal",
+   "Third party liability"
+  ],
+  "provision_leads": [
+   {
+    "act": "Motor Vehicles Act, 1988",
+    "section": "140",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 140 deals with liability of the owner of a motor vehicle for death or injury caused by an accident."
+   },
+   {
+    "act": "Motor Vehicles Act, 1988",
+    "section": "138",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 138 provides for compensation for death or injury caused by a motor vehicle accident."
+   },
+   {
+    "act": "Motor Vehicles Act, 1988",
+    "section": "166",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 166 outlines offences and penalties related to negligent driving."
+   },
+   {
+    "act": "Indian Penal Code, 1860",
+    "section": "304A",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 304A addresses causing death by negligence, relevant to motor vehicle accidents."
+   },
+   {
+    "act": "Motor Accident Claims Tribunal (Procedure) Rules, 2000",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Rules governing the procedure before the Motor Accident Claims Tribunal for compensation claims."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "Does Indian law allow a pedestrian to claim compensation from a driver who hits them while crossing the road?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What sections of the Motor Vehicles Act, 1988 and other statutes provide for compensation to pedestrians injured in road accidents?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What is the procedure for a pedestrian to file a compensation claim under the Motor Accident Claims Tribunal in India?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "regulation_or_rules",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What defenses or limitations can a driver raise against a pedestrian's compensation claim under Indian law?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "low",
+    "source_types": [
+     "case_law",
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

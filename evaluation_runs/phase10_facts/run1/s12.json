@@ -1,0 +1,223 @@
+{
+ "provider": "groq",
+ "prompt_tokens": 2000,
+ "completion_tokens": 2728,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "A customer's cheque bounced. What should I do now?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query does not mention any place, currency, or statute that would identify a specific jurisdiction.",
+  "areas_of_law": [
+   "Contract law",
+   "Banking law",
+   "Criminal law",
+   "Civil procedure"
+  ],
+  "facts_provided": [
+   "A customer's cheque bounced."
+  ],
+  "assumptions": [
+   "The transaction took place in India.",
+   "Indian law (Negotiable Instruments Act, 1881) governs the cheque.",
+   "The user is the payee/holder of the cheque and seeks remedy.",
+   "The cheque was presented for payment in a bank and was returned marked 'dishonoured' or 'bounced'."
+  ],
+  "information_gaps": [
+   "Date of cheque issuance and date of bounce.",
+   "Amount of the cheque.",
+   "Whether a demand notice was sent to the drawer.",
+   "Whether the drawer has responded or paid the amount.",
+   "Whether the user prefers criminal prosecution, civil recovery, or both.",
+   "Details of any prior communications between the parties.",
+   "Bank's reason for dishonour (insufficient funds, signature mismatch, etc.).",
+   "Whether the cheque was within its validity period."
+  ],
+  "key_facts": {
+   "relationship": "customer's cheque",
+   "event": "cheque bounced",
+   "topic": "remedy for bounced cheque"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Does the bounce of a cheque constitute a criminal offence under the applicable law?",
+    "why_it_matters": "Determines whether the user can initiate criminal proceedings against the drawer."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What procedural steps must be taken before filing a criminal complaint for a bounced cheque?",
+    "why_it_matters": "Compliance with statutory notice requirements is essential for a valid prosecution."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What civil remedies are available to recover the amount due from the drawer of a bounced cheque?",
+    "why_it_matters": "The user may also seek monetary recovery through a civil suit."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What are the limitation periods for initiating criminal or civil actions for a bounced cheque?",
+    "why_it_matters": "Ensures the user files the appropriate action within the legally prescribed time."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "What defences can the drawer raise against a cheque bounce claim?",
+    "why_it_matters": "Anticipating possible defences helps the user prepare a stronger case."
+   },
+   {
+    "issue_id": "I6",
+    "issue": "Are there any banking regulations or procedural requirements that affect the remedy for a bounced cheque?",
+    "why_it_matters": "Bank-specific rules may influence the notice process and evidence collection."
+   }
+  ],
+  "key_concepts": [
+   "Cheque bounce",
+   "Negotiable Instruments Act, 1881",
+   "Section 138",
+   "Demand notice",
+   "Criminal liability",
+   "Civil recovery",
+   "Presumption of debt",
+   "Limitation period",
+   "Banker's duty",
+   "RBI guidelines"
+  ],
+  "provision_leads": [
+   {
+    "act": "Negotiable Instruments Act, 1881",
+    "section": "138",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 138 creates criminal liability for the drawer of a dishonoured cheque."
+   },
+   {
+    "act": "Negotiable Instruments Act, 1881",
+    "section": "139",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 139 provides the presumption of debt arising from a cheque."
+   },
+   {
+    "act": "Negotiable Instruments Act, 1881",
+    "section": "142",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 142 deals with the penalty for offences under the Act."
+   },
+   {
+    "act": "Code of Criminal Procedure, 1973",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Procedural rules for filing a criminal complaint and issuing summons."
+   },
+   {
+    "act": "Civil Procedure Code, 1908",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Governs filing of civil suits for recovery of money."
+   },
+   {
+    "act": "Banking Regulation Act, 1949",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "May contain provisions on bank's duties when returning a dishonoured cheque."
+   },
+   {
+    "act": "Reserve Bank of India (RBI) Directions on Cheque Bounce",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "RBI may have issued guidelines on handling bounced cheques."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What does Section 138 of the Negotiable Instruments Act, 1881 prescribe as the criminal offence for a bounced cheque?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What notice requirements under Section 138(2) must be complied with before filing a criminal complaint?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What civil remedies (e.g., suit for recovery, execution) are available under Indian law for a dishonoured cheque?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What are the limitation periods for criminal prosecution and civil suit under the Negotiable Instruments Act and the Limitation Act, 1963?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "What defences are recognized under Section 138 and related case law for a drawer accused of cheque bounce?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "low",
+    "source_types": [
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q6",
+    "question": "Do the Banking Regulation Act, 1949 or RBI guidelines impose any additional procedural steps for the bank or the payee in a cheque bounce scenario?",
+    "related_issue_ids": [
+     "I6"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

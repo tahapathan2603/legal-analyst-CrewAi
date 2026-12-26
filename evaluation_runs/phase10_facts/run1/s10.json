@@ -1,0 +1,153 @@
+{
+ "provider": "groq",
+ "prompt_tokens": 2002,
+ "completion_tokens": 1982,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "Police are refusing to register my complaint. What can I do?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query does not mention any country, statute, or location that would identify the jurisdiction.",
+  "areas_of_law": [
+   "Criminal Law",
+   "Procedural Law",
+   "Administrative Law"
+  ],
+  "facts_provided": [
+   "Police are refusing to register my complaint."
+  ],
+  "assumptions": [
+   "Assume Indian law applies for the purpose of research.",
+   "Assume the complaint relates to a cognizable offence that would normally require an FIR.",
+   "Assume the user is the aggrieved party seeking to have the complaint recorded."
+  ],
+  "information_gaps": [
+   "Exact nature of the complaint (type of offence, cognizable vs non‑cognizable).",
+   "State or jurisdiction within India where the incident occurred.",
+   "Whether the police gave any reason for refusing registration.",
+   "Any prior steps taken by the user (e.g., approaching senior officer, filing a written complaint).",
+   "Whether the user has already approached any higher authority or court."
+  ],
+  "key_facts": {
+   "relationship": null,
+   "event": "Police are refusing to register my complaint",
+   "topic": "register my complaint"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Do the police have a legal duty under Indian law to register a complaint/FIR in the circumstances described?",
+    "why_it_matters": "Establishing the statutory duty is the foundation for any remedial action."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What remedies are available if the police refuse to register the complaint?",
+    "why_it_matters": "The user needs actionable steps to enforce the duty or seek redress."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "Can the police be held liable (civilly or criminally) for refusing to register a complaint?",
+    "why_it_matters": "Understanding potential liability informs the scope of possible complaints or prosecutions."
+   }
+  ],
+  "key_concepts": [
+   "FIR (First Information Report)",
+   "Section 154 CrPC",
+   "Section 156(3) CrPC",
+   "Police Act, 1861",
+   "Mandamus",
+   "Administrative remedy",
+   "Section 186 IPC"
+  ],
+  "provision_leads": [
+   {
+    "act": "Code of Criminal Procedure, 1973",
+    "section": "154",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 154 deals with the registration of FIRs, directly relevant to the duty to record complaints."
+   },
+   {
+    "act": "Police Act, 1861",
+    "section": "24",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Provides for the duties of police officers, potentially covering the obligation to register complaints."
+   },
+   {
+    "act": "Code of Criminal Procedure, 1973",
+    "section": "156(3)",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Empowers police to investigate cognizable offences; refusal may contravene this provision."
+   },
+   {
+    "act": "Indian Penal Code, 1860",
+    "section": "186",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "Section 186 penalises obstruction of a public servant in the discharge of his duties, possibly applicable."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What statutory provisions impose a duty on police to register a complaint or FIR in India?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What procedural steps can a complainant take when police refuse to register an FIR under Indian law?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What judicial remedies (e.g., writ of mandamus) are available to compel police to register a complaint?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Can police officers be prosecuted or held civilly liable for refusing to register a complaint, and under which provisions?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

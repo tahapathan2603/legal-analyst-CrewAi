@@ -1,0 +1,153 @@
+{
+ "id": "q08",
+ "category": "LEGAL PROCEDURE",
+ "query": "How can a consumer file a complaint before the appropriate consumer commission, and what options are available if the decision is unfavourable?",
+ "attempt": 1,
+ "provider": "groq",
+ "started": "2026-12-26T22:36:51.079195",
+ "source_sha256": "49391020bb117fe6d8472e273b3030964c89bb45575122f2570860893fd4b4ab",
+ "status": "completed",
+ "error": null,
+ "total_seconds": 49.12,
+ "india_code_requests": 0,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 3.39,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "87",
+    "x-ratelimit-remaining-tokens": "5550",
+    "x-ratelimit-reset-requests": "3h7m12s",
+    "x-ratelimit-reset-tokens": "18.375s"
+   },
+   "prompt_tokens": 2015,
+   "completion_tokens": 2087,
+   "total_tokens": 4102
+  },
+  {
+   "stage": "choosing",
+   "status": 200,
+   "seconds": 1.18,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "86",
+    "x-ratelimit-remaining-tokens": "1176",
+    "x-ratelimit-reset-requests": "3h21m36s",
+    "x-ratelimit-reset-tokens": "51.18s"
+   },
+   "prompt_tokens": 2755,
+   "completion_tokens": 541,
+   "total_tokens": 3296
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.12,
+   "error": null,
+   "retry_after": "20",
+   "rate_headers": {
+    "retry-after": "20",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "86",
+    "x-ratelimit-remaining-tokens": "1226",
+    "x-ratelimit-reset-requests": "3h21m36s",
+    "x-ratelimit-reset-tokens": "50.805s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.16,
+   "error": null,
+   "retry_after": "18",
+   "rate_headers": {
+    "retry-after": "18",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "86",
+    "x-ratelimit-remaining-tokens": "4050",
+    "x-ratelimit-reset-requests": "3h21m36s",
+    "x-ratelimit-reset-tokens": "29.625s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 2.88,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "85",
+    "x-ratelimit-remaining-tokens": "282",
+    "x-ratelimit-reset-requests": "3h36m0s",
+    "x-ratelimit-reset-tokens": "57.885s"
+   },
+   "prompt_tokens": 3415,
+   "completion_tokens": 1704,
+   "total_tokens": 5119
+  }
+ ],
+ "calls_by_app": [
+  {
+   "step": "analyse_query",
+   "outcome": "ok",
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "pick_sections",
+   "outcome": "ok",
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "research_plan",
+   "outcome": "rate_limited",
+   "status_code": 429,
+   "waited_seconds": 21.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6774, Requested 3816. Please try again in 19.424999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "research_plan",
+   "outcome": "rate_limited",
+   "status_code": 429,
+   "waited_seconds": 19.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3950, Requested 6322. Please try again in 17.04s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "research_plan",
+   "outcome": "ok",
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  }
+ ],
+ "waited_seconds": 40.0,
+ "guardrail_checks": [
+  {
+   "at": 49.09,
+   "passed": true,
+   "feedback": null
+  }
+ ]
+}

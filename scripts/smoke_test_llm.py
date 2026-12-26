@@ -1,4 +1,4 @@
-"""Phase 1 smoke test: one real Groq call through CrewAI.
+"""Phase 1 smoke test: one real call to the configured provider through CrewAI.
 
 Run from the project root:  .venv/bin/python -m scripts.smoke_test_llm
 """
@@ -17,8 +17,9 @@ def main() -> int:
 
     settings = get_settings()  # raises if the key is missing
     print("API key : configured (value hidden)")
-    print(f"Model   : {settings.groq_model}")
-    print(f"Endpoint: {settings.groq_base_url}")
+    print(f"Provider: {settings.provider}")
+    print(f"Model   : {settings.model}")
+    print(f"Endpoint: {settings.base_url}")
 
     llm = get_llm()
     print(f"LLM     : {type(llm).__name__}, sends model={llm.model!r}")

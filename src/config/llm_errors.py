@@ -28,11 +28,12 @@ from typing import NamedTuple, TypeVar
 
 import httpx
 
+from src.config.settings import configured_keys
 from src.schemas.failure import CallRecord, FailureKind
 
 T = TypeVar("T")
 
-MAX_CALLS = 6
+MAX_CALLS = 8
 MAX_WAIT_SECONDS = 180.0
 MAX_RETRIES_PER_CALL = 2
 QUOTA_WAIT_SECONDS = 120.0  # asked to wait longer than this: treat it as a quota
@@ -58,6 +59,8 @@ sleep = time.sleep  # replaced in tests
 
 
 def redact(text: str) -> str:
+    for key in configured_keys():  # SambaNova's keys have no prefix to recognise them by
+        text = text.replace(key, "[key removed]")
     text = re.sub(r"\b(?:gsk|sk)[_-][A-Za-z0-9_-]{6,}", "[key removed]", text)
     text = re.sub(r"\borg_[A-Za-z0-9]+", "[organisation removed]", text)
     return re.sub(r"(?i)\bbearer\s+\S+", "Bearer [removed]", text)
@@ -100,6 +103,15 @@ def _retry_after(errors: list[BaseException], text: str) -> float | None:
     return None
 
 
+def _day_used_up(errors: list[BaseException]) -> bool:
+    """SambaNova reports its daily limit in a header, not in the message."""
+    for e in errors:
+        headers = getattr(getattr(e, "response", None), "headers", None) or {}
+        if str(headers.get("x-ratelimit-remaining-requests-day", "")).strip() == "0":
+            return True
+    return False
+
+
 def classify_llm_error(error: BaseException) -> LLMFailure:
     chain = error_chain(error)
     text = " | ".join(dict.fromkeys(str(e) for e in chain))
@@ -113,7 +125,7 @@ def classify_llm_error(error: BaseException) -> LLMFailure:
     if status == 413 or "request too large" in text.lower():
         kind = "request_too_large"
     elif status == 429 or "RateLimitError" in names:
-        daily = bool(_PER_DAY.search(text)) or (wait or 0) > QUOTA_WAIT_SECONDS
+        daily = bool(_PER_DAY.search(text)) or _day_used_up(chain) or (wait or 0) > QUOTA_WAIT_SECONDS
         kind = "quota_exhausted" if daily else "rate_limited"
     elif status is not None and status >= 500:
         kind = "server_error"

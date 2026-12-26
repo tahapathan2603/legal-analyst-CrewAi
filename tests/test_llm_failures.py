@@ -158,7 +158,7 @@ def groq(monkeypatch):
         return httpx.Response(state.status, json={"error": {"message": state.message}}, request=request)
     monkeypatch.setattr("httpx.Client.send", send)
     monkeypatch.setattr(llm_module, "get_settings", lambda: SimpleNamespace(
-        groq_model="openai/gpt-oss-120b", groq_api_key=FAKE_KEY, groq_base_url="https://groq.invalid/openai/v1"))
+        model="openai/gpt-oss-120b", api_key=FAKE_KEY, base_url="https://groq.invalid/openai/v1", extra_body={}))
     return state
 
 

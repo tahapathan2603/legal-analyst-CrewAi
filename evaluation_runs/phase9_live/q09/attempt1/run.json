@@ -1,0 +1,76 @@
+{
+ "id": "q09",
+ "category": "INSUFFICIENT FACTS",
+ "query": "Someone treated me unfairly and caused me financial loss. Can I take legal action?",
+ "attempt": 1,
+ "started": "2026-12-26T12:16:31.674800",
+ "source_sha256": "ca1cca976c333307bdf3c0a470a08223c637492f1cce990f5779b20e4f4ea713",
+ "status": "completed",
+ "error": null,
+ "total_seconds": 21.68,
+ "india_code_requests": 26,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 4.04,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 3832,
+   "completion_tokens": 2453,
+   "total_tokens": 6285
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.28,
+   "error": null,
+   "retry_after": "5",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 2.86,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 3437,
+   "completion_tokens": 1819,
+   "total_tokens": 5256
+  }
+ ],
+ "calls_by_app": [
+  {
+   "step": "analyse_query",
+   "outcome": "ok",
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "research_plan",
+   "outcome": "rate_limited",
+   "status_code": 429,
+   "waited_seconds": 6.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4865, Requested 3767. Please try again in 4.74s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "research_plan",
+   "outcome": "ok",
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  }
+ ],
+ "waited_seconds": 6.0,
+ "guardrail_checks": [
+  {
+   "at": 21.65,
+   "passed": true,
+   "feedback": null
+  }
+ ]
+}

@@ -1,0 +1,2186 @@
+{
+ "id": "d0802b91-7880-40e0-9f95-5e57cd326a16",
+ "query": "Someone treated me unfairly and caused me financial loss. Can I take legal action?",
+ "clarifications": "",
+ "proceed_without_clarification": false,
+ "clarification": null,
+ "plan": {
+  "original_query": "Someone treated me unfairly and caused me financial loss. Can I take legal action?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query does not mention any jurisdiction, place, currency, or statute.",
+  "areas_of_law": [
+   "Contract law",
+   "Tort law",
+   "Consumer protection law",
+   "Employment law"
+  ],
+  "facts_provided": [
+   "Someone treated me unfairly and caused me financial loss."
+  ],
+  "assumptions": [
+   "Assume Indian jurisdiction for research purposes.",
+   "Assume the relationship could be contractual, consumer, or employment.",
+   "Assume the user seeks civil remedies."
+  ],
+  "information_gaps": [
+   "Nature of the relationship between the parties (contract, employment, consumer).",
+   "Specific acts constituting the unfair treatment.",
+   "Exact amount of financial loss.",
+   "Any existing agreements or terms.",
+   "Whether any statutory consumer rights were invoked.",
+   "Time elapsed since the incident."
+  ],
+  "fact_sufficiency": "partially_sufficient",
+  "clarification_questions": [],
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Does the unfair treatment amount to a breach of contract that gives rise to a claim for damages?",
+    "why_it_matters": "Determines whether contractual remedies under the Indian Contract Act are applicable."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Can the unfair treatment give rise to a tort claim (e.g., negligence or intentional infliction) for financial loss?",
+    "why_it_matters": "Identifies if civil tort remedies are available independent of any contract."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "Is there a cause of action under the Consumer Protection Act, 2019 for unfair trade practices causing financial loss?",
+    "why_it_matters": "Establishes whether statutory consumer remedies apply."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "If the parties are in an employment relationship, does the unfair treatment constitute actionable misconduct under labour law?",
+    "why_it_matters": "Helps locate specific employment‑related statutory remedies."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "What are the limitation periods for filing claims based on breach of contract, tort, or consumer protection in India?",
+    "why_it_matters": "Ensures any potential claim is filed within the applicable time limits."
+   }
+  ],
+  "key_concepts": [
+   "unfair treatment",
+   "financial loss",
+   "damages",
+   "breach of contract",
+   "negligence",
+   "consumer protection",
+   "unfair trade practice",
+   "limitation period",
+   "civil remedy",
+   "employment termination",
+   "harassment"
+  ],
+  "provision_leads": [
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 73 deals with compensation for loss or damage caused by breach of contract."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "2(1)(g)",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Defines unfair trade practice, which may be the basis for a consumer claim."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "14",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Provides for filing a complaint before a consumer forum."
+   },
+   {
+    "act": "Limitation Act, 1963",
+    "section": "5",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Sets limitation periods for various civil causes of action."
+   },
+   {
+    "act": "Code of Civil Procedure, 1908",
+    "section": "null",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Procedural rules for instituting civil suits."
+   },
+   {
+    "act": "Industrial Disputes Act, 1947",
+    "section": "null",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "May contain provisions relevant to unfair termination or employer misconduct."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What are the legal requirements to establish a breach of contract under the Indian Contract Act, 1872, and what damages are recoverable for financial loss?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What tort principles (e.g., negligence, intentional infliction) apply to claims of unfair treatment causing financial loss in India, and what remedies are available?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "case_law",
+     "secondary_commentary",
+     "statute"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "Does the Consumer Protection Act, 2019 provide a cause of action for unfair trade practices resulting in financial loss, and what relief can a consumer obtain?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Under Indian labour law, what remedies are available for an employee subjected to unfair treatment leading to financial loss, including wrongful termination or harassment?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "What are the limitation periods for filing civil claims for breach of contract, tort, and consumer complaints under Indian law?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ },
+ "discovery": {
+  "leads": [
+   {
+    "lead_act": "Indian Contract Act, 1872",
+    "terms": [
+     "damage",
+     "loss",
+     "breach",
+     "compensation",
+     "caus",
+     "requirement",
+     "establish",
+     "recoverable"
+    ],
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "request": {
+      "act_name": "Indian Contract Act, 1872",
+      "terms": [
+       "damage",
+       "loss",
+       "breach",
+       "compensation",
+       "caus",
+       "requirement",
+       "establish",
+       "recoverable"
+      ],
+      "question_ids": [
+       "Q1"
+      ],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_3_20_00035_187209_1523268996428 AND (damage OR loss OR breach OR compensation OR caus OR requirement OR establish OR recoverable)",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "candidates": [
+      {
+       "act_name": "The Indian Contract Act, 1872",
+       "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+       "section_number": "73",
+       "section_title": "Compensation for loss or damage caused by breach of contract.",
+       "rank": 1,
+       "matched_terms": [
+        "damage",
+        "loss",
+        "breach",
+        "compensation",
+        "caus"
+       ],
+       "title_match": true,
+       "snippet": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Indian Contract Act, 1872",
+       "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+       "section_number": "74",
+       "section_title": "Compensation for breach of contract where penalty stipulated for.",
+       "rank": 2,
+       "matched_terms": [
+        "damage",
+        "loss",
+        "breach",
+        "compensation",
+        "caus"
+       ],
+       "title_match": true,
+       "snippet": "if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/457aacbc-644b-4202-a3cb-1bc539e60bdd",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Indian Contract Act, 1872: s. 73, s. 74.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-26T06:46:37.402273Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "73",
+     "74"
+    ],
+    "decisions": [
+     {
+      "section_number": "73",
+      "rank": 1,
+      "retained": true,
+      "reason": "a search term is in the title; matched 5 of 8 terms, India Code rank 1"
+     },
+     {
+      "section_number": "74",
+      "rank": 2,
+      "retained": true,
+      "reason": "a search term is in the title; matched 5 of 8 terms, India Code rank 2"
+     }
+    ]
+   },
+   {
+    "lead_act": "Limitation Act, 1963",
+    "terms": [
+     "sets",
+     "period",
+     "various",
+     "civil",
+     "cause",
+     "action"
+    ],
+    "result": {
+     "requested_act": "Limitation Act, 1963",
+     "request": {
+      "act_name": "Limitation Act, 1963",
+      "terms": [
+       "sets",
+       "period",
+       "various",
+       "civil",
+       "cause",
+       "action"
+      ],
+      "question_ids": [],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_3_20_00005_196336_1517807319297 AND (sets OR period OR various OR civil OR cause OR action)",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "candidates": [
+      {
+       "act_name": "The Limitation Act, 1963",
+       "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+       "section_number": "14",
+       "section_title": "Exclusion of time of proceeding bona fide in court without jurisdiction.",
+       "rank": 1,
+       "matched_terms": [
+        "period",
+        "civil",
+        "cause",
+        "action"
+       ],
+       "title_match": false,
+       "snippet": "(1) In computing the period of limitation for any suit the time during which the plaintiff has been prosecuting with due diligence another civil proceeding, whether in a court of first instance or of appeal or revision, against the defendant shall be excluded, where the proceeding relates to the",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/269b106d-d0b2-4c64-9aba-d63ff59c557e",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Limitation Act, 1963",
+       "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+       "section_number": "5",
+       "section_title": "Extension of prescribed period in certain cases.",
+       "rank": 2,
+       "matched_terms": [
+        "period",
+        "civil",
+        "cause"
+       ],
+       "title_match": true,
+       "snippet": "than an application under any of the provisions of Order XXI of the Code of Civil Procedure, 1908 (5 of 1908), may be admitted after the prescribed period if the appellant or the applicant satisfies the court that he had sufficient cause for not preferring the appeal or making the application",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/2fb1edaa-985e-4815-a969-229ebe69a3d9",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Limitation Act, 1963: s. 14, s. 5.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-26T06:46:37.894086Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "14",
+     "5"
+    ],
+    "decisions": [
+     {
+      "section_number": "14",
+      "rank": 1,
+      "retained": true,
+      "reason": "matched 4 of 6 terms, India Code rank 1 (at least half)"
+     },
+     {
+      "section_number": "5",
+      "rank": 2,
+      "retained": true,
+      "reason": "a search term is in the title; matched 3 of 6 terms, India Code rank 2"
+     }
+    ]
+   },
+   {
+    "lead_act": "Consumer Protection Act, 2019",
+    "terms": [
+     "unfair",
+     "trade",
+     "practice",
+     "claim",
+     "filing",
+     "complaint",
+     "tort",
+     "negligence"
+    ],
+    "result": {
+     "requested_act": "Consumer Protection Act, 2019",
+     "request": {
+      "act_name": "Consumer Protection Act, 2019",
+      "terms": [
+       "unfair",
+       "trade",
+       "practice",
+       "claim",
+       "filing",
+       "complaint",
+       "tort",
+       "negligence"
+      ],
+      "question_ids": [
+       "Q2",
+       "Q3",
+       "Q5"
+      ],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_21_44_00007_201935_1596441164903 AND (unfair OR trade OR practice OR claim OR filing OR complaint OR tort OR negligence)",
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "candidates": [
+      {
+       "act_name": "The Consumer Protection Act, 2019",
+       "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+       "section_number": "39",
+       "section_title": "Findings of District Commission.",
+       "rank": 1,
+       "matched_terms": [
+        "unfair",
+        "trade",
+        "practice",
+        "claim",
+        "complaint",
+        "negligence"
+       ],
+       "title_match": false,
+       "snippet": "the goods complained against suffer from any of the defects specified in the complaint or that any of the allegations contained in the complaint about the services or any unfair trade practices, or claims for compensation under product liability are proved, it shall issue an order to the opposite",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/2205172f-aa80-4484-b2a9-4c017bf907d3",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Consumer Protection Act, 2019",
+       "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+       "section_number": "94",
+       "section_title": "Measures to prevent unfair trade practices in e-commerce, direct selling, etc.",
+       "rank": 9,
+       "matched_terms": [
+        "unfair",
+        "trade",
+        "practice"
+       ],
+       "title_match": true,
+       "snippet": "For the purposes of preventing unfair trade practices in e-commerce, direct selling and also to protect the interest and rights of consumers, the Central Government may take such measures in the manner as may be prescribed.",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/91789a5e-08a6-4d93-94ea-8a97d4287230",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Consumer Protection Act, 2019: s. 39, s. 94.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-26T06:46:38.452024Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "39",
+     "94"
+    ],
+    "decisions": [
+     {
+      "section_number": "39",
+      "rank": 1,
+      "retained": true,
+      "reason": "matched 6 of 8 terms, India Code rank 1 (at least half)"
+     },
+     {
+      "section_number": "94",
+      "rank": 9,
+      "retained": true,
+      "reason": "a search term is in the title; matched 3 of 8 terms, India Code rank 9"
+     }
+    ]
+   },
+   {
+    "lead_act": "Code of Civil Procedure, 1908",
+    "terms": [
+     "procedural",
+     "instituting",
+     "suit"
+    ],
+    "result": {
+     "requested_act": "Code of Civil Procedure, 1908",
+     "request": {
+      "act_name": "Code of Civil Procedure, 1908",
+      "terms": [
+       "procedural",
+       "instituting",
+       "suit"
+      ],
+      "question_ids": [],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_3_20_00051_190805_1523340333624 AND (procedural OR instituting OR suit)",
+     "act_name": "The Code of Civil Procedure, 1908",
+     "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+     "candidates": [
+      {
+       "act_name": "The Code of Civil Procedure, 1908",
+       "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+       "section_number": "15",
+       "section_title": "Court in which suits to be instituted.",
+       "rank": 1,
+       "matched_terms": [
+        "suit"
+       ],
+       "title_match": true,
+       "snippet": "Every suit shall be instituted in the Court of the lowest grade competent to try it.",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/86d7ca88-02aa-469f-b9e1-c286d19770cb",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Code of Civil Procedure, 1908",
+       "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+       "section_number": "12",
+       "section_title": "Bar to further suit.",
+       "rank": 7,
+       "matched_terms": [
+        "instituting",
+        "suit"
+       ],
+       "title_match": true,
+       "snippet": "Where a plaintiff is precluded by rules from instituting a further suit in respect of any particular cause of action, he shall not be entitled to institute a suit in respect of such cause of action in any Court to which this Code applies.",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/fd2e4131-446b-45a9-b9c3-8e44cd5349e8",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Code of Civil Procedure, 1908: s. 15, s. 12.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-26T06:46:38.927286Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "15",
+     "12"
+    ],
+    "decisions": [
+     {
+      "section_number": "15",
+      "rank": 1,
+      "retained": true,
+      "reason": "a search term is in the title; matched 1 of 3 terms, India Code rank 1"
+     },
+     {
+      "section_number": "12",
+      "rank": 7,
+      "retained": true,
+      "reason": "a search term is in the title; matched 2 of 3 terms, India Code rank 7"
+     }
+    ]
+   },
+   {
+    "lead_act": "Industrial Disputes Act, 1947",
+    "terms": [
+     "termination",
+     "unfair",
+     "harassment",
+     "employer",
+     "misconduct",
+     "labour",
+     "remedies",
+     "employee"
+    ],
+    "result": {
+     "requested_act": "Industrial Disputes Act, 1947",
+     "request": {
+      "act_name": "Industrial Disputes Act, 1947",
+      "terms": [
+       "termination",
+       "unfair",
+       "harassment",
+       "employer",
+       "misconduct",
+       "labour",
+       "remedies",
+       "employee"
+      ],
+      "question_ids": [
+       "Q4"
+      ],
+      "max_candidates": 2
+     },
+     "discovery_status": "act_not_found",
+     "query_sent": null,
+     "act_name": null,
+     "act_id": null,
+     "candidates": [],
+     "verification_status": "unverified",
+     "message": "No central Act titled 'Industrial Disputes Act, 1947' was found on India Code.",
+     "limitations": [
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-26T06:46:39.125240Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [],
+    "decisions": []
+   },
+   {
+    "lead_act": "The Industrial Relations Code, 2020",
+    "terms": [
+     "termination",
+     "unfair",
+     "harassment",
+     "employer",
+     "misconduct",
+     "labour",
+     "remedies",
+     "employee"
+    ],
+    "result": {
+     "requested_act": "The Industrial Relations Code, 2020",
+     "request": {
+      "act_name": "The Industrial Relations Code, 2020",
+      "terms": [
+       "termination",
+       "unfair",
+       "harassment",
+       "employer",
+       "misconduct",
+       "labour",
+       "remedies",
+       "employee"
+      ],
+      "question_ids": [
+       "Q4"
+      ],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_6_0_00038_2020-35_1764741523513 AND (termination OR unfair OR harassment OR employer OR misconduct OR labour OR remedies OR employee)",
+     "act_name": "The Industrial Relations Code, 2020",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "candidates": [
+      {
+       "act_name": "The Industrial Relations Code, 2020",
+       "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+       "section_number": "84",
+       "section_title": "Prohibition of unfair labour practice.",
+       "rank": 2,
+       "matched_terms": [
+        "unfair",
+        "employer",
+        "labour"
+       ],
+       "title_match": true,
+       "snippet": "No employer or worker or a Trade Union, whether registered under this Code, or not, shall commit any unfair labour practice specified in the Second Schedule.",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/f24ee285-1b3d-4731-8f73-8b8480a3bf8d",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Industrial Relations Code, 2020",
+       "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+       "section_number": "86",
+       "section_title": "Penalties.",
+       "rank": 3,
+       "matched_terms": [
+        "unfair",
+        "employer",
+        "labour"
+       ],
+       "title_match": false,
+       "snippet": "(1) An employer who contravenes the provisions of section 78 or section 79 or section 80 shall be punishable with fine which shall not be less than one lakh rupees, but which may extend to ten lakh rupees.\n(2) An employer who after conviction for an offence under section 78 or section 79 or section",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/6b2e2cea-3648-48ea-9f25-4a19ee0f7981",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Industrial Relations Code, 2020: s. 84, s. 86.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-26T06:46:40.027881Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "84"
+    ],
+    "decisions": [
+     {
+      "section_number": "84",
+      "rank": 2,
+      "retained": true,
+      "reason": "a search term is in the title; matched 3 of 8 terms, India Code rank 2"
+     },
+     {
+      "section_number": "86",
+      "rank": 3,
+      "retained": false,
+      "reason": "weak match: matched 3 of 8 terms, India Code rank 3, below half (4) and no term in the title"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "lead_act": "Indian Contract Act, 1872",
+    "question_ids": [
+     "Q1"
+    ],
+    "candidate": {
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "73",
+     "section_title": "Compensation for loss or damage caused by breach of contract.",
+     "rank": 1,
+     "matched_terms": [
+      "damage",
+      "loss",
+      "breach",
+      "compensation",
+      "caus"
+     ],
+     "title_match": true,
+     "snippet": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    },
+    "replaces": null
+   },
+   {
+    "lead_act": "Indian Contract Act, 1872",
+    "question_ids": [
+     "Q1"
+    ],
+    "candidate": {
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "74",
+     "section_title": "Compensation for breach of contract where penalty stipulated for.",
+     "rank": 2,
+     "matched_terms": [
+      "damage",
+      "loss",
+      "breach",
+      "compensation",
+      "caus"
+     ],
+     "title_match": true,
+     "snippet": "if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/457aacbc-644b-4202-a3cb-1bc539e60bdd",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    },
+    "replaces": null
+   },
+   {
+    "lead_act": "Limitation Act, 1963",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "14",
+     "section_title": "Exclusion of time of proceeding bona fide in court without jurisdiction.",
+     "rank": 1,
+     "matched_terms": [
+      "period",
+      "civil",
+      "cause",
+      "action"
+     ],
+     "title_match": false,
+     "snippet": "(1) In computing the period of limitation for any suit the time during which the plaintiff has been prosecuting with due diligence another civil proceeding, whether in a court of first instance or of appeal or revision, against the defendant shall be excluded, where the proceeding relates to the",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/269b106d-d0b2-4c64-9aba-d63ff59c557e",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    },
+    "replaces": null
+   },
+   {
+    "lead_act": "Limitation Act, 1963",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "5",
+     "section_title": "Extension of prescribed period in certain cases.",
+     "rank": 2,
+     "matched_terms": [
+      "period",
+      "civil",
+      "cause"
+     ],
+     "title_match": true,
+     "snippet": "than an application under any of the provisions of Order XXI of the Code of Civil Procedure, 1908 (5 of 1908), may be admitted after the prescribed period if the appellant or the applicant satisfies the court that he had sufficient cause for not preferring the appeal or making the application",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/2fb1edaa-985e-4815-a969-229ebe69a3d9",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    },
+    "replaces": null
+   },
+   {
+    "lead_act": "Consumer Protection Act, 2019",
+    "question_ids": [
+     "Q2",
+     "Q3",
+     "Q5"
+    ],
+    "candidate": {
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "39",
+     "section_title": "Findings of District Commission.",
+     "rank": 1,
+     "matched_terms": [
+      "unfair",
+      "trade",
+      "practice",
+      "claim",
+      "complaint",
+      "negligence"
+     ],
+     "title_match": false,
+     "snippet": "the goods complained against suffer from any of the defects specified in the complaint or that any of the allegations contained in the complaint about the services or any unfair trade practices, or claims for compensation under product liability are proved, it shall issue an order to the opposite",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/2205172f-aa80-4484-b2a9-4c017bf907d3",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    },
+    "replaces": null
+   },
+   {
+    "lead_act": "Consumer Protection Act, 2019",
+    "question_ids": [
+     "Q2",
+     "Q3",
+     "Q5"
+    ],
+    "candidate": {
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "94",
+     "section_title": "Measures to prevent unfair trade practices in e-commerce, direct selling, etc.",
+     "rank": 9,
+     "matched_terms": [
+      "unfair",
+      "trade",
+      "practice"
+     ],
+     "title_match": true,
+     "snippet": "For the purposes of preventing unfair trade practices in e-commerce, direct selling and also to protect the interest and rights of consumers, the Central Government may take such measures in the manner as may be prescribed.",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/91789a5e-08a6-4d93-94ea-8a97d4287230",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    },
+    "replaces": null
+   },
+   {
+    "lead_act": "Code of Civil Procedure, 1908",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Code of Civil Procedure, 1908",
+     "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+     "section_number": "15",
+     "section_title": "Court in which suits to be instituted.",
+     "rank": 1,
+     "matched_terms": [
+      "suit"
+     ],
+     "title_match": true,
+     "snippet": "Every suit shall be instituted in the Court of the lowest grade competent to try it.",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/86d7ca88-02aa-469f-b9e1-c286d19770cb",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    },
+    "replaces": null
+   },
+   {
+    "lead_act": "Code of Civil Procedure, 1908",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Code of Civil Procedure, 1908",
+     "act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+     "section_number": "12",
+     "section_title": "Bar to further suit.",
+     "rank": 7,
+     "matched_terms": [
+      "instituting",
+      "suit"
+     ],
+     "title_match": true,
+     "snippet": "Where a plaintiff is precluded by rules from instituting a further suit in respect of any particular cause of action, he shall not be entitled to institute a suit in respect of such cause of action in any Court to which this Code applies.",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/fd2e4131-446b-45a9-b9c3-8e44cd5349e8",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    },
+    "replaces": null
+   },
+   {
+    "lead_act": "The Industrial Relations Code, 2020",
+    "question_ids": [
+     "Q4"
+    ],
+    "candidate": {
+     "act_name": "The Industrial Relations Code, 2020",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "section_number": "84",
+     "section_title": "Prohibition of unfair labour practice.",
+     "rank": 2,
+     "matched_terms": [
+      "unfair",
+      "employer",
+      "labour"
+     ],
+     "title_match": true,
+     "snippet": "No employer or worker or a Trade Union, whether registered under this Code, or not, shall commit any unfair labour practice specified in the Second Schedule.",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f24ee285-1b3d-4731-8f73-8b8480a3bf8d",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    },
+    "replaces": "Industrial Disputes Act, 1947"
+   }
+  ],
+  "explicit_lookups": 0,
+  "lookup_budget": 5,
+  "suggested_titles": [
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "73",
+    "title": "Compensation for loss or damage caused by breach of contract.",
+    "outcome": "verified"
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "2(1)(g)",
+    "title": "Definitions.",
+    "outcome": "mismatch"
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "14",
+    "title": "Procedure of Central Authority.",
+    "outcome": "mismatch"
+   },
+   {
+    "act_name": "Limitation Act, 1963",
+    "section": "5",
+    "title": "Extension of prescribed period in certain cases.",
+    "outcome": "weak"
+   },
+   {
+    "act_name": "Code of Civil Procedure, 1908",
+    "section": "null",
+    "title": null,
+    "outcome": "no_such_section"
+   }
+  ],
+  "replacements": [
+   {
+    "old_act": "Industrial Disputes Act, 1947",
+    "new_act": "The Industrial Relations Code, 2020",
+    "new_act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+    "repeal_section": "104",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/bcfa0bfe-5934-4d69-a0b2-41027c666f51"
+   }
+  ],
+  "index_errors": []
+ },
+ "discovery_error": null,
+ "retrieval": {
+  "queue": {
+   "lookups": [
+    {
+     "position": 1,
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "india_code_discovery",
+     "lead_act": "Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "discovery_rank": 1,
+     "analyst_suggested": true,
+     "suggestion_check": "consistent",
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered and suggested (consistent)"
+    },
+    {
+     "position": 2,
+     "act_name": "The Limitation Act, 1963",
+     "section": "5",
+     "origin": "india_code_discovery",
+     "lead_act": "Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": 2,
+     "analyst_suggested": true,
+     "suggestion_check": "consistent",
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered and suggested (consistent)"
+    },
+    {
+     "position": 3,
+     "act_name": "The Consumer Protection Act, 2019",
+     "section": "39",
+     "origin": "india_code_discovery",
+     "lead_act": "Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    {
+     "position": 4,
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "74",
+     "origin": "india_code_discovery",
+     "lead_act": "Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "discovery_rank": 2,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    {
+     "position": 5,
+     "act_name": "The Limitation Act, 1963",
+     "section": "14",
+     "origin": "india_code_discovery",
+     "lead_act": "Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    }
+   ],
+   "skipped": [
+    {
+     "act_name": "Code of Civil Procedure, 1908",
+     "section": "null",
+     "origin": "analyst_suggestion",
+     "reason": "India Code has no such section in this Act"
+    },
+    {
+     "act_name": "Industrial Disputes Act, 1947",
+     "section": "null",
+     "origin": "analyst_suggestion",
+     "reason": "India Code does not list this Act among the central Acts in force"
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "analyst_suggestion",
+     "reason": "duplicate of lookup 1"
+    },
+    {
+     "act_name": "The Consumer Protection Act, 2019",
+     "section": "94",
+     "origin": "india_code_discovery",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "The Code of Civil Procedure, 1908",
+     "section": "15",
+     "origin": "india_code_discovery",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "The Code of Civil Procedure, 1908",
+     "section": "12",
+     "origin": "india_code_discovery",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "84",
+     "origin": "india_code_discovery",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "Limitation Act, 1963",
+     "section": "5",
+     "origin": "analyst_suggestion",
+     "reason": "duplicate of lookup 2"
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "2(1)(g)",
+     "origin": "analyst_suggestion",
+     "reason": "over the 5-lookup limit"
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "14",
+     "origin": "analyst_suggestion",
+     "reason": "over the 5-lookup limit"
+    }
+   ],
+   "max_lookups": 5
+  },
+  "outcomes": [
+   {
+    "lookup": {
+     "position": 1,
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "india_code_discovery",
+     "lead_act": "Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "discovery_rank": 1,
+     "analyst_suggested": true,
+     "suggestion_check": "consistent",
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered and suggested (consistent)"
+    },
+    "result": {
+     "requested_act": "The Indian Contract Act, 1872",
+     "requested_section": "73",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 73 from India Code.",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "73",
+     "section_title": "Compensation for loss or damage caused by breach of contract.",
+     "text": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it.\nSuch compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach.\nCompensation for failure to discharge obligation resembling those created by contract.When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract.\nExplanation.In estimating the loss or damage arising from a breach of contract, the means which existed of remedying the inconvenience caused by the non-performance of the contract must be taken into account.\nIllustrations\n(a) A contracts to sell and deliver 50 maunds of saltpetre to B, at a certain price to be paid on delivery. A breaks his promise. B is entitled to receive from A, by way of compensation, the sum, if any, by which the contract price falls short of the price for which B might have obtained 50 maunds of saltpetre of like quality at the time when the saltpetre ought to have been delivered.\n(b) A hires Bs ship to go to Bombay, and there take on board, on the first of January, a cargo, which A is to provide, and to bring it to Calcutta, the freight to be paid when earned. Bs ship does not go to Bombay, but A has opportunities of procuring suitable conveyance for the cargo upon terms as advantageous as those on which he had chartered the ship. A avails himself of those opportunities, but is put to trouble and expense in doing so. A is entitled to receive compensation from B in respect of such trouble and expense.\n(c) A contracts to buy of B, at a stated price, 50 maunds of rice, no time being fixed for delivery. A afterwards informs B that he will not accept the rice if tendered to him. B is entitled to receive from A, by way of compensation, the amount, if any, by which the contract price exceeds that which B can obtain for the rice at the time when A informs B that he will not accept it.\n(d) A contracts to buy B's ship for 60,000 rupees, but breaks his promise. A must pay to B, by way of compensation, the excess, if any, of the contract price over the price which B can obtain for the ship at the time of the breach of promise.\n(e) A, the owner of a boat, contracts with B to take a cargo of jute to Mirzapur, for sale at that place, starting on a specified day. The boat, owing to some avoidable cause, does not start at the time appointed, whereby the arrival of the cargo at Mirzapur is delayed beyond the time when it would have arrived if the boat had sailed according to the contract. After that date, and before the arrival of the cargo, the price of jute falls. The measure of the compensation payable to B by A is the difference between the price which B could have obtained for the cargo at Mirzapur at the time when it would have arrived if forwarded in due course, and its market price at the time when it actually arrived.\n(f) A contracts to repair B's house in a certain manner, and receives payment in advance. A repairs the house, but not according to contract. B is entitled to recover from A the cost of making the repairs conform to the contract.\n(g) A contracts to let his ship to B for a year, from the first of January, for a certain price. Freights rise, and, on the first of January, the hire obtainable for the ship is higher than the contract price. A breaks his promise. He must pay to B, by way of compensation, a sum equal to the difference between the contract price and the price for which B could hire a similar ship for a year on and from the first of January.\n(h) A contracts to supply B with a certain quantity of iron at a fixed price, being a higher price than that for which A could procure and deliver the iron. B wrongfully refuses to receive the iron. B must pay to A, by way of compensation, the difference between the contract price of the iron and the sum for which A could have obtained and delivered it.\n(i) A delivers to B, a common carrier, a machine, to be conveyed, without delay, to A's mill, informing B that his mill is stopped for want of the machine. B unreasonably delays the delivery of the machine, and A, in consequence, loses a profitable contract with the Government. A is entitled to receive from B, by way of compensation, the average amount of profit which would have been made by the working of the mill during the time that delivery of it was delayed, but not the loss sustained through the loss of the Government contract.\n(j) A, having contracted with B to supply B with 1,000 tons of iron at 100 rupees a ton, to be delivered at a stated time, contracts with C for the purchase of 1,000 tons of iron at 80 rupees a ton, telling C that he does so for the purpose of performing his contract with B. C fails to perform his contract with A, who cannot procure other iron, and B, in consequence, rescinds the contract. C must pay to A 20,000 rupees, being the profit which A would have made by the performance of his contract with B.\n(k) A contracts with B to make and deliver to B, by a fixed day, for a specified price, a certain piece of machinery. A does not deliver the piece of machinery at the time specified, and in consequence of this, B is obliged to procure another at a higher piece than that which he was to have paid to A, and is prevented from performing a contract which B had made with a third person at the time of his contract with A (but which had not been then communicated to A), and is compelled to make compensation for breach of that contract. A must pay to B, by way of compensation, the difference between the contract price of the price of machinery and the sum paid by B for another, but not the sum paid by B to the third person by way of compensation.\n(l) A, a builder, contracts to erect and finish a house by the first of January, in order that B may give possession of it at that time to C, to whom B has contracted to let it. A is informed of the contract between B and C. A builds the house so badly that, before the first of January, it falls down and has to be re-built by B, who, in consequence, loses the rent which he was to have received from C, and is obliged to make compensation to C for the breach of his contract. A must make compensation to B for the cost of rebuilding the house, for the rent lost, and for the compensation made to C.\n(m) A sells certain merchandise to B, warranting it to be of a particular quality, and B, in reliance upon this warranty, sells it to C with a similar warranty. The goods prove to be not according to the warranty, and B becomes liable to pay C a sum of money by way of compensation. B is entitled to be reimbursed this sum by A.\n(n) A contracts to pay a sum of money to B on a day specified. A does not pay the money on that day, B, in consequence of not receiving the money on that day, is unable to pay his debts, and is totally ruined. A is not liable to make good to B anything except the principal sum he contracted to pay, together with interest up to the day of payment.\n(o) A contracts to deliver 50 maunds of saltpetre to B on the first of January, at a certain price. B afterwards, before the first of January, contracts to sell the saltpetre to C at a price higher than the market price of the first of January. A breaks his promise.\nIn estimating the compensation payable by A to B, the market price of the first of January, and not the profit which would have arisen to B from the sale to C, is to be taken into account.\n(p) A contracts to sell and deliver 500 bales of cotton to B on a fixed day. A knows nothing of Bs mode of conducting his business. A breaks his promise, and B, having no cotton, is obliged to close his mill. A is not responsible to B for the loss caused to B by the closing of the mill.\n(q) A contracts to sell and deliver to B, on the first of January, certain cloth which B intends to manufacture into caps of a particular kind, for which there is no demand, except at that season. The cloth is not delivered till after the appointed time, and too late to be used that year in making caps. B is entitled to receive from A, by way of compensation, the difference between the contract price of the cloth and its market price at the time of delivery, but not the profits which he expected to obtain by making caps, nor the expenses which he has been put to in making preparation for the manufacture.\n(r) A, a ship-owner, contracts with B to convey him from Calcutta to Sydney in A's ship, sailing on the first of January, and B pays to A, by way of deposit, one-half of his passage-money. The ship does not sail on the first of January, and B, after being in consequence detained in Calcutta for some time and thereby put to some expense, proceeds to Sydney in another vessel, and, in consequence, arriving too late in Sydney, loses a sum of money. A is liable to repay to B his deposit, with interest, and the expense to which he is put by his detention in Calcutta, and the excess, if any, of the passage-money paid for the second ship over that agreed upon for the first, but not the sum of money which B lost by arriving in Sydney too late.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "web_url": "https://indiacode.gov.in/handle/123456789/531447",
+     "retrieved_at": "2026-12-26T06:46:41.335050Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 2,
+     "act_name": "The Limitation Act, 1963",
+     "section": "5",
+     "origin": "india_code_discovery",
+     "lead_act": "Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": 2,
+     "analyst_suggested": true,
+     "suggestion_check": "consistent",
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered and suggested (consistent)"
+    },
+    "result": {
+     "requested_act": "The Limitation Act, 1963",
+     "requested_section": "5",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 5 from India Code.",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "5",
+     "section_title": "Extension of prescribed period in certain cases.",
+     "text": "Any appeal or any application, other than an application under any of the provisions of Order XXI of the Code of Civil Procedure, 1908 (5 of 1908), may be admitted after the prescribed period if the appellant or the applicant satisfies the court that he had sufficient cause for not preferring the appeal or making the application within such period.\nExplanation.--The fact that the appellant or the applicant was misled by any order, practice or judgment of the High Court in ascertaining or computing the prescribed period may be sufficient cause within the meaning of this section.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/2fb1edaa-985e-4815-a969-229ebe69a3d9",
+     "web_url": "https://indiacode.gov.in/handle/123456789/524550",
+     "retrieved_at": "2026-12-26T06:46:41.789392Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 3,
+     "act_name": "The Consumer Protection Act, 2019",
+     "section": "39",
+     "origin": "india_code_discovery",
+     "lead_act": "Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Consumer Protection Act, 2019",
+     "requested_section": "39",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 39 from India Code.",
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "39",
+     "section_title": "Findings of District Commission.",
+     "text": "(1) Where the District Commission is satisfied that the goods complained against suffer from any of the defects specified in the complaint or that any of the allegations contained in the complaint about the services or any unfair trade practices, or claims for compensation under product liability are proved, it shall issue an order to the opposite party directing him to do one or more of the following, namely:--\n(a) to remove the defect pointed out by the appropriate laboratory from the goods in question;\n(b) to replace the goods with new goods of similar description which shall be free from any defect;\n(c) to return to the complainant the price, or, as the case may be, the charges paid by the complainant along with such interest on such price or charges as may be decided;\n(d) to pay such amount as may be awarded by it as compensation to the consumer for any loss or injury suffered by the consumer due to the negligence of the opposite party:\nProvided that the District Commission shall have the power to grant punitive damages in such circumstances as it deems fit;\n(e) to pay such amount as may be awarded by it as compensation in a product liability action under Chapter VI;\n(f) to remove the defects in goods or deficiencies in the services in question;\n(g) to discontinue the unfair trade practice or restrictive trade practice and not to repeat them;\n(h) not to offer the hazardous or unsafe goods for sale;\n(i) to withdraw the hazardous goods from being offered for sale;\n(j) to cease manufacture of hazardous goods and to desist from offering services which are hazardous in nature;\n(k) to pay such sum as may be determined by it, if it is of the opinion that loss or injury has been suffered by a large number of consumers who are not identifiable conveniently:\nProvided that the minimum amount of sum so payable shall not be less than twenty-five per cent. of the value of such defective goods sold or service provided, as the case may be, to such consumers;\n(l) to issue corrective advertisement to neutralise the effect of misleading advertisement at the cost of the opposite party responsible for issuing such misleading advertisement;\n(m) to provide for adequate costs to parties; and\n(n) to cease and desist from issuing any misleading advertisement.\n(2) Any amount obtained under sub-section (1) shall be credited to such fund and utilised in such manner as may be prescribed.\n(3) In any proceeding conducted by the President and a member and if they differ on any point or points, they shall state the point or points on which they differ and refer the same to another member for hearing on such point or points and the opinion of the majority shall be the order of the District Commission:\nProvided that the other member shall give his opinion on such point or points referred to him within a period of one month from the date of such reference.\n(4) Every order made by the District Commission under sub-section (1) shall be signed by the President and the member who conducted the proceeding:\nProvided that where the order is made as per majority opinion under sub-section (3), such order shall also be signed by the other member.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Consumer Affairs, Food and Public Distribution, Department of Consumer Affairs",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/2205172f-aa80-4484-b2a9-4c017bf907d3",
+     "web_url": "https://indiacode.gov.in/handle/123456789/538615",
+     "retrieved_at": "2026-12-26T06:46:42.227288Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 4,
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "74",
+     "origin": "india_code_discovery",
+     "lead_act": "Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "discovery_rank": 2,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Indian Contract Act, 1872",
+     "requested_section": "74",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 74 from India Code.",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "74",
+     "section_title": "Compensation for breach of contract where penalty stipulated for.",
+     "text": "^1[When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.\nExplanation.-- A stipulation for increased interest from the date of default may be a stipulation by way of penalty.]\nException.-- When any person enters into any bail-bond, recognizance or other instrument of the same nature, or, under the provisions of any law, or under the orders of the ^2 [Central Government] or of any ^3[State Government], gives any bond for the performance of any public duty or act in which the public are interested, he shall be liable, upon breach of the condition of any such instrument, to pay the whole sum mentioned therein.\nExplanation.-- A person who enters into a contract with Government does not necessarily thereby undertake any public duty, or promise to do an act in which the public are interested.\nIllustrations\n(a) A contracts with B to pay B Rs. 1,000, if he fails to pay B Rs. 500 on a given day. A fails to pay B Rs. 500 on that day. B is entitled to recover from A such compensation, not exceeding Rs. 1,000, as the Court considers reasonable.\n(b) A contracts with B that, if A practises as a surgeon within Calcutta, he will pay B Rs. 5,000. A practises as a surgeon in Calcutta. B is entitled to such compensation; not exceeding Rs. 5,000, as the Court considers reasonable.\n(c) A gives a recognizance binding him in a penalty of Rs. 500 to appear in Court on a certain day. He forfeits his recognizance. He is liable to pay the whole penalty.\n^4 [(d) A gives B a bond for the repayment of Rs. 1,000 with interest at 12 per cent. at the end of six months, with a stipulation that, in case of default, interest shall be payable at the rate of 75 per cent. from the date of default. This is a stipulation by way of penalty, and B is only entitled to recover from A such compensation as the Court considers reasonable.\n(e) A, who owes money to B a money-lender, undertakes to repay him by delivering to him 10 maunds of grain on a certain date, and stipulates that, in the event of his not delivering the stipulated amount by the stipulated date, he shall be liable to deliver 20 maunds. This is a stipulation by way of penalty, and B is only entitled to reasonable compensation in case of breach.\n(f) A undertakes to repay B a loan of Rs. 1,000 by five equal monthly instalments, with a stipulation that in default of payment of any instalment, the whole shall become due. This stipulation is not by way of penalty, and the contract may be enforced according to its terms.\n(g) A borrows Rs. 100 from B and gives him a bond for Rs. 200 payable by five yearly instalments of Rs. 40, with a stipulation that, in default of payment of any instalment, the whole shall become due. This is a stipulation by way of penalty.]",
+     "footnotes": [
+      "^1. Subs. by Act 6 of 1899, s. 4, for the first paragraph of s. 74.",
+      "^2. Subs. by the A.O. 1937, for \"Government of India\".",
+      "^3. Subs. by the A.O. 1950, for \"Provincial Government\".",
+      "^4. Added by Act 6 of 1899, s. 4."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/457aacbc-644b-4202-a3cb-1bc539e60bdd",
+     "web_url": "https://indiacode.gov.in/handle/123456789/531448",
+     "retrieved_at": "2026-12-26T06:46:42.628572Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 5,
+     "act_name": "The Limitation Act, 1963",
+     "section": "14",
+     "origin": "india_code_discovery",
+     "lead_act": "Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Limitation Act, 1963",
+     "requested_section": "14",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 14 from India Code.",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "14",
+     "section_title": "Exclusion of time of proceeding bona fide in court without jurisdiction.",
+     "text": "(1) In computing the period of limitation for any suit the time during which the plaintiff has been prosecuting with due diligence another civil proceeding, whether in a court of first instance or of appeal or revision, against the defendant shall be excluded, where the proceeding relates to the same matter in issue and is prosecuted in good faith in a court which, from defect of jurisdiction or other cause of a like nature, is unable to entertain it.\n(2) In computing the period of limitation for any application, the time during which the applicant has been prosecuting with due diligence another civil proceeding, whether in a court of first instance or of appeal or revision, against the same party for the same relief shall be excluded, where such proceeding is prosecuted in good faith in a court which, from defect of jurisdiction or other cause of a like nature, is unable to entertain it.\n(3) Notwithstanding anything contained in rule 2 of Order XXIII of the Code of Civil Procedure, 1908 (5 of 1908), the provisions of sub-section (1) shall apply in relation to a fresh suit instituted on permission granted by the court under rule 1 of that Order, where such permission is granted on the ground that the first suit must fail by reason of a defect in the jurisdiction of the court or other cause of a like nature.\nExplanation.—For the purposes of this section,—\n(a) in excluding the time during which a former civil proceeding was pending, the day on which that proceeding was instituted and the day on which it ended shall both be counted;\n(b) a plaintiff or an applicant resisting an appeal shall be deemed to be prosecuting a proceeding;\n(c) misjoinder of parties or of causes of action shall be deemed to be a cause of a like nature with defect of jurisdiction.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/269b106d-d0b2-4c64-9aba-d63ff59c557e",
+     "web_url": "https://indiacode.gov.in/handle/123456789/524560",
+     "retrieved_at": "2026-12-26T06:46:43.072346Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   }
+  ],
+  "schedules": [
+   {
+    "act_name": "The Limitation Act, 1963",
+    "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+    "title": "THE SCHEDULE",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556"
+   },
+   {
+    "act_name": "The Indian Contract Act, 1872",
+    "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+    "title": "SCHEDULE.",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/3b084a3f-9d0d-4248-976d-2eea8ddfdfea"
+   }
+  ]
+ },
+ "section_checks": [
+  {
+   "act_name": "Indian Contract Act, 1872",
+   "section": "73",
+   "analyst_reason": "Section 73 deals with compensation for loss or damage caused by breach of contract.",
+   "section_title": "Compensation for loss or damage caused by breach of contract.",
+   "outcome": "title_matches",
+   "shared_words": [
+    "compensation",
+    "loss",
+    "damage",
+    "caus",
+    "breach"
+   ],
+   "message": "The title shares words with the analyst's reason."
+  },
+  {
+   "act_name": "Limitation Act, 1963",
+   "section": "5",
+   "analyst_reason": "Sets limitation periods for various civil causes of action.",
+   "section_title": "Extension of prescribed period in certain cases.",
+   "outcome": "title_matches",
+   "shared_words": [
+    "period"
+   ],
+   "message": "The title shares words with the analyst's reason."
+  }
+ ],
+ "findings_diagnostics": [
+  {
+   "attempt": 1,
+   "outcome": "accepted",
+   "estimated_tokens": 3898,
+   "text_budget": 9000,
+   "evidence": [
+    {
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "73",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 9541,
+     "shown_chars": 1868,
+     "shown_units": [
+      "the operative text",
+      "Illustration (a)",
+      "Illustration (c)"
+     ],
+     "omitted_units": [
+      "Illustration (b)",
+      "Illustration (d)",
+      "Illustration (e)",
+      "Illustration (f)",
+      "Illustration (g)",
+      "Illustration (h)",
+      "Illustration (i)",
+      "Illustration (j)",
+      "Illustration (k)",
+      "Illustration (l)",
+      "Illustration (m)",
+      "Illustration (n)",
+      "Illustration (o)",
+      "Illustration (p)",
+      "Illustration (q)",
+      "Illustration (r)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text; Illustrations (a), (c)); terms matched in the text shown: damage, loss, breach, compensation, caus",
+     "question_ids": [
+      "Q1"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Limitation Act, 1963",
+     "section": "5",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/2fb1edaa-985e-4815-a969-229ebe69a3d9",
+     "text_complete": true,
+     "origin": "india_code_discovery",
+     "total_chars": 584,
+     "shown_chars": 584,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Consumer Protection Act, 2019",
+     "section": "39",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/2205172f-aa80-4484-b2a9-4c017bf907d3",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 3162,
+     "shown_chars": 2876,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)",
+      "sub-section (3)"
+     ],
+     "omitted_units": [
+      "sub-section (4)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-section (1)); terms matched in the text shown: unfair, trade, practice, claim, complaint, negligence, loss",
+     "question_ids": [
+      "Q2",
+      "Q3",
+      "Q5"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "74",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/457aacbc-644b-4202-a3cb-1bc539e60bdd",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 3140,
+     "shown_chars": 1869,
+     "shown_units": [
+      "the operative text",
+      "Illustration (a)",
+      "Illustration (b)",
+      "Illustration (c)"
+     ],
+     "omitted_units": [
+      "Illustration (d)",
+      "Illustration (e)",
+      "Illustration (f)",
+      "Illustration (g)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text; Illustrations (a), (b)); terms matched in the text shown: damage, loss, breach, compensation, caus",
+     "question_ids": [
+      "Q1"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Limitation Act, 1963",
+     "section": "14",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/269b106d-d0b2-4c64-9aba-d63ff59c557e",
+     "text_complete": true,
+     "origin": "india_code_discovery",
+     "total_chars": 1780,
+     "shown_chars": 1780,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)",
+      "sub-section (3)"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [],
+     "structure_known": true
+    }
+   ],
+   "corrections_sent": [],
+   "feedback": [],
+   "rejected_output": null,
+   "calls": [
+    {
+     "step": "research_plan",
+     "outcome": "rate_limited",
+     "status_code": 429,
+     "waited_seconds": 6.0,
+     "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4865, Requested 3767. Please try again in 4.74s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+     "step": "research_plan",
+     "outcome": "ok",
+     "status_code": null,
+     "waited_seconds": 0.0,
+     "error": null
+    }
+   ],
+   "error": null
+  }
+ ],
+ "findings": {
+  "original_query": "Someone treated me unfairly and caused me financial loss. Can I take legal action?",
+  "question_results": [
+   {
+    "question_id": "Q1",
+    "question": "What are the legal requirements to establish a breach of contract under the Indian Contract Act, 1872, and what damages are recoverable for financial loss?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "To establish a breach of contract, the plaintiff must show that the contract was broken and that he suffered loss or damage which either naturally arose in the usual course of things from the breach or was known to the parties at the time of contracting as likely to result; remote or indirect loss is excluded.",
+      "act_name": "The Indian Contract Act, 1872",
+      "section": "73",
+      "supporting_excerpt": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it.",
+      "further_passages": [
+       {
+        "evidence_id": "E2",
+        "act_name": "The Indian Contract Act, 1872",
+        "section": "73",
+        "part": "the operative text, paragraph 2",
+        "text": "Such compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach."
+       }
+      ],
+      "evidence_ids": [
+       "E1",
+       "E2"
+      ],
+      "source_part": "the operative text, paragraph 1",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+      "notes": []
+     },
+     {
+      "statement": "If the contract stipulates a sum as a penalty, the plaintiff is entitled to reasonable compensation not exceeding that stipulated amount even if actual loss is not proved.",
+      "act_name": "The Indian Contract Act, 1872",
+      "section": "74",
+      "supporting_excerpt": "^1[When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.\nExplanation.-- A stipulation for increased interest from the date of default may be a stipulation by way of penalty.]\nException.-- When any person enters into any bail-bond, recognizance or other instrument of the same nature, or, under the provisions of any law, or under the orders of the ^2 [Central Government] or of any ^3[State Government], gives any bond for the performance of any public duty or act in which the public are interested, he shall be liable, upon breach of the condition of any such instrument, to pay the whole sum mentioned therein.\nExplanation.-- A person who enters into a contract with Government does not necessarily thereby undertake any public duty, or promise to do an act in which the public are interested.",
+      "further_passages": [
+       {
+        "evidence_id": "E25",
+        "act_name": "The Indian Contract Act, 1872",
+        "section": "74",
+        "part": "Illustration (a)",
+        "text": "Illustrations\n(a) A contracts with B to pay B Rs. 1,000, if he fails to pay B Rs. 500 on a given day. A fails to pay B Rs. 500 on that day. B is entitled to recover from A such compensation, not exceeding Rs. 1,000, as the Court considers reasonable."
+       }
+      ],
+      "evidence_ids": [
+       "E24",
+       "E25"
+      ],
+      "source_part": "the operative text",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/457aacbc-644b-4202-a3cb-1bc539e60bdd",
+      "notes": []
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "case_law_not_searched",
+      "message": "The plan expects this question to need court decisions, which were not searched."
+     }
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What tort principles (e.g., negligence, intentional infliction) apply to claims of unfair treatment causing financial loss in India, and what remedies are available?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "status": "unanswered",
+    "findings": [],
+    "unanswered_reason": "The retrieved passages do not contain any tort principles such as negligence or intentional infliction, nor do they specify remedies for unfair treatment causing financial loss. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "not_in_text_shown",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "absence_partly_shown",
+      "message": "This says something is missing, but part of the text was not reviewed: The Consumer Protection Act, 2019, s. 39: sub-section (4)."
+     }
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "Does the Consumer Protection Act, 2019 provide a cause of action for unfair trade practices resulting in financial loss, and what relief can a consumer obtain?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "The Consumer Protection Act, 2019 permits a consumer to file a complaint before the District Commission alleging unfair trade practices; the Commission may order remedies including compensation for loss or injury, removal of defects, replacement of goods, refund with interest, discontinuance of the unfair practice, corrective advertising, and other remedial actions.",
+      "act_name": "The Consumer Protection Act, 2019",
+      "section": "39",
+      "supporting_excerpt": "(1) Where the District Commission is satisfied that the goods complained against suffer from any of the defects specified in the complaint or that any of the allegations contained in the complaint about the services or any unfair trade practices, or claims for compensation under product liability are proved, it shall issue an order to the opposite party directing him to do one or more of the following, namely:--",
+      "further_passages": [
+       {
+        "evidence_id": "E8",
+        "act_name": "The Consumer Protection Act, 2019",
+        "section": "39",
+        "part": "clause (a) of sub-section (1)",
+        "text": "(a) to remove the defect pointed out by the appropriate laboratory from the goods in question;"
+       },
+       {
+        "evidence_id": "E9",
+        "act_name": "The Consumer Protection Act, 2019",
+        "section": "39",
+        "part": "clause (b) of sub-section (1)",
+        "text": "(b) to replace the goods with new goods of similar description which shall be free from any defect;"
+       },
+       {
+        "evidence_id": "E10",
+        "act_name": "The Consumer Protection Act, 2019",
+        "section": "39",
+        "part": "clause (c) of sub-section (1)",
+        "text": "(c) to return to the complainant the price, or, as the case may be, the charges paid by the complainant along with such interest on such price or charges as may be decided;"
+       },
+       {
+        "evidence_id": "E11",
+        "act_name": "The Consumer Protection Act, 2019",
+        "section": "39",
+        "part": "clause (d) of sub-section (1)",
+        "text": "(d) to pay such amount as may be awarded by it as compensation to the consumer for any loss or injury suffered by the consumer due to the negligence of the opposite party:\nProvided that the District Commission shall have the power to grant punitive damages in such circumstances as it deems fit;"
+       },
+       {
+        "evidence_id": "E12",
+        "act_name": "The Consumer Protection Act, 2019",
+        "section": "39",
+        "part": "clause (e) of sub-section (1)",
+        "text": "(e) to pay such amount as may be awarded by it as compensation in a product liability action under Chapter VI;"
+       },
+       {
+        "evidence_id": "E13",
+        "act_name": "The Consumer Protection Act, 2019",
+        "section": "39",
+        "part": "clause (f) of sub-section (1)",
+        "text": "(f) to remove the defects in goods or deficiencies in the services in question;"
+       },
+       {
+        "evidence_id": "E14",
+        "act_name": "The Consumer Protection Act, 2019",
+        "section": "39",
+        "part": "clause (g) of sub-section (1)",
+        "text": "(g) to discontinue the unfair trade practice or restrictive trade practice and not to repeat them;"
+       },
+       {
+        "evidence_id": "E15",
+        "act_name": "The Consumer Protection Act, 2019",
+        "section": "39",
+        "part": "clause (h) of sub-section (1)",
+        "text": "(h) not to offer the hazardous or unsafe goods for sale;"
+       },
+       {
+        "evidence_id": "E16",
+        "act_name": "The Consumer Protection Act, 2019",
+        "section": "39",
+        "part": "clause (i) of sub-section (1)",
+        "text": "(i) to withdraw the hazardous goods from being offered for sale;"
+       },
+       {
+        "evidence_id": "E17",
+        "act_name": "The Consumer Protection Act, 2019",
+        "section": "39",
+        "part": "clause (j) of sub-section (1)",
+        "text": "(j) to cease manufacture of hazardous goods and to desist from offering services which are hazardous in nature;"
+       },
+       {
+        "evidence_id": "E18",
+        "act_name": "The Consumer Protection Act, 2019",
+        "section": "39",
+        "part": "clause (k) of sub-section (1)",
+        "text": "(k) to pay such sum as may be determined by it, if it is of the opinion that loss or injury has been suffered by a large number of consumers who are not identifiable conveniently:\nProvided that the minimum amount of sum so payable shall not be less than twenty-five per cent. of the value of such defective goods sold or service provided, as the case may be, to such consumers;"
+       },
+       {
+        "evidence_id": "E19",
+        "act_name": "The Consumer Protection Act, 2019",
+        "section": "39",
+        "part": "clause (l) of sub-section (1)",
+        "text": "(l) to issue corrective advertisement to neutralise the effect of misleading advertisement at the cost of the opposite party responsible for issuing such misleading advertisement;"
+       },
+       {
+        "evidence_id": "E20",
+        "act_name": "The Consumer Protection Act, 2019",
+        "section": "39",
+        "part": "clause (m) of sub-section (1)",
+        "text": "(m) to provide for adequate costs to parties; and"
+       },
+       {
+        "evidence_id": "E21",
+        "act_name": "The Consumer Protection Act, 2019",
+        "section": "39",
+        "part": "clause (n) of sub-section (1)",
+        "text": "(n) to cease and desist from issuing any misleading advertisement."
+       }
+      ],
+      "evidence_ids": [
+       "E7",
+       "E8",
+       "E9",
+       "E10",
+       "E11",
+       "E12",
+       "E13",
+       "E14",
+       "E15",
+       "E16",
+       "E17",
+       "E18",
+       "E19",
+       "E20",
+       "E21"
+      ],
+      "source_part": "opening words of sub-section (1)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/2205172f-aa80-4484-b2a9-4c017bf907d3",
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "condition_not_mentioned",
+        "message": "The cited text is conditional (\"Provided that\"), and the statement does not say so."
+       }
+      ]
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "case_law_not_searched",
+      "message": "The plan expects this question to need court decisions, which were not searched."
+     }
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Under Indian labour law, what remedies are available for an employee subjected to unfair treatment leading to financial loss, including wrongful termination or harassment?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "status": "unanswered",
+    "findings": [],
+    "unanswered_reason": "The retrieved passages do not contain any provisions of Indian labour law relating to remedies for unfair treatment, wrongful termination, or harassment of employees. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "not_in_text_shown",
+    "notes": []
+   },
+   {
+    "question_id": "Q5",
+    "question": "What are the limitation periods for filing civil claims for breach of contract, tort, and consumer complaints under Indian law?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "status": "partially_answered",
+    "findings": [
+     {
+      "statement": "Section 5 of the Limitation Act allows an appeal or application to be admitted after the prescribed period if the party demonstrates sufficient cause for the delay.",
+      "act_name": "The Limitation Act, 1963",
+      "section": "5",
+      "supporting_excerpt": "Any appeal or any application, other than an application under any of the provisions of Order XXI of the Code of Civil Procedure, 1908 (5 of 1908), may be admitted after the prescribed period if the appellant or the applicant satisfies the court that he had sufficient cause for not preferring the appeal or making the application within such period.\nExplanation.--The fact that the appellant or the applicant was misled by any order, practice or judgment of the High Court in ascertaining or computing the prescribed period may be sufficient cause within the meaning of this section.",
+      "further_passages": [],
+      "evidence_ids": [
+       "E6"
+      ],
+      "source_part": "the operative text",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/2fb1edaa-985e-4815-a969-229ebe69a3d9",
+      "notes": []
+     },
+     {
+      "statement": "Section 14 of the Limitation Act excludes from the limitation period the time during which a plaintiff is prosecuting another civil proceeding in good faith in a court lacking jurisdiction or otherwise unable to entertain it.",
+      "act_name": "The Limitation Act, 1963",
+      "section": "14",
+      "supporting_excerpt": "(1) In computing the period of limitation for any suit the time during which the plaintiff has been prosecuting with due diligence another civil proceeding, whether in a court of first instance or of appeal or revision, against the defendant shall be excluded, where the proceeding relates to the same matter in issue and is prosecuted in good faith in a court which, from defect of jurisdiction or other cause of a like nature, is unable to entertain it.",
+      "further_passages": [
+       {
+        "evidence_id": "E29",
+        "act_name": "The Limitation Act, 1963",
+        "section": "14",
+        "part": "sub-section (2)",
+        "text": "(2) In computing the period of limitation for any application, the time during which the applicant has been prosecuting with due diligence another civil proceeding, whether in a court of first instance or of appeal or revision, against the same party for the same relief shall be excluded, where such proceeding is prosecuted in good faith in a court which, from defect of jurisdiction or other cause of a like nature, is unable to entertain it."
+       },
+       {
+        "evidence_id": "E30",
+        "act_name": "The Limitation Act, 1963",
+        "section": "14",
+        "part": "opening words of sub-section (3)",
+        "text": "(3) Notwithstanding anything contained in rule 2 of Order XXIII of the Code of Civil Procedure, 1908 (5 of 1908), the provisions of sub-section (1) shall apply in relation to a fresh suit instituted on permission granted by the court under rule 1 of that Order, where such permission is granted on the ground that the first suit must fail by reason of a defect in the jurisdiction of the court or other cause of a like nature.\nExplanation.—For the purposes of this section,—"
+       },
+       {
+        "evidence_id": "E31",
+        "act_name": "The Limitation Act, 1963",
+        "section": "14",
+        "part": "clause (a) of sub-section (3)",
+        "text": "(a) in excluding the time during which a former civil proceeding was pending, the day on which that proceeding was instituted and the day on which it ended shall both be counted;"
+       },
+       {
+        "evidence_id": "E32",
+        "act_name": "The Limitation Act, 1963",
+        "section": "14",
+        "part": "clause (b) of sub-section (3)",
+        "text": "(b) a plaintiff or an applicant resisting an appeal shall be deemed to be prosecuting a proceeding;"
+       },
+       {
+        "evidence_id": "E33",
+        "act_name": "The Limitation Act, 1963",
+        "section": "14",
+        "part": "clause (c) of sub-section (3)",
+        "text": "(c) misjoinder of parties or of causes of action shall be deemed to be a cause of a like nature with defect of jurisdiction."
+       }
+      ],
+      "evidence_ids": [
+       "E28",
+       "E29",
+       "E30",
+       "E31",
+       "E32",
+       "E33"
+      ],
+      "source_part": "sub-section (1)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/269b106d-d0b2-4c64-9aba-d63ff59c557e",
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "condition_not_mentioned",
+        "message": "The cited text is conditional (\"Notwithstanding\"), and the statement does not say so."
+       }
+      ]
+     }
+    ],
+    "unanswered_reason": "The specific limitation periods for breach of contract, tort, and consumer complaints are not provided in the retrieved passages. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "not_in_text_shown",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "absence_partly_shown",
+      "message": "This says something is missing, but part of the text was not reviewed: The Consumer Protection Act, 2019, s. 39: sub-section (4)."
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "act_name": "The Indian Contract Act, 1872",
+    "section": "73",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+    "section_title": "Compensation for loss or damage caused by breach of contract.",
+    "from_plan": true,
+    "origin": "india_code_discovery",
+    "discovery_rank": 1,
+    "note": "Retrieved section 73 from India Code.",
+    "coverage": "partial",
+    "shown_units": [
+     "the operative text",
+     "Illustration (a)",
+     "Illustration (c)"
+    ],
+    "omitted_units": [
+     "Illustration (b)",
+     "Illustration (d)",
+     "Illustration (e)",
+     "Illustration (f)",
+     "Illustration (g)",
+     "Illustration (h)",
+     "Illustration (i)",
+     "Illustration (j)",
+     "Illustration (k)",
+     "Illustration (l)",
+     "Illustration (m)",
+     "Illustration (n)",
+     "Illustration (o)",
+     "Illustration (p)",
+     "Illustration (q)",
+     "Illustration (r)"
+    ],
+    "footnotes": [],
+    "provenance": "Identified through India Code section discovery."
+   },
+   {
+    "act_name": "The Limitation Act, 1963",
+    "section": "5",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/2fb1edaa-985e-4815-a969-229ebe69a3d9",
+    "section_title": "Extension of prescribed period in certain cases.",
+    "from_plan": true,
+    "origin": "india_code_discovery",
+    "discovery_rank": 2,
+    "note": "Retrieved section 5 from India Code.",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Identified through India Code section discovery."
+   },
+   {
+    "act_name": "The Consumer Protection Act, 2019",
+    "section": "39",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/2205172f-aa80-4484-b2a9-4c017bf907d3",
+    "section_title": "Findings of District Commission.",
+    "from_plan": false,
+    "origin": "india_code_discovery",
+    "discovery_rank": 1,
+    "note": "Retrieved section 39 from India Code.",
+    "coverage": "partial",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)",
+     "sub-section (3)"
+    ],
+    "omitted_units": [
+     "sub-section (4)"
+    ],
+    "footnotes": [],
+    "provenance": "Identified through India Code section discovery."
+   },
+   {
+    "act_name": "The Indian Contract Act, 1872",
+    "section": "74",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/457aacbc-644b-4202-a3cb-1bc539e60bdd",
+    "section_title": "Compensation for breach of contract where penalty stipulated for.",
+    "from_plan": false,
+    "origin": "india_code_discovery",
+    "discovery_rank": 2,
+    "note": "Retrieved section 74 from India Code.",
+    "coverage": "partial",
+    "shown_units": [
+     "the operative text",
+     "Illustration (a)",
+     "Illustration (b)",
+     "Illustration (c)"
+    ],
+    "omitted_units": [
+     "Illustration (d)",
+     "Illustration (e)",
+     "Illustration (f)",
+     "Illustration (g)"
+    ],
+    "footnotes": [
+     "^1. Subs. by Act 6 of 1899, s. 4, for the first paragraph of s. 74.",
+     "^2. Subs. by the A.O. 1937, for \"Government of India\".",
+     "^3. Subs. by the A.O. 1950, for \"Provincial Government\".",
+     "^4. Added by Act 6 of 1899, s. 4."
+    ],
+    "provenance": "Identified through India Code section discovery."
+   },
+   {
+    "act_name": "The Limitation Act, 1963",
+    "section": "14",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/269b106d-d0b2-4c64-9aba-d63ff59c557e",
+    "section_title": "Exclusion of time of proceeding bona fide in court without jurisdiction.",
+    "from_plan": false,
+    "origin": "india_code_discovery",
+    "discovery_rank": 1,
+    "note": "Retrieved section 14 from India Code.",
+    "coverage": "complete",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)",
+     "sub-section (3)"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Identified through India Code section discovery."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "2(1)(g)",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "analyst_suggestion",
+    "discovery_rank": null,
+    "note": "Not looked up: over the 5-lookup limit.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Suggested by the query analyst."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "14",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "analyst_suggestion",
+    "discovery_rank": null,
+    "note": "Not looked up: over the 5-lookup limit.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Suggested by the query analyst."
+   },
+   {
+    "act_name": "Code of Civil Procedure, 1908",
+    "section": "null",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "analyst_suggestion",
+    "discovery_rank": null,
+    "note": "Not looked up: India Code has no such section in this Act.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Suggested by the query analyst."
+   },
+   {
+    "act_name": "Industrial Disputes Act, 1947",
+    "section": "null",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "analyst_suggestion",
+    "discovery_rank": null,
+    "note": "Not looked up: India Code does not list this Act among the central Acts in force.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Suggested by the query analyst."
+   },
+   {
+    "act_name": "The Consumer Protection Act, 2019",
+    "section": "94",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "india_code_discovery",
+    "discovery_rank": 9,
+    "note": "Not looked up: over the 5-lookup limit.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Identified through India Code section discovery."
+   },
+   {
+    "act_name": "The Code of Civil Procedure, 1908",
+    "section": "15",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "india_code_discovery",
+    "discovery_rank": 1,
+    "note": "Not looked up: over the 5-lookup limit.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Identified through India Code section discovery."
+   },
+   {
+    "act_name": "The Code of Civil Procedure, 1908",
+    "section": "12",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "india_code_discovery",
+    "discovery_rank": 7,
+    "note": "Not looked up: over the 5-lookup limit.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Identified through India Code section discovery."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "84",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "india_code_discovery",
+    "discovery_rank": 2,
+    "note": "Not looked up: over the 5-lookup limit.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Identified through India Code section discovery."
+   }
+  ],
+  "limitations": [
+   "The statutory text comes from India Code and is not legally verified. Whether it is currently in force, and whether it applies to the user's facts, is not established.",
+   "Automatic checks confirm that every quoted passage is official text that was retrieved. They cannot confirm that a statement interprets it correctly. A lawyer should check each statement against its passage.",
+   "Facts not given that could change the answer: Nature of the relationship between the parties (contract, employment, consumer). | Specific acts constituting the unfair treatment. | Exact amount of financial loss. | Any existing agreements or terms. | Whether any statutory consumer rights were invoked.",
+   "Industrial Disputes Act, 1947 is not listed on India Code as a central Act in force. It is named as repealed by The Industrial Relations Code, 2020, s. 104 (https://indiacode.gov.in/server/api/core/items/bcfa0bfe-5934-4d69-a0b2-41027c666f51). The newer Act was searched instead. The old Act may still govern events before the change; that was not checked.",
+   "The Limitation Act, 1963 has a Schedule (THE SCHEDULE) that could not be read here and may matter: https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556",
+   "The Indian Contract Act, 1872 has a Schedule (SCHEDULE.) that could not be read here and may matter: https://indiacode.gov.in/server/api/core/items/3b084a3f-9d0d-4248-976d-2eea8ddfdfea",
+   "Only part of a section was reviewed. Not reviewed: The Indian Contract Act, 1872, s. 73: Illustrations (b), (d)-(r).",
+   "Only part of a section was reviewed. Not reviewed: The Consumer Protection Act, 2019, s. 39: sub-section (4).",
+   "Only part of a section was reviewed. Not reviewed: The Indian Contract Act, 1872, s. 74: Illustrations (d)-(g)."
+  ],
+  "outcome": "WARNING",
+  "withheld": []
+ },
+ "status": "completed",
+ "failed_step": null,
+ "error": null,
+ "failure": null,
+ "statute_lookups": 5
+}

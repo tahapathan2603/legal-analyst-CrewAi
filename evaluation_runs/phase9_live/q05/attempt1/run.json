@@ -1,0 +1,93 @@
+{
+ "id": "q05",
+ "category": "LIMITATION",
+ "query": "Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?",
+ "attempt": 1,
+ "started": "2026-12-26T12:17:05.194946",
+ "source_sha256": "ca1cca976c333307bdf3c0a470a08223c637492f1cce990f5779b20e4f4ea713",
+ "status": "completed",
+ "error": null,
+ "total_seconds": 78.5,
+ "india_code_requests": 10,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 429,
+   "seconds": 0.15,
+   "error": null,
+   "retry_after": "34",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 3.21,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 3840,
+   "completion_tokens": 2188,
+   "total_tokens": 6028
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.2,
+   "error": null,
+   "retry_after": "34",
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 1.54,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 3244,
+   "completion_tokens": 573,
+   "total_tokens": 3817
+  }
+ ],
+ "calls_by_app": [
+  {
+   "step": "analyse_query",
+   "outcome": "rate_limited",
+   "status_code": 429,
+   "waited_seconds": 35.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6234, Requested 6293. Please try again in 33.9525s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "analyse_query",
+   "outcome": "ok",
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "research_plan",
+   "outcome": "rate_limited",
+   "status_code": 429,
+   "waited_seconds": 35.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6822, Requested 5697. Please try again in 33.8925s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "research_plan",
+   "outcome": "ok",
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  }
+ ],
+ "waited_seconds": 70.0,
+ "guardrail_checks": [
+  {
+   "at": 78.49,
+   "passed": true,
+   "feedback": null
+  }
+ ]
+}

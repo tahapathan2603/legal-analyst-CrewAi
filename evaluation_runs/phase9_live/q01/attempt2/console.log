@@ -1,0 +1,297 @@
+╭───────────────────────────── 🌊 Flow Execution ──────────────────────────────╮
+│                                                                              │
+│  Starting Flow Execution                                                     │
+│  Name: LegalResearchFlow                                                     │
+│  ID: d864e997-f4e2-42b7-8754-eb8a8f2ab020                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── ✨ Update Available ✨ ───────────────────────────╮
+│                                                                              │
+│  A new version of CrewAI is available!                                       │
+│                                                                              │
+│  Current version: 1.15.52                                                    │
+│  Latest version:  1.15.54                                                    │
+│                                                                              │
+│  To update, run: uv sync --upgrade-package crewai                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 🌊 Flow Started ───────────────────────────────╮
+│                                                                              │
+│  Flow Started                                                                │
+│  Name: LegalResearchFlow                                                     │
+│  ID: d864e997-f4e2-42b7-8754-eb8a8f2ab020                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: analyse_query                                                       │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 📋 Task Started ───────────────────────────────╮
+│                                                                              │
+│  Task Started                                                                │
+│  Name: legal_query_analysis                                                  │
+│  ID: 05cd3ed2-4223-49dd-98df-7d5a8d7ec7ac                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Using an approximate input token count for model 'openai/gpt-oss-120b': assuming one token per four characters because a native token count is unavailable.
+ERROR:root:OpenAI API call failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4466, Requested 6056. Please try again in 18.915s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4466, Requested 6056. Please try again in 18.915s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'flow_started' (expected 'llm_call_started')
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 429 - {'error': {'message':      │
+│  'Rate limit reached for model `openai/gpt-oss-120b` in organization         │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Used 4466, Requested 6056. Please try again in    │
+│  18.915s. Need more tokens? Upgrade to Dev Tier today at                     │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 429 - {'error': {'message':      │
+│  'Rate limit reached for model `openai/gpt-oss-120b` in organization         │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Used 4466, Requested 6056. Please try again in    │
+│  18.915s. Need more tokens? Upgrade to Dev Tier today at                     │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+ERROR:crewai.flow.runtime:Error executing listener call_llm_and_parse: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4466, Requested 6056. Please try again in 18.915s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+╭────────────────────────────── 📋 Task Failure ───────────────────────────────╮
+│                                                                              │
+│  Task Failed                                                                 │
+│  Name: legal_query_analysis                                                  │
+│  Agent: Legal Query Analyst                                                  │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 📋 Task Started ───────────────────────────────╮
+│                                                                              │
+│  Task Started                                                                │
+│  Name: legal_query_analysis                                                  │
+│  ID: 05cd3ed2-4223-49dd-98df-7d5a8d7ec7ac                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'openai/gpt-oss-120b': assuming one token per four characters because a native token count is unavailable.
+╭──────────────────────────── 🛡️ Guardrail Success ────────────────────────────╮
+│                                                                              │
+│  Guardrail Passed                                                            │
+│  Name: Validation Successful                                                 │
+│  Status: ✅ Validated                                                        │
+│  Attempts: 1                                                                 │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── 📋 Task Completion ─────────────────────────────╮
+│                                                                              │
+│  Task Completed                                                              │
+│  Name: legal_query_analysis                                                  │
+│  Agent: Legal Query Analyst                                                  │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── 🛡️ Guardrail Check ─────────────────────────────╮
+│                                                                              │
+│  Guardrail Evaluation Started                                                │
+│  Name: def research_plan_guardrail(output: TaskOutput) ->...                 │
+│  Status: 🔄 Evaluating                                                       │
+│  Attempt: 1                                                                  │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: analyse_query                                                       │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: check_facts                                                         │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: check_facts                                                         │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: discover_provisions                                                 │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: discover_provisions                                                 │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: retrieve_provisions                                                 │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: retrieve_provisions                                                 │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: research_plan                                                       │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 📋 Task Started ───────────────────────────────╮
+│                                                                              │
+│  Task Started                                                                │
+│  Name: legal_findings                                                        │
+│  ID: a2190be5-e3cb-4f5d-9cb2-fa7fe4b056ae                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'openai/gpt-oss-120b': assuming one token per four characters because a native token count is unavailable.
+ERROR:root:OpenAI API call failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7121, Requested 5103. Please try again in 31.68s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+ERROR:root:OpenAI API call failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7121, Requested 5103. Please try again in 31.68s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[CrewAIEventsBus] Warning: Event pairing mismatch. 'llm_call_failed' closed 
+'flow_started' (expected 'llm_call_started')
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 429 - {'error': {'message':      │
+│  'Rate limit reached for model `openai/gpt-oss-120b` in organization         │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Used 7121, Requested 5103. Please try again in    │
+│  31.68s. Need more tokens? Upgrade to Dev Tier today at                      │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────── ❌ LLM Error ────────────────────────────────╮
+│                                                                              │
+│  LLM Call Failed                                                             │
+│  Error: OpenAI API call failed: Error code: 429 - {'error': {'message':      │
+│  'Rate limit reached for model `openai/gpt-oss-120b` in organization         │
+│  `[ORG REDACTED]` service tier `on_demand` on tokens per     │
+│  minute (TPM): Limit 8000, Used 7121, Requested 5103. Please try again in    │
+│  31.68s. Need more tokens? Upgrade to Dev Tier today at                      │
+│  https://console.groq.com/settings/billing', 'type': 'tokens', 'code':       │
+│  'rate_limit_exceeded'}}                                                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+ERROR:crewai.flow.runtime:Error executing listener call_llm_and_parse: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[ORG REDACTED]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7121, Requested 5103. Please try again in 31.68s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+╭────────────────────────────── 📋 Task Failure ───────────────────────────────╮
+│                                                                              │
+│  Task Failed                                                                 │
+│  Name: legal_findings                                                        │
+│  Agent: Legal Researcher                                                     │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 📋 Task Started ───────────────────────────────╮
+│                                                                              │
+│  Task Started                                                                │
+│  Name: legal_findings                                                        │
+│  ID: a2190be5-e3cb-4f5d-9cb2-fa7fe4b056ae                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'openai/gpt-oss-120b': assuming one token per four characters because a native token count is unavailable.
+╭───────────────────────────── 🛡️ Guardrail Check ─────────────────────────────╮
+│                                                                              │
+│  Guardrail Evaluation Started                                                │
+│  Name: def guardrail(output):                                                │
+│          in_guardrail[0] = T...                                              │
+│  Status: 🔄 Evaluating                                                       │
+│  Attempt: 1                                                                  │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── 📋 Task Completion ─────────────────────────────╮
+│                                                                              │
+│  Task Completed                                                              │
+│  Name: legal_findings                                                        │
+│  Agent: Legal Researcher                                                     │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────── 🛡️ Guardrail Success ────────────────────────────╮
+│                                                                              │
+│  Guardrail Passed                                                            │
+│  Name: Validation Successful                                                 │
+│  Status: ✅ Validated                                                        │
+│  Attempts: 1                                                                 │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: research_plan                                                       │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── ✅ Flow Completion ─────────────────────────────╮
+│                                                                              │
+│  Flow Execution Completed                                                    │
+│  Name: LegalResearchFlow                                                     │
+│  ID: d864e997-f4e2-42b7-8754-eb8a8f2ab020                                    │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+

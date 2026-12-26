@@ -1,0 +1,1528 @@
+{
+ "id": "2f2890d7-c948-408c-af4f-a459b1991167",
+ "query": "Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?",
+ "clarifications": "",
+ "proceed_without_clarification": false,
+ "clarification": null,
+ "plan": {
+  "original_query": "Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query does not specify any jurisdiction or clear indicators; no currency, statutes, or location are mentioned.",
+  "areas_of_law": [
+   "Contract law",
+   "Limitation law",
+   "Debt recovery"
+  ],
+  "facts_provided": [
+   "Someone borrowed money from me several years ago and has not repaid it."
+  ],
+  "assumptions": [
+   "Assume Indian law applies for limitation periods on debt recovery",
+   "Assume the loan is an unsecured simple contract of loan without security",
+   "Assume no written agreement or acknowledgment has been made unless indicated",
+   "Assume the claim is for repayment of principal only"
+  ],
+  "information_gaps": [
+   "Exact date or year when the loan was made",
+   "Amount of money loaned",
+   "Whether there is any written contract, loan agreement, or acknowledgment of the debt",
+   "Whether any part payment or acknowledgment of liability has been made after the loan",
+   "Whether the loan is secured by any collateral",
+   "Applicable state-specific limitation statutes if any"
+  ],
+  "fact_sufficiency": "partially_sufficient",
+  "clarification_questions": [
+   "What is the exact date or year when the loan was made?",
+   "Is there any written agreement, loan document, or acknowledgment of the debt?",
+   "Has any part payment or acknowledgment of liability been made after the loan?"
+  ],
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What is the general limitation period for recovering a simple loan or debt under Indian law?",
+    "why_it_matters": "Determines whether the claim is time-barred."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Do any acknowledgments, part payments, or other actions by the borrower extend or reset the limitation period?",
+    "why_it_matters": "Could affect the applicability of the limitation period."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "How does the nature of the loan (secured vs unsecured) influence the limitation period for recovery?",
+    "why_it_matters": "Different categories of debt may have different limitation periods."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What procedural remedies are available if the limitation period has expired?",
+    "why_it_matters": "Guides the claimant on possible steps to revive or reassert the claim."
+   }
+  ],
+  "key_concepts": [
+   "Limitation period",
+   "Limitation Act, 1963",
+   "Section 24 (recovery of money)",
+   "Section 5 (presumption of limitation)",
+   "Section 6 (extension of period)",
+   "Section 14 (acknowledgment)",
+   "Debt recovery",
+   "Simple contract of loan",
+   "Acknowledgment of liability",
+   "Part payment",
+   "Barred claim",
+   "Fresh suit"
+  ],
+  "provision_leads": [
+   {
+    "act": "Limitation Act, 1963",
+    "section": "24",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 24 deals with actions for the recovery of money and specifies a three-year limitation period."
+   },
+   {
+    "act": "Limitation Act, 1963",
+    "section": "5",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 5 provides a presumption that a suit is barred if the limitation period has expired."
+   },
+   {
+    "act": "Limitation Act, 1963",
+    "section": "6",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 6 outlines circumstances where the prescribed period may be extended, relevant to acknowledgments or part payments."
+   },
+   {
+    "act": "Limitation Act, 1963",
+    "section": "14",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 14 deals with acknowledgment of liability, which can reset the limitation period."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What is the statutory limitation period for actions to recover money under the Limitation Act, 1963?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "How do acknowledgments of debt or part payments affect the limitation period under the Limitation Act, 1963?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "Does the Limitation Act differentiate limitation periods for secured versus unsecured loans?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What remedies are available if a debt recovery claim is time-barred under Indian law?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ },
+ "resolved_acts": [
+  {
+   "requested": "Limitation Act, 1963",
+   "status": "matched",
+   "act": {
+    "title": "The Limitation Act, 1963",
+    "act_id": "AC_CEN_3_20_00005_196336_1517807319297"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  }
+ ],
+ "discovery": {
+  "leads": [
+   {
+    "lead_act": "Limitation Act, 1963",
+    "terms": [
+     "period",
+     "acknowledgment",
+     "recovery",
+     "money",
+     "barr",
+     "part",
+     "payment",
+     "debt"
+    ],
+    "result": {
+     "requested_act": "Limitation Act, 1963",
+     "request": {
+      "act_name": "Limitation Act, 1963",
+      "terms": [
+       "period",
+       "acknowledgment",
+       "recovery",
+       "money",
+       "barr",
+       "part",
+       "payment",
+       "debt"
+      ],
+      "question_ids": [
+       "Q1",
+       "Q2",
+       "Q3",
+       "Q4"
+      ],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_3_20_00005_196336_1517807319297 AND (period OR acknowledgment OR recovery OR money OR barr OR part OR payment OR debt)",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "candidates": [
+      {
+       "act_name": "The Limitation Act, 1963",
+       "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+       "section_number": "19",
+       "section_title": "Effect of payment on account of debt or of interest on legacy.",
+       "rank": 1,
+       "matched_terms": [
+        "period",
+        "acknowledgment",
+        "money",
+        "payment",
+        "debt"
+       ],
+       "title_match": true,
+       "snippet": "Where payment on account of a debt or of interest on a legacy is made before the expiration of the prescribed period by the person liable to pay the debt or legacy or by his agent duly authorised in this behalf, a fresh period of limitation shall be computed from the time when the payment was",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/24dbacbb-aad9-466b-bedc-17852aef9524",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Limitation Act, 1963",
+       "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+       "section_number": "18",
+       "section_title": "Effect of acknowledgment in writing.",
+       "rank": 2,
+       "matched_terms": [
+        "period",
+        "acknowledgment",
+        "part",
+        "payment"
+       ],
+       "title_match": true,
+       "snippet": "(1) Where, before the expiration of the prescribed period for a suit or application in respect of any property or right, an acknowledgment of liability in respect of such property or right has been made in writing signed by the party against whom such property or right is claimed, or by any person",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/15909bea-c648-47d9-85b6-21df1f969530",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Limitation Act, 1963: s. 19, s. 18.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-26T07:37:42.590518Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "19",
+     "18"
+    ],
+    "decisions": [
+     {
+      "section_number": "19",
+      "rank": 1,
+      "retained": true,
+      "reason": "a search term is in the title; matched 5 of 8 terms, India Code rank 1"
+     },
+     {
+      "section_number": "18",
+      "rank": 2,
+      "retained": true,
+      "reason": "a search term is in the title; matched 4 of 8 terms, India Code rank 2"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "lead_act": "Limitation Act, 1963",
+    "question_ids": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "candidate": {
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "19",
+     "section_title": "Effect of payment on account of debt or of interest on legacy.",
+     "rank": 1,
+     "matched_terms": [
+      "period",
+      "acknowledgment",
+      "money",
+      "payment",
+      "debt"
+     ],
+     "title_match": true,
+     "snippet": "Where payment on account of a debt or of interest on a legacy is made before the expiration of the prescribed period by the person liable to pay the debt or legacy or by his agent duly authorised in this behalf, a fresh period of limitation shall be computed from the time when the payment was",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/24dbacbb-aad9-466b-bedc-17852aef9524",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    },
+    "replaces": null
+   },
+   {
+    "lead_act": "Limitation Act, 1963",
+    "question_ids": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    "candidate": {
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "18",
+     "section_title": "Effect of acknowledgment in writing.",
+     "rank": 2,
+     "matched_terms": [
+      "period",
+      "acknowledgment",
+      "part",
+      "payment"
+     ],
+     "title_match": true,
+     "snippet": "(1) Where, before the expiration of the prescribed period for a suit or application in respect of any property or right, an acknowledgment of liability in respect of such property or right has been made in writing signed by the party against whom such property or right is claimed, or by any person",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/15909bea-c648-47d9-85b6-21df1f969530",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    },
+    "replaces": null
+   }
+  ],
+  "explicit_lookups": 0,
+  "lookup_budget": 5,
+  "suggested_titles": [
+   {
+    "act_name": "Limitation Act, 1963",
+    "section": "24",
+    "title": "Computation of time mentioned in instruments.",
+    "outcome": "mismatch"
+   },
+   {
+    "act_name": "Limitation Act, 1963",
+    "section": "5",
+    "title": "Extension of prescribed period in certain cases.",
+    "outcome": "weak"
+   },
+   {
+    "act_name": "Limitation Act, 1963",
+    "section": "6",
+    "title": "Legal disability.",
+    "outcome": "mismatch"
+   },
+   {
+    "act_name": "Limitation Act, 1963",
+    "section": "14",
+    "title": "Exclusion of time of proceeding bona fide in court without jurisdiction.",
+    "outcome": "mismatch"
+   }
+  ],
+  "replacements": [],
+  "index_errors": []
+ },
+ "discovery_error": null,
+ "retrieval": {
+  "queue": {
+   "lookups": [
+    {
+     "position": 1,
+     "act_name": "The Limitation Act, 1963",
+     "section": "19",
+     "origin": "india_code_discovery",
+     "lead_act": "Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    {
+     "position": 2,
+     "act_name": "The Limitation Act, 1963",
+     "section": "18",
+     "origin": "india_code_discovery",
+     "lead_act": "Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": 2,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    {
+     "position": 3,
+     "act_name": "Limitation Act, 1963",
+     "section": "5",
+     "origin": "analyst_suggestion",
+     "lead_act": null,
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": null,
+     "analyst_suggested": true,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; only suggested by the analyst"
+    },
+    {
+     "position": 4,
+     "act_name": "Limitation Act, 1963",
+     "section": "24",
+     "origin": "analyst_suggestion",
+     "lead_act": null,
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": null,
+     "analyst_suggested": true,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; suggested by the analyst, but the official title is about something else"
+    },
+    {
+     "position": 5,
+     "act_name": "Limitation Act, 1963",
+     "section": "6",
+     "origin": "analyst_suggestion",
+     "lead_act": null,
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": null,
+     "analyst_suggested": true,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; suggested by the analyst, but the official title is about something else"
+    }
+   ],
+   "skipped": [
+    {
+     "act_name": "Limitation Act, 1963",
+     "section": "14",
+     "origin": "analyst_suggestion",
+     "reason": "over the 5-lookup limit"
+    }
+   ],
+   "max_lookups": 5
+  },
+  "outcomes": [
+   {
+    "lookup": {
+     "position": 1,
+     "act_name": "The Limitation Act, 1963",
+     "section": "19",
+     "origin": "india_code_discovery",
+     "lead_act": "Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": 1,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Limitation Act, 1963",
+     "requested_section": "19",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 19 from India Code.",
+     "source_type": "section",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "19",
+     "section_title": "Effect of payment on account of debt or of interest on legacy.",
+     "text": "Where payment on account of a debt or of interest on a legacy is made before the expiration of the prescribed period by the person liable to pay the debt or legacy or by his agent duly authorised in this behalf, a fresh period of limitation shall be computed from the time when the payment was made:\nProvided that, save in the case of payment of interest made before the 1st day of January, 1928, an acknowledgment of the payment appears in the handwriting of, or in a writing signed by, the person making the payment.\nExplanation.—For the purposes of this section,—\n(a) where mortgaged land is in the possession of the mortgagee, the receipt of the rent or produce of such land shall be deemed to be a payment;\n(b) \"debt\" does not include money payable under a decree or order of a court.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/24dbacbb-aad9-466b-bedc-17852aef9524",
+     "web_url": "https://indiacode.gov.in/handle/123456789/524566",
+     "retrieved_at": "2026-12-26T07:37:43.465603Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 2,
+     "act_name": "The Limitation Act, 1963",
+     "section": "18",
+     "origin": "india_code_discovery",
+     "lead_act": "Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": 2,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Limitation Act, 1963",
+     "requested_section": "18",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 18 from India Code.",
+     "source_type": "section",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "18",
+     "section_title": "Effect of acknowledgment in writing.",
+     "text": "(1) Where, before the expiration of the prescribed period for a suit or application in respect of any property or right, an acknowledgment of liability in respect of such property or right has been made in writing signed by the party against whom such property or right is claimed, or by any person through whom he derives his title or liability, a fresh period of limitation shall be computed from the time when the acknowledgment was so signed.\n(2) Where the writing containing the acknowledgment is undated, oral evidence may be given of the time when it was signed; but subject to the provisions of the Indian Evidence Act, 1872 (1 of 1872), oral evidence of its contents shall not be received.\nExplanation.—For the purposes of this section,—\n(a) an acknowledgment may be sufficient though it omits to specify the exact nature of the property or right, or avers that the time for payment, delivery, performance or enjoyment has not yet come or is accompanied by a refusal to pay, deliver, perform or permit to enjoy, or is coupled with a claim to set off, or is addressed to a person other than a person entitled to the property or right,\n(b) the word \"signed\" means signed either personally or by an agent duly authorised in this behalf, and\n(c) an application for the execution of a decree or order shall not be deemed to be an application in respect of any property or right.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/15909bea-c648-47d9-85b6-21df1f969530",
+     "web_url": "https://indiacode.gov.in/handle/123456789/524565",
+     "retrieved_at": "2026-12-26T07:37:43.931285Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 3,
+     "act_name": "Limitation Act, 1963",
+     "section": "5",
+     "origin": "analyst_suggestion",
+     "lead_act": null,
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": null,
+     "analyst_suggested": true,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; only suggested by the analyst"
+    },
+    "result": {
+     "requested_act": "Limitation Act, 1963",
+     "requested_section": "5",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 5 from India Code.",
+     "source_type": "section",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "5",
+     "section_title": "Extension of prescribed period in certain cases.",
+     "text": "Any appeal or any application, other than an application under any of the provisions of Order XXI of the Code of Civil Procedure, 1908 (5 of 1908), may be admitted after the prescribed period if the appellant or the applicant satisfies the court that he had sufficient cause for not preferring the appeal or making the application within such period.\nExplanation.--The fact that the appellant or the applicant was misled by any order, practice or judgment of the High Court in ascertaining or computing the prescribed period may be sufficient cause within the meaning of this section.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/2fb1edaa-985e-4815-a969-229ebe69a3d9",
+     "web_url": "https://indiacode.gov.in/handle/123456789/524550",
+     "retrieved_at": "2026-12-26T07:37:44.387927Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 4,
+     "act_name": "Limitation Act, 1963",
+     "section": "24",
+     "origin": "analyst_suggestion",
+     "lead_act": null,
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": null,
+     "analyst_suggested": true,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; suggested by the analyst, but the official title is about something else"
+    },
+    "result": {
+     "requested_act": "Limitation Act, 1963",
+     "requested_section": "24",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 24 from India Code.",
+     "source_type": "section",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "24",
+     "section_title": "Computation of time mentioned in instruments.",
+     "text": "All instruments shall for the purposes of this Act be deemed to be made with reference to the Gregorian calendar.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/54b63de1-f0c2-45b6-b3a3-2235492178b1",
+     "web_url": "https://indiacode.gov.in/handle/123456789/524571",
+     "retrieved_at": "2026-12-26T07:37:44.912864Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 5,
+     "act_name": "Limitation Act, 1963",
+     "section": "6",
+     "origin": "analyst_suggestion",
+     "lead_act": null,
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": null,
+     "analyst_suggested": true,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; suggested by the analyst, but the official title is about something else"
+    },
+    "result": {
+     "requested_act": "Limitation Act, 1963",
+     "requested_section": "6",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 6 from India Code.",
+     "source_type": "section",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "6",
+     "section_title": "Legal disability.",
+     "text": "(1) Where a person entitled to institute a suit or make an application for the execution of a decree is, at the time from which the prescribed period is to be reckoned, a minor or insane, or an idiot, he may institute the suit or make the application within the same period after the disability has ceased, as would otherwise have been allowed from the time specified therefor in the third column of the Schedule.\n(2) Where such person is, at the time from which the prescribed period is to be reckoned, affected by two such disabilities, or where, before his disability has ceased, he is affected by another disability, he may institute the suit or make the application within the same period after both disabilities have ceased, as would otherwise have been allowed from the time so specified.\n(3) Where the disability continues up to the death of that person, his legal representative may institute the suit or make the application within the same period after the death, as would otherwise have been allowed from the time so specified.\n(4) Where the legal representative referred to in sub-section (3) is, at the date of the death of the person whom he represents, affected by any such disability, the rules contained in sub-sections (1) and (2) shall apply.\n(5) Where a person under disability dies after the disability ceases but within the period allowed to him under this section, his legal representative may institute the suit or make the application within the same period after the death, as would otherwise have been available to that person had he not died.\nExplanation.For the purposes of this section, \"minor\" includes a child in the womb.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/8ef0f359-21dd-4e2b-ae49-136cd35ea732",
+     "web_url": "https://indiacode.gov.in/handle/123456789/524551",
+     "retrieved_at": "2026-12-26T07:37:45.309248Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 6,
+     "act_name": "Limitation Act, 1963",
+     "section": "Schedule, article 62",
+     "origin": "schedule_match",
+     "lead_act": null,
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "shares words with the query and the plan's questions"
+    },
+    "result": {
+     "requested_act": "Limitation Act, 1963",
+     "requested_section": "Schedule, article 62",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Read from the text India Code holds for this Schedule (137 entries).",
+     "source_type": "schedule",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "Schedule, article 62",
+     "section_title": "FIRST DIVISION—SUITS; PART V.—SUITS RELATING TO IMMOVABLE PROPERTY; columns: Description of suit Period of limitation Time from which period begins to run",
+     "text": "62. To enforce payment of money secured by a mortgage or otherwise charged upon immovable property. Twelve years. When the money sued for becomes due.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556",
+     "web_url": "https://indiacode.gov.in/server/api/core/bitstreams/ad4711f7-2ef9-41c3-8b7a-30050493cbb2/content",
+     "retrieved_at": "2026-12-26T07:27:19.138090Z",
+     "limitations": [
+      "Text taken by India Code from a PDF table: the columns run on without a break. Compare it with the official PDF.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 7,
+     "act_name": "Limitation Act, 1963",
+     "section": "Schedule, article 19",
+     "origin": "schedule_match",
+     "lead_act": null,
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "shares words with the query and the plan's questions"
+    },
+    "result": {
+     "requested_act": "Limitation Act, 1963",
+     "requested_section": "Schedule, article 19",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Read from the text India Code holds for this Schedule (137 entries).",
+     "source_type": "schedule",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "Schedule, article 19",
+     "section_title": "FIRST DIVISION—SUITS; PART II.—SUITS RELATING TO CONTRACTS; columns: Description of suit Period of limitation Time from which period begins to run",
+     "text": "19. For money payable for money lent. Three years. When the loan is made.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556",
+     "web_url": "https://indiacode.gov.in/server/api/core/bitstreams/ad4711f7-2ef9-41c3-8b7a-30050493cbb2/content",
+     "retrieved_at": "2026-12-26T07:27:19.138090Z",
+     "limitations": [
+      "Text taken by India Code from a PDF table: the columns run on without a break. Compare it with the official PDF.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 8,
+     "act_name": "Limitation Act, 1963",
+     "section": "Schedule, article 21",
+     "origin": "schedule_match",
+     "lead_act": null,
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "shares words with the query and the plan's questions"
+    },
+    "result": {
+     "requested_act": "Limitation Act, 1963",
+     "requested_section": "Schedule, article 21",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Read from the text India Code holds for this Schedule (137 entries).",
+     "source_type": "schedule",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "Schedule, article 21",
+     "section_title": "FIRST DIVISION—SUITS; PART II.—SUITS RELATING TO CONTRACTS; columns: Description of suit Period of limitation Time from which period begins to run",
+     "text": "21. For money lent under an agreement that it shall be payable on demand. Three years. When the loan is made.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556",
+     "web_url": "https://indiacode.gov.in/server/api/core/bitstreams/ad4711f7-2ef9-41c3-8b7a-30050493cbb2/content",
+     "retrieved_at": "2026-12-26T07:27:19.138090Z",
+     "limitations": [
+      "Text taken by India Code from a PDF table: the columns run on without a break. Compare it with the official PDF.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 9,
+     "act_name": "Limitation Act, 1963",
+     "section": "Schedule, article 63",
+     "origin": "schedule_match",
+     "lead_act": null,
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "shares words with the query and the plan's questions"
+    },
+    "result": {
+     "requested_act": "Limitation Act, 1963",
+     "requested_section": "Schedule, article 63",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Read from the text India Code holds for this Schedule (137 entries).",
+     "source_type": "schedule",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "Schedule, article 63",
+     "section_title": "FIRST DIVISION—SUITS; PART V.—SUITS RELATING TO IMMOVABLE PROPERTY; columns: Description of suit Period of limitation Time from which period begins to run",
+     "text": "63. By a mortgagee— (a) for foreclosure; Thirty years. When the money secured by the mortgage becomes due. (b) for possession of immovable property mortgaged. Twelve years. When the mortgagee becomes entitled to possession.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556",
+     "web_url": "https://indiacode.gov.in/server/api/core/bitstreams/ad4711f7-2ef9-41c3-8b7a-30050493cbb2/content",
+     "retrieved_at": "2026-12-26T07:27:19.138090Z",
+     "limitations": [
+      "Text taken by India Code from a PDF table: the columns run on without a break. Compare it with the official PDF.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 10,
+     "act_name": "Limitation Act, 1963",
+     "section": "Schedule, article 13",
+     "origin": "schedule_match",
+     "lead_act": null,
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "discovery_rank": null,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "shares words with the query and the plan's questions"
+    },
+    "result": {
+     "requested_act": "Limitation Act, 1963",
+     "requested_section": "Schedule, article 13",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Read from the text India Code holds for this Schedule (137 entries).",
+     "source_type": "schedule",
+     "act_name": "The Limitation Act, 1963",
+     "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+     "section_number": "Schedule, article 13",
+     "section_title": "FIRST DIVISION—SUITS; PART II.—SUITS RELATING TO CONTRACTS; columns: Description of suit Period of limitation Time from which period begins to run",
+     "text": "13. For the balance of money advanced in payment of goods to be delivered. Three years. When the goods ought to be delivered.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556",
+     "web_url": "https://indiacode.gov.in/server/api/core/bitstreams/ad4711f7-2ef9-41c3-8b7a-30050493cbb2/content",
+     "retrieved_at": "2026-12-26T07:27:19.138090Z",
+     "limitations": [
+      "Text taken by India Code from a PDF table: the columns run on without a break. Compare it with the official PDF.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   }
+  ],
+  "schedules": [
+   {
+    "act_name": "The Limitation Act, 1963",
+    "act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+    "title": "THE SCHEDULE",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/ad4711f7-2ef9-41c3-8b7a-30050493cbb2/content",
+    "outcome": "shown",
+    "entry_word": "article",
+    "entries": 137,
+    "shown": [
+     62,
+     19,
+     21,
+     63,
+     13
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "section_checks": [
+  {
+   "act_name": "Limitation Act, 1963",
+   "section": "24",
+   "analyst_reason": "Section 24 deals with actions for the recovery of money and specifies a three-year limitation period.",
+   "section_title": "Computation of time mentioned in instruments.",
+   "outcome": "possible_mismatch",
+   "shared_words": [],
+   "message": "WARNING: suggested for 'Section 24 deals with actions for the recovery of money and specifies a three-year limitation period.', but India Code titles this section 'Computation of time mentioned in instruments.'. The analyst may have recalled the wrong section number."
+  },
+  {
+   "act_name": "Limitation Act, 1963",
+   "section": "5",
+   "analyst_reason": "Section 5 provides a presumption that a suit is barred if the limitation period has expired.",
+   "section_title": "Extension of prescribed period in certain cases.",
+   "outcome": "title_matches",
+   "shared_words": [
+    "period"
+   ],
+   "message": "The title shares words with the analyst's reason."
+  },
+  {
+   "act_name": "Limitation Act, 1963",
+   "section": "6",
+   "analyst_reason": "Section 6 outlines circumstances where the prescribed period may be extended, relevant to acknowledgments or part payments.",
+   "section_title": "Legal disability.",
+   "outcome": "possible_mismatch",
+   "shared_words": [
+    "prescrib",
+    "period"
+   ],
+   "message": "WARNING: suggested for 'Section 6 outlines circumstances where the prescribed period may be extended, relevant to acknowledgments or part payments.', but India Code titles this section 'Legal disability.'. The analyst may have recalled the wrong section number."
+  }
+ ],
+ "findings_diagnostics": [
+  {
+   "attempt": 1,
+   "outcome": "accepted",
+   "estimated_tokens": 2913,
+   "text_budget": 9000,
+   "evidence": [
+    {
+     "act_name": "The Limitation Act, 1963",
+     "section": "19",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/24dbacbb-aad9-466b-bedc-17852aef9524",
+     "text_complete": true,
+     "origin": "india_code_discovery",
+     "total_chars": 789,
+     "shown_chars": 789,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Limitation Act, 1963",
+     "section": "18",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/15909bea-c648-47d9-85b6-21df1f969530",
+     "text_complete": true,
+     "origin": "india_code_discovery",
+     "total_chars": 1382,
+     "shown_chars": 1382,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1",
+      "Q2",
+      "Q3"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Limitation Act, 1963",
+     "section": "5",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/2fb1edaa-985e-4815-a969-229ebe69a3d9",
+     "text_complete": true,
+     "origin": "analyst_suggestion",
+     "total_chars": 584,
+     "shown_chars": 584,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1",
+      "Q2",
+      "Q3"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Limitation Act, 1963",
+     "section": "24",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/54b63de1-f0c2-45b6-b3a3-2235492178b1",
+     "text_complete": true,
+     "origin": "analyst_suggestion",
+     "total_chars": 113,
+     "shown_chars": 113,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "Limitation Act, 1963",
+     "section": "6",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/8ef0f359-21dd-4e2b-ae49-136cd35ea732",
+     "text_complete": true,
+     "origin": "analyst_suggestion",
+     "total_chars": 1655,
+     "shown_chars": 1655,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)",
+      "sub-section (3)",
+      "sub-section (4)",
+      "sub-section (5)"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1",
+      "Q2",
+      "Q3"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Limitation Act, 1963",
+     "section": "Schedule, article 62",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556",
+     "text_complete": true,
+     "origin": "schedule_match",
+     "total_chars": 150,
+     "shown_chars": 150,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1",
+      "Q2"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Limitation Act, 1963",
+     "section": "Schedule, article 19",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556",
+     "text_complete": true,
+     "origin": "schedule_match",
+     "total_chars": 73,
+     "shown_chars": 73,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Limitation Act, 1963",
+     "section": "Schedule, article 21",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556",
+     "text_complete": true,
+     "origin": "schedule_match",
+     "total_chars": 109,
+     "shown_chars": 109,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Limitation Act, 1963",
+     "section": "Schedule, article 63",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556",
+     "text_complete": true,
+     "origin": "schedule_match",
+     "total_chars": 223,
+     "shown_chars": 223,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Limitation Act, 1963",
+     "section": "Schedule, article 13",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556",
+     "text_complete": true,
+     "origin": "schedule_match",
+     "total_chars": 125,
+     "shown_chars": 125,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1",
+      "Q2"
+     ],
+     "structure_known": true
+    }
+   ],
+   "corrections_sent": [],
+   "feedback": [],
+   "rejected_output": null,
+   "calls": [
+    {
+     "step": "research_plan",
+     "outcome": "ok",
+     "status_code": null,
+     "waited_seconds": 0.0,
+     "error": null
+    }
+   ],
+   "error": null
+  }
+ ],
+ "findings": {
+  "original_query": "Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?",
+  "question_results": [
+   {
+    "question_id": "Q1",
+    "question": "What is the statutory limitation period for actions to recover money under the Limitation Act, 1963?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "The limitation period for a suit to recover money lent is three years, and it begins to run when the loan is made.",
+      "act_name": "Limitation Act, 1963",
+      "section": "Schedule, article 19",
+      "supporting_excerpt": "19. For money payable for money lent. Three years. When the loan is made.",
+      "further_passages": [
+       {
+        "evidence_id": "E18",
+        "act_name": "Limitation Act, 1963",
+        "section": "Schedule, article 21",
+        "part": "the operative text",
+        "text": "21. For money lent under an agreement that it shall be payable on demand. Three years. When the loan is made."
+       }
+      ],
+      "evidence_ids": [
+       "E17",
+       "E18"
+      ],
+      "source_part": "the operative text",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556",
+      "notes": []
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "case_law_not_searched",
+      "message": "The plan expects this question to need court decisions, which were not searched."
+     }
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "How do acknowledgments of debt or part payments affect the limitation period under the Limitation Act, 1963?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "If a payment on account of a debt is made before the prescribed period expires, a fresh limitation period starts from the date of that payment (provided the acknowledgment appears in the debtor's handwriting or a signed writing). Likewise, an acknowledgment of liability in writing signed by the debtor (or authorized agent) before the period expires also restarts the limitation period from the date of the acknowledgment.",
+      "act_name": "The Limitation Act, 1963",
+      "section": "19",
+      "supporting_excerpt": "Where payment on account of a debt or of interest on a legacy is made before the expiration of the prescribed period by the person liable to pay the debt or legacy or by his agent duly authorised in this behalf, a fresh period of limitation shall be computed from the time when the payment was made:\nProvided that, save in the case of payment of interest made before the 1st day of January, 1928, an acknowledgment of the payment appears in the handwriting of, or in a writing signed by, the person making the payment.\nExplanation.—For the purposes of this section,—",
+      "further_passages": [
+       {
+        "evidence_id": "E4",
+        "act_name": "The Limitation Act, 1963",
+        "section": "18",
+        "part": "sub-section (1)",
+        "text": "(1) Where, before the expiration of the prescribed period for a suit or application in respect of any property or right, an acknowledgment of liability in respect of such property or right has been made in writing signed by the party against whom such property or right is claimed, or by any person through whom he derives his title or liability, a fresh period of limitation shall be computed from the time when the acknowledgment was so signed."
+       }
+      ],
+      "evidence_ids": [
+       "E1",
+       "E4"
+      ],
+      "source_part": "opening words of the operative text",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/24dbacbb-aad9-466b-bedc-17852aef9524",
+      "notes": []
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "case_law_not_searched",
+      "message": "The plan expects this question to need court decisions, which were not searched."
+     }
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "Does the Limitation Act differentiate limitation periods for secured versus unsecured loans?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "The Act distinguishes between secured and unsecured loans: for money secured by a mortgage or otherwise charged upon immovable property, the limitation period is twelve years from when the money becomes due; for ordinary money lent (unsecured), the limitation period is three years from when the loan is made.",
+      "act_name": "Limitation Act, 1963",
+      "section": "Schedule, article 62",
+      "supporting_excerpt": "62. To enforce payment of money secured by a mortgage or otherwise charged upon immovable property. Twelve years. When the money sued for becomes due.",
+      "further_passages": [
+       {
+        "evidence_id": "E17",
+        "act_name": "Limitation Act, 1963",
+        "section": "Schedule, article 19",
+        "part": "the operative text",
+        "text": "19. For money payable for money lent. Three years. When the loan is made."
+       }
+      ],
+      "evidence_ids": [
+       "E16",
+       "E17"
+      ],
+      "source_part": "the operative text",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556",
+      "notes": []
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": []
+   },
+   {
+    "question_id": "Q4",
+    "question": "What remedies are available if a debt recovery claim is time-barred under Indian law?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "status": "unanswered",
+    "findings": [],
+    "unanswered_reason": "The provided passages do not contain any statutory provision describing remedies available when a debt recovery claim is time‑barred. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "not_in_text_shown",
+    "notes": []
+   }
+  ],
+  "provisions": [
+   {
+    "act_name": "The Limitation Act, 1963",
+    "section": "19",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/24dbacbb-aad9-466b-bedc-17852aef9524",
+    "section_title": "Effect of payment on account of debt or of interest on legacy.",
+    "from_plan": false,
+    "origin": "india_code_discovery",
+    "discovery_rank": 1,
+    "note": "Retrieved section 19 from India Code.",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Identified through India Code section discovery."
+   },
+   {
+    "act_name": "The Limitation Act, 1963",
+    "section": "18",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/15909bea-c648-47d9-85b6-21df1f969530",
+    "section_title": "Effect of acknowledgment in writing.",
+    "from_plan": false,
+    "origin": "india_code_discovery",
+    "discovery_rank": 2,
+    "note": "Retrieved section 18 from India Code.",
+    "coverage": "complete",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Identified through India Code section discovery."
+   },
+   {
+    "act_name": "Limitation Act, 1963",
+    "section": "5",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/2fb1edaa-985e-4815-a969-229ebe69a3d9",
+    "section_title": "Extension of prescribed period in certain cases.",
+    "from_plan": true,
+    "origin": "analyst_suggestion",
+    "discovery_rank": null,
+    "note": "Retrieved section 5 from India Code.",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Suggested by the query analyst."
+   },
+   {
+    "act_name": "Limitation Act, 1963",
+    "section": "24",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/54b63de1-f0c2-45b6-b3a3-2235492178b1",
+    "section_title": "Computation of time mentioned in instruments.",
+    "from_plan": true,
+    "origin": "analyst_suggestion",
+    "discovery_rank": null,
+    "note": "Retrieved section 24 from India Code.",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Suggested by the query analyst."
+   },
+   {
+    "act_name": "Limitation Act, 1963",
+    "section": "6",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/8ef0f359-21dd-4e2b-ae49-136cd35ea732",
+    "section_title": "Legal disability.",
+    "from_plan": true,
+    "origin": "analyst_suggestion",
+    "discovery_rank": null,
+    "note": "Retrieved section 6 from India Code.",
+    "coverage": "complete",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)",
+     "sub-section (3)",
+     "sub-section (4)",
+     "sub-section (5)"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Suggested by the query analyst."
+   },
+   {
+    "act_name": "Limitation Act, 1963",
+    "section": "Schedule, article 62",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556",
+    "section_title": "FIRST DIVISION—SUITS; PART V.—SUITS RELATING TO IMMOVABLE PROPERTY; columns: Description of suit Period of limitation Time from which period begins to run",
+    "from_plan": false,
+    "origin": "schedule_match",
+    "discovery_rank": null,
+    "note": "Read from the text India Code holds for this Schedule (137 entries).",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Picked from the Act's Schedule because it shares words with the question."
+   },
+   {
+    "act_name": "Limitation Act, 1963",
+    "section": "Schedule, article 19",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556",
+    "section_title": "FIRST DIVISION—SUITS; PART II.—SUITS RELATING TO CONTRACTS; columns: Description of suit Period of limitation Time from which period begins to run",
+    "from_plan": false,
+    "origin": "schedule_match",
+    "discovery_rank": null,
+    "note": "Read from the text India Code holds for this Schedule (137 entries).",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Picked from the Act's Schedule because it shares words with the question."
+   },
+   {
+    "act_name": "Limitation Act, 1963",
+    "section": "Schedule, article 21",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556",
+    "section_title": "FIRST DIVISION—SUITS; PART II.—SUITS RELATING TO CONTRACTS; columns: Description of suit Period of limitation Time from which period begins to run",
+    "from_plan": false,
+    "origin": "schedule_match",
+    "discovery_rank": null,
+    "note": "Read from the text India Code holds for this Schedule (137 entries).",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Picked from the Act's Schedule because it shares words with the question."
+   },
+   {
+    "act_name": "Limitation Act, 1963",
+    "section": "Schedule, article 63",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556",
+    "section_title": "FIRST DIVISION—SUITS; PART V.—SUITS RELATING TO IMMOVABLE PROPERTY; columns: Description of suit Period of limitation Time from which period begins to run",
+    "from_plan": false,
+    "origin": "schedule_match",
+    "discovery_rank": null,
+    "note": "Read from the text India Code holds for this Schedule (137 entries).",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Picked from the Act's Schedule because it shares words with the question."
+   },
+   {
+    "act_name": "Limitation Act, 1963",
+    "section": "Schedule, article 13",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/f2af6289-dfba-41b1-9bd4-55cabb55a556",
+    "section_title": "FIRST DIVISION—SUITS; PART II.—SUITS RELATING TO CONTRACTS; columns: Description of suit Period of limitation Time from which period begins to run",
+    "from_plan": false,
+    "origin": "schedule_match",
+    "discovery_rank": null,
+    "note": "Read from the text India Code holds for this Schedule (137 entries).",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Picked from the Act's Schedule because it shares words with the question."
+   },
+   {
+    "act_name": "Limitation Act, 1963",
+    "section": "14",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "analyst_suggestion",
+    "discovery_rank": null,
+    "note": "Not looked up: over the 5-lookup limit.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Suggested by the query analyst."
+   }
+  ],
+  "limitations": [
+   "The statutory text comes from India Code and is not legally verified. Whether it is currently in force, and whether it applies to the user's facts, is not established.",
+   "Automatic checks confirm that every quoted passage is official text that was retrieved. They cannot confirm that a statement interprets it correctly. A lawyer should check each statement against its passage.",
+   "Facts not given that could change the answer: What is the exact date or year when the loan was made? | Is there any written agreement, loan document, or acknowledgment of the debt? | Has any part payment or acknowledgment of liability been made after the loan?",
+   "The Limitation Act, 1963: THE SCHEDULE has 137 articles. Only articles 13, 19, 21, 62, 63 were shown, picked by shared words. Another may fit the facts better: https://indiacode.gov.in/server/api/core/bitstreams/ad4711f7-2ef9-41c3-8b7a-30050493cbb2/content"
+  ],
+  "outcome": "WARNING",
+  "withheld": []
+ },
+ "status": "completed",
+ "failed_step": null,
+ "error": null,
+ "failure": null,
+ "statute_lookups": 5
+}

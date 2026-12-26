@@ -1,0 +1,59 @@
+{
+ "id": "q05",
+ "category": "LIMITATION",
+ "query": "Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?",
+ "attempt": 2,
+ "started": "2026-12-26T13:07:37.203062",
+ "source_sha256": "d5aad5dd7931ee3b73d6b9494077cbc344ab7a2888f959089251d23942b64673",
+ "status": "completed",
+ "error": null,
+ "total_seconds": 10.81,
+ "india_code_requests": 13,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 4.23,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 1942,
+   "completion_tokens": 2999,
+   "total_tokens": 4941
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 1.95,
+   "error": null,
+   "retry_after": null,
+   "prompt_tokens": 2632,
+   "completion_tokens": 1024,
+   "total_tokens": 3656
+  }
+ ],
+ "calls_by_app": [
+  {
+   "step": "analyse_query",
+   "outcome": "ok",
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "research_plan",
+   "outcome": "ok",
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  }
+ ],
+ "waited_seconds": 0.0,
+ "guardrail_checks": [
+  {
+   "at": 10.8,
+   "passed": true,
+   "feedback": null
+  }
+ ]
+}

@@ -1,0 +1,825 @@
+{
+ "id": "9c7ba9c2-f5c0-4eda-a5e8-e6d0aa65e978",
+ "query": "Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?",
+ "clarifications": "",
+ "proceed_without_clarification": false,
+ "clarification": null,
+ "plan": {
+  "original_query": "Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "User did not specify any location, currency, or statutory reference that would indicate a jurisdiction.",
+  "areas_of_law": [
+   "Contract law",
+   "Limitation law"
+  ],
+  "facts_provided": [
+   "Someone borrowed money from me several years ago and has not repaid it."
+  ],
+  "assumptions": [
+   "Assume the loan is governed by Indian law (Indian Contract Act, 1872 and Limitation Act, 1963).",
+   "Assume the loan is a civil debt, not a criminal matter.",
+   "Assume no written agreement or acknowledgment has been mentioned."
+  ],
+  "information_gaps": [
+   "Exact date when the loan was made.",
+   "Whether there is any written agreement or acknowledgment of the debt.",
+   "Whether any part payments have been made.",
+   "Whether the borrower is a minor or otherwise incapacitated."
+  ],
+  "fact_sufficiency": "partially_sufficient",
+  "clarification_questions": [],
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What is the limitation period for a claim to recover a loan amount under the applicable law?",
+    "why_it_matters": "Determines whether the claimant can still bring a suit for repayment."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "From what point in time does the limitation period start to run for a loan claim (e.g., date of loan, date of default, date of acknowledgment or part payment)?",
+    "why_it_matters": "The start date affects the calculation of whether the limitation period has expired."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "Are there any statutory exceptions or extensions that could lengthen the limitation period for a loan claim (e.g., acknowledgment, minority, unsound mind)?",
+    "why_it_matters": "Exceptions could revive a claim that would otherwise be barred."
+   }
+  ],
+  "key_concepts": [
+   "Limitation period",
+   "Prescription",
+   "Cause of action",
+   "Acknowledgment of debt",
+   "Part payment",
+   "Minority",
+   "Unsound mind",
+   "Indian Limitation Act, 1963",
+   "Indian Contract Act, 1872"
+  ],
+  "provision_leads": [
+   {
+    "act": "Limitation Act, 1963 (India)",
+    "section": "5",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Presumption as to the time when a cause of action arises, relevant to determining the start of limitation."
+   },
+   {
+    "act": "Limitation Act, 1963 (India)",
+    "section": "6",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Extension of limitation period in cases of acknowledgment or part payment."
+   },
+   {
+    "act": "Limitation Act, 1963 (India)",
+    "section": "12",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Presumption as to the date of acknowledgment of a debt."
+   },
+   {
+    "act": "Limitation Act, 1963 (India)",
+    "section": "13",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Extension of limitation period for minors."
+   },
+   {
+    "act": "Limitation Act, 1963 (India)",
+    "section": "14",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Extension of limitation period for persons of unsound mind."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Defines damages for breach of contract, relevant to the nature of the claim."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What is the standard limitation period for a civil claim to recover a loan under Indian law?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "When does the limitation period commence for a loan claim under the Limitation Act, 1963 (e.g., date of loan, date of default, acknowledgment, or part payment)?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What statutory exceptions or extensions to the limitation period apply to loan recovery claims, such as acknowledgments, part payments, minority, or unsound mind?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ },
+ "discovery": {
+  "leads": [
+   {
+    "lead_act": "Limitation Act, 1963 (India)",
+    "terms": [
+     "period",
+     "acknowledgment",
+     "extension",
+     "part",
+     "payment",
+     "unsound",
+     "mind",
+     "claim"
+    ],
+    "result": {
+     "requested_act": "Limitation Act, 1963 (India)",
+     "request": {
+      "act_name": "Limitation Act, 1963 (India)",
+      "terms": [
+       "period",
+       "acknowledgment",
+       "extension",
+       "part",
+       "payment",
+       "unsound",
+       "mind",
+       "claim"
+      ],
+      "question_ids": [
+       "Q1",
+       "Q2",
+       "Q3"
+      ],
+      "max_candidates": 2
+     },
+     "discovery_status": "act_not_found",
+     "query_sent": null,
+     "act_name": null,
+     "act_id": null,
+     "candidates": [],
+     "verification_status": "unverified",
+     "message": "No central Act titled 'Limitation Act, 1963 (India)' was found on India Code.",
+     "limitations": [
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-26T06:47:44.406999Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [],
+    "decisions": []
+   },
+   {
+    "lead_act": "Indian Contract Act, 1872",
+    "terms": [
+     "define",
+     "damage",
+     "breach",
+     "nature",
+     "claim"
+    ],
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "request": {
+      "act_name": "Indian Contract Act, 1872",
+      "terms": [
+       "define",
+       "damage",
+       "breach",
+       "nature",
+       "claim"
+      ],
+      "question_ids": [],
+      "max_candidates": 2
+     },
+     "discovery_status": "candidates_found",
+     "query_sent": "dc.identifier.collection:SECTION AND dc.identifier.act_id:AC_CEN_3_20_00035_187209_1523268996428 AND (define OR damage OR breach OR nature OR claim)",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "candidates": [
+      {
+       "act_name": "The Indian Contract Act, 1872",
+       "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+       "section_number": "73",
+       "section_title": "Compensation for loss or damage caused by breach of contract.",
+       "rank": 1,
+       "matched_terms": [
+        "damage",
+        "breach"
+       ],
+       "title_match": true,
+       "snippet": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      },
+      {
+       "act_name": "The Indian Contract Act, 1872",
+       "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+       "section_number": "18",
+       "section_title": "\"Misrepresentation\" defined.",
+       "rank": 2,
+       "matched_terms": [
+        "define",
+        "breach",
+        "claim"
+       ],
+       "title_match": true,
+       "snippet": "it, of that which is not true, though he believes it to be true;\n(2) any breach of duty which, without an intent to deceive, gains an advantage to the person committing it, or any one claiming under him; by misleading another to his prejudice, or to the prejudice of any one claiming under him;\n(3)",
+       "source_url": "https://indiacode.gov.in/server/api/core/items/10e3dcd0-44ef-4843-9873-2a1dbe22b828",
+       "origin": "india_code_search",
+       "verification_status": "unverified"
+      }
+     ],
+     "verification_status": "unverified",
+     "message": "Found 2 candidate section(s) of The Indian Contract Act, 1872: s. 73, s. 18.",
+     "limitations": [
+      "Chosen from the first 10 section(s) India Code ranked for these terms.",
+      "Candidates come from India Code's keyword search. They are leads to retrieve and check, not evidence, and are not legally verified.",
+      "Keyword search matches words, not meaning: a relevant section that uses different words can be missed."
+     ],
+     "discovered_at": "2026-12-26T06:47:45.144423Z"
+    },
+    "skipped_reason": null,
+    "selected_sections": [
+     "73",
+     "18"
+    ],
+    "decisions": [
+     {
+      "section_number": "73",
+      "rank": 1,
+      "retained": true,
+      "reason": "a search term is in the title; matched 2 of 5 terms, India Code rank 1"
+     },
+     {
+      "section_number": "18",
+      "rank": 2,
+      "retained": true,
+      "reason": "a search term is in the title; matched 3 of 5 terms, India Code rank 2"
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "lead_act": "Indian Contract Act, 1872",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "73",
+     "section_title": "Compensation for loss or damage caused by breach of contract.",
+     "rank": 1,
+     "matched_terms": [
+      "damage",
+      "breach"
+     ],
+     "title_match": true,
+     "snippet": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    },
+    "replaces": null
+   },
+   {
+    "lead_act": "Indian Contract Act, 1872",
+    "question_ids": [],
+    "candidate": {
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "18",
+     "section_title": "\"Misrepresentation\" defined.",
+     "rank": 2,
+     "matched_terms": [
+      "define",
+      "breach",
+      "claim"
+     ],
+     "title_match": true,
+     "snippet": "it, of that which is not true, though he believes it to be true;\n(2) any breach of duty which, without an intent to deceive, gains an advantage to the person committing it, or any one claiming under him; by misleading another to his prejudice, or to the prejudice of any one claiming under him;\n(3)",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/10e3dcd0-44ef-4843-9873-2a1dbe22b828",
+     "origin": "india_code_search",
+     "verification_status": "unverified"
+    },
+    "replaces": null
+   }
+  ],
+  "explicit_lookups": 0,
+  "lookup_budget": 5,
+  "suggested_titles": [
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "73",
+    "title": "Compensation for loss or damage caused by breach of contract.",
+    "outcome": "verified"
+   }
+  ],
+  "replacements": [],
+  "index_errors": []
+ },
+ "discovery_error": null,
+ "retrieval": {
+  "queue": {
+   "lookups": [
+    {
+     "position": 1,
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "india_code_discovery",
+     "lead_act": "Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "discovery_rank": 1,
+     "analyst_suggested": true,
+     "suggestion_check": "consistent",
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered and suggested (consistent)"
+    },
+    {
+     "position": 2,
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "18",
+     "origin": "india_code_discovery",
+     "lead_act": "Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "discovery_rank": 2,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    }
+   ],
+   "skipped": [
+    {
+     "act_name": "Limitation Act, 1963 (India)",
+     "section": "5",
+     "origin": "analyst_suggestion",
+     "reason": "India Code does not list this Act among the central Acts in force"
+    },
+    {
+     "act_name": "Limitation Act, 1963 (India)",
+     "section": "6",
+     "origin": "analyst_suggestion",
+     "reason": "India Code does not list this Act among the central Acts in force"
+    },
+    {
+     "act_name": "Limitation Act, 1963 (India)",
+     "section": "12",
+     "origin": "analyst_suggestion",
+     "reason": "India Code does not list this Act among the central Acts in force"
+    },
+    {
+     "act_name": "Limitation Act, 1963 (India)",
+     "section": "13",
+     "origin": "analyst_suggestion",
+     "reason": "India Code does not list this Act among the central Acts in force"
+    },
+    {
+     "act_name": "Limitation Act, 1963 (India)",
+     "section": "14",
+     "origin": "analyst_suggestion",
+     "reason": "India Code does not list this Act among the central Acts in force"
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "analyst_suggestion",
+     "reason": "duplicate of lookup 1"
+    }
+   ],
+   "max_lookups": 5
+  },
+  "outcomes": [
+   {
+    "lookup": {
+     "position": 1,
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "india_code_discovery",
+     "lead_act": "Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "discovery_rank": 1,
+     "analyst_suggested": true,
+     "suggestion_check": "consistent",
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered and suggested (consistent)"
+    },
+    "result": {
+     "requested_act": "The Indian Contract Act, 1872",
+     "requested_section": "73",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 73 from India Code.",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "73",
+     "section_title": "Compensation for loss or damage caused by breach of contract.",
+     "text": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it.\nSuch compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach.\nCompensation for failure to discharge obligation resembling those created by contract.When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract.\nExplanation.In estimating the loss or damage arising from a breach of contract, the means which existed of remedying the inconvenience caused by the non-performance of the contract must be taken into account.\nIllustrations\n(a) A contracts to sell and deliver 50 maunds of saltpetre to B, at a certain price to be paid on delivery. A breaks his promise. B is entitled to receive from A, by way of compensation, the sum, if any, by which the contract price falls short of the price for which B might have obtained 50 maunds of saltpetre of like quality at the time when the saltpetre ought to have been delivered.\n(b) A hires Bs ship to go to Bombay, and there take on board, on the first of January, a cargo, which A is to provide, and to bring it to Calcutta, the freight to be paid when earned. Bs ship does not go to Bombay, but A has opportunities of procuring suitable conveyance for the cargo upon terms as advantageous as those on which he had chartered the ship. A avails himself of those opportunities, but is put to trouble and expense in doing so. A is entitled to receive compensation from B in respect of such trouble and expense.\n(c) A contracts to buy of B, at a stated price, 50 maunds of rice, no time being fixed for delivery. A afterwards informs B that he will not accept the rice if tendered to him. B is entitled to receive from A, by way of compensation, the amount, if any, by which the contract price exceeds that which B can obtain for the rice at the time when A informs B that he will not accept it.\n(d) A contracts to buy B's ship for 60,000 rupees, but breaks his promise. A must pay to B, by way of compensation, the excess, if any, of the contract price over the price which B can obtain for the ship at the time of the breach of promise.\n(e) A, the owner of a boat, contracts with B to take a cargo of jute to Mirzapur, for sale at that place, starting on a specified day. The boat, owing to some avoidable cause, does not start at the time appointed, whereby the arrival of the cargo at Mirzapur is delayed beyond the time when it would have arrived if the boat had sailed according to the contract. After that date, and before the arrival of the cargo, the price of jute falls. The measure of the compensation payable to B by A is the difference between the price which B could have obtained for the cargo at Mirzapur at the time when it would have arrived if forwarded in due course, and its market price at the time when it actually arrived.\n(f) A contracts to repair B's house in a certain manner, and receives payment in advance. A repairs the house, but not according to contract. B is entitled to recover from A the cost of making the repairs conform to the contract.\n(g) A contracts to let his ship to B for a year, from the first of January, for a certain price. Freights rise, and, on the first of January, the hire obtainable for the ship is higher than the contract price. A breaks his promise. He must pay to B, by way of compensation, a sum equal to the difference between the contract price and the price for which B could hire a similar ship for a year on and from the first of January.\n(h) A contracts to supply B with a certain quantity of iron at a fixed price, being a higher price than that for which A could procure and deliver the iron. B wrongfully refuses to receive the iron. B must pay to A, by way of compensation, the difference between the contract price of the iron and the sum for which A could have obtained and delivered it.\n(i) A delivers to B, a common carrier, a machine, to be conveyed, without delay, to A's mill, informing B that his mill is stopped for want of the machine. B unreasonably delays the delivery of the machine, and A, in consequence, loses a profitable contract with the Government. A is entitled to receive from B, by way of compensation, the average amount of profit which would have been made by the working of the mill during the time that delivery of it was delayed, but not the loss sustained through the loss of the Government contract.\n(j) A, having contracted with B to supply B with 1,000 tons of iron at 100 rupees a ton, to be delivered at a stated time, contracts with C for the purchase of 1,000 tons of iron at 80 rupees a ton, telling C that he does so for the purpose of performing his contract with B. C fails to perform his contract with A, who cannot procure other iron, and B, in consequence, rescinds the contract. C must pay to A 20,000 rupees, being the profit which A would have made by the performance of his contract with B.\n(k) A contracts with B to make and deliver to B, by a fixed day, for a specified price, a certain piece of machinery. A does not deliver the piece of machinery at the time specified, and in consequence of this, B is obliged to procure another at a higher piece than that which he was to have paid to A, and is prevented from performing a contract which B had made with a third person at the time of his contract with A (but which had not been then communicated to A), and is compelled to make compensation for breach of that contract. A must pay to B, by way of compensation, the difference between the contract price of the price of machinery and the sum paid by B for another, but not the sum paid by B to the third person by way of compensation.\n(l) A, a builder, contracts to erect and finish a house by the first of January, in order that B may give possession of it at that time to C, to whom B has contracted to let it. A is informed of the contract between B and C. A builds the house so badly that, before the first of January, it falls down and has to be re-built by B, who, in consequence, loses the rent which he was to have received from C, and is obliged to make compensation to C for the breach of his contract. A must make compensation to B for the cost of rebuilding the house, for the rent lost, and for the compensation made to C.\n(m) A sells certain merchandise to B, warranting it to be of a particular quality, and B, in reliance upon this warranty, sells it to C with a similar warranty. The goods prove to be not according to the warranty, and B becomes liable to pay C a sum of money by way of compensation. B is entitled to be reimbursed this sum by A.\n(n) A contracts to pay a sum of money to B on a day specified. A does not pay the money on that day, B, in consequence of not receiving the money on that day, is unable to pay his debts, and is totally ruined. A is not liable to make good to B anything except the principal sum he contracted to pay, together with interest up to the day of payment.\n(o) A contracts to deliver 50 maunds of saltpetre to B on the first of January, at a certain price. B afterwards, before the first of January, contracts to sell the saltpetre to C at a price higher than the market price of the first of January. A breaks his promise.\nIn estimating the compensation payable by A to B, the market price of the first of January, and not the profit which would have arisen to B from the sale to C, is to be taken into account.\n(p) A contracts to sell and deliver 500 bales of cotton to B on a fixed day. A knows nothing of Bs mode of conducting his business. A breaks his promise, and B, having no cotton, is obliged to close his mill. A is not responsible to B for the loss caused to B by the closing of the mill.\n(q) A contracts to sell and deliver to B, on the first of January, certain cloth which B intends to manufacture into caps of a particular kind, for which there is no demand, except at that season. The cloth is not delivered till after the appointed time, and too late to be used that year in making caps. B is entitled to receive from A, by way of compensation, the difference between the contract price of the cloth and its market price at the time of delivery, but not the profits which he expected to obtain by making caps, nor the expenses which he has been put to in making preparation for the manufacture.\n(r) A, a ship-owner, contracts with B to convey him from Calcutta to Sydney in A's ship, sailing on the first of January, and B pays to A, by way of deposit, one-half of his passage-money. The ship does not sail on the first of January, and B, after being in consequence detained in Calcutta for some time and thereby put to some expense, proceeds to Sydney in another vessel, and, in consequence, arriving too late in Sydney, loses a sum of money. A is liable to repay to B his deposit, with interest, and the expense to which he is put by his detention in Calcutta, and the excess, if any, of the passage-money paid for the second ship over that agreed upon for the first, but not the sum of money which B lost by arriving in Sydney too late.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "web_url": "https://indiacode.gov.in/handle/123456789/531447",
+     "retrieved_at": "2026-12-26T06:47:45.791551Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   },
+   {
+    "lookup": {
+     "position": 2,
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "18",
+     "origin": "india_code_discovery",
+     "lead_act": "Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "discovery_rank": 2,
+     "analyst_suggested": false,
+     "suggestion_check": null,
+     "user_named_act": false,
+     "priority": "Act added by the analyst; discovered"
+    },
+    "result": {
+     "requested_act": "The Indian Contract Act, 1872",
+     "requested_section": "18",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Retrieved section 18 from India Code.",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "18",
+     "section_title": "\"Misrepresentation\" defined.",
+     "text": "\"Misrepresentation\" means and includes—\n(1) the positive assertion, in a manner not warranted by the information of the person making it, of that which is not true, though he believes it to be true;\n(2) any breach of duty which, without an intent to deceive, gains an advantage to the person committing it, or any one claiming under him; by misleading another to his prejudice, or to the prejudice of any one claiming under him;\n(3) causing, however innocently, a party to an agreement, to make a mistake as to the substance of the thing which is the subject of the agreement.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code, Ministry of Law and Justice, Legislative Department",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/10e3dcd0-44ef-4843-9873-2a1dbe22b828",
+     "web_url": "https://indiacode.gov.in/handle/123456789/531398",
+     "retrieved_at": "2026-12-26T06:47:46.170813Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    },
+    "error": null,
+    "duplicate_of": null
+   }
+  ],
+  "schedules": [
+   {
+    "act_name": "The Indian Contract Act, 1872",
+    "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+    "title": "SCHEDULE.",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/3b084a3f-9d0d-4248-976d-2eea8ddfdfea"
+   }
+  ]
+ },
+ "section_checks": [
+  {
+   "act_name": "Indian Contract Act, 1872",
+   "section": "73",
+   "analyst_reason": "Defines damages for breach of contract, relevant to the nature of the claim.",
+   "section_title": "Compensation for loss or damage caused by breach of contract.",
+   "outcome": "title_matches",
+   "shared_words": [
+    "damage",
+    "breach"
+   ],
+   "message": "The title shares words with the analyst's reason."
+  }
+ ],
+ "findings_diagnostics": [
+  {
+   "attempt": 1,
+   "outcome": "accepted",
+   "estimated_tokens": 3552,
+   "text_budget": 9000,
+   "evidence": [
+    {
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "73",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "text_complete": false,
+     "origin": "india_code_discovery",
+     "total_chars": 9541,
+     "shown_chars": 8184,
+     "shown_units": [
+      "the operative text",
+      "Illustration (a)",
+      "Illustration (b)",
+      "Illustration (c)",
+      "Illustration (d)",
+      "Illustration (e)",
+      "Illustration (f)",
+      "Illustration (g)",
+      "Illustration (h)",
+      "Illustration (i)",
+      "Illustration (j)",
+      "Illustration (k)",
+      "Illustration (l)",
+      "Illustration (m)",
+      "Illustration (n)",
+      "Illustration (o)",
+      "Illustration (p)"
+     ],
+     "omitted_units": [
+      "Illustration (q)",
+      "Illustration (r)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text; Illustrations (d), (k), (l)); terms matched in the text shown: damage, breach",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Indian Contract Act, 1872",
+     "section": "18",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/10e3dcd0-44ef-4843-9873-2a1dbe22b828",
+     "text_complete": true,
+     "origin": "india_code_discovery",
+     "total_chars": 576,
+     "shown_chars": 576,
+     "shown_units": [
+      "opening words",
+      "sub-section (1)",
+      "sub-section (2)",
+      "sub-section (3)"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [],
+     "structure_known": true
+    }
+   ],
+   "corrections_sent": [],
+   "feedback": [],
+   "rejected_output": null,
+   "calls": [
+    {
+     "step": "research_plan",
+     "outcome": "rate_limited",
+     "status_code": 429,
+     "waited_seconds": 35.0,
+     "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6822, Requested 5697. Please try again in 33.8925s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+     "step": "research_plan",
+     "outcome": "ok",
+     "status_code": null,
+     "waited_seconds": 0.0,
+     "error": null
+    }
+   ],
+   "error": null
+  }
+ ],
+ "findings": {
+  "original_query": "Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?",
+  "question_results": [
+   {
+    "question_id": "Q1",
+    "question": "What is the standard limitation period for a civil claim to recover a loan under Indian law?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "status": "unanswered",
+    "findings": [],
+    "unanswered_reason": "The Limitation Act, 1963 provisions specifying the standard limitation period for loan recovery were not retrieved. A section that was not retrieved may answer this. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "section_not_retrieved",
+    "notes": []
+   },
+   {
+    "question_id": "Q2",
+    "question": "When does the limitation period commence for a loan claim under the Limitation Act, 1963 (e.g., date of loan, date of default, acknowledgment, or part payment)?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "status": "unanswered",
+    "findings": [],
+    "unanswered_reason": "The Limitation Act, 1963 provisions on when the limitation period commences for loan claims were not retrieved. A section that was not retrieved may answer this. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "section_not_retrieved",
+    "notes": []
+   },
+   {
+    "question_id": "Q3",
+    "question": "What statutory exceptions or extensions to the limitation period apply to loan recovery claims, such as acknowledgments, part payments, minority, or unsound mind?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "status": "unanswered",
+    "findings": [],
+    "unanswered_reason": "The Limitation Act, 1963 provisions on exceptions or extensions for loan recovery claims were not retrieved. A section that was not retrieved may answer this. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "section_not_retrieved",
+    "notes": []
+   }
+  ],
+  "provisions": [
+   {
+    "act_name": "The Indian Contract Act, 1872",
+    "section": "73",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+    "section_title": "Compensation for loss or damage caused by breach of contract.",
+    "from_plan": true,
+    "origin": "india_code_discovery",
+    "discovery_rank": 1,
+    "note": "Retrieved section 73 from India Code.",
+    "coverage": "partial",
+    "shown_units": [
+     "the operative text",
+     "Illustration (a)",
+     "Illustration (b)",
+     "Illustration (c)",
+     "Illustration (d)",
+     "Illustration (e)",
+     "Illustration (f)",
+     "Illustration (g)",
+     "Illustration (h)",
+     "Illustration (i)",
+     "Illustration (j)",
+     "Illustration (k)",
+     "Illustration (l)",
+     "Illustration (m)",
+     "Illustration (n)",
+     "Illustration (o)",
+     "Illustration (p)"
+    ],
+    "omitted_units": [
+     "Illustration (q)",
+     "Illustration (r)"
+    ],
+    "footnotes": [],
+    "provenance": "Identified through India Code section discovery."
+   },
+   {
+    "act_name": "The Indian Contract Act, 1872",
+    "section": "18",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/10e3dcd0-44ef-4843-9873-2a1dbe22b828",
+    "section_title": "\"Misrepresentation\" defined.",
+    "from_plan": false,
+    "origin": "india_code_discovery",
+    "discovery_rank": 2,
+    "note": "Retrieved section 18 from India Code.",
+    "coverage": "complete",
+    "shown_units": [
+     "opening words",
+     "sub-section (1)",
+     "sub-section (2)",
+     "sub-section (3)"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Identified through India Code section discovery."
+   },
+   {
+    "act_name": "Limitation Act, 1963 (India)",
+    "section": "5",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "analyst_suggestion",
+    "discovery_rank": null,
+    "note": "Not looked up: India Code does not list this Act among the central Acts in force.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Suggested by the query analyst."
+   },
+   {
+    "act_name": "Limitation Act, 1963 (India)",
+    "section": "6",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "analyst_suggestion",
+    "discovery_rank": null,
+    "note": "Not looked up: India Code does not list this Act among the central Acts in force.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Suggested by the query analyst."
+   },
+   {
+    "act_name": "Limitation Act, 1963 (India)",
+    "section": "12",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "analyst_suggestion",
+    "discovery_rank": null,
+    "note": "Not looked up: India Code does not list this Act among the central Acts in force.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Suggested by the query analyst."
+   },
+   {
+    "act_name": "Limitation Act, 1963 (India)",
+    "section": "13",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "analyst_suggestion",
+    "discovery_rank": null,
+    "note": "Not looked up: India Code does not list this Act among the central Acts in force.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Suggested by the query analyst."
+   },
+   {
+    "act_name": "Limitation Act, 1963 (India)",
+    "section": "14",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "analyst_suggestion",
+    "discovery_rank": null,
+    "note": "Not looked up: India Code does not list this Act among the central Acts in force.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Suggested by the query analyst."
+   }
+  ],
+  "limitations": [
+   "The statutory text comes from India Code and is not legally verified. Whether it is currently in force, and whether it applies to the user's facts, is not established.",
+   "Automatic checks confirm that every quoted passage is official text that was retrieved. They cannot confirm that a statement interprets it correctly. A lawyer should check each statement against its passage.",
+   "Facts not given that could change the answer: Exact date when the loan was made. | Whether there is any written agreement or acknowledgment of the debt. | Whether any part payments have been made. | Whether the borrower is a minor or otherwise incapacitated.",
+   "The Indian Contract Act, 1872 has a Schedule (SCHEDULE.) that could not be read here and may matter: https://indiacode.gov.in/server/api/core/items/3b084a3f-9d0d-4248-976d-2eea8ddfdfea",
+   "Only part of a section was reviewed. Not reviewed: The Indian Contract Act, 1872, s. 73: Illustrations (q), (r)."
+  ],
+  "outcome": "WARNING",
+  "withheld": []
+ },
+ "status": "completed",
+ "failed_step": null,
+ "error": null,
+ "failure": null,
+ "statute_lookups": 2
+}

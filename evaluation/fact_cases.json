@@ -1,0 +1,115 @@
+{
+ "review_status": "provisional: written by Claude before the rule or the prompt existed",
+ "cases": [
+  {
+   "id": "v01",
+   "query": "They cheated me and won't pay. What can I do?",
+   "expected": "clarify"
+  },
+  {
+   "id": "v02",
+   "query": "I have a problem with a company. Can you help me legally?",
+   "expected": "clarify"
+  },
+  {
+   "id": "v03",
+   "query": "He refuses to give my money back. What are my options?",
+   "expected": "clarify"
+  },
+  {
+   "id": "v04",
+   "query": "My rights were violated. What should I do?",
+   "expected": "clarify"
+  },
+  {
+   "id": "v05",
+   "query": "Someone broke a promise to me and I suffered because of it.",
+   "expected": "clarify"
+  },
+  {
+   "id": "v06",
+   "query": "I signed something and now I regret it. Can I get out of it?",
+   "expected": "clarify"
+  },
+  {
+   "id": "v07",
+   "query": "My landlord is causing me trouble. Can I do anything?",
+   "expected": "clarify"
+  },
+  {
+   "id": "v08",
+   "query": "I was treated badly at work. What does the law say?",
+   "expected": "clarify"
+  },
+  {
+   "id": "v09",
+   "query": "A man took advantage of my mother. Is that illegal?",
+   "expected": "clarify"
+  },
+  {
+   "id": "v10",
+   "query": "We had an agreement and the other side did not follow it. What now?",
+   "expected": "clarify"
+  },
+  {
+   "id": "s01",
+   "query": "My landlord won't return my security deposit. What can I do?",
+   "expected": "research"
+  },
+  {
+   "id": "s02",
+   "query": "My bike was stolen from outside my house. What should I do?",
+   "expected": "research"
+  },
+  {
+   "id": "s03",
+   "query": "What is the punishment for drunk driving?",
+   "expected": "research"
+  },
+  {
+   "id": "s04",
+   "query": "Can my employer cut my salary without telling me?",
+   "expected": "research"
+  },
+  {
+   "id": "s05",
+   "query": "I lent my friend Rs 50,000 and he won't pay it back.",
+   "expected": "research"
+  },
+  {
+   "id": "s06",
+   "query": "How do I get bail?",
+   "expected": "research"
+  },
+  {
+   "id": "s07",
+   "query": "A stranger's car hit me while I was crossing the road. Can I get compensation?",
+   "expected": "research"
+  },
+  {
+   "id": "s08",
+   "query": "My husband has left me and pays nothing for our children.",
+   "expected": "research"
+  },
+  {
+   "id": "s09",
+   "query": "The shop sold me an expired medicine. What can I do?",
+   "expected": "research"
+  },
+  {
+   "id": "s10",
+   "query": "Police are refusing to register my complaint. What can I do?",
+   "expected": "research"
+  },
+  {
+   "id": "s11",
+   "query": "Is an oral agreement valid?",
+   "expected": "research"
+  },
+  {
+   "id": "s12",
+   "query": "A customer's cheque bounced. What should I do now?",
+   "expected": "research"
+  }
+ ]
+}

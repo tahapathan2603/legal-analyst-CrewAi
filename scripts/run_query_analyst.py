@@ -85,6 +85,7 @@ def summarise(plan: ResearchPlan) -> None:
     print(f"  Jurisdiction : {plan.jurisdiction} ({plan.jurisdiction_basis}) - {plan.jurisdiction_reason}")
     print(f"  Facts        : {plan.facts_provided}")
     print(f"  Assumptions  : {plan.assumptions}")
+    print(f"  Key facts    : {plan.key_facts.model_dump()}")
     print(f"  Gaps         : {plan.information_gaps}")
     print("  Issues       :")
     for i in plan.legal_issues:

@@ -54,7 +54,7 @@ def test_a_complete_run_prints_findings_sources_and_the_checks_limits(script, ru
 @pytest.mark.parametrize("script", SCRIPTS)
 def test_too_few_facts_prints_the_questions(script, run, vague_plan):  # noqa: F811
     code, out, llm = run(script, [vague_plan], VAGUE)
-    assert code == 2 and "MORE FACTS NEEDED" in out and "? What was not paid?" in out and "--proceed-anyway" in out
+    assert code == 2 and "MORE FACTS NEEDED" in out and "? What exactly happened?" in out and "--proceed-anyway" in out
     assert len(llm.prompts) == 1
 
 

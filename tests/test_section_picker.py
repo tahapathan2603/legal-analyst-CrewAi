@@ -360,7 +360,8 @@ def test_the_flow_reads_the_chosen_sections_and_skips_the_search(rera_plan):  # 
 def test_if_the_choice_fails_the_old_search_runs_and_the_report_says_so(rera_plan, reply, store, reason):  # noqa: F811
     query = "Can I claim a refund for my late flat?"  # names no section, so nothing is read for certain
     leads = [lead()]
-    plan = ResearchPlan.model_validate(rera_plan.model_dump() | {"original_query": query, "provision_leads": leads})
+    plan = ResearchPlan.model_validate(rera_plan.model_dump() | {
+        "original_query": query, "provision_leads": leads, "key_facts": {"relationship": None, "event": None, "topic": query}})
     plan_reply, *answers = happy_replies(plan)
     flow = flow_with([plan_reply, *([reply] if reply else []), *answers], store)
     result = flow.kickoff(inputs={"query": query})

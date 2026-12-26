@@ -3,10 +3,13 @@
 Every model request goes through LLMCallBudget.run(). Two other layers retry by
 themselves and are switched off, so that this is the only place a failed request is
 repeated and every repeat is recorded: the OpenAI client (max_retries=0 in
-src/config/llm.py) and CrewAI's own 429 loop (_without_crewai_retries). What they do
-still repeat without telling us is an empty answer (CrewAI, once).
+src/config/llm.py) and CrewAI's own 429 loop (_without_crewai_retries).
 
-    quota (per day)     never retried
+Known gap: after an EMPTY answer CrewAI asks again by itself, the second time without
+the required form, and then has to ask once more to get the form. One recorded request
+can so be up to four sent ones. tests/test_llm_failures.py shows it.
+
+    quota (per day)     never retried; 402, no credit, likewise
     429 (per minute)    waits as long as the server asks, at most twice
     413 too large       the SAME request again, at most twice. Nothing is cut:
                         Phase 8 measured that Groq adds the length of one of our
@@ -43,7 +46,7 @@ BACKOFF_WAITS = (2.0, 8.0)
 RETRYABLE: frozenset[str] = frozenset({"rate_limited", "request_too_large", "server_error", "timeout", "network"})
 
 EXPLANATIONS: dict[str, str] = {
-    "quota_exhausted": "The model provider's daily allowance is used up. Retrying now cannot work.",
+    "quota_exhausted": "The model provider's daily allowance or the account's credit is used up. Retrying now cannot work.",
     "rate_limited": "The model provider's per-minute limit was still in force after the allowed retries.",
     "request_too_large": "The model provider refused the request as too large. No statutory text was removed to make it fit.",
     "server_error": "The model provider had an internal error on every try.",
@@ -124,6 +127,8 @@ def classify_llm_error(error: BaseException) -> LLMFailure:
     kind: FailureKind
     if status == 413 or "request too large" in text.lower():
         kind = "request_too_large"
+    elif status == 402:  # no credit (OpenRouter, SambaNova)
+        kind = "quota_exhausted"
     elif status == 429 or "RateLimitError" in names:
         daily = bool(_PER_DAY.search(text)) or _day_used_up(chain) or (wait or 0) > QUOTA_WAIT_SECONDS
         kind = "quota_exhausted" if daily else "rate_limited"

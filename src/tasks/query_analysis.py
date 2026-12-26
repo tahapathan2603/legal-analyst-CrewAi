@@ -41,11 +41,8 @@ def create_query_analysis_task(agent: Agent) -> Task:
             "6. Break the issues into specific research questions, link each to "
             "its issue ids, prioritise them, and name the source types needed.\n"
             "7. List information gaps that could change the answer.\n"
-            "8. fact_sufficiency. Almost every query leaves something out; that alone "
-            "is partially_sufficient, and research goes ahead. Use insufficient only "
-            "when you cannot tell which area of law or which Acts to research, for "
-            "example when neither the relationship between the parties nor what "
-            "happened is stated. Ask only about facts, never about the law."
+            "8. key_facts. Copy the user's own words, exactly and briefly. Use null "
+            "when the query does not say; never fill in what is likely."
         ),
         expected_output=(
             "A research plan with jurisdiction and its basis, user-stated facts "

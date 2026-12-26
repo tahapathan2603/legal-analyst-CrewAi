@@ -19,7 +19,7 @@ from src.flows.legal_research_flow import LegalResearchFlow, LegalResearchFlowEr
 from src.guardrails.research_findings import attach_provenance, find_evidence_problems, lookup_key
 from src.schemas.discovery import DiscoveredProvision, PlanDiscovery, ProvisionCandidate
 from src.schemas.research_findings import ResearchFindingsDraft
-from src.schemas.research_plan import ResearchPlan
+from src.schemas.research_plan import KeyFacts, ResearchPlan
 from src.schemas.retrieval import QueuedLookup, RetrievalQueue
 from src.tasks.legal_research import build_retrieved_material, missing_leads, performed_lookups, recorded_evidence, run_legal_research
 from src.tasks.provision_discovery import discover_for_plan
@@ -555,7 +555,8 @@ def test_the_models_label_alone_does_not_make_a_section_user_explicit(rera_plan)
 def test_flow_checks_the_real_query_not_the_models_copy(ica73_plan):
     """The model 'copies' a query citing Section 73; the user never wrote that."""
     real = "Can I claim compensation for breach, and a refund for delayed possession?"
-    flow, llm, statute_tool = flow_for([ica73_plan])  # the findings step has no reply: irrelevant here
+    plan = ica73_plan.model_copy(update={"key_facts": KeyFacts(relationship=None, event=None, topic="compensation for breach")})
+    flow, llm, statute_tool = flow_for([plan])  # the findings step has no reply: irrelevant here
     with pytest.raises(LegalResearchFlowError):
         flow.kickoff(inputs={"query": real})
     assert flow.state.plan.original_query == real

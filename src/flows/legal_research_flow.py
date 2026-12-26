@@ -59,7 +59,7 @@ from src.schemas.failure import FailureReport
 from src.schemas.research_findings import ResearchFindings
 from src.schemas.research_plan import ResearchPlan
 from src.schemas.retrieval import RetrievalRun
-from src.tasks.fact_check import ClarificationRequest, fact_limitations, settle_fact_sufficiency, with_added_facts
+from src.tasks.fact_check import ClarificationRequest, FactDecision, clarification, decide_facts, fact_limitations, with_added_facts
 from src.tasks.legal_research import FindingsRejectedError, run_legal_research
 from src.tasks.provision_discovery import Discover, discover_for_plan
 from src.tasks.retrieval_queue import retrieve_for_plan
@@ -83,6 +83,7 @@ class LegalResearchState(FlowState):
     query: str = ""
     clarifications: str = ""  # facts the user added after being asked
     proceed_without_clarification: bool = False
+    facts: FactDecision | None = None  # is there enough to research? decided by code
     clarification: ClarificationRequest | None = None  # set when the run stopped to ask
     plan: ResearchPlan | None = None
     resolved_acts: list[ResolvedAct] = []  # what each Act name of the plan was matched to
@@ -184,7 +185,7 @@ class LegalResearchFlow(Flow[LegalResearchState]):
             self._fail("analyse_query", "Query Analyst did not return a valid ResearchPlan.")
         # The model's copy of the query decides nothing: which sections the user named
         # is checked against what the user actually wrote.
-        plan = settle_fact_sufficiency(plan.model_copy(update={"original_query": query}))
+        plan = plan.model_copy(update={"original_query": query})
         plan, self.state.resolved_acts = resolve_plan_acts(plan, saved_registry())
         self.state.plan = plan
         return plan
@@ -192,14 +193,13 @@ class LegalResearchFlow(Flow[LegalResearchState]):
     @router(analyse_query)
     def check_facts(self) -> Literal["research", "clarify"]:
         """Stop before spending anything on research that could only be a guess."""
-        stop = self.state.plan.fact_sufficiency == "insufficient" and not self.state.proceed_without_clarification
+        self.state.facts = decide_facts(self.state.plan)
+        stop = not self.state.facts.enough and not self.state.proceed_without_clarification
         return "clarify" if stop else "research"
 
     @listen("clarify")
     def ask_for_facts(self) -> ClarificationRequest:
-        plan = self.state.plan
-        self.state.clarification = ClarificationRequest(
-            query=self.state.query, questions=plan.clarification_questions, known_facts=plan.facts_provided)
+        self.state.clarification = clarification(self.state.plan, self.state.facts, self.state.query)
         self.state.status = "needs_clarification"
         return self.state.clarification
 
@@ -285,7 +285,7 @@ class LegalResearchFlow(Flow[LegalResearchState]):
                 researcher, plan, discovery=self.state.discovery,
                 diagnostics=diagnostics, retrieval=self.state.retrieval,
                 tool=self.statute_tool or StatuteRetrievalTool(),
-                calls=self.calls, limitations=fact_limitations(plan) + self._picker_limitations(),
+                calls=self.calls, limitations=fact_limitations(plan, self.state.facts) + self._picker_limitations(),
             )
             if self.state.retrieval is None:  # step called on its own: it retrieved itself
                 self.state.retrieval = run.retrieval

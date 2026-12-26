@@ -185,6 +185,35 @@ def test_the_real_client_stops_cleanly(groq, s74_plan, status, message, kind, re
     assert "org_abc123" not in str(stopped) and FAKE_KEY not in str(stopped)
 
 
+@pytest.mark.parametrize("answers,sent,outcome", [
+    (["PLAN"], 1, "ok"),
+    (["", "PLAN"], 3, "ok"),               # q08 in Phase 10.4: three sent, one recorded
+    ([""], 4, "other"),
+    (['{"cut": "off'], 1, "invalid_output"),  # not asked again
+])
+def test_an_empty_answer_costs_requests_we_do_not_record(groq, monkeypatch, s74_plan, answers, sent, outcome):  # noqa: F811
+    """Not wanted, but known: CrewAI repeats empty answers inside one task run."""
+    from src.agents.query_analyst import create_query_analyst
+    from src.tasks.query_analysis import create_query_analysis_task
+
+    def send(self, request, **kwargs):
+        text = answers[min(groq.requests, len(answers) - 1)]
+        groq.requests += 1
+        return httpx.Response(200, request=request, json={
+            "id": "x", "object": "chat.completion", "created": 1, "model": "m",
+            "choices": [{"index": 0, "finish_reason": "stop", "message": {
+                "role": "assistant", "content": s74_plan.model_dump_json() if text == "PLAN" else text}}]})
+    monkeypatch.setattr("httpx.Client.send", send)
+    calls = LLMCallBudget()
+    task = create_query_analysis_task(create_query_analyst())
+    task.interpolate_inputs_and_add_conversation_history({"query": s74_plan.original_query})
+    try:
+        calls.run("analyse_query", task.execute_sync)
+    except LLMStopped:
+        pass
+    assert (groq.requests, [c.outcome for c in calls.calls]) == (sent, [outcome])
+
+
 # --- What the Flow reports ---------------------------------------------------------------------
 
 

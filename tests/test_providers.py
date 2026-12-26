@@ -99,6 +99,11 @@ def test_no_key_is_ever_shown(monkeypatch):
     assert SAMBANOVA_KEY not in redact(f"bad key {SAMBANOVA_KEY}") and GROQ_KEY not in redact(f"bad key {GROQ_KEY}")
 
 
+def test_no_credit_is_reported_as_such_and_not_retried(monkeypatch):
+    stopped, seen, _ = sent(monkeypatch, "openrouter", 402)
+    assert stopped.failure.kind == "quota_exhausted" and "credit is used up" in str(stopped) and len(seen) == 1
+
+
 @pytest.mark.parametrize("left, kind, requests", [("0", "quota_exhausted", 1), ("7", "rate_limited", 3)])
 def test_a_used_up_day_on_sambanova_is_not_retried(monkeypatch, left, kind, requests):
     stopped, seen, calls = sent(monkeypatch, "sambanova", 429, {"x-ratelimit-remaining-requests-day": left})

@@ -16,6 +16,7 @@ F, R, E = "src/guardrails/research_findings.py", "src/guardrails/findings_review
 S = "src/legislation/schedules.py"
 Q, I = "src/tasks/retrieval_queue.py", "src/tools/india_code_index.py"
 P, L = "src/tasks/section_picker.py", "src/flows/legal_research_flow.py"
+K = "src/tasks/fact_check.py"
 MUTATIONS = {
     "nothing changed (must pass)": (F, "", ""),
     "unknown passage id accepted": (R, "if unknown := [i for i in ids if i not in index]:", "ids = [i for i in ids if i in index] or list(index)[:1]\n    if unknown := []:"),
@@ -65,6 +66,10 @@ MUTATIONS = {
     "used-up day on SambaNova retried": (E, "or _day_used_up(chain) or", "or"),
     "key without a known prefix saved": (E, "for key in configured_keys():", "for key in ():"),
     "missing key falls back to Groq": ("src/config/settings.py", 'if not api_key or api_key.startswith("your_"):', "if False:"),
+    "facts the user never stated accepted": (K, "and _wrote(w, written)]", "]"),
+    "vague words taken for facts": (K, "if w not in _VAGUE and", "if"),
+    "made-up topic accepted": (K, "if topic := _topic(facts.topic, query):", "if topic := telling_words(facts.topic, query):"),
+    "who it is about taken for what happened": (K, "if len({*relationship, *event}) < 2:", "if False:"),
     "weak hits compete with strong ones": (Q, "for tier in ([c for c in candidates if c[3]], [c for c in candidates if not c[3]]):", "for tier in (list(candidates),):"),
 }
 
@@ -93,7 +98,7 @@ def check(name: str) -> tuple[bool, str]:
 
 
 if __name__ == "__main__":
-    with ThreadPoolExecutor(3) as pool:
+    with ThreadPoolExecutor(5) as pool:
         results = list(pool.map(check, MUTATIONS))
     print("\n".join(line for _, line in results))
     print(f"\n{sum(g for g, _ in results)} of {len(results)} as expected")

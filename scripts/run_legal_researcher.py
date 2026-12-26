@@ -29,7 +29,7 @@ from src.schemas.research_findings import ResearchFindings
 from src.schemas.research_plan import ResearchPlan
 from src.schemas.retrieval import RetrievalRun
 from src.schemas.statute import cite
-from src.tasks.fact_check import fact_limitations, settle_fact_sufficiency, with_added_facts
+from src.tasks.fact_check import clarification, decide_facts, fact_limitations, with_added_facts
 from src.tasks.legal_research import FindingsRejectedError, run_legal_research
 from src.tasks.provision_discovery import discover_for_plan
 from src.tasks.query_analysis import create_query_analysis_task
@@ -53,7 +53,7 @@ def make_plan(query: str, verbose: bool, calls: LLMCallBudget) -> ResearchPlan:
 
 
 def show_plan(plan: ResearchPlan) -> None:
-    print(f"  {len(plan.legal_issues)} issues, {len(plan.research_questions)} questions | facts: {plan.fact_sufficiency}")
+    print(f"  {len(plan.legal_issues)} issues, {len(plan.research_questions)} questions | facts: {decide_facts(plan).reason}")
     for lead in plan.provision_leads:
         print(f"    lead: {lead.reference} [UNVERIFIED, {lead.origin}, confidence {lead.confidence}]")
 
@@ -196,14 +196,15 @@ def research(args: argparse.Namespace, calls: LLMCallBudget) -> int:
         print(f"=== Query Analyst: {query}")
         plan = make_plan(query, args.verbose, calls)
         plan = plan.model_copy(update={"original_query": query})  # the user's words, not the model's copy
-    plan, resolved = resolve_plan_acts(settle_fact_sufficiency(plan), saved_registry())
+    plan, resolved = resolve_plan_acts(plan, saved_registry())
     show_plan(plan)
     for act in resolved:
         print(f"    Act name: {act.requested}: {act.status}" + (f" | {act.act.title}" if act.act else f" | {act.note}"))
     if args.save_plan:
         args.save_plan.write_text(plan.model_dump_json(indent=2))
-    if plan.fact_sufficiency == "insufficient" and not args.proceed_anyway:
-        show_questions(plan.clarification_questions)
+    facts = decide_facts(plan)
+    if not facts.enough and not args.proceed_anyway:
+        show_questions(clarification(plan, facts, query).questions)
         return 2
 
     index = IndiaCodeIndex()

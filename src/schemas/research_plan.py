@@ -8,9 +8,9 @@ Two layers of validation live here:
    "nothing to report" is an empty list and "no section" is null.
 
 2. Python validators (AfterValidator / @model_validator). These are NOT sent
-   to the LLM; Pydantic runs them after the JSON arrives. A failure here makes
-   CrewAI retry the LLM call *without* telling the model what was wrong, so
-   they guard only structural rules a capable model rarely breaks.
+   to the LLM; Pydantic runs them after the JSON arrives. A failure here ends
+   the run (invalid_output) without asking the model again, so they guard only
+   structural rules a capable model rarely breaks.
    Semantic checks that benefit from feedback live in the task guardrail
    (src/guardrails/research_plan.py).
 """
@@ -31,8 +31,6 @@ Priority = Literal["high", "medium", "low"]
 JurisdictionBasis = Literal["stated_by_user", "inferred_from_query", "unknown"]
 LeadOrigin = Literal["mentioned_by_user", "analyst_suggestion"]
 Confidence = Literal["high", "medium", "low"]
-FactSufficiency = Literal["sufficient", "partially_sufficient", "insufficient"]
-MAX_CLARIFICATION_QUESTIONS = 3
 
 
 def _not_blank(value: str) -> str:
@@ -114,6 +112,30 @@ class ResearchQuestion(BaseModel):
     )
 
 
+class KeyFacts(BaseModel):
+    """The user's own words for what decides which law to research. Code checks them
+    and decides (src/tasks/fact_check.py); the model only quotes."""
+
+    relationship: str | None = Field(
+        description=(
+            "Words copied from the query that show how the people involved are connected, "
+            "e.g. 'my landlord', 'borrowed money from me'. null if the query does not say."
+        )
+    )
+    event: str | None = Field(
+        description=(
+            "Words copied from the query that say what was done or not done, "
+            "e.g. 'has not returned my deposit'. null if it only says something bad happened."
+        )
+    )
+    topic: str | None = Field(
+        description=(
+            "Words copied from the query that name a legal topic or procedure the user asks about, "
+            "e.g. 'bail', 'file a consumer complaint'. null for a general wish such as 'legal action' or 'my rights'."
+        )
+    )
+
+
 class ResearchPlan(BaseModel):
     original_query: str = Field(description="The user's query, copied verbatim.")
     jurisdiction: str = Field(
@@ -136,19 +158,7 @@ class ResearchPlan(BaseModel):
     information_gaps: list[str] = Field(
         description="Missing facts or clarifications that could change the answer."
     )
-    fact_sufficiency: FactSufficiency = Field(
-        description=(
-            "sufficient: the law to research is clear. partially_sufficient: it is clear, but missing facts "
-            "could change the answer. insufficient: so little is stated that you cannot tell which area of "
-            "law or which Acts to research."
-        )
-    )
-    clarification_questions: list[str] = Field(
-        description=(
-            "At most 3 short questions to the user, most important first, whose answers would change what "
-            "to research. Required if insufficient; empty if sufficient."
-        )
-    )
+    key_facts: KeyFacts
     legal_issues: list[LegalIssue]
     key_concepts: list[str] = Field(
         description="Legal doctrines or concepts to research, e.g. 'liquidated damages'."
@@ -161,12 +171,10 @@ class ResearchPlan(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def accept_older_plans(cls, data: Any) -> Any:
-        """Plans saved before these two fields existed still load. The schema sent to
-        the model keeps both required."""
-        if isinstance(data, dict):
-            gaps = data.get("information_gaps")
-            data = {"fact_sufficiency": "partially_sufficient" if gaps else "sufficient",
-                    "clarification_questions": []} | data
+        """Plans saved before key_facts existed still load: nothing was quoted for them, so
+        the whole query stands for the topic. The schema sent to the model keeps it required."""
+        if isinstance(data, dict) and "key_facts" not in data:
+            data = data | {"key_facts": {"relationship": None, "event": None, "topic": data.get("original_query")}}
         return data
 
     @model_validator(mode="after")

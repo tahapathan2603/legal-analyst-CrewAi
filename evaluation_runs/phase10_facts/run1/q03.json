@@ -1,0 +1,212 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 2022,
+ "completion_tokens": 2559,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "I purchased a new refrigerator that stopped working shortly after delivery. The seller refuses to replace it or refund my money. What legal remedies and complaint procedures may be available?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query does not mention any place, currency, or statute that would identify a specific jurisdiction.",
+  "areas_of_law": [
+   "Consumer law",
+   "Contract law",
+   "Sale of goods law"
+  ],
+  "facts_provided": [
+   "I purchased a new refrigerator that stopped working shortly after delivery.",
+   "The seller refuses to replace it or refund my money."
+  ],
+  "assumptions": [
+   "Assume the transaction took place in India.",
+   "Assume the purchaser is a consumer as defined under Indian law.",
+   "Assume the purchase was a sale of goods rather than a lease or service contract.",
+   "Assume no prior complaint has been filed with any consumer forum.",
+   "Assume the refrigerator was covered by an express or implied warranty."
+  ],
+  "information_gaps": [
+   "Exact date of purchase and delivery of the refrigerator.",
+   "Whether the seller provided any written warranty or guarantee and its terms.",
+   "Whether the consumer has already sent a formal notice to the seller demanding remedy.",
+   "The price paid for the refrigerator and whether it exceeds the jurisdictional limit for district consumer forums.",
+   "Whether the purchase was made online, offline, or through a third‑party platform.",
+   "Any correspondence or evidence of the seller's refusal."
+  ],
+  "key_facts": {
+   "relationship": "seller refuses to replace it or refund my money",
+   "event": "stopped working shortly after delivery",
+   "topic": "legal remedies and complaint procedures may be available"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What remedies are available to a consumer under Indian law when a purchased appliance is defective and the seller refuses replacement or refund?",
+    "why_it_matters": "Identifying the statutory and contractual remedies is essential to advise the consumer on possible reliefs."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What procedural steps must the consumer follow to enforce those remedies, including filing complaints with consumer forums?",
+    "why_it_matters": "Understanding the correct complaint process determines how the consumer can actually obtain the remedy."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "How does an express or implied warranty affect the consumer's right to refund, replacement, or repair under Indian law?",
+    "why_it_matters": "Warranty terms may expand or limit the remedies available, influencing the consumer's strategy."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What are the limitation periods for filing a consumer complaint or a suit for breach of contract in India?",
+    "why_it_matters": "Missing a limitation period would bar the consumer from obtaining relief."
+   }
+  ],
+  "key_concepts": [
+   "Defective goods",
+   "Implied condition of quality",
+   "Consumer rights",
+   "Refund",
+   "Replacement",
+   "Repair",
+   "Warranty",
+   "Consumer Dispute Redressal Commission",
+   "Section 2(1)(g) of CPA",
+   "Section 16 of CPA",
+   "Section 20 of CPA",
+   "Section 15 of Sale of Goods Act, 1930",
+   "Section 73 of Indian Contract Act, 1872"
+  ],
+  "provision_leads": [
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "2(1)(g)",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Defines 'consumer' and may capture the purchaser's status."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "12",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Provides the right to be heard and to seek redressal."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "16",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Establishes the Consumer Disputes Redressal Commissions and their jurisdiction."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "20",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Specifies the procedure for filing complaints."
+   },
+   {
+    "act": "Sale of Goods Act, 1930",
+    "section": "15",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Implied condition that goods shall be of merchantable quality; breach gives right to reject."
+   },
+   {
+    "act": "Sale of Goods Act, 1930",
+    "section": "18",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Implied condition as to fitness for purpose where buyer makes known purpose."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Provides for damages for breach of contract, relevant if seller refuses remedy."
+   },
+   {
+    "act": "Specific Relief Act, 1963",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "May allow specific performance (replacement) in certain cases."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What remedies (refund, replacement, repair, compensation) does the Consumer Protection Act, 2019 provide to a consumer for a defective appliance when the seller refuses to comply?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Under the Sale of Goods Act, 1930, what statutory remedies are available for breach of the implied condition of quality in a sale of a refrigerator?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What are the step‑by‑step procedures for filing a complaint with the appropriate Consumer Dispute Redressal Forum in India?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What are the limitation periods for initiating a consumer complaint or a civil suit for breach of contract under Indian law?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "How does an express or implied warranty affect the consumer's entitlement to refund, replacement, or repair under the Consumer Protection Act and Sale of Goods Act?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "provider": "groq",
+ "prompt_tokens": 2001,
+ "completion_tokens": 2569,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "A man took advantage of my mother. Is that illegal?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query does not specify any location, currency, or statutory reference.",
+  "areas_of_law": [
+   "Criminal Law",
+   "Family Law",
+   "Civil Law",
+   "Women’s Rights"
+  ],
+  "facts_provided": [
+   "A man took advantage of my mother."
+  ],
+  "assumptions": [
+   "Assume Indian law applies for analysis.",
+   "Assume the phrase \"took advantage\" refers to potentially criminal conduct such as sexual or financial exploitation.",
+   "Assume the mother is an adult.",
+   "Assume no prior criminal complaint has been filed."
+  ],
+  "information_gaps": [
+   "Exact nature of the alleged advantage (sexual, financial, emotional, etc.).",
+   "Age and capacity of the mother.",
+   "Relationship between the man and the mother.",
+   "Location where the conduct occurred.",
+   "Any evidence or witnesses.",
+   "Whether any police report or complaint has been made.",
+   "Specific actions taken by the man."
+  ],
+  "key_facts": {
+   "relationship": "my mother and a man",
+   "event": "took advantage of my mother",
+   "topic": "whether the conduct is illegal"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Does the conduct described constitute a criminal offence under Indian law?",
+    "why_it_matters": "Determines if the man can be prosecuted."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Which specific sections of the Indian Penal Code may apply to the alleged conduct?",
+    "why_it_matters": "Identifies the precise statutory provisions for charge."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "Are there civil remedies available to the mother for the alleged exploitation?",
+    "why_it_matters": "Allows the victim to seek compensation or protection."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "Does any special legislation (e.g., Protection of Women from Domestic Violence Act) apply?",
+    "why_it_matters": "Special statutes may provide additional protection or remedies."
+   }
+  ],
+  "key_concepts": [
+   "exploitation",
+   "abuse",
+   "sexual assault",
+   "fraud",
+   "criminal intimidation",
+   "elder abuse",
+   "civil liability",
+   "domestic violence"
+  ],
+  "provision_leads": [
+   {
+    "act": "Indian Penal Code, 1860",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "General criminal law covering offenses such as assault, fraud, and sexual offenses."
+   },
+   {
+    "act": "Indian Penal Code, 1860",
+    "section": "354",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 354 deals with assault or criminal force to a woman with intent to outrage her modesty, possibly relevant if the advantage is sexual."
+   },
+   {
+    "act": "Indian Penal Code, 1860",
+    "section": "376",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 376 defines rape, relevant if the conduct involved non-consensual sexual intercourse."
+   },
+   {
+    "act": "Protection of Women from Domestic Violence Act, 2005",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Provides civil remedies and protection orders for women facing domestic abuse or exploitation."
+   },
+   {
+    "act": "Indian Penal Code, 1860",
+    "section": "420",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "Section 420 covers cheating, may be relevant if the advantage was financial deception."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What criminal offences, if any, does Indian law recognize for conduct described as a man taking advantage of a woman?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "government_notification"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Which sections of the Indian Penal Code are applicable to the alleged conduct?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What civil remedies are available under Indian law for a woman who has been exploited?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Does the Protection of Women from Domestic Violence Act, 2005, or any other special legislation apply to this situation?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

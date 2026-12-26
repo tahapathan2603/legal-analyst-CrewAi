@@ -1,0 +1,232 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 2022,
+ "completion_tokens": 3027,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "A property developer delayed possession, demanded additional charges not mentioned in the agreement, and is refusing to refund the buyer. What legal issues and potential remedies should be investigated?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query does not mention any place, currency, or statute that would identify a specific jurisdiction.",
+  "areas_of_law": [
+   "Contract law",
+   "Real Estate law",
+   "Consumer law"
+  ],
+  "facts_provided": [
+   "property developer delayed possession",
+   "demanded additional charges not mentioned in the agreement",
+   "refusing to refund the buyer"
+  ],
+  "assumptions": [
+   "Assume the transaction is governed by Indian law",
+   "Assume a written sale agreement exists between the buyer and the developer",
+   "Assume the buyer has paid consideration for the property",
+   "Assume the developer is a registered builder or promoter",
+   "Assume the buyer seeks a refund of the amount paid and/or other remedies"
+  ],
+  "information_gaps": [
+   "Exact date of the sale agreement and possession date stipulated",
+   "Amount of consideration paid and any advance received",
+   "Nature and amount of the additional charges demanded",
+   "Whether any notice of breach or demand for possession was served",
+   "Whether the project is covered under RERA and if a registration certificate exists",
+   "Whether the buyer has raised a complaint with any consumer forum or regulatory authority",
+   "Details of any contractual clause relating to delay, penalty or liquidated damages",
+   "Whether the buyer has already approached any dispute resolution mechanism"
+  ],
+  "key_facts": {
+   "relationship": "property developer and buyer",
+   "event": "delayed possession, demanded additional charges not mentioned in the agreement, refusing to refund the buyer",
+   "topic": "possession delay and extra charges in property sale"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Does the developer's delay in possession constitute a breach of contract under Indian contract law?",
+    "why_it_matters": "Determines whether the buyer can claim contractual remedies for the delay."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Are the additional charges demanded by the developer enforceable when they are not stipulated in the sale agreement?",
+    "why_it_matters": "Clarifies if the buyer is liable to pay extra amounts beyond the contract."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What remedies are available to the buyer for delayed possession and unlawful demand, including refund, specific performance, damages, and interest?",
+    "why_it_matters": "Identifies the full spectrum of relief the buyer can seek."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What specific provisions under the Real Estate (Regulation and Development) Act, 2016 address delayed possession and unlawful demand of extra charges?",
+    "why_it_matters": "RERA may provide statutory remedies distinct from general contract law."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "Can the buyer pursue a claim under the Consumer Protection Act, 2019 for unfair trade practices by the developer?",
+    "why_it_matters": "Consumer law may offer additional redress avenues."
+   },
+   {
+    "issue_id": "I6",
+    "issue": "Is the developer liable to pay liquidated damages or a penalty for the delay in possession under the contract and applicable statutes?",
+    "why_it_matters": "Determines the quantum and nature of monetary compensation recoverable."
+   }
+  ],
+  "key_concepts": [
+   "delay in possession",
+   "breach of contract",
+   "additional charges",
+   "refund of consideration",
+   "specific performance",
+   "damages",
+   "interest",
+   "liquidated damages",
+   "penalty clause",
+   "RERA",
+   "Consumer Protection Act",
+   "unfair trade practice",
+   "contractual remedies"
+  ],
+  "provision_leads": [
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 73 deals with compensation for loss or damage caused by breach of contract, relevant to delayed possession and unlawful demand."
+   },
+   {
+    "act": "Transfer of Property Act, 1882",
+    "section": "53A",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 53A governs sale of immovable property and may contain provisions on transfer of possession."
+   },
+   {
+    "act": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "15",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 15 outlines rights of allottees, including timely possession and protection against arbitrary charges."
+   },
+   {
+    "act": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "18",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 18 provides penalties for non‑compliance, potentially applicable to delayed possession or extra charges."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "2(1)(c)",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Defines a consumer and may allow a buyer to claim unfair trade practice."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "14",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 14 gives consumers the right to seek redress for deficiency in service or unfair trade practice."
+   },
+   {
+    "act": "Specific Relief Act, 1963",
+    "section": "10",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 10 provides for specific performance of contracts, relevant if buyer seeks possession of the property."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "Does the developer's delay in possession amount to a breach of contract under Indian contract law?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Are the additional charges demanded by the developer enforceable when they are not stipulated in the sale agreement?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What remedies, including specific performance, damages, interest, and refund of consideration, are available to the buyer for the developer's breach?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What specific provisions under the Real Estate (Regulation and Development) Act, 2016 address delayed possession and unlawful demand of extra charges?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "regulation_or_rules",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "Can the buyer pursue a claim under the Consumer Protection Act, 2019 for unfair trade practices by the developer?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q6",
+    "question": "Is the developer liable to pay liquidated damages or a penalty for delay in possession under the contract and applicable statutes?",
+    "related_issue_ids": [
+     "I6"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

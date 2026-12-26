@@ -1,0 +1,157 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 2019,
+ "completion_tokens": 2183,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "I was removed from my job without notice. I worked for an organisation for several years, but I am unsure which employment laws apply to my position.",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query does not mention any location, currency, or statute that would identify a jurisdiction.",
+  "areas_of_law": [
+   "Employment law",
+   "Labor law"
+  ],
+  "facts_provided": [
+   "I was removed from my job without notice.",
+   "I worked for an organisation for several years.",
+   "I am unsure which employment laws apply to my position."
+  ],
+  "assumptions": [
+   "Assume Indian employment law applies for research purposes.",
+   "Assume the employee was engaged in a continuous employment relationship (not a short‑term casual arrangement).",
+   "Assume the employee was not covered by a specific sectoral law that would override general labor statutes."
+  ],
+  "information_gaps": [
+   "Exact nature of the employment contract (permanent, fixed‑term, contractual, casual).",
+   "Whether a written notice or termination letter was given.",
+   "The specific industry or sector of the employer.",
+   "The state or union territory (relevant for state‑specific Shops and Establishments Acts).",
+   "Any disciplinary or performance issues preceding termination.",
+   "Whether the employee was a \"workman\" under the Industrial Disputes Act.",
+   "Details of any prior service benefits (e.g., gratuity, provident fund).",
+   "Whether the employer cited any statutory reason for termination."
+  ],
+  "key_facts": {
+   "relationship": "my employer (organisation)",
+   "event": "removed from my job without notice",
+   "topic": "which employment laws apply to my position"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Was the termination without notice lawful under the applicable employment statutes?",
+    "why_it_matters": "Determines whether the employer breached statutory or contractual obligations, affecting the employee's right to remedies."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Which specific Indian employment statutes and regulations govern the employee's position?",
+    "why_it_matters": "Identifies the correct legal framework to assess the termination and any entitlements."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What remedies (e.g., compensation, reinstatement, notice pay) are available to the employee if the termination is unlawful?",
+    "why_it_matters": "Guides the employee on potential relief and the steps needed to enforce rights."
+   }
+  ],
+  "key_concepts": [
+   "termination without notice",
+   "notice period",
+   "employment contract",
+   "industrial dispute",
+   "shop and establishment regulations",
+   "service tenure",
+   "statutory remedies",
+   "unfair termination",
+   "retrenchment"
+  ],
+  "provision_leads": [
+   {
+    "act": "Industrial Disputes Act, 1947",
+    "section": "25",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 25 deals with termination of service of workmen and the requirement of notice or compensation."
+   },
+   {
+    "act": "Shops and Establishments Act",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "State‑specific Acts regulate notice periods and termination for employees in shops, commercial establishments, and offices."
+   },
+   {
+    "act": "The Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 73 provides for compensation for breach of contract, which may apply to employment contracts."
+   },
+   {
+    "act": "Payment of Gratuity Act, 1972",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Gratuity entitlement may arise on termination after a certain period of service."
+   },
+   {
+    "act": "Code on Wages, 2019",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "The Code consolidates wage and notice period provisions across various labour statutes."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "Under Indian law, what are the statutory requirements for notice or compensation when terminating a workman's service?",
+    "related_issue_ids": [
+     "I1",
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Which Indian statutes (central and state) apply to an employee who has worked several years for an organisation in the private sector?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "regulation_or_rules",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "If the termination was unlawful, what remedies (notice pay, compensation, reinstatement, gratuity) are available to the employee under Indian labour law?",
+    "related_issue_ids": [
+     "I1",
+     "I3"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

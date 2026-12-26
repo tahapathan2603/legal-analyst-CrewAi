@@ -1,0 +1,192 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 2001,
+ "completion_tokens": 2979,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "My landlord is causing me trouble. Can I do anything?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query does not mention any location, currency, or statute that would indicate a specific jurisdiction.",
+  "areas_of_law": [
+   "Property law",
+   "Tenancy law",
+   "Civil law",
+   "Criminal law"
+  ],
+  "facts_provided": [
+   "My landlord is causing me trouble."
+  ],
+  "assumptions": [
+   "The user is a tenant in a residential lease.",
+   "The landlord's conduct breaches tenancy obligations.",
+   "The user seeks remedies under Indian law (assumed jurisdiction).",
+   "No written lease terms are known.",
+   "The dispute is civil in nature."
+  ],
+  "information_gaps": [
+   "Specific nature of the landlord's trouble (e.g., harassment, illegal entry, non‑return of deposit, rent increase).",
+   "Whether there is a written lease agreement and its terms.",
+   "Notice given by either party, if any.",
+   "Location of the property (state, city) to identify applicable rent control statutes.",
+   "Any prior communications or warnings between the parties.",
+   "Whether the landlord's actions constitute a criminal offence."
+  ],
+  "key_facts": {
+   "relationship": "my landlord",
+   "event": "causing me trouble",
+   "topic": "tenant rights"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What legal remedies are available to a tenant when a landlord is causing trouble?",
+    "why_it_matters": "Identifying possible actions the tenant can take is essential to answer the query."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Does the landlord's conduct amount to harassment or illegal eviction under applicable tenancy law?",
+    "why_it_matters": "Classification determines the appropriate legal pathway and remedies."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "Can the tenant terminate the tenancy and claim damages for the landlord's misconduct?",
+    "why_it_matters": "Understanding termination rights and compensation is crucial for the tenant's options."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What procedural steps must the tenant follow to seek relief (e.g., notice, filing suit, complaint to rent control authority)?",
+    "why_it_matters": "Procedural compliance is required for any remedy to be effective."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "Are there any criminal provisions that the tenant can invoke against the landlord's conduct?",
+    "why_it_matters": "Criminal remedies may be available if the landlord's behavior constitutes an offence."
+   }
+  ],
+  "key_concepts": [
+   "Landlord‑tenant relationship",
+   "Harassment",
+   "Quiet enjoyment",
+   "Illegal eviction",
+   "Security deposit",
+   "Notice period",
+   "Termination of tenancy",
+   "Damages",
+   "Specific performance",
+   "Rent control",
+   "Criminal intimidation"
+  ],
+  "provision_leads": [
+   {
+    "act": "Transfer of Property Act, 1882",
+    "section": "108",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 108 deals with rights and liabilities of landlord and tenant, relevant to landlord misconduct."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 73 provides for damages for breach of contract, applicable to lease agreements."
+   },
+   {
+    "act": "Rent Control Act (state specific)",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "State rent control statutes regulate landlord‑tenant relations and remedies for harassment."
+   },
+   {
+    "act": "Specific Relief Act, 1963",
+    "section": "10",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "Section 10 deals with specific performance of contracts, may be relevant for enforcing lease terms."
+   },
+   {
+    "act": "Indian Penal Code, 1860",
+    "section": "506",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "Section 506 covers criminal intimidation, could apply if landlord threatens the tenant."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What are the statutory and case law remedies for tenants facing landlord misconduct in India?",
+    "related_issue_ids": [
+     "I1",
+     "I2",
+     "I3"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What constitutes harassment or illegal eviction under the Transfer of Property Act and state Rent Control Acts?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What are the procedures for terminating a tenancy and claiming damages under Indian law?",
+    "related_issue_ids": [
+     "I3",
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What notice requirements and administrative remedies exist under state Rent Control Acts?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "government_notification"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "Which sections of the Indian Penal Code can be invoked for landlord intimidation or harassment?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "case_law"
+    ]
+   }
+  ]
+ }
+}

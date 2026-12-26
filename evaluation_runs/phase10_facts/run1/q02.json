@@ -1,0 +1,181 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 2020,
+ "completion_tokens": 2376,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "A homebuyer paid for an apartment, but the developer has delayed possession beyond the promised date. What statutory remedies may be available, including refund and interest?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "No jurisdiction explicitly stated or clearly implied in the query.",
+  "areas_of_law": [
+   "Real Estate law",
+   "Contract law",
+   "Consumer law"
+  ],
+  "facts_provided": [
+   "A homebuyer paid for an apartment, but the developer has delayed possession beyond the promised date."
+  ],
+  "assumptions": [
+   "The transaction is governed by Indian law.",
+   "The developer is a real estate developer covered by RERA or similar statutes.",
+   "The buyer paid the full purchase price before possession was due.",
+   "The promised possession date was a specific date agreed in the contract.",
+   "The buyer seeks statutory remedies rather than contractual negotiation."
+  ],
+  "information_gaps": [
+   "Exact date of contract and promised possession date",
+   "Amount paid and whether any part was paid as advance",
+   "Whether the project is registered under the Real Estate (Regulation and Development) Act, 2016",
+   "Whether the buyer has issued a formal notice of breach to the developer",
+   "Whether the contract contains a specific interest clause for delayed possession",
+   "State in which the property is located (relevant for jurisdiction of consumer courts)",
+   "Whether any escrow or bank guarantee was provided"
+  ],
+  "key_facts": {
+   "relationship": "homebuyer and developer",
+   "event": "delayed possession beyond the promised date",
+   "topic": "statutory remedies including refund and interest"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What statutory remedies are available to a homebuyer for delayed possession of an apartment under Indian law?",
+    "why_it_matters": "Identifies the overall legal framework the buyer can rely on to obtain relief."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Does the Real Estate (Regulation and Development) Act, 2016 provide for refund of consideration and interest in case of delayed possession?",
+    "why_it_matters": "RERA is the primary statute governing real‑estate projects and may contain specific relief provisions."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "Can the buyer claim interest on the amount paid under the Indian Contract Act, 1872 for delay in performance?",
+    "why_it_matters": "Section 73 of the Contract Act is a general source of damages and interest for breach of contract."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "Are there remedies under the Consumer Protection Act, 2019 for delayed possession by a developer?",
+    "why_it_matters": "The buyer may be treated as a consumer and can approach consumer courts for relief."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "What procedural steps must the buyer follow to claim these statutory remedies (e.g., notice, filing complaint, jurisdiction)?",
+    "why_it_matters": "Procedural compliance is essential for any statutory remedy to be enforceable."
+   }
+  ],
+  "key_concepts": [
+   "Delayed possession",
+   "Refund of consideration",
+   "Interest on delayed performance",
+   "RERA (Real Estate (Regulation and Development) Act, 2016)",
+   "Indian Contract Act, 1872 – Section 73",
+   "Consumer Protection Act, 2019 – consumer grievance redressal",
+   "Notice of breach",
+   "Consumer court jurisdiction",
+   "Escrow account"
+  ],
+  "provision_leads": [
+   {
+    "act": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "18",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 18 deals with refund of amount and interest where the developer fails to deliver possession on time."
+   },
+   {
+    "act": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "15",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 15 prescribes the time‑frame for possession and consequences of delay."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 73 provides for compensation for loss or damage caused by breach, including interest."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "2(1)(g)",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Defines a consumer and may bring the buyer within the Act's remedial scheme."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "14",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 14 outlines the procedure for filing a complaint before a consumer dispute redressal commission."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What remedies (refund, interest, specific performance) does RERA provide when a developer fails to deliver possession on the agreed date?",
+    "related_issue_ids": [
+     "I1",
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "How does Section 73 of the Indian Contract Act, 1872 apply to delayed possession claims and calculation of interest?",
+    "related_issue_ids": [
+     "I1",
+     "I3"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What reliefs are available under the Consumer Protection Act, 2019 for a homebuyer facing delayed possession, and what is the jurisdiction of consumer courts?",
+    "related_issue_ids": [
+     "I1",
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What procedural steps (notice, filing, jurisdiction) must a homebuyer follow to invoke RERA, Contract Act, or Consumer Protection Act remedies?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

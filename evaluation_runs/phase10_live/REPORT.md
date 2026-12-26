@@ -20,3 +20,7 @@ Tokens by step: analyst 4,096, picker 3,403, researcher 4,572. No failed request
 - Weak: section 5 is listed as a way to extend the time for recovering a loan. The finding says it covers appeals and applications, but not that a suit is outside it.
 
 This is the problem planned for Phase 10.5 (conditions stated with each finding). Finding the right sections does not fix it.
+
+# Phase 10.4: q09, a query without enough facts
+
+26 December 2026, Groq directly, one run. The Flow stopped with `needs_clarification` after one request (4,121 tokens, 4.7 s). It asked who the other person is to the user, what happened, and when. India Code was not asked and no findings were written. Before this change q09 went on to research five guessed Acts.

@@ -1,0 +1,186 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 2003,
+ "completion_tokens": 2552,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "My bike was stolen from outside my house. What should I do?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query does not mention any location, currency, or statute that would indicate a specific jurisdiction.",
+  "areas_of_law": [
+   "Criminal Law",
+   "Property Law",
+   "Motor Vehicle Law",
+   "Civil Procedure"
+  ],
+  "facts_provided": [
+   "My bike was stolen from outside my house."
+  ],
+  "assumptions": [
+   "Assume the incident occurred in India.",
+   "Assume the bike is a motor vehicle (motorcycle) subject to the Motor Vehicles Act.",
+   "Assume the user seeks both criminal and civil remedies."
+  ],
+  "information_gaps": [
+   "Exact location (city/state) of the theft.",
+   "Date on which the theft occurred.",
+   "Whether the bike is registered and its registration details.",
+   "Whether the victim has insurance for the bike.",
+   "Whether an FIR has already been filed with the police.",
+   "Any witnesses, CCTV footage, or other evidence."
+  ],
+  "key_facts": {
+   "relationship": "my bike",
+   "event": "bike was stolen from outside my house",
+   "topic": "bike theft"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What criminal remedies are available for a stolen bike?",
+    "why_it_matters": "Identifies the legal avenues for prosecution and potential recovery."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What procedural steps should the victim take to report the theft and aid investigation?",
+    "why_it_matters": "Ensures the victim follows correct process to maximize chances of recovery and legal redress."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "Can the victim claim compensation from the police, the state, or through insurance for the stolen bike?",
+    "why_it_matters": "Addresses the victim's right to financial restitution."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "Is there a civil remedy to recover the bike or its monetary value?",
+    "why_it_matters": "Provides an alternative route if criminal proceedings do not result in recovery."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "Are there any limitation periods for filing a criminal complaint or a civil claim for bike theft?",
+    "why_it_matters": "Ensures the victim acts within statutory time limits to preserve rights."
+   }
+  ],
+  "key_concepts": [
+   "Theft (IPC Sec. 379)",
+   "First Information Report (FIR) under CrPC Sec. 154",
+   "Police investigation procedures",
+   "Compensation under Motor Vehicles Act, 1988",
+   "Insurance claim process",
+   "Civil suit for recovery of property",
+   "Limitation period for criminal and civil actions"
+  ],
+  "provision_leads": [
+   {
+    "act": "Indian Penal Code, 1860",
+    "section": "379",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Defines theft, directly applicable to a stolen bike."
+   },
+   {
+    "act": "Indian Penal Code, 1860",
+    "section": "380",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Covers theft of motor vehicle or property in a dwelling house, may be relevant if bike qualifies as motor vehicle."
+   },
+   {
+    "act": "Criminal Procedure Code, 1973",
+    "section": "154",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Mandates filing of an FIR for cognizable offences like theft."
+   },
+   {
+    "act": "Motor Vehicles Act, 1988",
+    "section": "140",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Provides for compensation to owners of motor vehicles for loss or damage."
+   },
+   {
+    "act": "Indian Evidence Act, 1872",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Governs admissibility of evidence such as CCTV footage or witness statements."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What criminal procedures should a victim of bike theft follow under Indian law?",
+    "related_issue_ids": [
+     "I1",
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What are the applicable theft provisions and penalties for a stolen motorbike under the Indian Penal Code?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "How can a victim claim compensation for a stolen bike under the Motor Vehicles Act or through insurance?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What civil remedies are available to recover the bike or its monetary value?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "What are the limitation periods for filing an FIR or a civil claim for bike theft?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,214 @@
+{
+ "provider": "groq",
+ "prompt_tokens": 2005,
+ "completion_tokens": 2504,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "We had an agreement and the other side did not follow it. What now?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query provides no location, currency, or statutory references to infer jurisdiction.",
+  "areas_of_law": [
+   "Contract law"
+  ],
+  "facts_provided": [
+   "We had an agreement and the other side did not follow it."
+  ],
+  "assumptions": [
+   "Indian law will be applied to the dispute (assumed for research).",
+   "The agreement was intended to create legal relations.",
+   "Both parties were competent to contract.",
+   "Consideration existed for the agreement.",
+   "The breach is material and gives rise to a remedy."
+  ],
+  "information_gaps": [
+   "Exact nature of the agreement (goods, services, employment, etc.).",
+   "Whether the agreement was written, oral, or partly written.",
+   "Full terms of the contract, including obligations of each side.",
+   "Specific actions (or inactions) constituting the breach.",
+   "Any notice or demand made by the aggrieved party.",
+   "Whether any statutory regime (e.g., Sale of Goods Act) specifically governs the subject matter.",
+   "Desired remedy (damages, specific performance, rescission, etc.).",
+   "Date of the agreement and of the breach to assess limitation period.",
+   "Jurisdictional facts (place of performance, parties' residence)."
+  ],
+  "key_facts": {
+   "relationship": null,
+   "event": "did not follow it",
+   "topic": "agreement"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Does the agreement satisfy the requirements of a valid contract under Indian law?",
+    "why_it_matters": "Establishing validity is prerequisite to any remedy."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What remedies are available for breach of a contract under Indian law?",
+    "why_it_matters": "The user needs to know the options to enforce rights."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "Is specific performance an appropriate remedy for the breach in this case?",
+    "why_it_matters": "Specific performance may be preferred over monetary damages for certain contracts."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What is the limitation period for filing a suit for breach of contract?",
+    "why_it_matters": "Timeliness affects the ability to enforce the contract."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "Do any special statutes (e.g., Sale of Goods Act, 1930) apply to the agreement?",
+    "why_it_matters": "Special statutes may modify the general contract remedies."
+   }
+  ],
+  "key_concepts": [
+   "contract formation",
+   "offer and acceptance",
+   "consideration",
+   "free consent",
+   "breach of contract",
+   "remedies for breach",
+   "specific performance",
+   "damages",
+   "limitation period"
+  ],
+  "provision_leads": [
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "10",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Defines when an agreement becomes a contract."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "11",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Sets competence of parties to contract."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "12",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Deals with free consent."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "13",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Covers lawful consideration."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Provides for compensation for loss or damage caused by breach."
+   },
+   {
+    "act": "Specific Relief Act, 1963",
+    "section": "10",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Governs specific performance of contracts."
+   },
+   {
+    "act": "Limitation Act, 1963",
+    "section": "25",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Specifies limitation period for suits relating to contracts."
+   },
+   {
+    "act": "Sale of Goods Act, 1930",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "May apply if the agreement involves sale of goods."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What are the essential elements required for a valid contract under the Indian Contract Act, 1872?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary",
+     "case_law"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What remedies does Section 73 of the Indian Contract Act, 1872 provide for breach of contract?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "When is specific performance available under the Specific Relief Act, 1963, and what are its limitations?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What is the limitation period for filing a suit for breach of contract under the Limitation Act, 1963?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "Does the Sale of Goods Act, 1930 apply to the agreement, and if so, what additional remedies does it provide?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

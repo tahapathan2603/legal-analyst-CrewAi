@@ -82,6 +82,9 @@ Q09 = "Someone treated me unfairly and caused me financial loss. Can I take lega
     ("I have a problem with a company.", {"relationship": "I and the company", "event": "have a problem with a company",
                                           "topic": "company dispute"}, [EVENT]),  # seen live, without the topic
     ("He will not return my deposit.", {"event": "will not return my deposit"}, [RELATIONSHIP]),
+    # seen live: a lease, a job and a sale are all agreements
+    ("We had an agreement and the other side did not follow it.", {"event": "did not follow it", "topic": "agreement"},
+     [RELATIONSHIP, EVENT]),
 ])
 def test_what_is_missing_is_asked_for(vague_plan, query, quotes, missing):
     decision = decide(vague_plan, query, **quotes)
@@ -94,6 +97,7 @@ def test_what_is_missing_is_asked_for(vague_plan, query, quotes, missing):
     ("My bike was stolen.", {"event": "My bike was stolen"}, "stole"),  # nobody knows the thief
     ("How do I get bail?", {"topic": "bail"}, "bail"),
     ("How can I get divorced?", {"topic": "divorce"}, "divorce"),
+    ("Is a spoken agreement binding?", {"topic": "spoken agreement"}, "spoken"),
     ("My employer fired me.", {"relationship": "My employer", "event": "fired me"}, "fired"),
     ("Explain section 74 of the Indian Contract Act, 1872", {}, "names an Act or a section"),
     ("Did they breach the Indian Contract Act?", {}, "names an Act or a section"),

@@ -1,0 +1,209 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 2042,
+ "completion_tokens": 2919,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "A contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach. Separately, a homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.",
+  "jurisdiction": "India",
+  "jurisdiction_basis": "inferred_from_query",
+  "jurisdiction_reason": "The query mentions RERA, an Indian statute, indicating Indian law.",
+  "areas_of_law": [
+   "Contract law",
+   "Real Estate law",
+   "Consumer protection law"
+  ],
+  "facts_provided": [
+   "A contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach.",
+   "A homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA."
+  ],
+  "assumptions": [
+   "Indian law governs the contract between the contractor and the customer.",
+   "The contract is for services/works and is governed by the Indian Contract Act, 1872.",
+   "The homebuyer’s purchase agreement is covered by the Real Estate (Regulation and Development) Act, 2016 (RERA).",
+   "The developer is a registered real estate promoter under RERA.",
+   "The customer and homebuyer have paid consideration for the respective contracts."
+  ],
+  "information_gaps": [
+   "Exact terms of the contractor‑customer contract (scope, timeline, price, penalty clause).",
+   "Whether any notice of breach has been given and the response of the contractor.",
+   "Whether the contract contains an arbitration or jurisdiction clause.",
+   "Exact date of possession promised to the homebuyer and the actual date of possession.",
+   "Whether the homebuyer has paid the full purchase price or part thereof.",
+   "Whether the developer has complied with other RERA filing and registration requirements."
+  ],
+  "key_facts": {
+   "relationship": "customer and contractor; homebuyer and developer",
+   "event": "contractor has failed to complete work according to the agreed contract; homebuyer has experienced delayed possession of an apartment",
+   "topic": "claim compensation for breach; rights to refund and interest under RERA"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What remedies are available to a customer when a contractor fails to complete work under the contract?",
+    "why_it_matters": "Identifying the correct remedy is essential to advise the customer on how to pursue compensation."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "How is compensation for breach of contract calculated under Indian law?",
+    "why_it_matters": "The amount of compensation determines the customer's recoverable loss."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "Can the customer seek specific performance for incomplete contractual work in India?",
+    "why_it_matters": "Specific performance may be a preferred remedy if monetary compensation is inadequate."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What rights does a homebuyer have under RERA when possession of an apartment is delayed?",
+    "why_it_matters": "Understanding statutory rights guides the homebuyer on possible reliefs."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "Is the developer liable to refund the amount paid and pay interest for delayed possession under RERA?",
+    "why_it_matters": "Refund and interest are primary monetary remedies for the homebuyer."
+   },
+   {
+    "issue_id": "I6",
+    "issue": "What is the applicable rate and method for calculating interest on refunds under RERA?",
+    "why_it_matters": "Accurate interest calculation is needed to quantify the homebuyer’s entitlement."
+   }
+  ],
+  "key_concepts": [
+   "Breach of contract",
+   "Compensation/damages",
+   "Specific performance",
+   "Indian Contract Act, 1872",
+   "Section 73 – compensation for loss or damage",
+   "Section 74 – penalty and damages",
+   "Real Estate (Regulation and Development) Act, 2016 (RERA)",
+   "Delayed possession",
+   "Refund of consideration",
+   "Statutory interest",
+   "Consumer protection"
+  ],
+  "provision_leads": [
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 73 deals with compensation for loss or damage caused by breach of contract."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "74",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 74 addresses damages where a penalty is stipulated in the contract."
+   },
+   {
+    "act": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "12",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 12 defines the developer's obligation to deliver possession within the agreed time."
+   },
+   {
+    "act": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "15",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 15 provides for refund of the amount paid and interest if possession is delayed."
+   },
+   {
+    "act": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "18",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 18 outlines penalties for non‑compliance, including delayed possession."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "Identify statutory and case law remedies for breach of contract by a contractor in India.",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Determine the measure of damages/compensation under the Indian Contract Act for non‑performance of services.",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "Assess the availability of specific performance as a remedy for incomplete contractual work in India.",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Outline homebuyer rights under RERA 2016 when possession is delayed.",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "regulation_or_rules",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "Establish whether RERA mandates refund of consideration and interest for delayed possession.",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q6",
+    "question": "Identify the interest rate and calculation method prescribed by RERA for refunds due to delayed possession.",
+    "related_issue_ids": [
+     "I6"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

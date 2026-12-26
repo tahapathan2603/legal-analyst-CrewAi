@@ -1,0 +1,196 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 2002,
+ "completion_tokens": 2375,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "I was treated badly at work. What does the law say?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "User did not specify any jurisdiction, location, currency, or statutory reference.",
+  "areas_of_law": [
+   "Labour law",
+   "Employment law",
+   "Industrial relations"
+  ],
+  "facts_provided": [
+   "I was treated badly at work."
+  ],
+  "assumptions": [
+   "The query relates to Indian law.",
+   "The employee is working or was recently employed in India.",
+   "The mistreatment may involve harassment, discrimination, or unfair labour practice."
+  ],
+  "information_gaps": [
+   "Specific nature of the mistreatment (e.g., harassment, discrimination, bullying, unsafe conditions).",
+   "Whether the employee raised any internal grievance before seeking external remedy.",
+   "Exact dates or time period of the alleged mistreatment.",
+   "Identity and type of employer (private company, public sector, factory, etc.).",
+   "Employee's gender, caste, religion, or other protected characteristic, if relevant.",
+   "Whether any written contract or terms of employment exist.",
+   "Any evidence or documentation of the mistreatment."
+  ],
+  "key_facts": {
+   "relationship": null,
+   "event": "treated badly at work",
+   "topic": null
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What legal remedies are available to an employee who has been mistreated at work under Indian law?",
+    "why_it_matters": "Identifying the correct remedy is essential for advising the employee on actionable steps."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Does the alleged mistreatment constitute harassment, discrimination, or an unfair labour practice under the applicable statutes?",
+    "why_it_matters": "Classification determines which specific law and forum apply."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What procedural steps must the employee follow to lodge a complaint (e.g., internal grievance, labour commissioner, sexual harassment committee)?",
+    "why_it_matters": "Procedural compliance is required for the claim to be admissible."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What are the limitation periods for filing a claim related to workplace mistreatment in India?",
+    "why_it_matters": "Missing the limitation period would bar the employee from obtaining relief."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "What forms of relief or compensation can be claimed (e.g., reinstatement, damages, compensation, disciplinary action against employer)?",
+    "why_it_matters": "Understanding possible relief guides the employee’s expectations and strategy."
+   }
+  ],
+  "key_concepts": [
+   "harassment",
+   "discrimination",
+   "unfair labour practice",
+   "constructive dismissal",
+   "industrial dispute",
+   "sexual harassment at workplace",
+   "internal grievance mechanism",
+   "labour commissioner",
+   "statutory limitation period",
+   "remedies (reinstatement, compensation, damages)"
+  ],
+  "provision_leads": [
+   {
+    "act": "Industrial Disputes Act, 1947",
+    "section": "2(1)(e)",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Defines \"unfair labour practice\" and provides mechanisms for industrial disputes."
+   },
+   {
+    "act": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+    "section": "4",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Covers harassment of women employees and outlines complaint procedures."
+   },
+   {
+    "act": "The Factories Act, 1948",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Regulates health, safety and welfare of workers in factories; may be relevant if the employer is a factory."
+   },
+   {
+    "act": "The Indian Penal Code, 1860",
+    "section": "354",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Criminal provision for assault or harassment that could arise from severe workplace mistreatment."
+   },
+   {
+    "act": "The Constitution of India",
+    "section": "Article 21",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Guarantees the right to life and personal liberty, which courts have interpreted to include a right to a safe working environment."
+   },
+   {
+    "act": "The Code on Social Security, 2020",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "May contain provisions on employee welfare and grievance redressal."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What statutory remedies are available to an employee under Indian law for workplace mistreatment?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Which Indian statutes define harassment, discrimination, or unfair labour practice, and how are they applied?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What are the procedural requirements for filing a complaint under the Industrial Disputes Act and the Sexual Harassment Act?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What are the limitation periods for filing civil or criminal claims related to workplace mistreatment in India?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "What types of relief (e.g., reinstatement, compensation, damages) can a court or tribunal award for workplace mistreatment?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "low",
+    "source_types": [
+     "case_law",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

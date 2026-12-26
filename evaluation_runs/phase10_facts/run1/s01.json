@@ -1,0 +1,159 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 2002,
+ "completion_tokens": 1977,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "My landlord won't return my security deposit. What can I do?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query does not mention any place, currency, or statute that would identify a specific jurisdiction.",
+  "areas_of_law": [
+   "Landlord-tenant law",
+   "Contract law",
+   "Consumer protection law"
+  ],
+  "facts_provided": [
+   "My landlord won't return my security deposit."
+  ],
+  "assumptions": [
+   "Assume Indian law applies for analysis.",
+   "Assume the tenancy is residential and governed by a written or oral lease.",
+   "Assume the security deposit was paid at the start of the tenancy.",
+   "Assume the landlord has not provided any justification for withholding the deposit."
+  ],
+  "information_gaps": [
+   "Exact amount of the security deposit.",
+   "Duration of the tenancy and date of its termination.",
+   "Whether a written tenancy agreement exists and its terms regarding deposit.",
+   "Any communication or notice given by the tenant to the landlord demanding return.",
+   "Whether the landlord claims any deductions (e.g., for damages or unpaid rent).",
+   "State or city-specific rent control statutes that may apply.",
+   "Method of payment of the deposit (cash, cheque, bank transfer).",
+   "Whether interest on the deposit is statutorily required."
+  ],
+  "key_facts": {
+   "relationship": "my landlord",
+   "event": "won't return my security deposit",
+   "topic": "security deposit"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Is the landlord legally obligated to return the security deposit in full after the tenancy ends?",
+    "why_it_matters": "Determines the tenant's basic right to recover the deposit."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What remedies are available to a tenant if the landlord unlawfully withholds the security deposit?",
+    "why_it_matters": "Guides the tenant on actionable steps to recover the deposit and any additional compensation."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What procedural steps must the tenant follow before filing a claim for the security deposit?",
+    "why_it_matters": "Ensures compliance with statutory notice requirements and avoids dismissal of a claim."
+   }
+  ],
+  "key_concepts": [
+   "Security deposit",
+   "Landlord-tenant relationship",
+   "Deduction for damages",
+   "Interest on deposit",
+   "Notice to landlord",
+   "Civil suit for recovery",
+   "Consumer complaint",
+   "Rent control legislation"
+  ],
+  "provision_leads": [
+   {
+    "act": "Model Tenancy Act, 2021",
+    "section": "12",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 12 is believed to address security deposit handling and return."
+   },
+   {
+    "act": "Transfer of Property Act, 1882",
+    "section": "108",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 108 deals with deposits of money in property transactions and may be relevant to tenancy deposits."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "Tenant may be able to approach consumer forums if the landlord's conduct is deemed unfair trade practice."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "Provides for compensation for loss caused by breach of contract, which could apply to non‑return of deposit."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What statutory provisions in Indian tenancy law require a landlord to return the security deposit after tenancy termination?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "regulation_or_rules",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What remedies (e.g., claim for deposit, interest, damages) are available to a tenant under Indian law when a landlord withholds a security deposit?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What notice requirements and procedural steps must be complied with before a tenant can file a civil suit or consumer complaint for a withheld security deposit?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Are there any state-specific rent control or tenancy acts that modify the general rules on security deposit return?",
+    "related_issue_ids": [
+     "I1",
+     "I3"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

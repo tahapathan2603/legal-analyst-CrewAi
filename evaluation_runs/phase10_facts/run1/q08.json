@@ -1,0 +1,281 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 5074,
+ "completion_tokens": 8812,
+ "requests": 3,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "How can a consumer file a complaint before the appropriate consumer commission, and what options are available if the decision is unfavourable?",
+  "jurisdiction": "India",
+  "jurisdiction_basis": "inferred_from_query",
+  "jurisdiction_reason": "The query mentions a consumer commission, which in India refers to District/State/National Consumer Dispute Redressal Commissions under the Consumer Protection Act, 2019.",
+  "areas_of_law": [
+   "Consumer law",
+   "Administrative law",
+   "Procedural law"
+  ],
+  "facts_provided": [],
+  "assumptions": [
+   "The consumer is located in India and seeks relief under Indian law.",
+   "The term “appropriate consumer commission” refers to the District, State or National Consumer Dispute Redressal Commission as defined in the Consumer Protection Act, 2019.",
+   "The consumer wants to know the filing procedure and post‑decision remedies such as appeal, revision, review, or execution.",
+   "No specific dispute value, goods/services type, or parties' locations are provided."
+  ],
+  "information_gaps": [
+   "Value of the dispute to determine the correct commission jurisdiction.",
+   "Nature of the goods or services involved, which may affect specific provisions.",
+   "Residency or location of the consumer and opposite party for territorial jurisdiction.",
+   "Whether the consumer belongs to a protected class (minor, senior citizen, etc.).",
+   "If any prior consumer complaint or litigation has been initiated.",
+   "Exact date of the adverse decision to calculate appeal/revision time‑limits.",
+   "Whether the consumer wishes to pursue alternative remedies such as mediation or arbitration.",
+   "Current status of e‑filing facilities in the relevant jurisdiction."
+  ],
+  "key_facts": {
+   "relationship": null,
+   "event": null,
+   "topic": "How can a consumer file a complaint before the appropriate consumer commission, and what options are available if the decision is unfavourable?"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What is the step‑by‑step procedure for a consumer to file a complaint before the appropriate consumer commission in India?",
+    "why_it_matters": "Understanding the filing process is essential for the consumer to initiate redress."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What remedies or options are available to a consumer if the decision of the consumer commission is unfavourable?",
+    "why_it_matters": "The consumer needs to know how to challenge or enforce the commission’s order."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "How is the “appropriate” commission determined based on pecuniary limits and territorial jurisdiction?",
+    "why_it_matters": "Correct jurisdiction affects where the complaint must be filed."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What are the statutory time‑limits for filing the original complaint and for filing an appeal, revision or review?",
+    "why_it_matters": "Missing deadlines can bar the consumer’s remedy."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "What are the procedural requirements regarding representation, fees, documentation, and e‑filing when filing a consumer complaint?",
+    "why_it_matters": "Compliance with procedural rules is necessary for the complaint to be accepted."
+   }
+  ],
+  "key_concepts": [
+   "Consumer definition under CPA 2019",
+   "District/State/National Consumer Dispute Redressal Commission",
+   "Pecuniary jurisdiction limits",
+   "Filing procedure (application, supporting documents, fees)",
+   "Appeal, revision, review, execution of orders",
+   "Limitation period for consumer complaints",
+   "E‑filing and electronic signatures",
+   "Protected classes (minor, senior citizen)"
+  ],
+  "provision_leads": [
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "12",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Defines \"consumer\" which is prerequisite to filing a complaint."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "14",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Provides the right of a consumer to file a complaint before the commission."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "15",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Sets jurisdictional limits for District, State and National Commissions."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "16",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Details the procedure for filing a complaint, including form and fees."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "18",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Covers appeal from District to State Commission."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "19",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Covers appeal from State to National Commission."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "20",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Provides for revision of orders by the National Commission."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "21",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Provides for review of orders by the same commission."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "22",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Covers execution of the commission’s orders."
+   },
+   {
+    "act": "Consumer Protection (Amendment) Act, 2020",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "Introduced amendments related to filing fees and e‑filing provisions."
+   },
+   {
+    "act": "Limitation Act, 1963",
+    "section": "5",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Sets limitation periods which may apply to filing consumer complaints."
+   },
+   {
+    "act": "Code of Civil Procedure, 1908",
+    "section": "36-38",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "Relevant to execution of orders issued by consumer commissions."
+   },
+   {
+    "act": "Consumer Protection (Regulation of Consumer Complaints) Rules, 2020",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Contains detailed procedural rules for filing complaints and e‑filing."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What are the exact procedural steps, required documents, fees and e‑filing options for filing a consumer complaint before the appropriate commission?",
+    "related_issue_ids": [
+     "I1",
+     "I5"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "regulation_or_rules",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "How is the appropriate commission (District, State, National) determined based on the dispute value and parties’ locations?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What are the statutory time‑limits for filing the original complaint and for filing an appeal, revision or review after an adverse decision?",
+    "related_issue_ids": [
+     "I4",
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What remedies are available if the commission’s decision is unfavourable, including appeal, revision, review, execution and alternative dispute resolution?",
+    "related_issue_ids": [
+     "I2",
+     "I4"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "What are the fee structures, exemptions and any recent amendments affecting filing costs?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q6",
+    "question": "Are there special procedural provisions for protected classes such as minors or senior citizens?",
+    "related_issue_ids": [
+     "I1",
+     "I5"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q7",
+    "question": "What is the current status of e‑filing infrastructure and digital signature requirements across Indian states?",
+    "related_issue_ids": [
+     "I1",
+     "I5"
+    ],
+    "priority": "low",
+    "source_types": [
+     "government_notification",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

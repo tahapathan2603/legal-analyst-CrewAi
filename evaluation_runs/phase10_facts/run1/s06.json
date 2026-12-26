@@ -1,0 +1,175 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 1995,
+ "completion_tokens": 2691,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "How do I get bail?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "User did not specify any jurisdictional indicator.",
+  "areas_of_law": [
+   "Criminal Law",
+   "Procedural Law"
+  ],
+  "facts_provided": [],
+  "assumptions": [
+   "Assume the query pertains to Indian law (Criminal Procedure Code, 1973).",
+   "Assume the person seeking bail has been arrested and is in custody."
+  ],
+  "information_gaps": [
+   "Nature of the alleged offence (bailable or non‑bailable).",
+   "Stage of the criminal proceeding (pre‑trial, after charge sheet, etc.).",
+   "Whether the applicant is seeking regular bail or anticipatory bail.",
+   "Specific jurisdiction or state court rules that may apply.",
+   "Any prior convictions or pending cases of the applicant.",
+   "Details of any bail applications already made or rejected."
+  ],
+  "key_facts": {
+   "relationship": null,
+   "event": "get bail",
+   "topic": "bail"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What is the procedure to obtain bail after arrest?",
+    "why_it_matters": "Understanding the steps is essential to guide the applicant through the legal process."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What criteria do courts use to decide whether to grant bail?",
+    "why_it_matters": "Eligibility determines the likelihood of success and informs the applicant's strategy."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What types of bail are available and when can each be applied?",
+    "why_it_matters": "Different bail types affect timing, requirements, and procedural routes."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "How does bail procedure differ for bailable versus non‑bailable offences?",
+    "why_it_matters": "Procedural differences impact the applicant's rights and the court's discretion."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "What conditions can be imposed on bail and what are the consequences of breaching them?",
+    "why_it_matters": "Knowing conditions and penalties helps the applicant comply and avoid further liability."
+   }
+  ],
+  "key_concepts": [
+   "bail",
+   "regular bail",
+   "anticipatory bail",
+   "bailable offence",
+   "non‑bailable offence",
+   "surety",
+   "court discretion",
+   "conditions of bail",
+   "breach of bail"
+  ],
+  "provision_leads": [
+   {
+    "act": "Criminal Procedure Code, 1973",
+    "section": "436",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 436 deals with bail for bailable offences."
+   },
+   {
+    "act": "Criminal Procedure Code, 1973",
+    "section": "437",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 437 deals with bail for non‑bailable offences."
+   },
+   {
+    "act": "Criminal Procedure Code, 1973",
+    "section": "438",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 438 provides for anticipatory bail."
+   },
+   {
+    "act": "Criminal Procedure Code, 1973",
+    "section": "439",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 439 allows release on bail after remand."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What are the procedural steps to apply for regular bail after arrest under the Indian Criminal Procedure Code?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What are the eligibility criteria and factors considered by Indian courts when deciding on bail applications?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What types of bail (regular, anticipatory, etc.) exist under Indian law and in what circumstances are they applicable?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "How does the bail procedure differ between bailable and non‑bailable offences under Indian law?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "What typical conditions are imposed on bail and what are the legal consequences of breaching them in India?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 1999,
+ "completion_tokens": 3072,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "Can my employer cut my salary without telling me?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "User did not specify jurisdiction and no clear indicators such as currency or statutes are present",
+  "areas_of_law": [
+   "Employment law",
+   "Labor law"
+  ],
+  "facts_provided": [
+   "User asks whether employer can cut salary without informing them"
+  ],
+  "assumptions": [
+   "Assume Indian jurisdiction for analysis",
+   "Assume employer-employee relationship governed by Indian labor statutes",
+   "Assume salary constitutes wages under the Payment of Wages Act or Code on Wages",
+   "Assume no collective bargaining agreement or specific contract clause addressing salary variation"
+  ],
+  "information_gaps": [
+   "Whether the salary reduction has already been implemented",
+   "Exact terms of the employment contract regarding salary changes",
+   "Whether any notice was given or consent obtained",
+   "State in India (relevant for Shops and Establishments Act)",
+   "Sector of employment (private, public, organized sector)",
+   "Existence of any standing orders or company policy on salary revisions"
+  ],
+  "key_facts": {
+   "relationship": "my employer",
+   "event": "cut my salary without telling me",
+   "topic": "salary reduction"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Can an employer unilaterally reduce an employee's salary under Indian law?",
+    "why_it_matters": "Determines if the employer's action is permissible without employee consent"
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Is prior notice required before an employer reduces salary?",
+    "why_it_matters": "Clarifies procedural requirements for lawful salary variation"
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What statutory protections exist against arbitrary salary cuts?",
+    "why_it_matters": "Identifies specific legal safeguards the employee can rely on"
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What remedies are available to an employee if salary is reduced without consent?",
+    "why_it_matters": "Guides the employee on possible legal recourse"
+   }
+  ],
+  "key_concepts": [
+   "salary reduction",
+   "unilateral variation of contract",
+   "notice requirement",
+   "wage definition",
+   "Payment of Wages Act",
+   "Code on Wages",
+   "Industrial Disputes Act",
+   "Shops and Establishments Act",
+   "employee rights",
+   "remedies"
+  ],
+  "provision_leads": [
+   {
+    "act": "Payment of Wages Act, 1936",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Contains provisions on permissible deductions and payment of wages which may limit salary reductions"
+   },
+   {
+    "act": "The Code on Wages, 2019",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Replaces Payment of Wages Act and defines wages and conditions for variation"
+   },
+   {
+    "act": "Industrial Disputes Act, 1947",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Provides mechanisms for settlement of disputes arising from changes in terms of employment"
+   },
+   {
+    "act": "Shops and Establishments Act (state specific)",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "State statutes often prescribe notice periods and conditions for wage changes for establishments"
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What does Indian law say about an employer's ability to unilaterally reduce salary?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Is prior notice required for salary reduction under the Payment of Wages Act or Code on Wages?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "Which statutes protect employees from arbitrary salary cuts and what are the specific provisions?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What legal remedies are available if salary is reduced without employee consent?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

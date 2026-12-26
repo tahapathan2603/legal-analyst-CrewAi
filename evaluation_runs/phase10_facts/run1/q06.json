@@ -1,0 +1,220 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 2020,
+ "completion_tokens": 3726,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "A seller signed an agreement to sell land, accepted an advance payment, and subsequently refused to complete the transaction. Can the buyer seek specific performance or compensation?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "Query does not mention any location, currency, or statutory reference.",
+  "areas_of_law": [
+   "Contract law",
+   "Property law",
+   "Specific relief"
+  ],
+  "facts_provided": [
+   "Seller signed an agreement to sell land.",
+   "Seller accepted an advance payment.",
+   "Seller subsequently refused to complete the transaction."
+  ],
+  "assumptions": [
+   "Indian law governs the contract.",
+   "The agreement is in writing and relates to immovable property.",
+   "The buyer has paid at least an advance amount as consideration.",
+   "No statutory restriction on transfer of the specific land.",
+   "The parties are competent to contract."
+  ],
+  "information_gaps": [
+   "Whether the sale agreement was executed in writing and registered as required.",
+   "Exact amount of consideration paid and whether full price was paid.",
+   "Any clause in the agreement limiting specific performance or prescribing damages.",
+   "Identity and status of the parties (e.g., Indian citizens, foreign nationals).",
+   "Whether the land is agricultural or residential and any related restrictions.",
+   "Whether any notice of breach was served and any time given to perform.",
+   "Whether the buyer has suffered actual loss or can prove loss of bargain.",
+   "Applicable limitation period for filing suit."
+  ],
+  "key_facts": {
+   "relationship": "seller and buyer",
+   "event": "signed an agreement to sell land, accepted an advance payment, and subsequently refused to complete the transaction",
+   "topic": "specific performance or compensation"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Is specific performance an available remedy for a buyer when a seller refuses to complete a land sale agreement?",
+    "why_it_matters": "Determines whether the buyer can compel the seller to transfer the land."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "If specific performance is not granted, what compensation/damages can the buyer claim for breach of a land sale contract?",
+    "why_it_matters": "Provides alternative relief for the buyer."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What statutory conditions must be satisfied for a court to grant specific performance in a contract for sale of immovable property?",
+    "why_it_matters": "Helps assess eligibility of the buyer's claim."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What defenses or limitations can a seller raise to avoid specific performance of a land sale agreement?",
+    "why_it_matters": "Identifies potential obstacles to the buyer's remedy."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "How are damages quantified for breach of a land sale agreement under Indian law?",
+    "why_it_matters": "Guides calculation of compensation."
+   }
+  ],
+  "key_concepts": [
+   "Specific performance",
+   "Damages",
+   "Sale of immovable property",
+   "Specific Relief Act, 1963",
+   "Transfer of Property Act, 1882",
+   "Indian Contract Act, 1872",
+   "Breach of contract",
+   "Equitable relief",
+   "Registration of sale deed",
+   "Limitation period"
+  ],
+  "provision_leads": [
+   {
+    "act": "Specific Relief Act, 1963",
+    "section": "10",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 10 deals with specific performance of contracts."
+   },
+   {
+    "act": "Specific Relief Act, 1963",
+    "section": "12",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 12 provides for damages in lieu of specific performance."
+   },
+   {
+    "act": "Transfer of Property Act, 1882",
+    "section": "54",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Defines sale of immovable property and its enforceability."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Statutory measure of damages for breach of contract."
+   },
+   {
+    "act": "Registration Act, 1908",
+    "section": "17",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Requirement of registration for sale of immovable property."
+   },
+   {
+    "act": "Limitation Act, 1963",
+    "section": "25",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "Limitation period for specific performance suits."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What does the Specific Relief Act, 1963 provide regarding specific performance of contracts for sale of immovable property?",
+    "related_issue_ids": [
+     "I1",
+     "I3"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What does the Transfer of Property Act, 1882 say about the nature of sale agreements for land and requirements for enforceability?",
+    "related_issue_ids": [
+     "I1",
+     "I3"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What does the Indian Contract Act, 1872, Section 73 state about damages for breach of contract?",
+    "related_issue_ids": [
+     "I2",
+     "I5"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What does the Specific Relief Act, 1963, Section 12 provide regarding damages in lieu of specific performance?",
+    "related_issue_ids": [
+     "I2",
+     "I5"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "What defenses under the Specific Relief Act or Transfer of Property Act can bar specific performance (e.g., impossibility, undue hardship)?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q6",
+    "question": "What is the limitation period for filing a suit for specific performance of a land sale contract under the Limitation Act, 1963?",
+    "related_issue_ids": [
+     "I1",
+     "I2"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "case_law"
+    ]
+   }
+  ]
+ }
+}

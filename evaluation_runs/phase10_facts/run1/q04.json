@@ -1,0 +1,201 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 2012,
+ "completion_tokens": 2318,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "My employer terminated my employment without prior notice or an explanation. What legal rights and remedies might apply under Indian law?",
+  "jurisdiction": "India",
+  "jurisdiction_basis": "stated_by_user",
+  "jurisdiction_reason": "User explicitly references Indian law.",
+  "areas_of_law": [
+   "Employment Law",
+   "Labour Law",
+   "Contract Law"
+  ],
+  "facts_provided": [
+   "My employer terminated my employment without prior notice or an explanation."
+  ],
+  "assumptions": [
+   "An employer-employee relationship existed.",
+   "The employee was not a casual or daily-wage worker exempt from statutory protections.",
+   "The termination was effective immediately.",
+   "The employee seeks remedies under Indian statutory and contractual law."
+  ],
+  "information_gaps": [
+   "Length of service and terms of the employment contract.",
+   "Whether the employee was covered by any state-specific Shops and Establishments Act.",
+   "Reason, if any, given by the employer for termination.",
+   "Whether any prior disciplinary proceedings were conducted.",
+   "Employee's salary level and any applicable gratuity or provident fund contributions."
+  ],
+  "key_facts": {
+   "relationship": "my employer",
+   "event": "terminated my employment without prior notice or an explanation",
+   "topic": "termination of employment"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Does Indian law require an employer to give notice or pay wages in lieu of notice before terminating an employee?",
+    "why_it_matters": "Determines whether the employer breached statutory notice requirements, forming the basis for a claim."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What remedies are available under the Industrial Disputes Act, 1947 for termination without notice?",
+    "why_it_matters": "The Act provides specific compensation and procedural safeguards for retrenchment and unfair dismissal."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "Can the employee enforce contractual notice provisions under the Indian Contract Act, 1872, and claim damages?",
+    "why_it_matters": "If the employment contract contains a notice clause, breach may give rise to damages."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What compensation (e.g., wages in lieu of notice, retrenchment compensation, gratuity) is payable on termination without notice?",
+    "why_it_matters": "Identifies the monetary relief the employee can claim."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "What procedural steps (e.g., prior inquiry, notice) must an employer follow before termination, and what are the consequences of non‑compliance?",
+    "why_it_matters": "Non‑compliance may render the termination illegal and affect the remedies available."
+   }
+  ],
+  "key_concepts": [
+   "notice period",
+   "unfair dismissal",
+   "retrenchment",
+   "termination without cause",
+   "compensation in lieu of notice",
+   "Industrial Disputes Act, 1947",
+   "Shops and Establishments Act",
+   "Indian Contract Act, 1872",
+   "severance pay",
+   "procedural fairness"
+  ],
+  "provision_leads": [
+   {
+    "act": "Industrial Disputes Act, 1947",
+    "section": "2(oo)",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Defines 'retrenchment' and the requirement of notice or compensation."
+   },
+   {
+    "act": "Industrial Disputes Act, 1947",
+    "section": "25",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Specifies notice period for termination of service."
+   },
+   {
+    "act": "Industrial Disputes Act, 1947",
+    "section": "33",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Provides for compensation in case of retrenchment without notice."
+   },
+   {
+    "act": "Shops and Establishments Act",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "State‑specific statutes often contain notice requirements for termination of employees in shops/establishments."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Deals with compensation for breach of contract, relevant if employment contract includes notice clause."
+   },
+   {
+    "act": "Payment of Gratuity Act, 1972",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "May apply if employee has completed requisite service period and is terminated."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What statutory notice periods are mandated for termination of employment under Indian labour law?",
+    "related_issue_ids": [
+     "I1",
+     "I5"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What compensation is prescribed by the Industrial Disputes Act, 1947 for termination without notice?",
+    "related_issue_ids": [
+     "I2",
+     "I4"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "How does the Indian Contract Act, 1872 apply to breach of contractual notice provisions in employment contracts?",
+    "related_issue_ids": [
+     "I3",
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What are the procedural safeguards (e.g., prior inquiry, notice) required before termination under Indian law, and what are the consequences of non‑compliance?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "Do state-specific Shops and Establishments Acts impose additional notice or compensation requirements for termination?",
+    "related_issue_ids": [
+     "I1",
+     "I4"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

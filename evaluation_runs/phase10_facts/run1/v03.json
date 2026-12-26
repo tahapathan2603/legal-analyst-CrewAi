@@ -1,0 +1,197 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 2002,
+ "completion_tokens": 3513,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "He refuses to give my money back. What are my options?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "User did not specify any location, currency, or statute.",
+  "areas_of_law": [
+   "Contract law",
+   "Civil Procedure",
+   "Consumer law",
+   "Criminal law"
+  ],
+  "facts_provided": [
+   "He refuses to give my money back."
+  ],
+  "assumptions": [
+   "Assume the dispute is a civil claim for recovery of a monetary debt.",
+   "Assume the parties are private individuals or entities in India.",
+   "Assume no written contract has been mentioned.",
+   "Assume the amount is not specified."
+  ],
+  "information_gaps": [
+   "Exact amount of money owed.",
+   "Existence of any written agreement or contract.",
+   "Nature of the transaction (loan, sale, services, etc.).",
+   "Whether any demand notice has been sent.",
+   "Whether the debt is evidenced by a negotiable instrument (cheque).",
+   "Identity and status of the debtor (individual, company).",
+   "Applicable jurisdiction (state court, small claims).",
+   "Any statutory remedies already attempted."
+  ],
+  "key_facts": {
+   "relationship": null,
+   "event": "refuses to give my money back",
+   "topic": "options for recovering money"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What legal remedies are available to a person whose counterpart refuses to repay money owed?",
+    "why_it_matters": "Identifies the possible courses of action for the user."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "When does a refusal to repay constitute a criminal offence versus a civil dispute?",
+    "why_it_matters": "Determines whether criminal prosecution is appropriate."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What procedural steps are required to initiate a civil money recovery claim in India?",
+    "why_it_matters": "Guides the user on how to start legal action."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "Which specific statutes (e.g., Negotiable Instruments Act, Consumer Protection Act) may apply based on the nature of the transaction?",
+    "why_it_matters": "Ensures the correct legal framework is used."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "What are the jurisdictional thresholds and appropriate forums (e.g., small claims court) for filing a money recovery suit?",
+    "why_it_matters": "Helps select the suitable court for efficiency."
+   }
+  ],
+  "key_concepts": [
+   "Debt recovery",
+   "Civil suit for recovery of money",
+   "Legal notice",
+   "Section 138 Negotiable Instruments Act",
+   "Consumer grievance redressal",
+   "Criminal cheating",
+   "Small claims court",
+   "Execution of decree"
+  ],
+  "provision_leads": [
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 73 deals with damages for breach of contract, relevant to unpaid money."
+   },
+   {
+    "act": "Code of Civil Procedure, 1908",
+    "section": "9",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 9 defines jurisdiction of civil courts for suits including money recovery."
+   },
+   {
+    "act": "Negotiable Instruments Act, 1881",
+    "section": "138",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 138 provides criminal liability for dishonour of cheques, may apply if debt is via cheque."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "If the transaction is a consumer transaction, the Act may provide a redressal mechanism."
+   },
+   {
+    "act": "Indian Penal Code, 1860",
+    "section": "420",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 420 defines cheating, which could be relevant if there is fraudulent intent."
+   },
+   {
+    "act": "Specific Relief Act, 1963",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "May provide specific performance or injunction in contract disputes."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What are the civil remedies (e.g., filing a suit, sending a legal notice) for recovering unpaid money in India?",
+    "related_issue_ids": [
+     "I1",
+     "I3"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Under what circumstances does refusal to repay become a criminal offence such as cheating or cheque bounce?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What are the procedural steps, including drafting a legal notice and filing a suit, for debt recovery under the Code of Civil Procedure?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Which statutes (e.g., Negotiable Instruments Act, Consumer Protection Act) apply based on the nature of the transaction?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "What are the monetary thresholds and appropriate forums (e.g., small claims court, district court) for filing a money recovery claim in India?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

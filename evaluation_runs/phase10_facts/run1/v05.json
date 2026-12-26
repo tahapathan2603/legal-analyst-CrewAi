@@ -1,0 +1,199 @@
+{
+ "provider": "groq",
+ "prompt_tokens": 2002,
+ "completion_tokens": 2880,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "Someone broke a promise to me and I suffered because of it.",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query provides no indication of location, currency, or statutes to infer a jurisdiction.",
+  "areas_of_law": [
+   "Contract law",
+   "Tort law"
+  ],
+  "facts_provided": [
+   "Someone broke a promise to me and I suffered because of it."
+  ],
+  "assumptions": [
+   "Assume Indian law applies for research purposes.",
+   "Assume the promise was intended to create legal obligations.",
+   "Assume the claimant seeks a civil remedy for the loss suffered."
+  ],
+  "information_gaps": [
+   "Nature and specific terms of the promise made.",
+   "Whether consideration was provided for the promise.",
+   "Whether the parties had legal capacity and gave free consent.",
+   "Whether the promise was oral or in writing.",
+   "Exact nature and quantifiable amount of the loss suffered.",
+   "Any written or electronic evidence of the promise.",
+   "Whether any statutory regime (e.g., consumer protection) is applicable.",
+   "Whether any steps were taken to enforce the promise before litigation.",
+   "Date of the promise and any relevant limitation period concerns."
+  ],
+  "key_facts": {
+   "relationship": null,
+   "event": "Someone broke a promise to me and I suffered because of it.",
+   "topic": "breach of promise"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Is a broken promise enforceable as a contract under Indian law?",
+    "why_it_matters": "Determines whether a contractual cause of action exists."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What are the essential elements required for a promise to constitute a valid contract under the Indian Contract Act, 1872?",
+    "why_it_matters": "Needed to assess the enforceability of the promise."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What remedies are available for breach of a valid contract or promise under Indian law?",
+    "why_it_matters": "Identifies the relief the claimant can seek."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "If the promise does not satisfy contract requirements, can the claimant claim damages under Indian tort law (e.g., deceit or negligent misrepresentation)?",
+    "why_it_matters": "Provides an alternative basis for recovery."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "What is the limitation period for filing a claim for breach of contract or related tort in India?",
+    "why_it_matters": "Ensures the claim is brought within the permissible time frame."
+   }
+  ],
+  "key_concepts": [
+   "Breach of contract",
+   "Promise",
+   "Consideration",
+   "Enforceable agreement",
+   "Specific performance",
+   "Damages",
+   "Quantum meruit",
+   "Estoppel",
+   "Contractual liability",
+   "Tort of deceit",
+   "Negligent misrepresentation",
+   "Limitation period"
+  ],
+  "provision_leads": [
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "10",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Defines when an agreement becomes a contract."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Provides remedy of damages for breach of contract."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "11",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Sets out competency of parties to contract."
+   },
+   {
+    "act": "Specific Relief Act, 1963",
+    "section": "10",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Governs specific performance as a remedy for breach of contract."
+   },
+   {
+    "act": "Limitation Act, 1963",
+    "section": "25",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Specifies limitation period for contract claims."
+   },
+   {
+    "act": "Indian Penal Code, 1860",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Contains provisions on cheating and fraud which may be relevant if the promise was obtained deceitfully."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "Does the broken promise give rise to a cause of action under the Indian Contract Act, 1872?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What are the essential elements of a valid contract under the Indian Contract Act, 1872?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What remedies, including damages and specific performance, are available for breach of a contract under Indian law?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "If the promise is not enforceable as a contract, can a claim be made under Indian tort law for deceit or negligent misrepresentation?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "What is the limitation period for filing a breach of contract or related tort claim under Indian law?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,189 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 2003,
+ "completion_tokens": 2280,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "I have a problem with a company. Can you help me legally?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "User did not specify any location, currency, or statutory reference.",
+  "areas_of_law": [
+   "Corporate law",
+   "Consumer law",
+   "Employment law"
+  ],
+  "facts_provided": [
+   "I have a problem with a company.",
+   "Can you help me legally?"
+  ],
+  "assumptions": [
+   "Assume Indian law applies as the default jurisdiction for analysis.",
+   "Assume the company is a commercial entity operating in India.",
+   "Assume the user seeks civil remedies against the company."
+  ],
+  "information_gaps": [
+   "Nature of the problem with the company (e.g., contract breach, consumer grievance, employment issue).",
+   "Specific facts and timeline of events.",
+   "Whether there is a written contract or agreement.",
+   "Identity and location of the company.",
+   "Any prior communications or notices sent.",
+   "Desired outcome (e.g., compensation, specific performance, termination).",
+   "Whether the user is a consumer, employee, or other stakeholder."
+  ],
+  "key_facts": {
+   "relationship": "I and the company",
+   "event": "have a problem with a company",
+   "topic": "legal assistance"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What legal remedies are available to an individual against a company in India?",
+    "why_it_matters": "Determines the possible courses of action the user can pursue."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Which statutes govern disputes between consumers and companies in India?",
+    "why_it_matters": "Identifies the primary legislative framework for consumer‑company conflicts."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "If the dispute is employment‑related, what rights does an employee have against an employer under Indian law?",
+    "why_it_matters": "Clarifies the applicable labour protections that may apply to the user."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What procedural steps should be taken to initiate legal action against a company in India?",
+    "why_it_matters": "Guides the user on the correct filing and jurisdictional requirements."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "Are there alternative dispute resolution mechanisms (e.g., consumer courts, labour courts, arbitration) applicable to the user’s problem?",
+    "why_it_matters": "Helps assess whether a quicker or less costly forum is available."
+   }
+  ],
+  "key_concepts": [
+   "contract breach",
+   "consumer rights",
+   "unfair trade practices",
+   "employment termination",
+   "legal remedies",
+   "jurisdiction",
+   "statutory limitation periods",
+   "alternative dispute resolution"
+  ],
+  "provision_leads": [
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "12",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 12 deals with remedies for consumers against unfair trade practices."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 73 provides for damages for breach of contract, a common remedy."
+   },
+   {
+    "act": "Industrial Disputes Act, 1947",
+    "section": "2",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Defines workmen and outlines procedures for industrial disputes."
+   },
+   {
+    "act": "Industrial Disputes Act, 1947",
+    "section": "7",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Covers termination of employment and related safeguards."
+   },
+   {
+    "act": "Companies Act, 2013",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "May contain provisions on corporate governance and remedies against a company."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What civil remedies (e.g., damages, specific performance, injunction) are available to a person against a company under Indian law?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Which sections of the Consumer Protection Act, 2019 and related regulations address consumer grievances against companies?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What rights and protections does the Industrial Disputes Act, 1947 provide to employees facing wrongful termination or other employer misconduct?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What is the correct procedural pathway (e.g., filing a complaint in consumer court, labour court, or civil court) for initiating legal action against a company in India?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "regulation_or_rules",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "What alternative dispute resolution mechanisms (consumer forums, arbitration, mediation) are available for disputes between individuals and companies, and how do they operate?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

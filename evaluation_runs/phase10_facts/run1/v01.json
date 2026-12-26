@@ -1,0 +1,157 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 2001,
+ "completion_tokens": 2284,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "They cheated me and won't pay. What can I do?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query provides no location, currency, or statutory references.",
+  "areas_of_law": [
+   "Contract law",
+   "Criminal law",
+   "Consumer law",
+   "Debt recovery"
+  ],
+  "facts_provided": [
+   "They cheated me and won't pay."
+  ],
+  "assumptions": [
+   "Assume Indian law applies for research purposes.",
+   "Assume the dispute involves a monetary debt arising from a contract or transaction."
+  ],
+  "information_gaps": [
+   "Identity of the party who \"cheated\" the user.",
+   "Exact nature of the transaction or agreement (goods, services, loan, etc.).",
+   "Amount of money owed.",
+   "Existence of any written contract or evidence of the agreement.",
+   "Whether any payment was made previously or by cheque.",
+   "Whether the user has already attempted any demand or settlement.",
+   "Whether the user wishes to pursue civil, criminal, or both remedies.",
+   "Any time limits that may have elapsed (limitations period)."
+  ],
+  "key_facts": {
+   "relationship": null,
+   "event": "cheated me and won't pay",
+   "topic": null
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What civil remedies are available to recover money owed when a party has cheated and refuses to pay?",
+    "why_it_matters": "The user seeks ways to obtain the owed amount."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Can the cheating conduct be pursued as a criminal offence under Indian law?",
+    "why_it_matters": "Criminal action may provide deterrence and possible restitution."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "Is there a consumer protection avenue for recovery if the transaction falls under consumer transactions?",
+    "why_it_matters": "Consumer forums offer quicker, low‑cost resolution for certain disputes."
+   }
+  ],
+  "key_concepts": [
+   "cheating",
+   "fraud",
+   "civil recovery",
+   "criminal complaint",
+   "contract breach",
+   "debt recovery",
+   "consumer protection",
+   "Section 420 IPC",
+   "Section 73 Indian Contract Act"
+  ],
+  "provision_leads": [
+   {
+    "act": "Indian Penal Code, 1860",
+    "section": "420",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 420 defines cheating, which may be applicable to the conduct described."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Provides for compensation for breach of contract, relevant for civil recovery."
+   },
+   {
+    "act": "Code of Civil Procedure, 1908",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Governs filing of civil suits for recovery of money."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "If the transaction is a consumer transaction, the consumer dispute redressal mechanism may apply."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What are the appropriate civil suits and procedures to recover a debt arising from cheating?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What damages or compensation can be claimed under the Indian Contract Act for breach due to cheating?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What criminal provisions can be invoked for cheating, and what are the procedural steps to file a criminal complaint?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "government_notification"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Does the Consumer Protection Act provide a forum for this dispute, and what are the eligibility criteria?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

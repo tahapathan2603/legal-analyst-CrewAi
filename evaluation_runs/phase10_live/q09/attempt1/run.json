@@ -1,0 +1,45 @@
+{
+ "id": "q09",
+ "category": "INSUFFICIENT FACTS",
+ "query": "Someone treated me unfairly and caused me financial loss. Can I take legal action?",
+ "attempt": 1,
+ "provider": "groq",
+ "started": "2026-12-26T16:44:08.301508",
+ "source_sha256": "55363808810ee673a54ec3c1b65f23245685d2aaa3b362778e3b006c39298bca",
+ "status": "needs_clarification",
+ "error": null,
+ "total_seconds": 4.67,
+ "india_code_requests": 0,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 3.42,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "77",
+    "x-ratelimit-remaining-tokens": "5694",
+    "x-ratelimit-reset-requests": "5h31m12s",
+    "x-ratelimit-reset-tokens": "17.295s"
+   },
+   "prompt_tokens": 2006,
+   "completion_tokens": 2115,
+   "total_tokens": 4121
+  }
+ ],
+ "calls_by_app": [
+  {
+   "step": "analyse_query",
+   "outcome": "ok",
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  }
+ ],
+ "waited_seconds": 0.0,
+ "guardrail_checks": []
+}

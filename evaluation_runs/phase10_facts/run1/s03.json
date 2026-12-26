@@ -1,0 +1,149 @@
+{
+ "provider": "groq",
+ "prompt_tokens": 1997,
+ "completion_tokens": 2316,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "What is the punishment for drunk driving?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "User did not specify any jurisdiction, nor mention any statute or location.",
+  "areas_of_law": [
+   "Criminal Law",
+   "Traffic Law"
+  ],
+  "facts_provided": [],
+  "assumptions": [
+   "Assume the query pertains to Indian law (India).",
+   "Assume the user is asking about statutory penalties under the Motor Vehicles Act, 1988."
+  ],
+  "information_gaps": [
+   "Whether the offence is a first-time or repeat offence.",
+   "Exact blood alcohol concentration (BAC) level applicable.",
+   "Whether the offence involved a private or commercial vehicle.",
+   "State-specific variations, if any.",
+   "Any recent amendments or notifications affecting penalties.",
+   "Whether the user is interested in both criminal and administrative sanctions."
+  ],
+  "key_facts": {
+   "relationship": null,
+   "event": "punishment for drunk driving",
+   "topic": "punishment"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What is the punishment prescribed for driving under the influence of alcohol under the applicable statute?",
+    "why_it_matters": "Determines the core answer to the user's query."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Does the punishment vary based on blood alcohol concentration levels or repeat offenses?",
+    "why_it_matters": "Variations affect the specific penalty applicable to the offender."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "Are there ancillary penalties such as license suspension, vehicle seizure, or mandatory rehabilitation?",
+    "why_it_matters": "Ancillary penalties are part of the overall punishment regime."
+   }
+  ],
+  "key_concepts": [
+   "drunk driving",
+   "driving under influence",
+   "punishment",
+   "imprisonment",
+   "fine",
+   "license suspension",
+   "vehicle seizure",
+   "Motor Vehicles Act, 1988",
+   "Section 185",
+   "BAC limit",
+   "Motor Vehicles (Amendment) Act, 2019"
+  ],
+  "provision_leads": [
+   {
+    "act": "Motor Vehicles Act, 1988",
+    "section": "185",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 185 deals with punishment for driving under the influence of alcohol."
+   },
+   {
+    "act": "Motor Vehicles (Amendment) Act, 2019",
+    "section": "185",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Amendment updated penalties for DUI."
+   },
+   {
+    "act": "Central Motor Vehicles Rules, 1989",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Rules specify blood alcohol concentration limits and related penalties."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What does the Motor Vehicles Act, 1988 prescribe as punishment for driving under the influence of alcohol?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Do the provisions differentiate penalties based on BAC levels or prior convictions?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What additional sanctions (license suspension, vehicle seizure, rehabilitation) are imposed alongside imprisonment or fine?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Have there been recent amendments (e.g., Motor Vehicles (Amendment) Act 2019) that changed the punishment?",
+    "related_issue_ids": [
+     "I1",
+     "I2",
+     "I3"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

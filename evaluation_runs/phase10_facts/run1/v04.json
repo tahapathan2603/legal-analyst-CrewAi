@@ -1,0 +1,173 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 1999,
+ "completion_tokens": 2508,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "My rights were violated. What should I do?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query does not specify any location, currency, or statutory reference to infer jurisdiction.",
+  "areas_of_law": [
+   "Constitutional law",
+   "Human rights law",
+   "Civil procedure",
+   "Criminal law"
+  ],
+  "facts_provided": [
+   "My rights were violated."
+  ],
+  "assumptions": [
+   "Assume the query pertains to India.",
+   "Assume the user refers to a fundamental or statutory right.",
+   "Assume the user seeks legal remedy rather than alternative dispute resolution."
+  ],
+  "information_gaps": [
+   "What specific right is alleged to have been violated?",
+   "Who is alleged to have violated the right?",
+   "What factual circumstances gave rise to the alleged violation?",
+   "Where (jurisdictional location) did the alleged violation occur?",
+   "Has any complaint or legal notice already been filed?",
+   "What outcome does the user seek (e.g., compensation, injunction, criminal prosecution)?",
+   "Are there any time limits already elapsed?",
+   "Is the right claimed a constitutional fundamental right or a statutory right?"
+  ],
+  "key_facts": {
+   "relationship": null,
+   "event": null,
+   "topic": null
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What legal remedies are available for a violation of fundamental or statutory rights in India?",
+    "why_it_matters": "Identifying the correct remedy is essential to advise the user on actionable steps."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Which constitutional or statutory provisions protect the alleged right?",
+    "why_it_matters": "Knowing the governing provision determines the appropriate forum and remedy."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What procedural steps must the aggrieved person follow to seek redress?",
+    "why_it_matters": "Procedural compliance is required for any remedy to be effective."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "Are there any specific statutes besides the Constitution that may provide a remedy for the alleged violation?",
+    "why_it_matters": "Statutory remedies may offer alternative or additional relief."
+   }
+  ],
+  "key_concepts": [
+   "Fundamental rights",
+   "Constitutional remedies",
+   "Writ jurisdiction",
+   "Article 32",
+   "Article 226",
+   "Human rights",
+   "National Human Rights Commission",
+   "Civil liability",
+   "Criminal liability",
+   "Limitation period"
+  ],
+  "provision_leads": [
+   {
+    "act": "Constitution of India",
+    "section": "Article 32",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Provides the right to approach the Supreme Court for enforcement of fundamental rights."
+   },
+   {
+    "act": "Constitution of India",
+    "section": "Article 226",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Allows High Courts to issue writs for enforcement of fundamental rights."
+   },
+   {
+    "act": "Protection of Human Rights Act, 1993",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Establishes the National Human Rights Commission and remedies for human rights violations."
+   },
+   {
+    "act": "Indian Penal Code, 1860",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Contains criminal offences that may arise from rights violations."
+   },
+   {
+    "act": "Right to Information Act, 2005",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "May be relevant if the violation involves denial of information."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "Identify the constitutional remedies available for violation of fundamental or statutory rights, focusing on Articles 32 and 226 of the Constitution of India.",
+    "related_issue_ids": [
+     "I1",
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Determine the procedural steps for filing a writ petition in the High Court under Article 226 for a rights violation.",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "Identify other statutes that provide remedies for rights violations, such as the Protection of Human Rights Act, 1993 and the Indian Penal Code.",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Ascertain any limitation periods applicable to filing remedies for rights violations in India.",
+    "related_issue_ids": [
+     "I1",
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

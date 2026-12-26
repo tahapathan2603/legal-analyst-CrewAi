@@ -43,6 +43,7 @@ cause caused causes causing loss losses financial financially money amount pay p
 refuse refused refuses refusing give gave given giving back get got take took taken advantage keep kept keeps
 legal legally law laws lawful illegal illegally right rights violated violate violation action actions option options remedy
 remedies help say says do anything break broke broken promise promised sue suing court case claim claims possible apply
+agreement agreements contract contracts deal deals
 """.split())
 _STANDS_ALONE = re.compile(
     r"\b(?:accident|crash|collid|stole|theft|thief|robb|burgl|assault|attack|beat|hit|stab|shot|kill|murder|rape|molest|stalk"

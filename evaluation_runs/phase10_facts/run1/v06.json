@@ -1,0 +1,256 @@
+{
+ "provider": "groq",
+ "prompt_tokens": 2005,
+ "completion_tokens": 4193,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "I signed something and now I regret it. Can I get out of it?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "User did not specify any jurisdiction, location, currency, or statutory reference.",
+  "areas_of_law": [
+   "Contract law",
+   "Consumer protection law"
+  ],
+  "facts_provided": [
+   "I signed something and now I regret it.",
+   "Can I get out of it?"
+  ],
+  "assumptions": [
+   "The \"something\" signed is a contract rather than a will, deed, or non‑contractual document.",
+   "The user is a party to the contract and seeks to terminate it.",
+   "Indian law applies for the purpose of research.",
+   "No indication that the contract is subject to a specific sectoral law beyond general contract law.",
+   "The user has not yet taken any formal steps to rescind the contract.",
+   "The contract was entered into voluntarily unless later evidence suggests otherwise."
+  ],
+  "information_gaps": [
+   "Exact nature and title of the document signed (e.g., sale agreement, service contract, loan agreement).",
+   "Date of execution and any performance that has occurred.",
+   "Whether the user was a minor, of unsound mind, or otherwise lacking capacity.",
+   "Whether there was any misrepresentation, fraud, undue influence, coercion, or mistake.",
+   "Whether the contract falls within consumer transactions covered by the Consumer Protection Act.",
+   "Whether any statutory cooling‑off period applies (e.g., for door‑to‑door sales, telemarketing).",
+   "Whether the contract contains a termination or rescission clause.",
+   "Jurisdictional specifics (state law variations, applicability of specific statutes).",
+   "Whether alternative dispute resolution (arbitration, mediation) is stipulated.",
+   "The amount of consideration and any performance already rendered."
+  ],
+  "key_facts": {
+   "relationship": "I am a party to the agreement",
+   "event": "signed something",
+   "topic": "contract termination"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Is the signed document a valid contract under Indian law?",
+    "why_it_matters": "Determines whether a contractual relationship exists and whether any remedies are available."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Is the contract voidable due to lack of capacity, free consent, misrepresentation, undue influence, coercion, or mistake?",
+    "why_it_matters": "Identifies grounds on which the user may rescind or avoid the agreement."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "Does any specific statute provide a statutory right of rescission or a cooling‑off period for this type of agreement?",
+    "why_it_matters": "Statutory remedies may allow termination without proving fault."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What remedies are available if the contract is voidable or rescindable (e.g., rescission, restitution, damages)?",
+    "why_it_matters": "Guides the user on the potential outcomes and compensation."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "What procedural steps must be taken to effectively rescind or terminate the contract?",
+    "why_it_matters": "Ensures the user follows the correct legal process to achieve termination."
+   }
+  ],
+  "key_concepts": [
+   "contract formation",
+   "capacity to contract",
+   "free consent",
+   "coercion",
+   "undue influence",
+   "fraud",
+   "misrepresentation",
+   "mistake",
+   "voidable contract",
+   "rescission",
+   "cooling‑off period",
+   "consumer rights",
+   "specific relief",
+   "restitution",
+   "damages",
+   "termination clause"
+  ],
+  "provision_leads": [
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "10",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Defines essential elements of a valid contract."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "11",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Sets out who has capacity to contract."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "13",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Requires free consent for a valid contract."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "14",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Coercion as a ground for voidable contract."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "15",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Undue influence as a ground for voidable contract."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "16",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Fraud as a ground for voidable contract."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "17",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Misrepresentation as a ground for voidable contract."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "19",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Defines voidable contracts."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "20",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Contract voidable at option of parties."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Provides right to rescind certain consumer agreements within a cooling‑off period."
+   },
+   {
+    "act": "Sale of Goods Act, 1930",
+    "section": "19",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Addresses voidable contracts for sale of goods."
+   },
+   {
+    "act": "Specific Relief Act, 1963",
+    "section": "27",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Governs rescission of contracts and specific relief."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "Does the agreement satisfy the essential elements of a contract under the Indian Contract Act, 1872?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Which grounds for voidability (e.g., lack of capacity, coercion, undue influence, fraud, misrepresentation, mistake) may apply to the agreement?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "Are there any statutory cooling‑off periods or specific rescission rights applicable to this type of agreement under Indian law (e.g., Consumer Protection Act, 2019, Sale of Goods Act, 1930, Specific Relief Act, 1963)?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What remedies (rescission, restitution, damages) are available if the contract is found voidable or rescindable?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "What is the correct procedural mechanism (notice, filing suit, arbitration) to effect rescission or termination of the contract?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

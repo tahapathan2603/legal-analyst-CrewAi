@@ -1,0 +1,232 @@
+{
+ "id": "989e9893-698b-4a31-928e-214e842cd990",
+ "query": "Someone treated me unfairly and caused me financial loss. Can I take legal action?",
+ "clarifications": "",
+ "proceed_without_clarification": false,
+ "facts": {
+  "enough": false,
+  "reason": "The query does not say how the people involved are connected or what happened.",
+  "missing": [
+   "how the people involved are connected",
+   "what happened"
+  ]
+ },
+ "clarification": {
+  "query": "Someone treated me unfairly and caused me financial loss. Can I take legal action?",
+  "questions": [
+   "Who is the other person or organisation to you? For example your employer, landlord, a relative, or someone you bought from, sold to or lent money to.",
+   "What exactly happened? Say what was agreed or expected, and what they did or refused to do.",
+   "When did it happen, and is anything about it in writing?"
+  ],
+  "known_facts": [
+   "Someone treated me unfairly and caused me financial loss."
+  ],
+  "message": "There is not enough information to tell which law to research, so nothing was looked up. Answer what you can and run the query again with the added facts, or choose to go ahead without them."
+ },
+ "plan": {
+  "original_query": "Someone treated me unfairly and caused me financial loss. Can I take legal action?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "User did not specify jurisdiction or any location cues",
+  "areas_of_law": [
+   "Civil law",
+   "Contract law",
+   "Consumer law",
+   "Tort law"
+  ],
+  "facts_provided": [
+   "Someone treated me unfairly and caused me financial loss."
+  ],
+  "assumptions": [
+   "Assume Indian jurisdiction (India) for legal analysis",
+   "Assume the unfair treatment is a civil matter rather than criminal",
+   "Assume the financial loss is quantifiable and attributable to the unfair treatment"
+  ],
+  "information_gaps": [
+   "Exact nature of the unfair treatment (e.g., breach of contract, misrepresentation, harassment)",
+   "Relationship between the parties (employer, seller, service provider, etc.)",
+   "Whether any contract or consumer transaction existed",
+   "Amount of financial loss suffered",
+   "Any statutory or regulatory framework that may apply (e.g., consumer goods, employment)",
+   "Evidence available to support the claim",
+   "Preferred remedy (damages, injunction, specific performance)",
+   "Statutory limitation period applicable"
+  ],
+  "key_facts": {
+   "relationship": "someone",
+   "event": "treated me unfairly and caused me financial loss",
+   "topic": "take legal action"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What legal cause(s) of action are available for a person who has been treated unfairly and suffered financial loss?",
+    "why_it_matters": "Identifies whether a viable claim exists under the applicable law."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What statutory provisions or common law principles in the applicable jurisdiction govern claims of unfair treatment leading to financial loss?",
+    "why_it_matters": "Helps locate the relevant statutes or doctrines to base the claim upon."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What remedies and procedural requirements are available for pursuing such a claim?",
+    "why_it_matters": "Guides the claimant on possible relief and the steps needed to file the action."
+   }
+  ],
+  "key_concepts": [
+   "unfair treatment",
+   "financial loss",
+   "civil liability",
+   "contract breach",
+   "misrepresentation",
+   "consumer rights",
+   "damages",
+   "injunction"
+  ],
+  "provision_leads": [
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 73 deals with compensation for loss or damage caused by breach of contract, which may be relevant if the unfair treatment involves a contractual breach."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "The Act provides remedies for consumers against unfair trade practices and deficiency in services, potentially applicable if the parties are in a consumer relationship."
+   },
+   {
+    "act": "Specific Relief Act, 1963",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Contains provisions for injunctions and specific performance, which may be relevant remedies for unfair treatment."
+   },
+   {
+    "act": "Code of Civil Procedure, 1908",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Governs the procedural aspects of filing a civil suit in India."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What causes of action (e.g., breach of contract, tort of negligence, consumer complaint) are recognized in Indian law for unfair treatment causing financial loss?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Which sections of the Indian Contract Act, Consumer Protection Act, and other statutes address liability for unfair treatment and resultant financial loss?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What remedies (damages, injunctions, specific performance) are available under Indian law for such claims, and what are the procedural steps to obtain them?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What are the limitation periods and filing requirements under the Code of Civil Procedure for civil actions based on unfair treatment and financial loss?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ },
+ "resolved_acts": [
+  {
+   "requested": "Indian Contract Act, 1872",
+   "status": "matched",
+   "act": {
+    "title": "The Indian Contract Act, 1872",
+    "act_id": "AC_CEN_3_20_00035_187209_1523268996428"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "Consumer Protection Act, 2019",
+   "status": "matched",
+   "act": {
+    "title": "The Consumer Protection Act, 2019",
+    "act_id": "AC_CEN_21_44_00007_201935_1596441164903"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "Specific Relief Act, 1963",
+   "status": "matched",
+   "act": {
+    "title": "The Specific Relief Act, 1963",
+    "act_id": "AC_CEN_3_20_00009_196347_1517807320084"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "Code of Civil Procedure, 1908",
+   "status": "matched",
+   "act": {
+    "title": "The Code of Civil Procedure, 1908",
+    "act_id": "AC_CEN_3_20_00051_190805_1523340333624"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  }
+ ],
+ "picker_problem": null,
+ "discovery": null,
+ "discovery_error": null,
+ "retrieval": null,
+ "section_checks": [],
+ "findings_diagnostics": [],
+ "findings": null,
+ "status": "needs_clarification",
+ "failed_step": null,
+ "error": null,
+ "failure": null,
+ "statute_lookups": 0
+}

@@ -1,0 +1,390 @@
+[
+ {
+  "n": 1,
+  "start": 1.2,
+  "stage": "analysing",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "api.groq.com",
+  "path": "/openai/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Legal Query Analyst. You are a meticulous legal research analyst specialising in Indian law. You plan research; you do not answer the legal question and you do not cite case law. Statutory references you recall from memory are leads for researchers to verify, never established facts, and you say how confident you are in each. You never invent case names, citations or quotations. You keep facts the user stated separate from your own assumptions, and you flag missing information that could change the answer.\nYour personal goal is: Understand a legal question, identify its jurisdiction and legal issues, and produce a precise research plan for other researchers."
+    },
+    {
+     "role": "user",
+     "content": "\nCurrent Task: Analyse the following legal query and plan the research needed to answer it. Do NOT answer the query itself.\n\nQUERY:\nSomeone treated me unfairly and caused me financial loss. Can I take legal action?\n\nSteps:\n1. Jurisdiction. If the query states it, use stated_by_user. If places, currency or named statutes clearly imply it, use inferred_from_query. Otherwise set jurisdiction to 'Unknown' with basis unknown; if you still plan for a particular jurisdiction's law, record that as an explicit assumption.\n2. Facts vs assumptions. facts_provided holds only what the user actually stated, in their tense (a planned resignation is not a completed one). Everything else you take for granted goes in assumptions.\n3. Identify the distinct legal issues, each phrased as a question.\n4. List key legal concepts.\n5. Provision leads. You may suggest Acts and section numbers that could be relevant. Every suggestion is an UNVERIFIED research lead recalled from memory: set verification_status to 'unverified', rate your confidence honestly, and use section null when you know the Act but not the section. Mark origin mentioned_by_user only for Acts/sections the query itself names.\n6. Break the issues into specific research questions, link each to its issue ids, prioritise them, and name the source types needed.\n7. List information gaps that could change the answer.\n8. key_facts. Copy the user's own words, exactly and briefly. Use null when the query does not say; never fill in what is likely.\n\nThis is the expected criteria for your final answer: A research plan with jurisdiction and its basis, user-stated facts kept separate from assumptions, information gaps, legal issues, key concepts, unverified provision leads, and prioritised research questions linked to issues. No case names, citations, quotations or legal conclusions.\nyou MUST return the actual complete content as the final answer, not a summary.\n\nProvide your complete response:"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 8192,
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "KeyFacts": {
+        "description": "The user's own words for what decides which law to research. Code checks them\nand decides (src/tasks/fact_check.py); the model only quotes.",
+        "properties": {
+         "relationship": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Words copied from the query that show how the people involved are connected, e.g. 'my landlord', 'borrowed money from me'. null if the query does not say.",
+          "title": "Relationship"
+         },
+         "event": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Words copied from the query that say what was done or not done, e.g. 'has not returned my deposit'. null if it only says something bad happened.",
+          "title": "Event"
+         },
+         "topic": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Words copied from the query that name a legal topic or procedure the user asks about, e.g. 'bail', 'file a consumer complaint'. null for a general wish such as 'legal action' or 'my rights'.",
+          "title": "Topic"
+         }
+        },
+        "required": [
+         "relationship",
+         "event",
+         "topic"
+        ],
+        "title": "KeyFacts",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "LegalIssue": {
+        "properties": {
+         "issue_id": {
+          "description": "Short unique id such as 'I1', 'I2'.",
+          "title": "Issue Id",
+          "type": "string"
+         },
+         "issue": {
+          "description": "The legal issue, phrased as a question.",
+          "title": "Issue",
+          "type": "string"
+         },
+         "why_it_matters": {
+          "description": "Why resolving this issue is needed to answer the query.",
+          "title": "Why It Matters",
+          "type": "string"
+         }
+        },
+        "required": [
+         "issue_id",
+         "issue",
+         "why_it_matters"
+        ],
+        "title": "LegalIssue",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "ProvisionLead": {
+        "description": "A statutory reference recalled from model knowledge.\n\nAlways an UNVERIFIED research lead: it tells the researcher where to look,\nnot what the law says. Verification happens in later components.",
+        "properties": {
+         "act": {
+          "description": "Full name and year of the Act, e.g. 'Indian Contract Act, 1872'.",
+          "title": "Act",
+          "type": "string"
+         },
+         "section": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Section number such as '74' or '18(1)', or null if only the Act is suggested. Recalled from memory, so it may be wrong.",
+          "title": "Section"
+         },
+         "origin": {
+          "description": "'mentioned_by_user' only if the user's query names this Act or section; otherwise 'analyst_suggestion'.",
+          "enum": [
+           "mentioned_by_user",
+           "analyst_suggestion"
+          ],
+          "title": "Origin",
+          "type": "string"
+         },
+         "verification_status": {
+          "const": "unverified",
+          "description": "Always 'unverified': this reference has not been checked against an official source.",
+          "title": "Verification Status",
+          "type": "string"
+         },
+         "confidence": {
+          "description": "Your confidence that this Act/section exists and is relevant. This is a recall estimate, NOT a verification.",
+          "enum": [
+           "high",
+           "medium",
+           "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+         },
+         "reason": {
+          "description": "Why this provision may be relevant.",
+          "title": "Reason",
+          "type": "string"
+         }
+        },
+        "required": [
+         "act",
+         "section",
+         "origin",
+         "verification_status",
+         "confidence",
+         "reason"
+        ],
+        "title": "ProvisionLead",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "ResearchQuestion": {
+        "properties": {
+         "question_id": {
+          "description": "Short unique id such as 'Q1', 'Q2'.",
+          "title": "Question Id",
+          "type": "string"
+         },
+         "question": {
+          "description": "A specific, researchable question.",
+          "title": "Question",
+          "type": "string"
+         },
+         "related_issue_ids": {
+          "description": "issue_id values from legal_issues this question helps resolve.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Related Issue Ids",
+          "type": "array"
+         },
+         "priority": {
+          "enum": [
+           "high",
+           "medium",
+           "low"
+          ],
+          "title": "Priority",
+          "type": "string"
+         },
+         "source_types": {
+          "description": "Kinds of sources most likely to answer this question.",
+          "items": {
+           "enum": [
+            "statute",
+            "case_law",
+            "regulation_or_rules",
+            "government_notification",
+            "secondary_commentary"
+           ],
+           "type": "string"
+          },
+          "title": "Source Types",
+          "type": "array"
+         }
+        },
+        "required": [
+         "question_id",
+         "question",
+         "related_issue_ids",
+         "priority",
+         "source_types"
+        ],
+        "title": "ResearchQuestion",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "properties": {
+       "original_query": {
+        "description": "The user's query, copied verbatim.",
+        "title": "Original Query",
+        "type": "string"
+       },
+       "jurisdiction": {
+        "description": "e.g. 'India'. Use exactly 'Unknown' when not stated or clearly implied.",
+        "title": "Jurisdiction",
+        "type": "string"
+       },
+       "jurisdiction_basis": {
+        "enum": [
+         "stated_by_user",
+         "inferred_from_query",
+         "unknown"
+        ],
+        "title": "Jurisdiction Basis",
+        "type": "string"
+       },
+       "jurisdiction_reason": {
+        "description": "One sentence: what in the query determines the jurisdiction, or why it is unknown.",
+        "title": "Jurisdiction Reason",
+        "type": "string"
+       },
+       "areas_of_law": {
+        "description": "e.g. 'Contract law', 'Tenancy law'.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Areas Of Law",
+        "type": "array"
+       },
+       "facts_provided": {
+        "description": "Facts the user explicitly stated. Nothing inferred.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Facts Provided",
+        "type": "array"
+       },
+       "assumptions": {
+        "description": "Everything you assumed that the user did not state, including the jurisdiction you planned for if it was not stated.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Assumptions",
+        "type": "array"
+       },
+       "information_gaps": {
+        "description": "Missing facts or clarifications that could change the answer.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Information Gaps",
+        "type": "array"
+       },
+       "key_facts": {
+        "$ref": "#/$defs/KeyFacts"
+       },
+       "legal_issues": {
+        "items": {
+         "$ref": "#/$defs/LegalIssue"
+        },
+        "title": "Legal Issues",
+        "type": "array"
+       },
+       "key_concepts": {
+        "description": "Legal doctrines or concepts to research, e.g. 'liquidated damages'.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Key Concepts",
+        "type": "array"
+       },
+       "provision_leads": {
+        "description": "Unverified statutory leads for the researcher to check.",
+        "items": {
+         "$ref": "#/$defs/ProvisionLead"
+        },
+        "title": "Provision Leads",
+        "type": "array"
+       },
+       "research_questions": {
+        "items": {
+         "$ref": "#/$defs/ResearchQuestion"
+        },
+        "title": "Research Questions",
+        "type": "array"
+       }
+      },
+      "required": [
+       "original_query",
+       "jurisdiction",
+       "jurisdiction_basis",
+       "jurisdiction_reason",
+       "areas_of_law",
+       "facts_provided",
+       "assumptions",
+       "information_gaps",
+       "key_facts",
+       "legal_issues",
+       "key_concepts",
+       "provision_leads",
+       "research_questions"
+      ],
+      "title": "ResearchPlan",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "ResearchPlan",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.2
+  },
+  "status": 200,
+  "seconds": 3.42,
+  "rate_headers": {
+   "x-ratelimit-limit-requests": "100",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "77",
+   "x-ratelimit-remaining-tokens": "5694",
+   "x-ratelimit-reset-requests": "5h31m12s",
+   "x-ratelimit-reset-tokens": "17.295s"
+  },
+  "response_body": {
+   "id": "chatcmpl-f559030a-4280-4612-96ee-9dc227660d67",
+   "object": "chat.completion",
+   "created": 1798283645,
+   "model": "openai/gpt-oss-120b",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"original_query\": \"Someone treated me unfairly and caused me financial loss. Can I take legal action?\",\n  \"jurisdiction\": \"Unknown\",\n  \"jurisdiction_basis\": \"unknown\",\n  \"jurisdiction_reason\": \"User did not specify jurisdiction or any location cues\",\n  \"areas_of_law\": [\n    \"Civil law\",\n    \"Contract law\",\n    \"Consumer law\",\n    \"Tort law\"\n  ],\n  \"facts_provided\": [\n    \"Someone treated me unfairly and caused me financial loss.\"\n  ],\n  \"assumptions\": [\n    \"Assume Indian jurisdiction (India) for legal analysis\",\n    \"Assume the unfair treatment is a civil matter rather than criminal\",\n    \"Assume the financial loss is quantifiable and attributable to the unfair treatment\"\n  ],\n  \"information_gaps\": [\n    \"Exact nature of the unfair treatment (e.g., breach of contract, misrepresentation, harassment)\",\n    \"Relationship between the parties (employer, seller, service provider, etc.)\",\n    \"Whether any contract or consumer transaction existed\",\n    \"Amount of financial loss suffered\",\n    \"Any statutory or regulatory framework that may apply (e.g., consumer goods, employment)\",\n    \"Evidence available to support the claim\",\n    \"Preferred remedy (damages, injunction, specific performance)\",\n    \"Statutory limitation period applicable\"\n  ],\n  \"key_facts\": {\n    \"event\": \"treated me unfairly and caused me financial loss\",\n    \"relationship\": \"someone\",\n    \"topic\": \"take legal action\"\n  },\n  \"key_concepts\": [\n    \"unfair treatment\",\n    \"financial loss\",\n    \"civil liability\",\n    \"contract breach\",\n    \"misrepresentation\",\n    \"consumer rights\",\n    \"damages\",\n    \"injunction\"\n  ],\n  \"legal_issues\": [\n    {\n      \"issue_id\": \"I1\",\n      \"issue\": \"What legal cause(s) of action are available for a person who has been treated unfairly and suffered financial loss?\",\n      \"why_it_matters\": \"Identifies whether a viable claim exists under the applicable law.\"\n    },\n    {\n      \"issue_id\": \"I2\",\n      \"issue\": \"What statutory provisions or common law principles in the applicable jurisdiction govern claims of unfair treatment leading to financial loss?\",\n      \"why_it_matters\": \"Helps locate the relevant statutes or doctrines to base the claim upon.\"\n    },\n    {\n      \"issue_id\": \"I3\",\n      \"issue\": \"What remedies and procedural requirements are available for pursuing such a claim?\",\n      \"why_it_matters\": \"Guides the claimant on possible relief and the steps needed to file the action.\"\n    }\n  ],\n  \"provision_leads\": [\n    {\n      \"act\": \"Indian Contract Act, 1872\",\n      \"section\": \"73\",\n      \"origin\": \"analyst_suggestion\",\n      \"verification_status\": \"unverified\",\n      \"confidence\": \"high\",\n      \"reason\": \"Section 73 deals with compensation for loss or damage caused by breach of contract, which may be relevant if the unfair treatment involves a contractual breach.\"\n    },\n    {\n      \"act\": \"Consumer Protection Act, 2019\",\n      \"section\": null,\n      \"origin\": \"analyst_suggestion\",\n      \"verification_status\": \"unverified\",\n      \"confidence\": \"medium\",\n      \"reason\": \"The Act provides remedies for consumers against unfair trade practices and deficiency in services, potentially applicable if the parties are in a consumer relationship.\"\n    },\n    {\n      \"act\": \"Specific Relief Act, 1963\",\n      \"section\": null,\n      \"origin\": \"analyst_suggestion\",\n      \"verification_status\": \"unverified\",\n      \"confidence\": \"medium\",\n      \"reason\": \"Contains provisions for injunctions and specific performance, which may be relevant remedies for unfair treatment.\"\n    },\n    {\n      \"act\": \"Code of Civil Procedure, 1908\",\n      \"section\": null,\n      \"origin\": \"analyst_suggestion\",\n      \"verification_status\": \"unverified\",\n      \"confidence\": \"high\",\n      \"reason\": \"Governs the procedural aspects of filing a civil suit in India.\"\n    }\n  ],\n  \"research_questions\": [\n    {\n      \"question_id\": \"Q1\",\n      \"question\": \"What causes of action (e.g., breach of contract, tort of negligence, consumer complaint) are recognized in Indian law for unfair treatment causing financial loss?\",\n      \"related_issue_ids\": [\"I1\"],\n      \"priority\": \"high\",\n      \"source_types\": [\"statute\", \"case_law\", \"secondary_commentary\"]\n    },\n    {\n      \"question_id\": \"Q2\",\n      \"question\": \"Which sections of the Indian Contract Act, Consumer Protection Act, and other statutes address liability for unfair treatment and resultant financial loss?\",\n      \"related_issue_ids\": [\"I2\"],\n      \"priority\": \"high\",\n      \"source_types\": [\"statute\", \"secondary_commentary\"]\n    },\n    {\n      \"question_id\": \"Q3\",\n      \"question\": \"What remedies (damages, injunctions, specific performance) are available under Indian law for such claims, and what are the procedural steps to obtain them?\",\n      \"related_issue_ids\": [\"I3\"],\n      \"priority\": \"medium\",\n      \"source_types\": [\"statute\", \"case_law\", \"secondary_commentary\"]\n    },\n    {\n      \"question_id\": \"Q4\",\n      \"question\": \"What are the limitation periods and filing requirements under the Code of Civil Procedure for civil actions based on unfair treatment and financial loss?\",\n      \"related_issue_ids\": [\"I3\"],\n      \"priority\": \"medium\",\n      \"source_types\": [\"statute\", \"secondary_commentary\"]\n    }\n  ]\n}",
+      "reasoning": "We need to output JSON matching ResearchPlan schema. Must include all required fields.\n\nWe need to parse query: \"Someone treated me unfairly and caused me financial loss. Can I take legal action?\" No jurisdiction stated. No currency, no statutes. So jurisdiction = Unknown, basis unknown. But we may assume India as default? The instruction: If not stated, set jurisdiction to 'Unknown' with basis unknown; if you still plan for a particular jurisdiction's law, record that as an explicit assumption. Since we are a legal analyst specializing in Indian law, we might assume India as an assumption. So jurisdiction = Unknown, jurisdiction_basis = unknown, jurisdiction_reason = \"User did not specify jurisdiction or any location cues\". Then in assumptions we can note \"Assume Indian jurisdiction for analysis\". Good.\n\nFacts provided: The user said: \"Someone treated me unfairly and caused me financial loss.\" That's it. So facts list that sentence.\n\nKey facts: need to fill key_facts object with event, relationship, topic. Event: \"treated me unfairly and caused me financial loss\". Relationship: not specified (someone). Could be \"someone\" generic. Topic: \"legal action for unfair treatment and financial loss\". Use null if not present. But we need to copy user's words exactly. So event: \"treated me unfairly and caused me financial loss\". Relationship: null? The query says \"Someone\". So relationship maybe \"someone\". But it's not a defined relationship like landlord, employer. Could still put \"someone\". Topic: \"take legal action\". We'll fill accordingly.\n\nLegal issues: need distinct issues phrased as questions. Potential issues: 1) What cause of action is available for unfair treatment causing financial loss? 2) What statutes or legal principles govern such claims? 3) What remedies (damages, injunction) are available? 4) What procedural steps to file suit? But we need distinct issues. Let's create maybe three.\n\nIssue IDs: I1, I2, I3.\n\nIssue I1: \"What legal cause(s) of action are available for a person who has been treated unfairly and suffered financial loss?\" Why matters: to determine if claim viable.\n\nIssue I2: \"What statutory provisions or common law principles in the applicable jurisdiction govern claims of unfair treatment leading to financial loss?\" Why matters: to identify relevant law.\n\nIssue I3: \"What remedies and procedural requirements are available for pursuing such a claim?\" Why matters: to advise on possible relief and steps.\n\nKey concepts: \"unfair treatment\", \"financial loss\", \"civil liability\", \"tort of negligence\", \"misrepresentation\", \"breach of contract\", \"consumer protection\", \"damages\", \"injunction\". Might be many.\n\nProvision leads: Suggest Acts. Since we assume Indian law, possible Acts: Indian Contract Act, 1872 (section 73 for compensation for loss/damage caused by breach of contract). Consumer Protection Act, 2019 (section 2(1) definitions, sections 14-18 for consumer rights). Indian Penal Code maybe for criminal aspects (section 352 for assault? Not relevant). The query is civil. Also the Specific Relief Act, 1963 for injunctions. Also the Code of Civil Procedure for filing suit. Provide leads with confidence.\n\nWe need origin: \"analyst_suggestion\" because not mentioned.\n\nProvide confidence: high for Indian Contract Act, medium for Consumer Protection Act, low for Specific Relief Act maybe.\n\nProvide section numbers if known; else null.\n\nNow research questions: For each issue, create specific research question(s). Priorities: high for I1, I2 maybe medium, I3 maybe medium.\n\nSource types: statute, case_law, secondary_commentary, regulation_or_rules maybe.\n\nNow assumptions: list \"Assume Indian jurisdiction (India) for legal analysis\". Also maybe \"Assume the unfair treatment is civil, not criminal\". Also \"Assume the financial loss is quantifiable\". Provide.\n\nInformation gaps: Need specifics about nature of unfair treatment, relationship, contract existence, any statutory consumer transaction, amount of loss, evidence, jurisdiction, etc.\n\nAreas of law: \"Civil law\", \"Contract law\", \"Consumer law\", \"Tort law\". Provide array.\n\nKey concepts list.\n\nNow produce JSON compact (no whitespace? but can be minimal). Must include all required fields.\n\nLet's construct.\n\nFields order not important but include all.\n\nWe'll produce JSON with arrays.\n\nLet's draft.\n\n"
+     },
+     "logprobs": null,
+     "finish_reason": "stop"
+    }
+   ],
+   "usage": {
+    "queue_time": 0.325935243,
+    "prompt_tokens": 2006,
+    "prompt_time": 0.048091695,
+    "completion_tokens": 2115,
+    "completion_time": 2.760127099,
+    "total_tokens": 4121,
+    "total_time": 2.808218794,
+    "completion_tokens_details": {
+     "reasoning_tokens": 904
+    }
+   },
+   "usage_breakdown": null,
+   "system_fingerprint": "fp_32df589b64",
+   "x_groq": {
+    "id": "req_01mas0xhpje0gvzr7qkcdtmsm4",
+    "seed": 799707663
+   },
+   "service_tier": "on_demand"
+  }
+ }
+]

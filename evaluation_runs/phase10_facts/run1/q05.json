@@ -1,0 +1,187 @@
+{
+ "provider": "openrouter",
+ "prompt_tokens": 2014,
+ "completion_tokens": 2612,
+ "requests": 1,
+ "outcomes": [
+  "ok"
+ ],
+ "plan": {
+  "original_query": "Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query does not mention any place, currency, or statute that would identify a specific jurisdiction.",
+  "areas_of_law": [
+   "Contract law",
+   "Debt recovery",
+   "Limitation law"
+  ],
+  "facts_provided": [
+   "Someone borrowed money from me several years ago and has not repaid it."
+  ],
+  "assumptions": [
+   "Assume Indian law is the intended jurisdiction for research purposes.",
+   "Assume the loan is a simple civil debt, not governed by a special statutory scheme.",
+   "Assume no written agreement or promissory note was mentioned.",
+   "Assume the lender seeks a civil suit for recovery of the principal amount."
+  ],
+  "information_gaps": [
+   "Exact date (or year) when the loan was made.",
+   "Whether there is any written instrument (e.g., loan agreement, promissory note).",
+   "Whether any part payment or acknowledgment of the debt has been made.",
+   "The amount of the loan and whether interest is claimed.",
+   "The legal status of the borrower (individual, partnership, company).",
+   "Whether any prior legal notice or suit has been filed.",
+   "Whether the loan falls under any specific statute (e.g., Money Lending Act)."
+  ],
+  "key_facts": {
+   "relationship": "someone borrowed money from me",
+   "event": "borrowed money from me several years ago and has not repaid it",
+   "topic": "limitation rules for a recovery claim"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What is the applicable limitation period for a claim to recover a loan amount under Indian law?",
+    "why_it_matters": "Determines whether the lender can still file a suit for recovery."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Can the limitation period be extended by acknowledgment of the debt or part payment?",
+    "why_it_matters": "Affects the running of the limitation clock and potential revival of the claim."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "Do specific statutes such as the Limitation Act, 1963 or the Indian Contract Act, 1872 prescribe distinct limitation periods for recovery of money?",
+    "why_it_matters": "Identifies the precise statutory provision that governs the limitation."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "Does the nature of the loan (oral vs written) influence the limitation period?",
+    "why_it_matters": "The form of the agreement may affect the period or evidentiary requirements."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "Are there any exceptions or special provisions (e.g., under the Money Lending Act) that could alter the standard limitation period?",
+    "why_it_matters": "Special regimes could provide a different limitation timeline."
+   }
+  ],
+  "key_concepts": [
+   "Limitation period",
+   "Limitation Act, 1963",
+   "Prescription of actions",
+   "Acknowledgment of debt",
+   "Part payment",
+   "Oral contract",
+   "Written contract",
+   "Money lending regulations"
+  ],
+  "provision_leads": [
+   {
+    "act": "Limitation Act, 1963",
+    "section": "5",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 5 deals with the limitation period for actions to recover money or movable property."
+   },
+   {
+    "act": "Limitation Act, 1963",
+    "section": "14",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 14 provides for extension of limitation period by acknowledgment or part payment."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "The Act defines contracts and may be relevant to characterising the loan as a contract."
+   },
+   {
+    "act": "Negotiable Instruments Act, 1881",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "If the loan is evidenced by a promissory note, this Act could govern limitation."
+   },
+   {
+    "act": "Money Lenders (Regulation) Act, 2015",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "If the lender is a regulated money lender, special limitation rules may apply."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What is the general limitation period for actions to recover a debt under the Limitation Act, 1963?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "How does acknowledgment of a debt or part payment affect the limitation period under the Limitation Act, 1963?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "Are there distinct limitation periods for oral versus written loan agreements under Indian law?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Do any specific statutes (e.g., Money Lenders Act) prescribe different limitation periods for loan recovery?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "What procedural steps are required to revive a claim that has become time-barred under the Limitation Act?",
+    "related_issue_ids": [
+     "I1",
+     "I2"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "case_law",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ }
+}

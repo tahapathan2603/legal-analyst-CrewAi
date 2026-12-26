@@ -87,10 +87,17 @@ def check(name: str) -> tuple[bool, str]:
         if old and source.count(old) != 1:
             return False, f"BROKEN   {name}: the code to change was found {source.count(old)} times"
         Path(folder, file).write_text(source.replace(old, new) if old else source)
+        # Tests that mention the changed module first: they usually notice. If they do not, all tests run.
+        near = [str(t.relative_to(folder)) for t in sorted(Path(folder, "tests").glob("test_*.py")) if Path(file).stem in t.read_text()]
         try:
-            out = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:warnings", "-p", "no:cacheprovider"],
-                                 cwd=folder, capture_output=True, text=True, timeout=60)
-            passed, last = out.returncode == 0, out.stdout.strip().split("\n")[-1]
+            for tests in ([near] if old and near else []) + [[]]:
+                out = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:warnings", "-p", "no:cacheprovider", *tests],
+                                     cwd=folder, capture_output=True, text=True, timeout=60)
+                passed, last = out.returncode == 0, out.stdout.strip().split("\n")[-1]
+                if out.returncode not in (0, 1):
+                    return False, f"BROKEN   {name}: the tests did not run: {last}"
+                if not passed:
+                    break
         except subprocess.TimeoutExpired:
             passed, last = False, "stopped after 60 s (the freeze is back)"
     good = passed if not old else not passed

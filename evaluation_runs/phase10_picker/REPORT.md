@@ -48,7 +48,36 @@ The 12 text lines are now shared over all Acts of a question, and word endings n
 | Nine original cases, useful of picked | | 47 | 49 of 69 |
 | Eight new cases, found (`held_out_hints2`) | 22 | 22 | 22 |
 
-**This did not solve q03.** In a live run of the whole Flow (`evaluation_runs/phase10_reasoning/q03/attempt2`) 2 of 4 needed sections were found, against 1 before. Consumer Protection Act s.39 and Sale of Goods Act s.59 are still missed, so the report still says that replacement and refund are not covered by the passages. The cause was not investigated further; this is parked. One more section in one run is within normal variation.
+**This did not solve q03.** In a live run of the whole Flow (`evaluation_runs/phase10_reasoning/q03/attempt2`) 2 of 4 needed sections were found, against 1 before. Consumer Protection Act s.39 and Sale of Goods Act s.59 are still missed, so the report still says that replacement and refund are not covered by the passages. One more section in one run is within normal variation.
+
+### Why q03 missed them
+
+In the last live run the model did choose both. Section 59 was "core", section 39 "supporting", and our limit of 8 dropped them (places 10 and 12).
+
+- **The model's order is not a ranking.** In 61 of 88 questions with three or more core picks it follows the numbers of the contents list. Cutting at 8 therefore drops needed sections by accident.
+- **Section 39 was shown with a poor line of its text**, "of the value of such defective goods sold ...", chosen because "consumer" and "goods" occur in it.
+
+### What changed
+
+- **Up to 10 sections and 11,000 characters of text**, instead of 8 and 9,000. Replayed on the 59 saved answers:
+
+| Saved answers | Needed sections shown, before | after | Text of needed sections shown, before | after |
+|---|---|---|---|---|
+| New cases, 3 runs | 64 of 66 | 64 of 66 | 86% | 93% |
+| Original cases, 3 runs | 55 of 72 | **58 of 72** | 61% | 65% |
+| Live runs | 21 of 26 | **24 of 26** | 80% | 92% |
+
+  run3 alone: 20 of 24, and all 4 for q03. The largest analysis request grows to about 4,200 tokens. With Groq's varying extra that is about 7,500, under its limit of 8,000.
+- **The line shown for a section** is chosen with the words of every question the section matches, without the words of the Act's own title. Section 39 no longer gets the poor line in any saved plan. Of the other needed sections, the line got better for four and worse for three, by reading them.
+
+### Tried and dropped
+
+- Ordering the picks by how well their text matches the question: finds fewer (51 of 72 on the original cases).
+- Moving a "supporting" section up if its text matches best: helps one live q03 run, costs a section elsewhere.
+- Leaving out the title's words when choosing which sections get a line: 12 of 24 needed sections had one, instead of 14.
+- Choosing the line by its rarest words: shows odd exceptions instead of the main rule.
+
+**Not proven yet:** the new lines change the request, so saved answers cannot show how the model reacts to them. The settings were chosen on these same cases.
 
 ## Files
 

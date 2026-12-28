@@ -153,6 +153,27 @@ def test_word_forms_find_each_other():
     assert rank_sections(acts, _word_stems(["replacement", "defective"]))[0].number == "39"
 
 
+def test_words_of_the_acts_own_title_do_not_choose_the_line(ready):
+    """Q03 live: "consumer" made the line of section 39 one about unidentifiable consumers, not "to replace the goods"."""
+    plan, resolved, *_ = ready
+    question = plan.research_questions[0].model_copy(update={"question": "Do the real estate development and regulation rules give a replacement for a flat?"})
+    acts = {RERA_ID: [section("39", "Findings", "(a) to pay a sum for the regulation and development of real estate in the State as a whole; "
+                              "(b) to replace the flat with another one of the same size;")], ICA_ID: ICA_SECTIONS}
+    contents, _ = load_contents(plan.model_copy(update={"research_questions": [question]}), resolved, Store(acts))
+    assert contents[0].hints["39"].startswith("(b) to replace the flat")
+
+
+def test_the_line_answers_every_question_the_section_matches(ready):
+    """Q03 live: the question that ranked section 39 highest did not say "replacement"; another one did."""
+    plan, resolved, *_ = ready
+    questions = [plan.research_questions[0].model_copy(update={"question_id": i, "question": q}) for i, q in (
+        ("Q1", "What applies to defective goods?"), ("Q2", "Can the buyer get a replacement or refund?"))]
+    acts = {RERA_ID: [section("39", "Findings", "(1) Where the goods suffer from a defect the Commission may make an order; "
+                              "(b) to replace the goods with new ones without a defect;")], ICA_ID: ICA_SECTIONS}
+    contents, _ = load_contents(plan.model_copy(update={"research_questions": questions}), resolved, Store(acts))
+    assert contents[0].hints["39"].startswith("(b) to replace")
+
+
 def test_a_long_act_is_shortened_and_the_report_says_so(ready):
     plan, resolved, *_ = ready
     long = [section(str(n), f"A title long enough to fill the list, number {n}") for n in range(1, 300)] + RERA_SECTIONS[1:3]

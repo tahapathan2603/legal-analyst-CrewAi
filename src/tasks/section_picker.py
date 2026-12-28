@@ -49,7 +49,7 @@ SHORT_LIST = 40  # measured: every needed section of the Contract Act ranks 4th 
 NEIGHBOURS_OF = 10
 SCHEDULE_LIST = 25
 ENTRY_CHARS = 110
-MAX_PICKED = 8  # more would leave each section less room in the prompt (evaluation_runs/phase10_picker/REPORT.md)
+MAX_PICKED = 10  # goes with TEXT_BUDGET_CHARS: more sections need more room (evaluation_runs/phase10_picker/REPORT.md)
 MAX_HINTS = 12  # sections shown with a line of their text, over all Acts
 HINT_CHARS = 170
 _PRIORITY = {"high": 0, "medium": 1, "low": 2}
@@ -143,16 +143,21 @@ def add_hints(plan: ResearchPlan, contents: Sequence[ActContents], most: int = M
     six questions and four Acts asked for 24 lines out of 12, and the best match of the
     fifth question (Consumer Protection Act s. 39, the refund itself) went without."""
     act_of = {id(s): act for act in contents for s in act.offered}
+    # "consumer" is everywhere in the Consumer Protection Act, so it must not decide which line is shown.
+    in_title = {act.key: set(_word_stems(_words(act.title, set()))) for act in contents}
     sections = [s for act in contents for s in act.offered]
     ranked = []
+    asked: dict[int, list[str]] = {}  # the words of every question a section is a good match for
     for order, q in enumerate(plan.research_questions):
         if words := _word_stems(_words(q.question, set())):
-            ranked += [(rank, order, s, words) for rank, s in enumerate(rank_sections(sections, words)[:most])]
+            for rank, s in enumerate(rank_sections(sections, words)[:most]):
+                ranked.append((rank, order, s))
+                asked.setdefault(id(s), []).extend(words)
     left = most
-    for _, _, section, words in sorted(ranked, key=lambda r: r[:2]):
-        hints = act_of[id(section)].hints
-        if left and section.number not in hints:
-            hints[section.number] = _best_line(section, words)
+    for _, _, section in sorted(ranked, key=lambda r: r[:2]):
+        act, words = act_of[id(section)], asked[id(section)]
+        if left and section.number not in act.hints:
+            act.hints[section.number] = _best_line(section, [w for w in words if w not in in_title[act.key]] or words)
             left -= 1
 
 

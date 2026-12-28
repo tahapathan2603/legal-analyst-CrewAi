@@ -67,7 +67,10 @@ _PRIORITY_ORDER = {"high": 0, "medium": 1, "low": 2}
 
 # Characters of statutory text shown to Task 2, shared by all retrieved sections.
 # Which parts are shown is decided in src/tasks/evidence_selection.py.
-TEXT_BUDGET_CHARS = 9000
+# 11,000 for up to 10 sections: with 9,000 for 8, less of the needed sections was shown. The largest
+# request saved so far would become about 4,200 tokens; with Groq's varying extra (up to 3,317) that
+# stays under its 8,000 a minute (evaluation_runs/phase10_picker/REPORT.md).
+TEXT_BUDGET_CHARS = 11000
 
 # Measured on 13 Groq requests of Phase 8: 4.22-4.49 characters per prompt token.
 CHARS_PER_TOKEN = 3.8

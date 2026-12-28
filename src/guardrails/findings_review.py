@@ -8,7 +8,8 @@ The model returns statements and passage ids (ResearcherAnswer). Code does the r
                    Fails: the finding is WITHHELD, with the reason. The others stay.
   B. Reasoning     Signs that a statement goes further than its passages: a number or
                    section that is not in them, a condition or a "prescribed" detail
-                   it does not mention, a question that needs case law.
+                   it does not mention (src/guardrails/conditions.py), a figure the
+                   government may have changed, a question that needs case law.
                    The finding is kept, with a WARNING.
   C. Completeness  Every plan question is there once, its status agrees with the
                    findings that survived, and a gap says what it does and does not
@@ -25,6 +26,7 @@ from collections.abc import Iterable
 from typing import NamedTuple
 
 from src.guardrails.absence_claims import absence_claims, stands_in
+from src.guardrails.conditions import changeable_figure, is_formula, missing_conditions, plain_hyphens, telling
 from src.guardrails.research_findings import Passage, RecordedLookup, contradiction, lookups_about, quote_problem
 from src.schemas.research_findings import (
     AnswerFinding,
@@ -66,12 +68,11 @@ _NUMBER_WORDS = {w: str(n) for n, w in enumerate(
     "eighteen nineteen twenty".split(), start=2)} | {
     "thirty": "30", "forty": "40", "forty-five": "45", "fifty": "50", "sixty": "60", "seventy": "70", "eighty": "80",
     "ninety": "90", "hundred": "100"}
-_DEFERS = re.compile(r"\b(?:prescribed|notified)\b|\bspecified\s+(?:by|in)\s+(?:the\s+)?(?:rules|regulations)", re.IGNORECASE)
+# Not "the prescribed period": in the Limitation Act that is the period in its own Schedule.
+_DEFERS = re.compile(r"\b(?:prescribed|notified)\b(?!\s+period)|\bspecified\s+(?:by|in)\s+(?:the\s+)?(?:rules|regulations)", re.IGNORECASE)
 _MENTIONS_RULES = re.compile(r"\bprescrib|\brules?\b|\bregulations?\b|\bnotif", re.IGNORECASE)
-_CONDITION = re.compile(r"\bsubject\s+to\b|\bunless\b|\bprovided\s+that\b|\bnotwithstanding\b", re.IGNORECASE)
-_MENTIONS_CONDITION = re.compile(
-    r"\bsubject\s+to\b|\bunless\b|\bprovided\b|\bnotwithstanding\b|\bexcept|\bif\b|\bonly\b|\bwhere\b|\bwhen\b|"
-    r"\buntil\b|\bcondition|\bbut\b|\bhowever\b|\bdespite\b|\bregardless\b|\bwithout\s+prejudice\b", re.IGNORECASE)
+# "There is no provision for X", not "compensation does not include X", which a section can say itself.
+_NAMES_LAW = re.compile(r"\b(?:provisions?|rules?|laws?|sections?|clauses?|acts?|statutes?)\b", re.IGNORECASE)
 _EMPTY_GAP = {"", "none", "null", "n/a", "na", "-"}
 
 
@@ -104,7 +105,7 @@ def _warn(layer, code: str, message: str) -> ReviewNote:
 # --- B. Reasoning ------------------------------------------------------------------
 
 def _numbers(text: str) -> set[str]:
-    text = re.sub(r"(?<=\d),(?=\d)", "", text)
+    text = re.sub(r"(?<=\d),(?=\d)", "", plain_hyphens(text))
     words = {n for w, n in _NUMBER_WORDS.items() if re.search(rf"(?<![\w-]){w}(?![\w-])", text, re.IGNORECASE)}
     return set(re.findall(r"\d+", text)) | words
 
@@ -154,21 +155,38 @@ def _absence_notes(text: str, lookups: list[RecordedLookup], cited: Iterable[str
     return notes
 
 
-def reasoning_notes(statement: str, cited: list[tuple[RecordedLookup, Passage]]) -> list[ReviewNote]:
+def reasoning_notes(statement: str, cited: list[tuple[RecordedLookup, Passage]], conditions: Iterable[str] = (),
+                    nearby: Iterable[str] = ()) -> list[ReviewNote]:
+    """`nearby`: other findings on the same passages, which the reader sees next to this one."""
     lookups = list({id(l): l for l, _ in cited}.values())
     quoted = "\n".join(p.text for _, p in cited)
-    own_words = _without_references(statement, lookups)
+    said = " ".join([statement, *conditions])
+    own_words = _without_references(said, lookups)
     notes = []
 
-    if extra := sorted(_numbers(own_words) - _numbers(quoted), key=int):
+    in_quotes = _numbers(quoted) | ({"1"} if re.search(r"\bone\b", quoted, re.IGNORECASE) else set())
+    if extra := sorted(_numbers(own_words) - in_quotes, key=int):
         notes.append(_warn("reasoning", "number_not_in_passage",
                            f"The statement uses {', '.join(extra)}, which the cited text does not contain."))
-    if _DEFERS.search(quoted) and not _MENTIONS_RULES.search(statement):
+    if _DEFERS.search(quoted) and not _MENTIONS_RULES.search(said):
         notes.append(_warn("reasoning", "left_to_rules",
                            "The cited text leaves a detail to rules or a notification, which were not retrieved."))
-    if (m := _CONDITION.search(quoted)) and not _MENTIONS_CONDITION.search(statement):
+    if power := changeable_figure(quoted):  # always: the finding cannot know the present figure
+        notes.append(_warn("reasoning", "figure_may_have_changed",
+                           f"The Act lets the government set a different figure (\"{power}\"). Rules and notifications were "
+                           "not read, so the figure in force today may be another one. Check it."))
+    for clause in missing_conditions(said, quoted, tuple(nearby)):
         notes.append(_warn("reasoning", "condition_not_mentioned",
-                           f"The cited text is conditional (\"{' '.join(m.group().split())}\"), and the statement does not say so."))
+                           f"The cited text has a condition that the finding does not mention: \"{clause}\"."))
+    if any(c.general and c.topic and _NAMES_LAW.search(c.sentence) for c in absence_claims(statement)):
+        notes.append(_warn("reasoning", "absence_beyond_passages",
+                           "This says the law has no such provision. The cited passages cannot show that: they say nothing "
+                           "about the provisions that were not read."))
+    in_text = set(telling(quoted))
+    for condition in conditions:
+        if (words := telling(condition)) and not in_text.intersection(words):
+            notes.append(_warn("reasoning", "condition_not_in_passage",
+                               f"The cited text has nothing like this condition: \"{condition}\"."))
     return notes + _absence_notes(statement, lookups, {p.evidence_id for _, p in cited})
 
 
@@ -188,7 +206,8 @@ def _build_finding(answer: AnswerFinding, index: dict[str, tuple[RecordedLookup,
     cited = [index[i] for i in ids]
     reasons = [f"{p.evidence_id}: {problem}" for lookup, p in cited if (problem := quote_problem(lookup, p.text))]
     lookups = list({id(l): l for l, _ in cited}.values())
-    if found := contradiction(answer.statement, lookups):
+    conditions = [c for c in map(_gap_text, answer.conditions) if c and not is_formula(c)]
+    if found := contradiction(" ".join([answer.statement, *conditions]), lookups):
         reasons.append("the statement " + found)
     if reasons:
         return None, reasons
@@ -198,7 +217,7 @@ def _build_finding(answer: AnswerFinding, index: dict[str, tuple[RecordedLookup,
         supporting_excerpt=passage.text, source_part=passage.part, source_url=first.result.source_url, evidence_ids=ids,
         further_passages=[QuotedPassage(evidence_id=p.evidence_id, act_name=l.result.requested_act,
                                         section=l.result.requested_section, part=p.part, text=p.text) for l, p in rest],
-        notes=reasoning_notes(answer.statement, cited),
+        conditions=conditions, notes=reasoning_notes(answer.statement, cited, conditions),
     ), []
 
 
@@ -245,6 +264,10 @@ def _review_question(q: ResearchQuestion, entries: list[AnswerQuestion], index, 
                                                 evidence_ids=item.evidence_ids, reasons=reasons))
             else:
                 findings.append(finding)
+    for f in findings:
+        if nearby := [" ".join([o.statement, *o.conditions]) for o in findings
+                      if o is not f and set(o.evidence_ids) & set(f.evidence_ids)]:
+            f.notes = reasoning_notes(f.statement, [index[i] for i in f.evidence_ids], f.conditions, nearby)
     if len(entries) > 1:
         notes.append(_warn("completeness", "duplicate_entries", "The question was answered more than once; the entries were joined."))
 

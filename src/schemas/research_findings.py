@@ -20,9 +20,9 @@ need the plan and the actual retrieval results, and because a guardrail can
 tell the model what to fix.
 """
 
-from typing import Literal
+from typing import Any, Literal
 
-from pydantic import BaseModel, Field, computed_field
+from pydantic import BaseModel, Field, computed_field, model_validator
 
 from src.schemas.retrieval import PROVENANCE_EXPLANATIONS
 from src.schemas.statute import RetrievalStatus
@@ -45,6 +45,15 @@ GapType = Literal[
 class AnswerFinding(BaseModel):
     statement: str = Field(description="What the cited passages establish for this question, in your own words.")
     evidence_ids: list[str] = Field(description="Ids of the passages that support the statement, e.g. ['E3'].")
+    conditions: list[str] = Field(
+        description="Every condition, time limit, proviso and exception in the cited passages on which the statement "
+        "depends, one short phrase each. Empty only if they have none.")
+
+    @model_validator(mode="before")
+    @classmethod
+    def accept_older_answers(cls, data: Any) -> Any:
+        """Answers saved before Phase 10.5 still load. The schema sent to the model keeps it required."""
+        return {"conditions": []} | data if isinstance(data, dict) else data
 
 
 class AnswerQuestion(BaseModel):
@@ -170,6 +179,7 @@ class Finding(BaseModel):
     evidence_ids: list[str] = Field(default_factory=list)
     source_part: str = Field(default="", description="Which part of the section is quoted (set by code).")
     source_url: str | None = Field(default=None, description="Set by code from the retrieval record.")
+    conditions: list[str] = Field(default_factory=list, description="What the statement depends on, in the model's words.")
     notes: list[ReviewNote] = Field(default_factory=list, description="Warnings from the review (set by code).")
 
 

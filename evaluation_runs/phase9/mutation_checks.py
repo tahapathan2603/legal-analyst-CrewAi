@@ -16,7 +16,7 @@ F, R, E = "src/guardrails/research_findings.py", "src/guardrails/findings_review
 S = "src/legislation/schedules.py"
 Q, I = "src/tasks/retrieval_queue.py", "src/tools/india_code_index.py"
 P, L = "src/tasks/section_picker.py", "src/flows/legal_research_flow.py"
-K = "src/tasks/fact_check.py"
+K, C = "src/tasks/fact_check.py", "src/guardrails/conditions.py"
 MUTATIONS = {
     "nothing changed (must pass)": (F, "", ""),
     "unknown passage id accepted": (R, "if unknown := [i for i in ids if i not in index]:", "ids = [i for i in ids if i in index] or list(index)[:1]\n    if unknown := []:"),
@@ -24,7 +24,7 @@ MUTATIONS = {
     "quotes not compared with the source": (F, "if not any(excerpt in _normalise(run) for run in cited.runs):", "if False:"),
     "unretrieved section may support a finding": (F, 'if cited.result.retrieval_status != "retrieved":\n        return', 'if False:\n        return'),
     "'...' in the middle of a quote ignored": (F, 'text = re.sub(r"^\\s*\\.{3,}|\\.{3,}\\s*$", " ", text)', 'text = re.sub(r"\\.{3,}", " ", text)'),
-    "contradicted absence claim in a finding kept": (R, "if found := contradiction(answer.statement, lookups):", "if found := None:"),
+    "contradicted absence claim in a finding kept": (R, 'if found := contradiction(" ".join([answer.statement, *conditions]), lookups):', "if found := None:"),
     "contradicted absence claim in a gap kept": (R, "refused = contradiction(gap, about, evidence)", "refused = None"),
     "final evidence check skipped": ("src/tasks/legal_research.py", "if problems := find_evidence_problems(draft, plan, evidence, discovered):", "if problems := []:"),
     "invented source URL accepted": (F, "elif p.source_url != actual.source_url:", "elif False:"),
@@ -70,6 +70,12 @@ MUTATIONS = {
     "vague words taken for facts": (K, "if w not in _VAGUE and", "if"),
     "made-up topic accepted": (K, "if topic := _topic(facts.topic, query):", "if topic := telling_words(facts.topic, query):"),
     "who it is about taken for what happened": (K, "if len({*relationship, *event}) < 2:", "if False:"),
+    "one condition mentioned, all taken as mentioned": (C, "if not any(mentions(s, c, text) for s in (said, *nearby)) and", "if not any(mentions(s, d, text) for s in (said, *nearby) for d in condition_clauses(text)) and"),
+    "words of the rule counted for its proviso": (C, "words = [w for w in words if w not in rest] or words", "pass"),
+    "time limit not looked for": (C, "    if _BEFORE_EXPIRY.match(clause):", "    if False:"),
+    "changeable figure not flagged": (R, "if power := changeable_figure(quoted):", "if power := None:"),
+    "'the law has no such rule' not flagged": (R, "if any(c.general and c.topic and _NAMES_LAW", "if any(False and _NAMES_LAW"),
+    "made-up condition not flagged": (R, "if (words := telling(condition)) and not in_text.intersection(words):", "if False:"),
     "weak hits compete with strong ones": (Q, "for tier in ([c for c in candidates if c[3]], [c for c in candidates if not c[3]]):", "for tier in (list(candidates),):"),
 }
 

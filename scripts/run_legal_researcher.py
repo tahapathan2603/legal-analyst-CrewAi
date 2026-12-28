@@ -91,6 +91,8 @@ def show_findings(f: ResearchFindings) -> None:
         print(f"    {q.question_id} [{q.status}] {q.question}")
         for finding in q.findings:
             print(f"        FINDING : {finding.statement}")
+            for condition in finding.conditions:
+                print(f"        DEPENDS : {condition}")
             part = f", {finding.source_part}" if finding.source_part else ""
             print(f"        QUOTE   : \"{finding.supporting_excerpt}\" ({cite(finding.act_name, finding.section)}{part})")
             for passage in finding.further_passages:

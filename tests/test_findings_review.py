@@ -257,7 +257,10 @@ def test_a_dropped_condition_is_flagged():
     saved = Saved("q03")
     passage = next(p for l in saved.evidence() for p in l.passages if p.evidence_id and "unless" in p.text)
     assert "condition_not_mentioned" in notes_on(saved, "The buyer may treat the breach as a breach of warranty.", passage.text)
-    assert "condition_not_mentioned" not in notes_on(saved, "The buyer may do so unless the contract says otherwise.", passage.text)
+    # an "unless" about something else is not enough: it must be this condition
+    assert "condition_not_mentioned" in notes_on(saved, "The buyer may do so unless the contract says otherwise.", passage.text)
+    assert "condition_not_mentioned" not in notes_on(
+        saved, "An express warranty does not remove an implied one unless the two are inconsistent.", passage.text)
 
 
 def test_known_limit_a_wrong_reading_of_the_right_passage_is_not_caught():

@@ -23,6 +23,7 @@ from src.tasks.section_picker import (
     MAX_HINTS,
     MAX_PICKED,
     SectionPicks,
+    _word_stems,
     accept_picks,
     load_contents,
     picked_retrieval,
@@ -128,6 +129,28 @@ def test_hints_are_few_and_short(ready):
     contents, _ = load_contents(plan, resolved, Store({RERA_ID: many, ICA_ID: ICA_SECTIONS}))
     hints = [h for a in contents for h in a.hints.values()]
     assert len(hints) == MAX_HINTS and max(map(len, hints)) <= HINT_CHARS + 4
+
+
+def test_every_question_gets_its_best_match_a_line_whatever_the_number_of_acts(ready):
+    """Q03 live: the lines went to every Act's best section, and ran out before the question on refunds."""
+    plan, resolved, *_ = ready
+    questions = [plan.research_questions[0].model_copy(update={"question_id": f"Q{n}", "question": f"Which rule covers topic{c * 4}?"})
+                 for n, c in enumerate("abcdefgh", start=1)]
+    plan = plan.model_copy(update={"research_questions": questions})
+    # Each Act mentions every topic, but only RERA deals with it.
+    rera = [section(str(n), f"Title {n}", f"The rule on topic{c * 4} is this one: topic{c * 4}, topic{c * 4}.") for n, c in enumerate("abcdefgh", start=1)]
+    contract = [section(str(n), f"Heading {n}", f"This is a long section about other things, which only names topic{c * 4} once. " + "Filler words. " * 20)
+                for n, c in enumerate("abcdefgh", start=1)]
+    contents, _ = load_contents(plan, resolved, Store({RERA_ID: rera, ICA_ID: contract}))
+    assert set(contents[0].hints) == {str(n) for n in range(1, 9)}
+
+
+def test_word_forms_find_each_other():
+    """The question said "replacement" of a "defective" fridge; section 39 says "replace" and "defect"."""
+    assert _word_stems(["replacement", "defective", "refund", "right", "termination"]) == ["replace", "defect", "refund", "right", "termin"]
+    acts = [section("38", "Procedure", "The Commission shall hear the parties."),
+            section("39", "Findings", "The Commission may order the seller to replace the goods and remove the defect.")]
+    assert rank_sections(acts, _word_stems(["replacement", "defective"]))[0].number == "39"
 
 
 def test_a_long_act_is_shortened_and_the_report_says_so(ready):

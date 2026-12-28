@@ -1,0 +1,153 @@
+{
+ "id": "q03",
+ "category": "CONSUMER PROTECTION",
+ "query": "I purchased a new refrigerator that stopped working shortly after delivery. The seller refuses to replace it or refund my money. What legal remedies and complaint procedures may be available?",
+ "attempt": 2,
+ "provider": "groq",
+ "started": "2026-12-28T13:36:17.663593",
+ "source_sha256": "ff0b3c5f91a5da4d2082eb27a8615783f02d42671910aaef8e8c42195e11f7f8",
+ "status": "completed",
+ "error": null,
+ "total_seconds": 49.22,
+ "india_code_requests": 0,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 3.78,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "67",
+    "x-ratelimit-remaining-tokens": "5212",
+    "x-ratelimit-reset-requests": "7h55m12s",
+    "x-ratelimit-reset-tokens": "20.91s"
+   },
+   "prompt_tokens": 2022,
+   "completion_tokens": 2745,
+   "total_tokens": 4767
+  },
+  {
+   "stage": "choosing",
+   "status": 200,
+   "seconds": 1.35,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "66",
+    "x-ratelimit-remaining-tokens": "781",
+    "x-ratelimit-reset-requests": "8h9m36s",
+    "x-ratelimit-reset-tokens": "54.142s"
+   },
+   "prompt_tokens": 3800,
+   "completion_tokens": 579,
+   "total_tokens": 4379
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.12,
+   "error": null,
+   "retry_after": "22",
+   "rate_headers": {
+    "retry-after": "22",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "66",
+    "x-ratelimit-remaining-tokens": "1356",
+    "x-ratelimit-reset-requests": "8h9m36s",
+    "x-ratelimit-reset-tokens": "49.83s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.13,
+   "error": null,
+   "retry_after": "14",
+   "rate_headers": {
+    "retry-after": "14",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "66",
+    "x-ratelimit-remaining-tokens": "4444",
+    "x-ratelimit-reset-requests": "8h9m36s",
+    "x-ratelimit-reset-tokens": "26.67s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 4.75,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "65",
+    "x-ratelimit-remaining-tokens": "240",
+    "x-ratelimit-reset-requests": "8h23m59.999s",
+    "x-ratelimit-reset-tokens": "58.199s"
+   },
+   "prompt_tokens": 3485,
+   "completion_tokens": 3013,
+   "total_tokens": 6498
+  }
+ ],
+ "calls_by_app": [
+  {
+   "step": "analyse_query",
+   "outcome": "ok",
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "pick_sections",
+   "outcome": "ok",
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "research_plan",
+   "outcome": "rate_limited",
+   "status_code": 429,
+   "waited_seconds": 23.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6644, Requested 4279. Please try again in 21.9225s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "research_plan",
+   "outcome": "rate_limited",
+   "status_code": 429,
+   "waited_seconds": 15.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3556, Requested 6230. Please try again in 13.395s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "research_plan",
+   "outcome": "ok",
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  }
+ ],
+ "waited_seconds": 38.0,
+ "guardrail_checks": [
+  {
+   "at": 49.19,
+   "passed": true,
+   "feedback": null
+  }
+ ]
+}

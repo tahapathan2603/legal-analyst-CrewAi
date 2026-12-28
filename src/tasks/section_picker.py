@@ -53,6 +53,7 @@ MAX_PICKED = 8  # more would leave each section less room in the prompt (evaluat
 MAX_HINTS = 12  # sections shown with a line of their text, over all Acts
 HINT_CHARS = 170
 _PRIORITY = {"high": 0, "medium": 1, "low": 2}
+_ENDING = re.compile(r"(?:ments?|ations?|itions?|tions?|ions?|ives?|ances?|ences?|ings?|ed|es|s|al|e)$")
 _REPEALED = re.compile(r"^\W*(?:Repealed|Omitted)\W*$", re.IGNORECASE)
 
 
@@ -118,6 +119,12 @@ def shortlist(sections: Sequence[StoredSection], words: Sequence[str]) -> list[S
     return [s for i, s in enumerate(sections) if i in keep]
 
 
+def _word_stems(words: Sequence[str]) -> list[str]:
+    """Without the ending, so that "replacement" and "defective" find "replace" and "defect"."""
+    short = (_ENDING.sub("", w) for w in words)
+    return list(dict.fromkeys(s if len(s) >= 5 else w for s, w in zip(short, words)))
+
+
 def _best_line(section: StoredSection, words: Sequence[str]) -> str:
     """The part of a section that uses the most different words of the question."""
     parts = [" ".join(p.split()) for p in re.split(r"(?<=[.;:])\s|(?=\(\d+\) )", re.sub(r"\^\d+|[\[\]*]", "", section.text))]
@@ -130,16 +137,22 @@ def _best_line(section: StoredSection, words: Sequence[str]) -> str:
 
 def add_hints(plan: ResearchPlan, contents: Sequence[ActContents], most: int = MAX_HINTS) -> None:
     """Show a line of text for the sections whose words fit a question best. Titles such
-    as "Rights and duties of allottees" do not say that the section gives a refund."""
+    as "Rights and duties of allottees" do not say that the section gives a refund.
+
+    The Acts compete for a question's lines. When every Act got its own best section shown,
+    six questions and four Acts asked for 24 lines out of 12, and the best match of the
+    fifth question (Consumer Protection Act s. 39, the refund itself) went without."""
+    act_of = {id(s): act for act in contents for s in act.offered}
+    sections = [s for act in contents for s in act.offered]
     ranked = []
     for order, q in enumerate(plan.research_questions):
-        words = _words(q.question, set())
-        for a, act in enumerate(contents):
-            ranked += [(rank, order, a, s, words) for rank, s in enumerate(rank_sections(act.offered, words)[:most])] if words else []
+        if words := _word_stems(_words(q.question, set())):
+            ranked += [(rank, order, s, words) for rank, s in enumerate(rank_sections(sections, words)[:most])]
     left = most
-    for _, _, a, section, words in sorted(ranked, key=lambda r: r[:3]):
-        if left and section.number not in contents[a].hints:
-            contents[a].hints[section.number] = _best_line(section, words)
+    for _, _, section, words in sorted(ranked, key=lambda r: r[:2]):
+        hints = act_of[id(section)].hints
+        if left and section.number not in hints:
+            hints[section.number] = _best_line(section, words)
             left -= 1
 
 

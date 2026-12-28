@@ -38,6 +38,18 @@ One run, Q05: `evaluation_runs/phase10_live/REPORT.md`.
 
 One more request per run: 2,800 to 6,200 tokens on the original cases, 1,500 to 2,200 on the new ones. The Flow's limit on requests went from 6 to 8.
 
+## 28 December 2026: hints from all Acts together (run3)
+
+The 12 text lines are now shared over all Acts of a question, and word endings no longer matter when they are chosen. Asked at Groq, once per case.
+
+| Test | Needed | run2 | run3 |
+|---|---|---|---|
+| Nine original cases, found | 24 | 18 | **19** |
+| Nine original cases, useful of picked | | 47 | 49 of 69 |
+| Eight new cases, found (`held_out_hints2`) | 22 | 22 | 22 |
+
+**This did not solve q03.** In a live run of the whole Flow (`evaluation_runs/phase10_reasoning/q03/attempt2`) 2 of 4 needed sections were found, against 1 before. Consumer Protection Act s.39 and Sale of Goods Act s.59 are still missed, so the report still says that replacement and refund are not covered by the passages. The cause was not investigated further; this is parked. One more section in one run is within normal variation.
+
 ## Files
 
 `run1`: original cases, titles only. `run2`: original cases with text lines. `held_out_titles`, `held_out_hints`: the new cases both ways. Score them offline with `python -m evaluation.compare_pickers [--held-out] [--cap N]`.

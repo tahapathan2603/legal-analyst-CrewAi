@@ -1,0 +1,164 @@
+{
+ "id": "q04",
+ "category": "EMPLOYMENT",
+ "query": "My employer terminated my employment without prior notice or an explanation. What legal rights and remedies might apply under Indian law?",
+ "attempt": 1,
+ "provider": "groq",
+ "started": "2026-12-28T18:43:00.685862",
+ "source_sha256": "697543f25f19c417b43432b61fb222523ed8fabf8b750d706e2f015c67f822c6",
+ "status": "completed",
+ "error": null,
+ "total_seconds": 47.03,
+ "india_code_requests": 5,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 4.79,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "67",
+    "x-ratelimit-remaining-tokens": "3007",
+    "x-ratelimit-reset-requests": "7h55m12s",
+    "x-ratelimit-reset-tokens": "37.447s"
+   },
+   "prompt_tokens": 2012,
+   "completion_tokens": 3340,
+   "total_tokens": 5352
+  },
+  {
+   "stage": "choosing",
+   "status": 413,
+   "seconds": 0.19,
+   "error": null,
+   "retry_after": "18",
+   "rate_headers": {
+    "retry-after": "18",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "67",
+    "x-ratelimit-remaining-tokens": "5752",
+    "x-ratelimit-reset-requests": "7h55m12s",
+    "x-ratelimit-reset-tokens": "16.86s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "choosing",
+   "status": 413,
+   "seconds": 0.18,
+   "error": null,
+   "retry_after": "13",
+   "rate_headers": {
+    "retry-after": "13",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "67",
+    "x-ratelimit-remaining-tokens": "6437",
+    "x-ratelimit-reset-requests": "7h55m12s",
+    "x-ratelimit-reset-tokens": "11.722s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "choosing",
+   "status": 413,
+   "seconds": 0.19,
+   "error": null,
+   "retry_after": "1",
+   "rate_headers": {
+    "retry-after": "1",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "67",
+    "x-ratelimit-remaining-tokens": "8000",
+    "x-ratelimit-reset-requests": "7h55m12s",
+    "x-ratelimit-reset-tokens": "1ms"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 2.25,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "66",
+    "x-ratelimit-remaining-tokens": "2201",
+    "x-ratelimit-reset-requests": "8h9m36s",
+    "x-ratelimit-reset-tokens": "43.492s"
+   },
+   "prompt_tokens": 3922,
+   "completion_tokens": 1277,
+   "total_tokens": 5199
+  }
+ ],
+ "calls_by_app": [
+  {
+   "step": "analyse_query",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "pick_sections",
+   "outcome": "request_too_large",
+   "reused": false,
+   "spaced_seconds": 15.3,
+   "status_code": 413,
+   "waited_seconds": 5.0,
+   "error": "Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8113, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "pick_sections",
+   "outcome": "request_too_large",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": 413,
+   "waited_seconds": 15.0,
+   "error": "Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8113, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "pick_sections",
+   "outcome": "request_too_large",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": 413,
+   "waited_seconds": 0,
+   "error": "Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8113, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "research_plan",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  }
+ ],
+ "waited_seconds": 35.33064088051428,
+ "guardrail_checks": [
+  {
+   "at": 47.0,
+   "passed": true,
+   "feedback": null
+  }
+ ]
+}

@@ -1,0 +1,2240 @@
+{
+ "id": "118f2732-fb14-47ca-a8f2-18036f805954",
+ "query": "My employer terminated my employment without prior notice or an explanation. What legal rights and remedies might apply under Indian law?",
+ "clarifications": "",
+ "proceed_without_clarification": false,
+ "facts": {
+  "enough": true,
+  "reason": "The query asks about a legal topic: termination employment.",
+  "missing": []
+ },
+ "clarification": null,
+ "plan": {
+  "original_query": "My employer terminated my employment without prior notice or an explanation. What legal rights and remedies might apply under Indian law?",
+  "jurisdiction": "India",
+  "jurisdiction_basis": "stated_by_user",
+  "jurisdiction_reason": "User explicitly references Indian law.",
+  "areas_of_law": [
+   "Labour law",
+   "Employment law",
+   "Contract law"
+  ],
+  "facts_provided": [
+   "My employer terminated my employment without prior notice or an explanation."
+  ],
+  "assumptions": [
+   "The employment relationship is governed by Indian labour law.",
+   "The employee was not on a probationary period with a different notice requirement.",
+   "The employer is not a government entity exempt from certain statutes.",
+   "The employee seeks remedies under statutory provisions.",
+   "The termination was effective immediately.",
+   "No notice was given as per contract or statutory requirement.",
+   "The employee was a regular/permanent employee."
+  ],
+  "information_gaps": [
+   "Length of service of the employee.",
+   "Whether the employee was on probation or a fixed‑term contract.",
+   "Specific terms of the employment contract regarding notice.",
+   "The sector and state of employment (relevant for state‑specific Shops and Establishments Acts).",
+   "Whether any prior disciplinary action or notice was given.",
+   "Whether the employee is a member of a trade union.",
+   "Exact date of termination.",
+   "Whether wages or other dues have been paid."
+  ],
+  "key_facts": {
+   "relationship": "my employer",
+   "event": "terminated my employment without prior notice or an explanation",
+   "topic": "termination of employment"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Does termination without prior notice constitute wrongful dismissal under Indian law?",
+    "why_it_matters": "Determines whether the employer breached legal obligations, which is essential to assess liability."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What statutory notice period requirements apply to termination of employment in India?",
+    "why_it_matters": "Identifies the legal standard for notice, enabling evaluation of the employer's compliance."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What remedies are available to an employee terminated without notice under Indian law?",
+    "why_it_matters": "Guides the employee on possible relief such as reinstatement or compensation."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "Which specific statutes govern termination rights and remedies in India?",
+    "why_it_matters": "Establishes the legal framework needed to answer the other issues."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "Is the employee entitled to statutory dues such as gratuity, provident fund, or other payments upon termination without notice?",
+    "why_it_matters": "Ensures the employee’s financial entitlements are fully assessed."
+   }
+  ],
+  "key_concepts": [
+   "termination without notice",
+   "notice period",
+   "wrongful dismissal",
+   "industrial dispute",
+   "reinstatement",
+   "compensation",
+   "back wages",
+   "Industrial Disputes Act, 1947",
+   "Shops and Establishments Act",
+   "Payment of Gratuity Act, 1972",
+   "Indian Contract Act, 1872",
+   "Code on Wages, 2019",
+   "statutory dues"
+  ],
+  "provision_leads": [
+   {
+    "act": "Industrial Disputes Act, 1947",
+    "section": "2(oo)",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Defines 'termination of service' and may set notice requirements."
+   },
+   {
+    "act": "Industrial Disputes Act, 1947",
+    "section": "25",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Provides for notice period and compensation for termination."
+   },
+   {
+    "act": "Industrial Disputes Act, 1947",
+    "section": "33",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Specifies compensation for unfair termination."
+   },
+   {
+    "act": "Shops and Establishments Act (state-specific)",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "Contains provisions on notice period for termination in the organized sector."
+   },
+   {
+    "act": "The Code on Wages, 2019",
+    "section": "20",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "Relates to payment of wages which may be due on termination."
+   },
+   {
+    "act": "Payment of Gratuity Act, 1972",
+    "section": "4",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Defines entitlement to gratuity on termination."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "Provides for compensation for loss due to breach of contract, potentially applicable to wrongful termination."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What are the statutory notice period requirements for termination of employment under Indian law?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Does termination without prior notice constitute wrongful dismissal under the Industrial Disputes Act, 1947?",
+    "related_issue_ids": [
+     "I1",
+     "I3"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What remedies, such as reinstatement, compensation, or back wages, are available to an employee terminated without notice under Indian labour law?",
+    "related_issue_ids": [
+     "I3",
+     "I5"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Which statutes and specific provisions govern termination rights and remedies for employees in India?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "Is the employee entitled to gratuity, provident fund, or other statutory dues upon termination without notice?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ },
+ "resolved_acts": [
+  {
+   "requested": "Industrial Disputes Act, 1947",
+   "status": "name_not_matched",
+   "act": null,
+   "replaced_by": [],
+   "candidates": [],
+   "note": "No central Act in India Code's list of 26 December 2026 was matched to this name."
+  },
+  {
+   "requested": "Shops and Establishments Act (state-specific)",
+   "status": "name_not_matched",
+   "act": null,
+   "replaced_by": [],
+   "candidates": [],
+   "note": "No central Act in India Code's list of 26 December 2026 was matched to this name."
+  },
+  {
+   "requested": "The Code on Wages, 2019",
+   "status": "matched",
+   "act": {
+    "title": "The Code on Wages, 2019",
+    "act_id": "AC_CEN_6_0_00035_201929_1608714855550"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "Payment of Gratuity Act, 1972",
+   "status": "name_not_matched",
+   "act": null,
+   "replaced_by": [],
+   "candidates": [],
+   "note": "No central Act in India Code's list of 26 December 2026 was matched to this name."
+  },
+  {
+   "requested": "Indian Contract Act, 1872",
+   "status": "matched",
+   "act": {
+    "title": "The Indian Contract Act, 1872",
+    "act_id": "AC_CEN_3_20_00035_187209_1523268996428"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  }
+ ],
+ "retrieval": {
+  "queue": {
+   "lookups": [
+    {
+     "position": 1,
+     "act_name": "The Code on Social Security, 2020",
+     "section": "59",
+     "origin": "word_match",
+     "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+     "priority": "core for Q1"
+    },
+    {
+     "position": 2,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "50",
+     "origin": "word_match",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q2, Q3"
+    },
+    {
+     "position": 3,
+     "act_name": "The Code on Social Security, 2020",
+     "section": "86",
+     "origin": "word_match",
+     "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+     "priority": "core for Q3, Q4"
+    },
+    {
+     "position": 4,
+     "act_name": "The Code on Social Security, 2020",
+     "section": "154",
+     "origin": "word_match",
+     "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+     "priority": "core for Q5"
+    },
+    {
+     "position": 5,
+     "act_name": "The Code on Wages, 2019",
+     "section": "20",
+     "origin": "word_match",
+     "act_id": "AC_CEN_6_0_00035_201929_1608714855550",
+     "priority": "core for Q1"
+    },
+    {
+     "position": 6,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "4",
+     "origin": "word_match",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q2"
+    },
+    {
+     "position": 7,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "157",
+     "origin": "word_match",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q3"
+    },
+    {
+     "position": 8,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "200",
+     "origin": "word_match",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q4"
+    },
+    {
+     "position": 9,
+     "act_name": "The Code on Social Security, 2020",
+     "section": "131",
+     "origin": "word_match",
+     "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+     "priority": "core for Q5"
+    },
+    {
+     "position": 10,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "58",
+     "origin": "word_match",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q1"
+    }
+   ],
+   "skipped": [
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "42",
+     "origin": "word_match",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "The Code on Social Security, 2020",
+     "section": "53",
+     "origin": "word_match",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "The Code on Social Security, 2020",
+     "section": "84",
+     "origin": "word_match",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "90",
+     "origin": "word_match",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "56",
+     "origin": "word_match",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "The Code on Social Security, 2020",
+     "section": "87",
+     "origin": "word_match",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "The Code on Social Security, 2020",
+     "section": "125",
+     "origin": "word_match",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "First Schedule, item 8",
+     "origin": "word_match",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "First Schedule, item 9",
+     "origin": "word_match",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "First Schedule, item 2",
+     "origin": "word_match",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "First Schedule, item 10",
+     "origin": "word_match",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "First Schedule, item 7",
+     "origin": "word_match",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "Third Schedule, item 1",
+     "origin": "word_match",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    }
+   ],
+   "max_lookups": 10
+  },
+  "outcomes": [
+   {
+    "lookup": {
+     "position": 1,
+     "act_name": "The Code on Social Security, 2020",
+     "section": "59",
+     "origin": "word_match",
+     "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+     "priority": "core for Q1"
+    },
+    "result": {
+     "requested_act": "The Code on Social Security, 2020",
+     "requested_section": "59",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 59 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q1"
+     ],
+     "plan_act": "Payment of Gratuity Act, 1972",
+     "act_name": "The Code on Social Security, 2020",
+     "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+     "section_number": "59",
+     "section_title": "Employment of, or work by, women prohibited during certain period.",
+     "text": "(1) No employer shall knowingly employ a woman in any establishment during the six weeks immediately following the day of her delivery, miscarriage or medical termination of pregnancy.\n(2) No woman shall work in any establishment during the six weeks immediately following the day of her delivery, miscarriage or medical termination of pregnancy.\n(3) Without prejudice to the provisions of section 62, no pregnant woman shall, on a request being made by her in this behalf, be required by her employer to do, during the period specified in sub-section(4), any work which is of an arduous nature or which involves long hours of standing or which in any way is likely to interfere with her pregnancy or the normal development of the foetus or is likely to cause her miscarriage or otherwise to adversely affect her health.\n(4) The period referred to in sub-section (3) shall be---\n(a) the period of one month immediately preceding the period of six weeks, before the date of her expected delivery;\n(b) any period during the said period of six weeks for which the pregnant woman does not avail of leave of absence under section 62.\nExplanation.--- For the purposes of this section, the expression \"any work of arduous nature\" shall mean any work which involve or require strenuous effort or is difficult and tiring in nature.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/4fa19df6-bc84-4190-9703-e849a72b5a10",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:43:13.649824Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 2,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "50",
+     "origin": "word_match",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q2, Q3"
+    },
+    "result": {
+     "requested_act": "The Industrial Relations Code, 2020",
+     "requested_section": "50",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 50 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q2",
+      "Q3"
+     ],
+     "plan_act": "Industrial Disputes Act, 1947",
+     "act_name": "The Industrial Relations Code, 2020",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "section_number": "50",
+     "section_title": "Powers of Tribunal and National Industrial Tribunal to give appropriate relief in case of discharge or dismissal of worker.",
+     "text": "(1) Where the application under sub-section (6) of section 53 relating to an industrial dispute involving discharge or dismissal or otherwise termination of a worker has been made to a Tribunal or has been referred to a National Industrial Tribunal for adjudication, and, in the course of adjudication proceedings, the Tribunal or National Industrial Tribunal, as the case may be, is satisfied that the order of discharge or dismissal or otherwise termination was not justified, it may, by its award, set aside the order of discharge or dismissal or termination and direct reinstatement of the worker on such terms and conditions, if any, as it thinks fit, or give such other relief to the worker including the award of any lesser punishment in lieu of discharge or dismissal or otherwise termination, as the circumstances of the case may require.\n(2) A Tribunal or National Industrial Tribunal, as the case may be, may, in the interest of justice, grant such interim relief to the worker referred to in sub-section (1) during the pendency of the industrial dispute as the circumstances of the case may require: Provided that in any proceeding under this subsection the Tribunal or National Industrial Tribunal, as the case may be, shall rely only on the materials on record and shall not take any fresh evidence in relation to the matter.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/24092f05-efee-4e30-98e7-9d5b40aeb819",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.723777Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 3,
+     "act_name": "The Code on Social Security, 2020",
+     "section": "86",
+     "origin": "word_match",
+     "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+     "priority": "core for Q3, Q4"
+    },
+    "result": {
+     "requested_act": "The Code on Social Security, 2020",
+     "requested_section": "86",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 86 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q3",
+      "Q4"
+     ],
+     "plan_act": "Payment of Gratuity Act, 1972",
+     "act_name": "The Code on Social Security, 2020",
+     "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+     "section_number": "86",
+     "section_title": "Remedies of employer against stranger.",
+     "text": "Where an employee has recovered compensation in respect of any injury caused under circumstances creating a legal liability of some person other than the person by whom the compensation was paid to pay damages in respect thereof, the person by whom the compensation was paid and any person who has been called on to pay an indemnity under section 85 shall be entitled to be indemnified by the person so liable to pay damages as aforesaid.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/8169b8e9-fc9a-4aec-8465-07f428544f1d",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:43:13.649824Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 4,
+     "act_name": "The Code on Social Security, 2020",
+     "section": "154",
+     "origin": "word_match",
+     "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+     "priority": "core for Q5"
+    },
+    "result": {
+     "requested_act": "The Code on Social Security, 2020",
+     "requested_section": "154",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 154 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q5"
+     ],
+     "plan_act": "Payment of Gratuity Act, 1972",
+     "act_name": "The Code on Social Security, 2020",
+     "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+     "section_number": "154",
+     "section_title": "Power of appropriate Government to make rules.",
+     "text": "(1) The appropriate Government may, by notification, and subject to the condition of previous publication, make rules not inconsistent with this Code for the purpose of giving effect to the provisions thereof.\n(2) In particular and without prejudice to the generality of the foregoing power, such rules may provide for all or any of the following matters, namely:—\n(a) the amount in connection with premium for Group Insurance Scheme of the beneficiaries under clause (c), the educational schemes for the benefit of children of the beneficiaries under clause (d) and the medical expenses for treatment of major ailments of a beneficiary or, such dependant under clause (e) of sub-section (6) of section 7;\n(b) manner and time within which second appeal may be filed to the Employees' Insurance Court by the Insured Person or the Corporation under clause (b) of sub-section (7) of section 37;\n(c) the manner of commencement of proceedings before the Employees' Insurance Court, fees and procedure thereof under sub-section (1) of section 51;\n(d) bank or other financial institution in which the gratuity shall be invested for the benefit of minor under the third proviso to sub-section (1) of section 53;\n(e) the time, form and manner of nomination by an employee under sub-section (1), the time to make fresh nomination under sub-section (4), the form and manner of modification of a nomination under sub-section (5) and the form for fresh nomination under sub-section (6) of section 55;\n(f) time within which and the form in which a written application shall be made under sub-section (1) and the form of application to the competent authority under clause (b) of sub-section (5) of section 56;\n(g) the manner of registration of an establishment by the employer under sub-section (3) and the manner of composition of the Board of Trustees of the approved gratuity fund and the manner in which the competent authority may recover the amount of the gratuity payable to an employee from the insurer under sub-section (4) of section 57;\n(h) the qualifications and experience of the officer appointed as the competent authority under subsection (1) of section 58;\n(i) authority to whom an appeal may be preferred under sub-section (3) of section 72;\n(j) class of employers and the form of notice-book under sub-section (4) of section 82;\n(k) the manner of recording the memorandum in a register by the competent authority under sub-section (1) of section 89;\n(l) such other experience and qualifications for appointment as a competent authority under sub-section (1) of section 91;\n(m) time limit to pay the amount of cess under section 101;\n(n) fees for appeal under sub-section (2) of section 105;\n(o) conditions to acquire, hold, sell or otherwise transfer any movable or immovable property under sub-section (1), conditions to invest moneys, re-invest or realise investments under sub-section (2) terms to raise loans and take measures for discharging such loans under sub-section (3) and terms to constitute for the benefit of officers and staff or any class of them, provident or other benefit funds under sub-section (4) of section 120;\n(p) conditions and manner of writing off irrecoverable dues under section 121;\n(q) other powers of Inspector-cum-Facilitator under clause (e) of sub-section (6) of section 122;\n(r) form and manner for maintenance of records and registers and other particulars and details under clause (a), manner and form for display of notices at the work places of the employees under clause (b) and the manner and period of filing returns to the officers or authority under clause (d) of section 123;\n(s) the form and manner of application for compounding of an offence under sub-section (4) of section 138;\n(t) the manner and form for reporting vacancies and form for filing the return by the employer, to the concerned career centre under sub-section (2) of section 139;\n(u) the time within which the Central Board or the Corporation, as the case may be, shall forward its view to the appropriate Government under sub-section (1), conditions which the exempted establishment or the class of establishments or an employee or class of employees, as the case may be, shall comply with after such exemption under sub-section (2) and conditions for management of the trust under sub-section (5) of section 143;\n(v) manner of determining the misuse of any benefit by an establishment or by any other person under section 148; and\n(w) any other matter which is required to be, or may be, prescribed by the appropriate Government under the provisions of this Code.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/95883dad-f235-4bb4-85ee-34f7ae750d8c",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:43:13.649824Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 5,
+     "act_name": "The Code on Wages, 2019",
+     "section": "20",
+     "origin": "word_match",
+     "act_id": "AC_CEN_6_0_00035_201929_1608714855550",
+     "priority": "core for Q1"
+    },
+    "result": {
+     "requested_act": "The Code on Wages, 2019",
+     "requested_section": "20",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 20 from India Code, read on 28 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q1"
+     ],
+     "plan_act": "The Code on Wages, 2019",
+     "act_name": "The Code on Wages, 2019",
+     "act_id": "AC_CEN_6_0_00035_201929_1608714855550",
+     "section_number": "20",
+     "section_title": "Deductions for absence from duty.",
+     "text": "(1) Deductions may be made under clause (b) of subsection (2) of section 18 only on account of the absence of an employee from the place or places where by the terms of his employment, he is required to work, such absence being for the whole or any part of the period during which he is so required to work.\n(2) The amount of such deduction shall in no case bear to the wages payable to the employed person in respect of the wage-period for which the deduction is made in a larger proportion than the period for which he was absent bears to the total period within such wage-period during which by the terms of his employment he was required to work:\nProvided that, subject to any rules made in this behalf by the appropriate Government, if ten or more employed persons acting in concert absent themselves without due notice (that is to say without giving the notice which is required under the terms of their contracts of employment) and without reasonable cause, such deduction from any such person may include such amount not exceeding his wages for eight days as may by any such terms be due to the employer in lieu of due notice.\nExplanation.-- For the purposes of this section, an employee shall be deemed to be absent from the place where he is required to work if, although present in such place, he refuses, in pursuance of a stay-in strike or for any other cause which is not reasonable in the circumstances, to carry out his work.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/2286fcb6-f406-4e9c-903a-53759a6330f8",
+     "web_url": null,
+     "retrieved_at": "2026-12-28T13:13:08.368271Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 6,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "4",
+     "origin": "word_match",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q2"
+    },
+    "result": {
+     "requested_act": "The Industrial Relations Code, 2020",
+     "requested_section": "4",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 4 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q2"
+     ],
+     "plan_act": "Industrial Disputes Act, 1947",
+     "act_name": "The Industrial Relations Code, 2020",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "section_number": "4",
+     "section_title": "Grievance Redressal Committee.",
+     "text": "(1) Every industrial establishment employing twenty or more workers shall have one or more Grievance Redressal Committees for resolution of disputes arising out of individual grievances.\n(2) The Grievance Redressal Committee shall consist of equal number of members representing the employer and the workers to be chosen in such manner as may be prescribed.\n(3) The chairperson of the Grievance Redressal Committee shall be selected from among persons representing the employer and the workers alternatively on rotational basis every year.\n(4) The total number of members of the Grievance Redressal Committee shall not exceed ten: Provided that there shall be adequate representation of women workers in the Grievance Redressal Committee and such representation shall not be less than the proportion of women workers to the total workers employed in the industrial establishment.\n(5) An application in respect of any dispute referred to in sub-section (1) may be filed before the Grievance Redressal Committee by any aggrieved worker in such manner as may be prescribed within one year from the date on which the cause of action of such dispute arises.\n(6) The Grievance Redressal Committee may complete its proceedings within thirty days of receipt of the application under sub-section (5).\n(7) The decision of the Grievance Redressal Committee on any application filed under sub-section (5) shall be made on the basis of majority view of the Committee, provided more than half of the members representing the workers have agreed to such decision, otherwise it shall be deemed that no decision could be arrived at by the Committee.\n(8) The worker who is aggrieved by the decision of the Grievance Redressal Committee or whose grievance is not resolved in the said Committee within the period specified in sub-section (6), may, within a period of sixty days from the date of the decision of the Grievance Redressal Committee or from the date on which the period specified in sub-section (6) expires, as the case may be, file an application for the conciliation of such grievance to the conciliation officer through the Trade Union, of which he is a member, in such manner as may be prescribed.\n(9) Where any employer discharges, dismisses, retrenches, or otherwise terminates the services of an individual worker, any dispute or difference between that worker and his employer connected with, or arising out of, such discharge, dismissal, retrenchment or termination shall be deemed to be an industrial dispute notwithstanding that no other worker nor any Trade Union is a party to the dispute.\n(10) Notwithstanding anything contained in this section or section 53, any worker as is specified in sub-section (5) may, make an application directly to the Tribunal for adjudication of the dispute referred to therein after the expiry of forty-five days from the date he has made the application to the conciliation officer of the appropriate Government for conciliation of the dispute, and on receipt of such application the Tribunal shall have powers and jurisdiction to adjudicate upon the dispute, as the Tribunal has in respect of the application filed under sub-section (6) of section 53.\n(11) The application referred to in sub-section (10) shall be made to the Tribunal before the expiry of two years from the date of discharge, dismissal, retrenchment or otherwise termination of service as specified in sub-section (9).",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/1881da36-8588-47f1-ab46-7c5f0b9af5f5",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.723777Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 7,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "157",
+     "origin": "word_match",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q3"
+    },
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "requested_section": "157",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 157 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q3"
+     ],
+     "plan_act": "Indian Contract Act, 1872",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "157",
+     "section_title": "Effect of mixture, without bailor's consent, when the goods cannot be separated.",
+     "text": "If the bailee, without the consent of the bailor, mixes the goods of the bailor with his own goods, in such a manner that it is impossible to separate the goods bailed from the other goods, and deliver them back, the bailor is entitled to be compensated by the bailee for the loss of the goods.\nIllustration\nA bails a barrel of Cape flour worth Rs. 45 to B. B, without A's consent, mixes the flour with country flour of his own, worth only Rs. 25 a barrel. B must compensate A for the loss of his flour.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/b4300212-9c46-4762-8a8d-5f71bf6b42e3",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:51.777486Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 8,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "200",
+     "origin": "word_match",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q4"
+    },
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "requested_section": "200",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 200 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q4"
+     ],
+     "plan_act": "Indian Contract Act, 1872",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "200",
+     "section_title": "Ratification of unauthorized act cannot injure third person.",
+     "text": "An act done by one person on behalf of another, without such other persons authority, which, if done with authority, would have the effect of subjecting a third person to damages, or of terminating any right or interest of a third person, cannot, by ratification, be made to have such effect.\nIllustrations\n(a) A, not being authorized thereto by B, demands, on behalf of B, the delivery of a chattel, the property of B, from C, who is in possession of it. This demand cannot be ratified by B, so as to make C liable for damages for his refusal to deliver.\n(b) A holds a lease from B, terminable on three months' notice. C, an unauthorized person, gives notice of termination to A. The notice cannot be ratified by B, so as to be binding on A.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f7ad0d18-274d-476d-b34c-6abfaff783e8",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:51.777486Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 9,
+     "act_name": "The Code on Social Security, 2020",
+     "section": "131",
+     "origin": "word_match",
+     "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+     "priority": "core for Q5"
+    },
+    "result": {
+     "requested_act": "The Code on Social Security, 2020",
+     "requested_section": "131",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 131 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q5"
+     ],
+     "plan_act": "Payment of Gratuity Act, 1972",
+     "act_name": "The Code on Social Security, 2020",
+     "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+     "section_number": "131",
+     "section_title": "Other modes of recovery.",
+     "text": "(1) Notwithstanding the issue of a certificate to the Recovery Officer under section 129, the Central Provident Fund Commissioner or the Director General of the Corporation, as the case may be, or any other officer of such Social Security Organisation so authorised by it in this behalf, may, recover the amount by any one or more of the modes provided in this section.\n(2) If any amount is due from any person to any employer who is in arrears, the Central Provident Fund Commissioner or the Director General of the Corporation, as the case may be, or any other officer of such Social Security Organisation authorised by it in this behalf, may, require such person to deduct from the said amount the arrears so due, and such person shall comply with any such requisition and shall pay the sum so deducted to the credit of the Central Provident Fund Commissioner or the Director General of the Corporation, as the case may be, or any other officer of such Social Security Organisation so authorised by it in this behalf:\nProvided that nothing in this sub-section shall apply to any part of the amount exempt from attachment in execution of a decree of a civil court under section 60 of the Code of Civil Procedure, 1908 (5 of 1908).\n(3) (a) The Central Provident Fund Commissioner or the Director General of the Corporation, as the case may be, or any other officer of such Social Security Organisation authorised by it in this behalf may, at any time or from time to time, by notice in writing, require any person from whom money is due or may become due to the employer or, as the case may be, the establishment or any person who holds or may subsequently hold money for or on account of the employer or, as the case may be, the establishment, to pay to the Central Provident Fund Commissioner or the Director General of the Corporation, as the case may be, or any other officer authorised by it in this behalf either forthwith upon the money becoming due or being held at or within the time specified in the notice (not being before the money becomes due or is held) so much of the money as is sufficient to pay the amount due from the employer in respect of arrears or the whole of the money when it is equal to or less than that amount.\n(b) A notice under this sub-section may be issued to any person who holds or may subsequently hold any money for or on account of the employer jointly with any other person and for the purposes of this subsection, the shares of the joint holders in such account shall be presumed, until the contrary is proved, to be equal.\n(c) A copy of the notice shall be forwarded to the employer at his last address known to the Central Provident Fund Commissioner or the Director General of the Corporation, as the case may be, or any other officer of such Social Security Organisation authorised by it in this behalf and in the case of a joint account to all the joint holders at their last addresses so known.\n(d) Save as otherwise provided in this sub-section, every person to whom a notice is issued under this sub-section shall be bound to comply with such notice, and, in particular, where any such notice is issued to a post office, bank or an insurer, it shall not be necessary for any pass book, deposit receipt, policy or any other document to be produced for the purpose of any entry, endorsement or the like being made before payment is made notwithstanding any rule, practice or requirement to the contrary.\n(e) Any claim respecting any property in relation to which a notice under this sub-section has been issued arising after the date of the notice shall be void as against any demand contained in the notice.\n(f) Where a person to whom a notice under this sub-section is sent objects to it by statement on oath that the sum demanded or any part thereof is not due to the employer or that he does not hold any money for or on account of the employer, then, nothing contained in this sub-section shall be deemed to require such person to pay any such sum or part thereof, as the case may be, but if it is discovered that such statement was false in any material particular, such person shall be personally liable to the Central Provident Fund Commissioner or the Director General of the Corporation, as the case may be, or any other officer of such Social Security Organisation authorised by it in this behalf, to the extent of his own liability to the employer on the date of the notice, or to the extent of the employer's liability for any sum due under this Code, whichever is less.\n(g) The Central Provident Fund Commissioner or the Director General of the Corporation, as the case may be, or any other officer of such Social Security Organisation authorised by it in this behalf, may, at any time or from time to time, amend or revoke any notice issued under this sub-section or extend the time for making any payment in pursuance of such notice.\n(h) The Central Provident Fund Commissioner or the Director General of the Corporation, as the case may be, or any other officer of such Social Security Organisation authorised by it in this behalf, shall grant a receipt for any amount paid in compliance with a notice issued under this sub-section, and the person so paying shall be fully discharged from his liability to the employer to the extent of the amount so paid.\n(i) Any person discharging any liability to the employer after the receipt of a notice under this sub-section shall be personally liable to the Central Provident Fund Commissioner or the Director General of the Corporation, as the case may be, or any other officer of such Social Security Organisation authorised by it in this behalf, to the extent of his own liability to the employer so discharged or to the extent of the employer's liability for any sum due under this Code, whichever is less.\n(j) If the person to whom a notice under this sub-section is sent fails to make payment in pursuance thereof to the Central Provident Fund Commissioner or the Director General of the Corporation, as the case may be, or any other officer of such Social Security Organisation authorised by it in this behalf, he shall be deemed to be an employer in default in respect of the amount specified in the notice and further proceeding may be moved against him for the realisation of the amount as if it were an arrear due from him, in the manner provided in sections 129 to 132 and the notice shall have the same effect as an attachment of amount in arrears by the Recovery Officer in exercise of his powers under section 129.\n(4) The Central Provident Fund Commissioner or the Director General of the Corporation, as the case may be, or any other officer of such Social Security Organisation authorised by it in this behalf may apply to the court in whose custody there is money belonging to the employer for payment to him of the entire amount of such money, or if it is more than the amount due, an amount sufficient to discharge the amount due.\n(5) The Central Provident Fund Commissioner or the Director General of the Corporation, as the case may be, or any other officer of such Social Security Organisation authorised by it in this behalf, if so authorised by the Central Government by general or special order, recover any arrears of amount due from an employer or, as the case may be, from the establishment by distraint and sale of his or its movable property in the manner laid down in the Third Schedule to the Income-tax Act, 1961 (43 of 1961).",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/865f15dd-45b0-495d-a99c-80eda041619f",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:43:13.649824Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 10,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "58",
+     "origin": "word_match",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q1"
+    },
+    "result": {
+     "requested_act": "The Industrial Relations Code, 2020",
+     "requested_section": "58",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 58 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q1"
+     ],
+     "plan_act": "Industrial Disputes Act, 1947",
+     "act_name": "The Industrial Relations Code, 2020",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "section_number": "58",
+     "section_title": "Period of operation of settlements and awards.",
+     "text": "(1) A settlement shall come into operation on such date as is agreed upon by the parties to the dispute, and if no date is agreed upon, on the date on which the memorandum of the settlement is signed by the parties to the dispute.\n(2) Such settlement shall be binding for such period as is agreed upon by the parties, and if no such period is agreed upon, for a period of six months from the date on which the memorandum of settlement is signed by the parties to the dispute, and shall continue to be binding on the parties after the expiry of the period aforesaid, until the expiry of sixty days from the date on which a notice in writing of an intention to terminate the settlement is given by one of the parties to the other party or parties to the settlement.\n(3) An award shall, subject to the provisions of this section, remain in operation for a period of one year from the date on which the award becomes enforceable under section 55:\nProvided that the appropriate Government may reduce the said period and fix such period as it thinks fit:\nProvided further that the appropriate Government may, before expiry of the said period, extend the period of operation by any period not exceeding one year at a time as it thinks fit so, however, that the total period of operation of any award does not exceed three years from the date on which it came into operation.\n(4) Where the appropriate Government, whether of its own motion or on the application of any party bound by the award, considers that since the award was made, there has been a material change in the circumstances on which it was based, the appropriate Government may refer the award or part of it to the Tribunal, if the award is made by the Tribunal for decision whether the period of operation should not, by reason of such change, be shortened and the decision of the Tribunal on such reference shall be final.\n(5) Nothing contained in sub-section (3) shall apply to any award which by its nature, terms or other circumstances does not impose, after it has been given effect to, any continuing obligation on the parties bound by the award.\n(6) Notwithstanding the expiry of the period of operation under sub-section (3), the award shall continue to be binding on the parties until a period of sixty days has elapsed from the date on which notice is given by any party bound by the award to the other party or parties intimating its intention to terminate the award.\n(7) No notice given under sub-section (2) or sub-section (6) shall have effect, unless it is given by a party representing the majority of persons bound by the settlement or award, as the case may be.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/8879f08b-04ca-4a01-b0ef-cd1f1b05078e",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.723777Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   }
+  ],
+  "schedules": [
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+    "title": "THE FIRST SCHEDULE",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/1fd65e1f-614f-4573-973a-262eb7f41390/content",
+    "outcome": "none_matched",
+    "entry_word": "item",
+    "entries": 11,
+    "shown": [],
+    "chosen_by": "words",
+    "note": ""
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+    "title": "THE SECOND SCHEDULE",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/97df5660-e83f-4169-b9b4-0905762755ce/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "words",
+    "note": ""
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+    "title": "THE THIRD SCHEDULE",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/4fd69ce4-d355-45b2-8c5c-0583b9e609ca/content",
+    "outcome": "none_matched",
+    "entry_word": "item",
+    "entries": 11,
+    "shown": [],
+    "chosen_by": "words",
+    "note": ""
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+    "title": "Fifth Schedule",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/8aa308fc-03aa-42b7-a82d-d34f33a78f36/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "words",
+    "note": ""
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+    "title": "First Schedule",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/0943f451-2890-4d48-aa3c-e668c649e7fe/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "words",
+    "note": ""
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+    "title": "Fourth Schedule",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/b511f0ea-936d-4f9e-a008-02771e9f7a64/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "words",
+    "note": ""
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+    "title": "Second Schedule",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/be23c529-b7d0-4881-84e6-ddcf992b080f/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "words",
+    "note": ""
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+    "title": "Seventh Schedule",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/67820946-0c25-4529-b418-1e22d4c2cf2d/content",
+    "outcome": "none_matched",
+    "entry_word": "item",
+    "entries": 9,
+    "shown": [],
+    "chosen_by": "words",
+    "note": ""
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+    "title": "Sixth Schedule",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/76fa8c91-2af9-4824-9451-b1a51b23ed1b/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "words",
+    "note": ""
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+    "title": "Third Schedule",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/f49cacf8-10f5-46b2-a59a-139e6a716b9d/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "words",
+    "note": ""
+   }
+  ],
+  "picker": {
+   "offered": {
+    "The Industrial Relations Code, 2020": 126,
+    "The Code on Wages, 2019": 69,
+    "The Code on Social Security, 2020": 61,
+    "The Indian Contract Act, 1872": 55
+   },
+   "shortened": {
+    "The Code on Social Security, 2020": 164,
+    "The Indian Contract Act, 1872": 268
+   },
+   "picked": [
+    {
+     "pick_id": "A3-59",
+     "act_name": "The Code on Social Security, 2020",
+     "section": "59",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-50",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "50",
+     "question_ids": [
+      "Q2",
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-86",
+     "act_name": "The Code on Social Security, 2020",
+     "section": "86",
+     "question_ids": [
+      "Q3",
+      "Q4"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-154",
+     "act_name": "The Code on Social Security, 2020",
+     "section": "154",
+     "question_ids": [
+      "Q5"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A2-20",
+     "act_name": "The Code on Wages, 2019",
+     "section": "20",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-4",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "4",
+     "question_ids": [
+      "Q2"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A4-157",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "157",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A4-200",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "200",
+     "question_ids": [
+      "Q4"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-131",
+     "act_name": "The Code on Social Security, 2020",
+     "section": "131",
+     "question_ids": [
+      "Q5"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-58",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "58",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-42",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "42",
+     "question_ids": [
+      "Q2"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-53",
+     "act_name": "The Code on Social Security, 2020",
+     "section": "53",
+     "question_ids": [
+      "Q4",
+      "Q5"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-84",
+     "act_name": "The Code on Social Security, 2020",
+     "section": "84",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-90",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "90",
+     "question_ids": [
+      "Q2"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-56",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "56",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-87",
+     "act_name": "The Code on Social Security, 2020",
+     "section": "87",
+     "question_ids": [
+      "Q4"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-125",
+     "act_name": "The Code on Social Security, 2020",
+     "section": "125",
+     "question_ids": [
+      "Q5"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-S1-8",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "First Schedule, item 8",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A1-S1-9",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "First Schedule, item 9",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A1-S1-2",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "First Schedule, item 2",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A1-S1-10",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "First Schedule, item 10",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A1-S1-7",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "First Schedule, item 7",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A1-S3-1",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "Third Schedule, item 1",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "supporting"
+    }
+   ],
+   "not_on_the_list": [],
+   "unread_acts": {
+    "Shops and Establishments Act (state-specific)": "no central Act on India Code was matched to this name. This does not show that the Act does not exist or is not in force."
+   },
+   "replacements": [
+    {
+     "old_act": "Industrial Disputes Act, 1947",
+     "new_act": "The Industrial Relations Code, 2020",
+     "new_act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "repeal_section": "104",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/bcfa0bfe-5934-4d69-a0b2-41027c666f51"
+    },
+    {
+     "old_act": "Payment of Gratuity Act, 1972",
+     "new_act": "The Code on Social Security, 2020",
+     "new_act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+     "repeal_section": "164",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/523e52f6-e9ac-4f66-b175-487b2dac9894"
+    }
+   ],
+   "chosen_by": "words",
+   "problem": "The model provider refused the request as too large. No statutory text was removed to make it fit."
+  }
+ },
+ "findings_diagnostics": [
+  {
+   "attempt": 1,
+   "outcome": "accepted",
+   "estimated_tokens": 4411,
+   "text_budget": 9063,
+   "evidence": [
+    {
+     "act_name": "The Code on Social Security, 2020",
+     "section": "59",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/4fa19df6-bc84-4190-9703-e849a72b5a10",
+     "text_complete": false,
+     "origin": "word_match",
+     "total_chars": 1322,
+     "shown_chars": 995,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)",
+      "sub-section (3)",
+      "clause (a) of sub-section (4)",
+      "the opening and closing words of sub-section (4)"
+     ],
+     "omitted_units": [
+      "clause (b) of sub-section (4)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-sections (1)-(4)); terms matched in the text shown: period, termination",
+     "question_ids": [
+      "Q1"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "50",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/24092f05-efee-4e30-98e7-9d5b40aeb819",
+     "text_complete": true,
+     "origin": "word_match",
+     "total_chars": 1339,
+     "shown_chars": 1339,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q2",
+      "Q3"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Code on Social Security, 2020",
+     "section": "86",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/8169b8e9-fc9a-4aec-8465-07f428544f1d",
+     "text_complete": true,
+     "origin": "word_match",
+     "total_chars": 438,
+     "shown_chars": 438,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q3",
+      "Q4"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Code on Social Security, 2020",
+     "section": "154",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/95883dad-f235-4bb4-85ee-34f7ae750d8c",
+     "text_complete": false,
+     "origin": "word_match",
+     "total_chars": 4585,
+     "shown_chars": 1247,
+     "shown_units": [
+      "clause (g) of sub-section (2)",
+      "clause (o) of sub-section (2)",
+      "clause (r) of sub-section (2)",
+      "the opening and closing words of sub-section (2)"
+     ],
+     "omitted_units": [
+      "sub-section (1)",
+      "clause (a) of sub-section (2)",
+      "clause (b) of sub-section (2)",
+      "clause (c) of sub-section (2)",
+      "clause (d) of sub-section (2)",
+      "clause (e) of sub-section (2)",
+      "clause (f) of sub-section (2)",
+      "clause (h) of sub-section (2)",
+      "clause (i) of sub-section (2)",
+      "clause (j) of sub-section (2)",
+      "clause (k) of sub-section (2)",
+      "clause (l) of sub-section (2)",
+      "clause (m) of sub-section (2)",
+      "clause (n) of sub-section (2)",
+      "clause (p) of sub-section (2)",
+      "clause (q) of sub-section (2)",
+      "clause (s) of sub-section (2)",
+      "clause (t) of sub-section (2)",
+      "clause (u) of sub-section (2)",
+      "clause (v) of sub-section (2)",
+      "clause (w) of sub-section (2)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-section (2)); terms matched in the text shown: employee, gratuity, provident, fund, notice",
+     "question_ids": [
+      "Q5"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Code on Wages, 2019",
+     "section": "20",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/2286fcb6-f406-4e9c-903a-53759a6330f8",
+     "text_complete": true,
+     "origin": "word_match",
+     "total_chars": 1441,
+     "shown_chars": 1441,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "4",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/1881da36-8588-47f1-ab46-7c5f0b9af5f5",
+     "text_complete": false,
+     "origin": "word_match",
+     "total_chars": 3425,
+     "shown_chars": 1162,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (4)",
+      "sub-section (9)",
+      "sub-section (11)"
+     ],
+     "omitted_units": [
+      "sub-section (2)",
+      "sub-section (3)",
+      "sub-section (5)",
+      "sub-section (6)",
+      "sub-section (7)",
+      "sub-section (8)",
+      "sub-section (10)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-sections (1), (4), (9), (11)); terms matched in the text shown: termination, dismissal, industrial, dispute",
+     "question_ids": [
+      "Q2"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "157",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/b4300212-9c46-4762-8a8d-5f71bf6b42e3",
+     "text_complete": false,
+     "origin": "word_match",
+     "total_chars": 503,
+     "shown_chars": 294,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [
+      "Illustration"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text); terms matched in the text shown: back",
+     "question_ids": [
+      "Q3"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "200",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f7ad0d18-274d-476d-b34c-6abfaff783e8",
+     "text_complete": false,
+     "origin": "word_match",
+     "total_chars": 742,
+     "shown_chars": 292,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [
+      "Illustration (a)",
+      "Illustration (b)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text); terms matched in the text shown: right",
+     "question_ids": [
+      "Q4"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Code on Social Security, 2020",
+     "section": "131",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/865f15dd-45b0-495d-a99c-80eda041619f",
+     "text_complete": false,
+     "origin": "word_match",
+     "total_chars": 7468,
+     "shown_chars": 791,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (4)"
+     ],
+     "omitted_units": [
+      "sub-section (2)",
+      "sub-section (3)",
+      "sub-section (5)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-sections (1), (4)); terms matched in the text shown: provident, fund",
+     "question_ids": [
+      "Q5"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "58",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/8879f08b-04ca-4a01-b0ef-cd1f1b05078e",
+     "text_complete": false,
+     "origin": "word_match",
+     "total_chars": 2638,
+     "shown_chars": 1059,
+     "shown_units": [
+      "sub-section (2)",
+      "sub-section (6)",
+      "sub-section (7)"
+     ],
+     "omitted_units": [
+      "sub-section (1)",
+      "sub-section (3)",
+      "sub-section (4)",
+      "sub-section (5)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-sections (2), (6), (7)); terms matched in the text shown: notice, period",
+     "question_ids": [
+      "Q1"
+     ],
+     "structure_known": true
+    }
+   ],
+   "corrections_sent": [],
+   "feedback": [],
+   "rejected_output": null,
+   "calls": [
+    {
+     "step": "research_plan",
+     "outcome": "ok",
+     "reused": false,
+     "spaced_seconds": 0.0,
+     "status_code": null,
+     "waited_seconds": 0.0,
+     "error": null
+    }
+   ],
+   "error": null
+  }
+ ],
+ "findings": {
+  "original_query": "My employer terminated my employment without prior notice or an explanation. What legal rights and remedies might apply under Indian law?",
+  "question_results": [
+   {
+    "question_id": "Q1",
+    "question": "What are the statutory notice period requirements for termination of employment under Indian law?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "status": "unanswered",
+    "findings": [],
+    "unanswered_reason": "No statutory notice period requirement for termination is stated in the retrieved passages. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "not_in_text_shown",
+    "notes": []
+   },
+   {
+    "question_id": "Q2",
+    "question": "Does termination without prior notice constitute wrongful dismissal under the Industrial Disputes Act, 1947?",
+    "related_issue_ids": [
+     "I1",
+     "I3"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "Termination without prior notice may be treated as an unjustified dismissal, allowing a Tribunal or National Industrial Tribunal to set aside the dismissal and grant relief.",
+      "act_name": "The Industrial Relations Code, 2020",
+      "section": "50",
+      "supporting_excerpt": "(1) Where the application under sub-section (6) of section 53 relating to an industrial dispute involving discharge or dismissal or otherwise termination of a worker has been made to a Tribunal or has been referred to a National Industrial Tribunal for adjudication, and, in the course of adjudication proceedings, the Tribunal or National Industrial Tribunal, as the case may be, is satisfied that the order of discharge or dismissal or otherwise termination was not justified, it may, by its award, set aside the order of discharge or dismissal or termination and direct reinstatement of the worker on such terms and conditions, if any, as it thinks fit, or give such other relief to the worker including the award of any lesser punishment in lieu of discharge or dismissal or otherwise termination, as the circumstances of the case may require.",
+      "further_passages": [
+       {
+        "evidence_id": "E17",
+        "act_name": "The Industrial Relations Code, 2020",
+        "section": "4",
+        "part": "sub-section (9)",
+        "text": "(9) Where any employer discharges, dismisses, retrenches, or otherwise terminates the services of an individual worker, any dispute or difference between that worker and his employer connected with, or arising out of, such discharge, dismissal, retrenchment or termination shall be deemed to be an industrial dispute notwithstanding that no other worker nor any Trade Union is a party to the dispute."
+       }
+      ],
+      "evidence_ids": [
+       "E6",
+       "E17"
+      ],
+      "source_part": "sub-section (1)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/24092f05-efee-4e30-98e7-9d5b40aeb819",
+      "conditions": [
+       "if the Tribunal is satisfied that the order of dismissal was not justified"
+      ],
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "condition_not_mentioned",
+        "message": "The cited text has a condition that the finding does not mention: \"notwithstanding that no other worker nor any Trade Union is a party to the dispute\"."
+       }
+      ]
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "case_law_not_searched",
+      "message": "The plan expects this question to need court decisions, which were not searched."
+     }
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What remedies, such as reinstatement, compensation, or back wages, are available to an employee terminated without notice under Indian labour law?",
+    "related_issue_ids": [
+     "I3",
+     "I5"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "An employee dismissed without notice can obtain remedies such as reinstatement, other relief or compensation as awarded by the Tribunal, provided the application is made within two years of dismissal.",
+      "act_name": "The Industrial Relations Code, 2020",
+      "section": "50",
+      "supporting_excerpt": "(1) Where the application under sub-section (6) of section 53 relating to an industrial dispute involving discharge or dismissal or otherwise termination of a worker has been made to a Tribunal or has been referred to a National Industrial Tribunal for adjudication, and, in the course of adjudication proceedings, the Tribunal or National Industrial Tribunal, as the case may be, is satisfied that the order of discharge or dismissal or otherwise termination was not justified, it may, by its award, set aside the order of discharge or dismissal or termination and direct reinstatement of the worker on such terms and conditions, if any, as it thinks fit, or give such other relief to the worker including the award of any lesser punishment in lieu of discharge or dismissal or otherwise termination, as the circumstances of the case may require.",
+      "further_passages": [
+       {
+        "evidence_id": "E17",
+        "act_name": "The Industrial Relations Code, 2020",
+        "section": "4",
+        "part": "sub-section (9)",
+        "text": "(9) Where any employer discharges, dismisses, retrenches, or otherwise terminates the services of an individual worker, any dispute or difference between that worker and his employer connected with, or arising out of, such discharge, dismissal, retrenchment or termination shall be deemed to be an industrial dispute notwithstanding that no other worker nor any Trade Union is a party to the dispute."
+       },
+       {
+        "evidence_id": "E18",
+        "act_name": "The Industrial Relations Code, 2020",
+        "section": "4",
+        "part": "sub-section (11)",
+        "text": "(11) The application referred to in sub-section (10) shall be made to the Tribunal before the expiry of two years from the date of discharge, dismissal, retrenchment or otherwise termination of service as specified in sub-section (9)."
+       }
+      ],
+      "evidence_ids": [
+       "E6",
+       "E17",
+       "E18"
+      ],
+      "source_part": "sub-section (1)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/24092f05-efee-4e30-98e7-9d5b40aeb819",
+      "conditions": [
+       "if the Tribunal is satisfied that the dismissal was not justified",
+       "application must be made before expiry of two years from the date of dismissal"
+      ],
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "condition_not_mentioned",
+        "message": "The cited text has a condition that the finding does not mention: \"notwithstanding that no other worker nor any Trade Union is a party to the dispute\"."
+       }
+      ]
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "case_law_not_searched",
+      "message": "The plan expects this question to need court decisions, which were not searched."
+     }
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Which statutes and specific provisions govern termination rights and remedies for employees in India?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "Termination rights and remedies are governed primarily by the Industrial Relations Code, 2020, notably sections 4 (definition of termination as an industrial dispute), 50 (Tribunal powers to grant relief), and related provisions on settlement periods.",
+      "act_name": "The Industrial Relations Code, 2020",
+      "section": "50",
+      "supporting_excerpt": "(1) Where the application under sub-section (6) of section 53 relating to an industrial dispute involving discharge or dismissal or otherwise termination of a worker has been made to a Tribunal or has been referred to a National Industrial Tribunal for adjudication, and, in the course of adjudication proceedings, the Tribunal or National Industrial Tribunal, as the case may be, is satisfied that the order of discharge or dismissal or otherwise termination was not justified, it may, by its award, set aside the order of discharge or dismissal or termination and direct reinstatement of the worker on such terms and conditions, if any, as it thinks fit, or give such other relief to the worker including the award of any lesser punishment in lieu of discharge or dismissal or otherwise termination, as the circumstances of the case may require.",
+      "further_passages": [
+       {
+        "evidence_id": "E17",
+        "act_name": "The Industrial Relations Code, 2020",
+        "section": "4",
+        "part": "sub-section (9)",
+        "text": "(9) Where any employer discharges, dismisses, retrenches, or otherwise terminates the services of an individual worker, any dispute or difference between that worker and his employer connected with, or arising out of, such discharge, dismissal, retrenchment or termination shall be deemed to be an industrial dispute notwithstanding that no other worker nor any Trade Union is a party to the dispute."
+       },
+       {
+        "evidence_id": "E23",
+        "act_name": "The Industrial Relations Code, 2020",
+        "section": "58",
+        "part": "sub-section (2)",
+        "text": "(2) Such settlement shall be binding for such period as is agreed upon by the parties, and if no such period is agreed upon, for a period of six months from the date on which the memorandum of settlement is signed by the parties to the dispute, and shall continue to be binding on the parties after the expiry of the period aforesaid, until the expiry of sixty days from the date on which a notice in writing of an intention to terminate the settlement is given by one of the parties to the other party or parties to the settlement."
+       }
+      ],
+      "evidence_ids": [
+       "E6",
+       "E17",
+       "E23"
+      ],
+      "source_part": "sub-section (1)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/24092f05-efee-4e30-98e7-9d5b40aeb819",
+      "conditions": [],
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "number_not_in_passage",
+        "message": "The statement uses 50, which the cited text does not contain."
+       },
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "condition_not_mentioned",
+        "message": "The cited text has a condition that the finding does not mention: \"notwithstanding that no other worker nor any Trade Union is a party to the dispute\"."
+       }
+      ]
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": []
+   },
+   {
+    "question_id": "Q5",
+    "question": "Is the employee entitled to gratuity, provident fund, or other statutory dues upon termination without notice?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "status": "partially_answered",
+    "findings": [
+     {
+      "statement": "The Code on Social Security, 2020 contains provisions for gratuity (section 86(g)) and provident or other benefit funds (section 86(o)), but the retrieved passages do not state whether these dues become payable when termination occurs without notice.",
+      "act_name": "The Code on Social Security, 2020",
+      "section": "154",
+      "supporting_excerpt": "(g) the manner of registration of an establishment by the employer under sub-section (3) and the manner of composition of the Board of Trustees of the approved gratuity fund and the manner in which the competent authority may recover the amount of the gratuity payable to an employee from the insurer under sub-section (4) of section 57;",
+      "further_passages": [
+       {
+        "evidence_id": "E11",
+        "act_name": "The Code on Social Security, 2020",
+        "section": "154",
+        "part": "clause (o) of sub-section (2)",
+        "text": "(o) conditions to acquire, hold, sell or otherwise transfer any movable or immovable property under sub-section (1), conditions to invest moneys, re-invest or realise investments under sub-section (2) terms to raise loans and take measures for discharging such loans under sub-section (3) and terms to constitute for the benefit of officers and staff or any class of them, provident or other benefit funds under sub-section (4) of section 120;"
+       }
+      ],
+      "evidence_ids": [
+       "E10",
+       "E11"
+      ],
+      "source_part": "clause (g) of sub-section (2)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/95883dad-f235-4bb4-85ee-34f7ae750d8c",
+      "conditions": [
+       "rules may provide for the manner of payment of gratuity and provident fund"
+      ],
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "number_not_in_passage",
+        "message": "The statement uses 86, 2020, which the cited text does not contain."
+       },
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "absence_partly_shown",
+        "message": "This says something is missing, but part of the text was not reviewed: The Code on Social Security, 2020, s. 154: sub-section (1); clauses (a)-(f), (h)-(n), (p), (q), (s)-(w) of sub-section (2)."
+       }
+      ]
+     }
+    ],
+    "unanswered_reason": "The passages do not specify the entitlement to gratuity, provident fund, or other statutory dues specifically upon termination without notice. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "not_in_text_shown",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "absence_partly_shown",
+      "message": "This says something is missing, but part of the text was not reviewed: The Code on Social Security, 2020, s. 154: sub-section (1); clauses (a)-(f), (h)-(n), (p), (q), (s)-(w) of sub-section (2); The Code on Social Security, 2020, s. 131: sub-sections (2), (3), (5)."
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "section": "59",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/4fa19df6-bc84-4190-9703-e849a72b5a10",
+    "section_title": "Employment of, or work by, women prohibited during certain period.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 59 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)",
+     "sub-section (3)",
+     "clause (a) of sub-section (4)",
+     "the opening and closing words of sub-section (4)"
+    ],
+    "omitted_units": [
+     "clause (b) of sub-section (4)"
+    ],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "50",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/24092f05-efee-4e30-98e7-9d5b40aeb819",
+    "section_title": "Powers of Tribunal and National Industrial Tribunal to give appropriate relief in case of discharge or dismissal of worker.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 50 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "section": "86",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/8169b8e9-fc9a-4aec-8465-07f428544f1d",
+    "section_title": "Remedies of employer against stranger.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 86 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "section": "154",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/95883dad-f235-4bb4-85ee-34f7ae750d8c",
+    "section_title": "Power of appropriate Government to make rules.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 154 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "clause (g) of sub-section (2)",
+     "clause (o) of sub-section (2)",
+     "clause (r) of sub-section (2)",
+     "the opening and closing words of sub-section (2)"
+    ],
+    "omitted_units": [
+     "sub-section (1)",
+     "clause (a) of sub-section (2)",
+     "clause (b) of sub-section (2)",
+     "clause (c) of sub-section (2)",
+     "clause (d) of sub-section (2)",
+     "clause (e) of sub-section (2)",
+     "clause (f) of sub-section (2)",
+     "clause (h) of sub-section (2)",
+     "clause (i) of sub-section (2)",
+     "clause (j) of sub-section (2)",
+     "clause (k) of sub-section (2)",
+     "clause (l) of sub-section (2)",
+     "clause (m) of sub-section (2)",
+     "clause (n) of sub-section (2)",
+     "clause (p) of sub-section (2)",
+     "clause (q) of sub-section (2)",
+     "clause (s) of sub-section (2)",
+     "clause (t) of sub-section (2)",
+     "clause (u) of sub-section (2)",
+     "clause (v) of sub-section (2)",
+     "clause (w) of sub-section (2)"
+    ],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Code on Wages, 2019",
+    "section": "20",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/2286fcb6-f406-4e9c-903a-53759a6330f8",
+    "section_title": "Deductions for absence from duty.",
+    "from_plan": true,
+    "origin": "word_match",
+    "note": "Section 20 from India Code, read on 28 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "4",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/1881da36-8588-47f1-ab46-7c5f0b9af5f5",
+    "section_title": "Grievance Redressal Committee.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 4 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (4)",
+     "sub-section (9)",
+     "sub-section (11)"
+    ],
+    "omitted_units": [
+     "sub-section (2)",
+     "sub-section (3)",
+     "sub-section (5)",
+     "sub-section (6)",
+     "sub-section (7)",
+     "sub-section (8)",
+     "sub-section (10)"
+    ],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "157",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/b4300212-9c46-4762-8a8d-5f71bf6b42e3",
+    "section_title": "Effect of mixture, without bailor's consent, when the goods cannot be separated.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 157 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [
+     "Illustration"
+    ],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "200",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/f7ad0d18-274d-476d-b34c-6abfaff783e8",
+    "section_title": "Ratification of unauthorized act cannot injure third person.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 200 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [
+     "Illustration (a)",
+     "Illustration (b)"
+    ],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "section": "131",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/865f15dd-45b0-495d-a99c-80eda041619f",
+    "section_title": "Other modes of recovery.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 131 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (4)"
+    ],
+    "omitted_units": [
+     "sub-section (2)",
+     "sub-section (3)",
+     "sub-section (5)"
+    ],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "58",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/8879f08b-04ca-4a01-b0ef-cd1f1b05078e",
+    "section_title": "Period of operation of settlements and awards.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 58 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "sub-section (2)",
+     "sub-section (6)",
+     "sub-section (7)"
+    ],
+    "omitted_units": [
+     "sub-section (1)",
+     "sub-section (3)",
+     "sub-section (4)",
+     "sub-section (5)"
+    ],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "42",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "section": "53",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "section": "84",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "90",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "56",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "section": "87",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "section": "125",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "First Schedule, item 8",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "First Schedule, item 9",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "First Schedule, item 2",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "First Schedule, item 10",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "First Schedule, item 7",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "Third Schedule, item 1",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "Shops and Establishments Act (state-specific)",
+    "section": "none given",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "plan_lead",
+    "note": "Not looked up: no central Act on India Code was matched to this name. This does not show that the Act does not exist or is not in force..",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "An Act named in the research plan without a section number."
+   }
+  ],
+  "limitations": [
+   "The statutory text comes from India Code and is not legally verified. Whether it is currently in force, and whether it applies to the user's facts, is not established.",
+   "Automatic checks confirm that every quoted passage is official text that was retrieved. They cannot confirm that a statement interprets it correctly. A lawyer should check each statement against its passage.",
+   "Facts not given that could change the answer: Length of service of the employee. | Whether the employee was on probation or a fixed‑term contract. | Specific terms of the employment contract regarding notice. | The sector and state of employment (relevant for state‑specific Shops and Establishments Acts). | Whether any prior disciplinary action or notice was given.",
+   "The sections were chosen by shared words, because the model could not choose them from the Acts' own lists of sections (The model provider refused the request as too large. No statutory text was removed to make it fit). Relevant sections are more likely to be missing.",
+   "Industrial Disputes Act, 1947 was not matched to a central Act on India Code. It is named as repealed by The Industrial Relations Code, 2020, s. 104 (https://indiacode.gov.in/server/api/core/items/bcfa0bfe-5934-4d69-a0b2-41027c666f51). The newer Act was searched instead. The old Act may still govern events before the change; that was not checked.",
+   "Payment of Gratuity Act, 1972 was not matched to a central Act on India Code. It is named as repealed by The Code on Social Security, 2020, s. 164 (https://indiacode.gov.in/server/api/core/items/523e52f6-e9ac-4f66-b175-487b2dac9894). The newer Act was searched instead. The old Act may still govern events before the change; that was not checked.",
+   "Shops and Establishments Act (state-specific) was not read: no central Act on India Code was matched to this name. This does not show that the Act does not exist or is not in force.",
+   "The Code on Social Security, 2020 has 164 sections. Only the 61 that seem closest to the question were considered. Another one may matter.",
+   "The Indian Contract Act, 1872 has 268 sections. Only the 55 that seem closest to the question were considered. Another one may matter.",
+   "The Industrial Relations Code, 2020: THE FIRST SCHEDULE has 11 items. None shares enough words with the question, so none was shown. It may still matter: https://indiacode.gov.in/server/api/core/bitstreams/1fd65e1f-614f-4573-973a-262eb7f41390/content",
+   "The Industrial Relations Code, 2020: THE THIRD SCHEDULE has 11 items. None shares enough words with the question, so none was shown. It may still matter: https://indiacode.gov.in/server/api/core/bitstreams/4fd69ce4-d355-45b2-8c5c-0583b9e609ca/content",
+   "The Code on Social Security, 2020: Seventh Schedule has 9 items. None shares enough words with the question, so none was shown. It may still matter: https://indiacode.gov.in/server/api/core/bitstreams/67820946-0c25-4529-b418-1e22d4c2cf2d/content",
+   "The Industrial Relations Code, 2020: not read, because the layout could not be split safely into entries. It may matter: THE SECOND SCHEDULE (https://indiacode.gov.in/server/api/core/bitstreams/97df5660-e83f-4169-b9b4-0905762755ce/content)",
+   "The Code on Social Security, 2020: not read, because the layout could not be split safely into entries. It may matter: Fifth Schedule (https://indiacode.gov.in/server/api/core/bitstreams/8aa308fc-03aa-42b7-a82d-d34f33a78f36/content); First Schedule (https://indiacode.gov.in/server/api/core/bitstreams/0943f451-2890-4d48-aa3c-e668c649e7fe/content); Fourth Schedule (https://indiacode.gov.in/server/api/core/bitstreams/b511f0ea-936d-4f9e-a008-02771e9f7a64/content); Second Schedule (https://indiacode.gov.in/server/api/core/bitstreams/be23c529-b7d0-4881-84e6-ddcf992b080f/content); Sixth Schedule (https://indiacode.gov.in/server/api/core/bitstreams/76fa8c91-2af9-4824-9451-b1a51b23ed1b/content); Third Schedule (https://indiacode.gov.in/server/api/core/bitstreams/f49cacf8-10f5-46b2-a59a-139e6a716b9d/content)",
+   "Only part of a section was reviewed. Not reviewed: The Code on Social Security, 2020, s. 59: clause (b) of sub-section (4).",
+   "Only part of a section was reviewed. Not reviewed: The Code on Social Security, 2020, s. 154: sub-section (1); clauses (a)-(f), (h)-(n), (p), (q), (s)-(w) of sub-section (2).",
+   "Only part of a section was reviewed. Not reviewed: The Industrial Relations Code, 2020, s. 4: sub-sections (2), (3), (5)-(8), (10).",
+   "Only part of a section was reviewed. Not reviewed: Indian Contract Act, 1872, s. 157: Illustration.",
+   "Only part of a section was reviewed. Not reviewed: Indian Contract Act, 1872, s. 200: Illustrations (a), (b).",
+   "Only part of a section was reviewed. Not reviewed: The Code on Social Security, 2020, s. 131: sub-sections (2), (3), (5).",
+   "Only part of a section was reviewed. Not reviewed: The Industrial Relations Code, 2020, s. 58: sub-sections (1), (3)-(5)."
+  ],
+  "outcome": "WARNING",
+  "withheld": []
+ },
+ "status": "completed",
+ "failed_step": null,
+ "error": null,
+ "failure": null,
+ "statute_lookups": 10
+}

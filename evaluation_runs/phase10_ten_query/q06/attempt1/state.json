@@ -1,0 +1,1822 @@
+{
+ "id": "afdc849c-a817-40af-8370-98aac9f2b01c",
+ "query": "A seller signed an agreement to sell land, accepted an advance payment, and subsequently refused to complete the transaction. Can the buyer seek specific performance or compensation?",
+ "clarifications": "",
+ "proceed_without_clarification": false,
+ "facts": {
+  "enough": true,
+  "reason": "The connection (seller buyer) and what happened (seller signed sell land accepted advance subsequently complete transaction) are stated.",
+  "missing": []
+ },
+ "clarification": null,
+ "plan": {
+  "original_query": "A seller signed an agreement to sell land, accepted an advance payment, and subsequently refused to complete the transaction. Can the buyer seek specific performance or compensation?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "No jurisdiction indicated in the query.",
+  "areas_of_law": [
+   "Contract law",
+   "Property law",
+   "Specific relief"
+  ],
+  "facts_provided": [
+   "seller signed an agreement to sell land",
+   "seller accepted an advance payment",
+   "seller subsequently refused to complete the transaction"
+  ],
+  "assumptions": [
+   "Assume Indian law governs the contract for sale of immovable property.",
+   "Assume the agreement was in writing and satisfies the requirements of the Transfer of Property Act, 1882.",
+   "Assume the parties are competent and there is no statutory prohibition on the sale.",
+   "Assume no arbitration or alternative dispute resolution clause limits court relief."
+  ],
+  "information_gaps": [
+   "Whether the contract was registered as required for immovable property.",
+   "Exact amount of advance payment and whether full consideration was paid.",
+   "Any clause in the agreement limiting or waiving specific performance.",
+   "Whether the buyer gave formal notice of breach before seeking relief.",
+   "Time elapsed between breach and the present inquiry.",
+   "Whether the land is subject to any encumbrances or restrictions.",
+   "If any statutory limitation period has expired."
+  ],
+  "key_facts": {
+   "relationship": "seller and buyer",
+   "event": "seller signed an agreement to sell land, accepted an advance payment, and subsequently refused to complete the transaction",
+   "topic": "specific performance or compensation for breach of land sale contract"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Does the buyer have a right to specific performance of a contract for sale of land under the applicable law?",
+    "why_it_matters": "Determines whether the court can compel the seller to transfer the property as agreed."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "If specific performance is unavailable or denied, can the buyer claim monetary compensation for the seller's breach?",
+    "why_it_matters": "Provides an alternative remedy for the buyer to recover loss."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What statutory or equitable criteria must be satisfied for a court to grant specific performance in a land sale contract?",
+    "why_it_matters": "Guides the analysis of whether the buyer meets the threshold for this equitable relief."
+   }
+  ],
+  "key_concepts": [
+   "Specific performance",
+   "Damages for breach of contract",
+   "Sale of immovable property",
+   "Equitable relief",
+   "Transfer of Property Act, 1882",
+   "Specific Relief Act, 1963",
+   "Indian Contract Act, 1872"
+  ],
+  "provision_leads": [
+   {
+    "act": "Transfer of Property Act, 1882",
+    "section": "108",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 108 deals with specific performance of contracts for sale of immovable property."
+   },
+   {
+    "act": "Transfer of Property Act, 1882",
+    "section": "109",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 109 provides for damages where specific performance is not granted."
+   },
+   {
+    "act": "Specific Relief Act, 1963",
+    "section": "10",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 10 outlines the court's power to grant specific performance of contracts."
+   },
+   {
+    "act": "Specific Relief Act, 1963",
+    "section": "12",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 12 lists circumstances where specific performance may be refused."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 73 provides for compensation for loss or damage caused by breach of contract."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "74",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "Section 74 deals with compensation for loss caused by breach where a penalty clause is stipulated."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "Under Indian law, does a buyer of land have a right to specific performance of a sale agreement?",
+    "related_issue_ids": [
+     "I1",
+     "I3"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What are the statutory criteria and equitable considerations for granting specific performance in land sale contracts?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "If specific performance is denied, what damages are available to the buyer under the Transfer of Property Act and Indian Contract Act?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ },
+ "resolved_acts": [
+  {
+   "requested": "Transfer of Property Act, 1882",
+   "status": "matched",
+   "act": {
+    "title": "The Transfer of Property Act, 1882",
+    "act_id": "AC_CEN_3_20_00042_188204_1523272233671"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "Specific Relief Act, 1963",
+   "status": "matched",
+   "act": {
+    "title": "The Specific Relief Act, 1963",
+    "act_id": "AC_CEN_3_20_00009_196347_1517807320084"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "Indian Contract Act, 1872",
+   "status": "matched",
+   "act": {
+    "title": "The Indian Contract Act, 1872",
+    "act_id": "AC_CEN_3_20_00035_187209_1523268996428"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  }
+ ],
+ "retrieval": {
+  "queue": {
+   "lookups": [
+    {
+     "position": 1,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "10",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q1, Q2"
+    },
+    {
+     "position": 2,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q3"
+    },
+    {
+     "position": 3,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "15",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q1"
+    },
+    {
+     "position": 4,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "14",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q2"
+    },
+    {
+     "position": 5,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "74",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q3"
+    },
+    {
+     "position": 6,
+     "act_name": "Transfer of Property Act, 1882",
+     "section": "54",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00042_188204_1523272233671",
+     "priority": "core for Q1"
+    },
+    {
+     "position": 7,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "16",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q2"
+    },
+    {
+     "position": 8,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "21",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q3, Q2"
+    },
+    {
+     "position": 9,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "40",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q3"
+    },
+    {
+     "position": 10,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "5",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "supporting for Q1"
+    }
+   ],
+   "skipped": [
+    {
+     "act_name": "Specific Relief Act, 1963",
+     "section": "23",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "75",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "Transfer of Property Act, 1882",
+     "section": "55",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    }
+   ],
+   "max_lookups": 10
+  },
+  "outcomes": [
+   {
+    "lookup": {
+     "position": 1,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "10",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q1, Q2"
+    },
+    "result": {
+     "requested_act": "Specific Relief Act, 1963",
+     "requested_section": "10",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 10 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q1",
+      "Q2"
+     ],
+     "plan_act": "Specific Relief Act, 1963",
+     "act_name": "The Specific Relief Act, 1963",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "section_number": "10",
+     "section_title": "Cases in which specific performance of contract enforceable.",
+     "text": "^1[The specific performance of a contract shall be enforced by the court subject to the provisions contained in sub-section (2) of section 11, section 14 and section 16.]",
+     "footnotes": [
+      "^1. Subs. by Act 18 of 2018, s 3, for section 10 (w.e.f. 1-10-2018)."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/7e49946c-61e9-4b33-8306-7833a5b5b37f",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.511874Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 2,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q3"
+    },
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "requested_section": "73",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 73 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q3"
+     ],
+     "plan_act": "Indian Contract Act, 1872",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "73",
+     "section_title": "Compensation for loss or damage caused by breach of contract.",
+     "text": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it.\nSuch compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach.\nCompensation for failure to discharge obligation resembling those created by contract.When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract.\nExplanation.In estimating the loss or damage arising from a breach of contract, the means which existed of remedying the inconvenience caused by the non-performance of the contract must be taken into account.\nIllustrations\n(a) A contracts to sell and deliver 50 maunds of saltpetre to B, at a certain price to be paid on delivery. A breaks his promise. B is entitled to receive from A, by way of compensation, the sum, if any, by which the contract price falls short of the price for which B might have obtained 50 maunds of saltpetre of like quality at the time when the saltpetre ought to have been delivered.\n(b) A hires Bs ship to go to Bombay, and there take on board, on the first of January, a cargo, which A is to provide, and to bring it to Calcutta, the freight to be paid when earned. Bs ship does not go to Bombay, but A has opportunities of procuring suitable conveyance for the cargo upon terms as advantageous as those on which he had chartered the ship. A avails himself of those opportunities, but is put to trouble and expense in doing so. A is entitled to receive compensation from B in respect of such trouble and expense.\n(c) A contracts to buy of B, at a stated price, 50 maunds of rice, no time being fixed for delivery. A afterwards informs B that he will not accept the rice if tendered to him. B is entitled to receive from A, by way of compensation, the amount, if any, by which the contract price exceeds that which B can obtain for the rice at the time when A informs B that he will not accept it.\n(d) A contracts to buy B's ship for 60,000 rupees, but breaks his promise. A must pay to B, by way of compensation, the excess, if any, of the contract price over the price which B can obtain for the ship at the time of the breach of promise.\n(e) A, the owner of a boat, contracts with B to take a cargo of jute to Mirzapur, for sale at that place, starting on a specified day. The boat, owing to some avoidable cause, does not start at the time appointed, whereby the arrival of the cargo at Mirzapur is delayed beyond the time when it would have arrived if the boat had sailed according to the contract. After that date, and before the arrival of the cargo, the price of jute falls. The measure of the compensation payable to B by A is the difference between the price which B could have obtained for the cargo at Mirzapur at the time when it would have arrived if forwarded in due course, and its market price at the time when it actually arrived.\n(f) A contracts to repair B's house in a certain manner, and receives payment in advance. A repairs the house, but not according to contract. B is entitled to recover from A the cost of making the repairs conform to the contract.\n(g) A contracts to let his ship to B for a year, from the first of January, for a certain price. Freights rise, and, on the first of January, the hire obtainable for the ship is higher than the contract price. A breaks his promise. He must pay to B, by way of compensation, a sum equal to the difference between the contract price and the price for which B could hire a similar ship for a year on and from the first of January.\n(h) A contracts to supply B with a certain quantity of iron at a fixed price, being a higher price than that for which A could procure and deliver the iron. B wrongfully refuses to receive the iron. B must pay to A, by way of compensation, the difference between the contract price of the iron and the sum for which A could have obtained and delivered it.\n(i) A delivers to B, a common carrier, a machine, to be conveyed, without delay, to A's mill, informing B that his mill is stopped for want of the machine. B unreasonably delays the delivery of the machine, and A, in consequence, loses a profitable contract with the Government. A is entitled to receive from B, by way of compensation, the average amount of profit which would have been made by the working of the mill during the time that delivery of it was delayed, but not the loss sustained through the loss of the Government contract.\n(j) A, having contracted with B to supply B with 1,000 tons of iron at 100 rupees a ton, to be delivered at a stated time, contracts with C for the purchase of 1,000 tons of iron at 80 rupees a ton, telling C that he does so for the purpose of performing his contract with B. C fails to perform his contract with A, who cannot procure other iron, and B, in consequence, rescinds the contract. C must pay to A 20,000 rupees, being the profit which A would have made by the performance of his contract with B.\n(k) A contracts with B to make and deliver to B, by a fixed day, for a specified price, a certain piece of machinery. A does not deliver the piece of machinery at the time specified, and in consequence of this, B is obliged to procure another at a higher piece than that which he was to have paid to A, and is prevented from performing a contract which B had made with a third person at the time of his contract with A (but which had not been then communicated to A), and is compelled to make compensation for breach of that contract. A must pay to B, by way of compensation, the difference between the contract price of the price of machinery and the sum paid by B for another, but not the sum paid by B to the third person by way of compensation.\n(l) A, a builder, contracts to erect and finish a house by the first of January, in order that B may give possession of it at that time to C, to whom B has contracted to let it. A is informed of the contract between B and C. A builds the house so badly that, before the first of January, it falls down and has to be re-built by B, who, in consequence, loses the rent which he was to have received from C, and is obliged to make compensation to C for the breach of his contract. A must make compensation to B for the cost of rebuilding the house, for the rent lost, and for the compensation made to C.\n(m) A sells certain merchandise to B, warranting it to be of a particular quality, and B, in reliance upon this warranty, sells it to C with a similar warranty. The goods prove to be not according to the warranty, and B becomes liable to pay C a sum of money by way of compensation. B is entitled to be reimbursed this sum by A.\n(n) A contracts to pay a sum of money to B on a day specified. A does not pay the money on that day, B, in consequence of not receiving the money on that day, is unable to pay his debts, and is totally ruined. A is not liable to make good to B anything except the principal sum he contracted to pay, together with interest up to the day of payment.\n(o) A contracts to deliver 50 maunds of saltpetre to B on the first of January, at a certain price. B afterwards, before the first of January, contracts to sell the saltpetre to C at a price higher than the market price of the first of January. A breaks his promise.\nIn estimating the compensation payable by A to B, the market price of the first of January, and not the profit which would have arisen to B from the sale to C, is to be taken into account.\n(p) A contracts to sell and deliver 500 bales of cotton to B on a fixed day. A knows nothing of Bs mode of conducting his business. A breaks his promise, and B, having no cotton, is obliged to close his mill. A is not responsible to B for the loss caused to B by the closing of the mill.\n(q) A contracts to sell and deliver to B, on the first of January, certain cloth which B intends to manufacture into caps of a particular kind, for which there is no demand, except at that season. The cloth is not delivered till after the appointed time, and too late to be used that year in making caps. B is entitled to receive from A, by way of compensation, the difference between the contract price of the cloth and its market price at the time of delivery, but not the profits which he expected to obtain by making caps, nor the expenses which he has been put to in making preparation for the manufacture.\n(r) A, a ship-owner, contracts with B to convey him from Calcutta to Sydney in A's ship, sailing on the first of January, and B pays to A, by way of deposit, one-half of his passage-money. The ship does not sail on the first of January, and B, after being in consequence detained in Calcutta for some time and thereby put to some expense, proceeds to Sydney in another vessel, and, in consequence, arriving too late in Sydney, loses a sum of money. A is liable to repay to B his deposit, with interest, and the expense to which he is put by his detention in Calcutta, and the excess, if any, of the passage-money paid for the second ship over that agreed upon for the first, but not the sum of money which B lost by arriving in Sydney too late.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:51.777486Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 3,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "15",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q1"
+    },
+    "result": {
+     "requested_act": "Specific Relief Act, 1963",
+     "requested_section": "15",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 15 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q1"
+     ],
+     "plan_act": "Specific Relief Act, 1963",
+     "act_name": "The Specific Relief Act, 1963",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "section_number": "15",
+     "section_title": "Who may obtain specific performance.",
+     "text": "Except as otherwise provided by this Chapter, the specific performance of a contract may be obtained by--\n(a) any party thereto;\n(b) the representative in interest or the principal, of any party thereto:\nProvided that where the learning, skill, solvency or any personal quality of such party is a material ingredient in the contract, or where the contract provides that his interest shall not be assigned, his representative in interest or his principal shall not be entitled to specific performance of the contract, unless such party has already performed his part of the contract, or the performance thereof by his representative in interest, or his principal, has been accepted by the other party;\n(c) where the contract is a settlement on marriage, or a compromise of doubtful rights between members of the same family, any person beneficially entitled thereunder;\n(d) where the contract has been entered into by a tenant for life in due exercise of a power, the remainderman;\n(e) a reversioner in possession, where the agreement is a covenant entered into with his predecessor in title and the reversioner is entitled to the benefit of such covenant;\n(f) a reversioner in remainder, where the agreement is such a covenant, and the reversioner is entitled to the benefit thereof and will sustain material injury by reason of its breach;\n^1[(fa) when a limited liability partnership has entered into a contract and subsequently becomes amalgamated with another limited liability partnership, the new limited liability partnership which arises out of the amalgamation./]br\n(g) when a company has entered into a contract and subsequently becomes amalgamated with another company, the new company which arises out of the amalgamation;\n(h) when the promoters of a company have, before its incorporation, entered into a contract for the purposes of the company, and such contract is warranted by the terms of the incorporation, the company:\nProvided that the company has accepted the contract and has communicated such acceptance to the other party to the contract.",
+     "footnotes": [
+      "^1. Ins. by Act 18 of 2018, s. 6 (w.e.f. 1-10-2018)."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/09cd407a-09fe-4935-a415-1b36cde1d64e",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.511874Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 4,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "14",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q2"
+    },
+    "result": {
+     "requested_act": "Specific Relief Act, 1963",
+     "requested_section": "14",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 14 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q2"
+     ],
+     "plan_act": "Specific Relief Act, 1963",
+     "act_name": "The Specific Relief Act, 1963",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "section_number": "14",
+     "section_title": "Contracts not specifically enforceable.",
+     "text": "^1The following contracts cannot be specifically enforced, namely:--\n(a) where a party to the contract has obtained substituted performance of contract in accordance with the provisions of section 20;\n(b) a contract, the performance of which involves the performance of a continuous duty which the court cannot supervise;\n(c) a contract which is so dependent on the personal qualifications of the parties that the court cannot enforce specific performance of its material terms; and\n(d) a contract which is in its nature determinable.]",
+     "footnotes": [
+      "^1. Subs. by Act 18 of 2018, s. 5, for section 14 (w.e.f. 1-10-2018)."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c698465a-bf35-442b-bcef-f2eb957cb280",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.511874Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 5,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "74",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q3"
+    },
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "requested_section": "74",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 74 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q3"
+     ],
+     "plan_act": "Indian Contract Act, 1872",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "74",
+     "section_title": "Compensation for breach of contract where penalty stipulated for.",
+     "text": "^1[When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.\nExplanation.-- A stipulation for increased interest from the date of default may be a stipulation by way of penalty.]\nException.-- When any person enters into any bail-bond, recognizance or other instrument of the same nature, or, under the provisions of any law, or under the orders of the ^2 [Central Government] or of any ^3[State Government], gives any bond for the performance of any public duty or act in which the public are interested, he shall be liable, upon breach of the condition of any such instrument, to pay the whole sum mentioned therein.\nExplanation.-- A person who enters into a contract with Government does not necessarily thereby undertake any public duty, or promise to do an act in which the public are interested.\nIllustrations\n(a) A contracts with B to pay B Rs. 1,000, if he fails to pay B Rs. 500 on a given day. A fails to pay B Rs. 500 on that day. B is entitled to recover from A such compensation, not exceeding Rs. 1,000, as the Court considers reasonable.\n(b) A contracts with B that, if A practises as a surgeon within Calcutta, he will pay B Rs. 5,000. A practises as a surgeon in Calcutta. B is entitled to such compensation; not exceeding Rs. 5,000, as the Court considers reasonable.\n(c) A gives a recognizance binding him in a penalty of Rs. 500 to appear in Court on a certain day. He forfeits his recognizance. He is liable to pay the whole penalty.\n^4 [(d) A gives B a bond for the repayment of Rs. 1,000 with interest at 12 per cent. at the end of six months, with a stipulation that, in case of default, interest shall be payable at the rate of 75 per cent. from the date of default. This is a stipulation by way of penalty, and B is only entitled to recover from A such compensation as the Court considers reasonable.\n(e) A, who owes money to B a money-lender, undertakes to repay him by delivering to him 10 maunds of grain on a certain date, and stipulates that, in the event of his not delivering the stipulated amount by the stipulated date, he shall be liable to deliver 20 maunds. This is a stipulation by way of penalty, and B is only entitled to reasonable compensation in case of breach.\n(f) A undertakes to repay B a loan of Rs. 1,000 by five equal monthly instalments, with a stipulation that in default of payment of any instalment, the whole shall become due. This stipulation is not by way of penalty, and the contract may be enforced according to its terms.\n(g) A borrows Rs. 100 from B and gives him a bond for Rs. 200 payable by five yearly instalments of Rs. 40, with a stipulation that, in default of payment of any instalment, the whole shall become due. This is a stipulation by way of penalty.]",
+     "footnotes": [
+      "^1. Subs. by Act 6 of 1899, s. 4, for the first paragraph of s. 74.",
+      "^2. Subs. by the A.O. 1937, for \"Government of India\".",
+      "^3. Subs. by the A.O. 1950, for \"Provincial Government\".",
+      "^4. Added by Act 6 of 1899, s. 4."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/457aacbc-644b-4202-a3cb-1bc539e60bdd",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:51.777486Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 6,
+     "act_name": "Transfer of Property Act, 1882",
+     "section": "54",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00042_188204_1523272233671",
+     "priority": "core for Q1"
+    },
+    "result": {
+     "requested_act": "Transfer of Property Act, 1882",
+     "requested_section": "54",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 54 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q1"
+     ],
+     "plan_act": "Transfer of Property Act, 1882",
+     "act_name": "The Transfer of Property Act, 1882",
+     "act_id": "AC_CEN_3_20_00042_188204_1523272233671",
+     "section_number": "54",
+     "section_title": "“Sale” defined.",
+     "text": "\"Sale\" is a transfer of ownership in exchange for a price paid or promised or part-paid and part-promised.\nSale how made.-- Such transfer, in the case of tangible immoveable property of the value of one hundred rupees and upwards, or in the case of a reversion or other intangible thing, can be made only by a registered instrument.\nIn the case of tangible immoveable property of a va lue less than one hundred rupees, such transfer may be made either by a registered instrument or by delivery of the property.\nDelivery of tangible immoveable property takes place when the seller places the buyer, or such person as he directs, in possession of the property.\nContract for sale.-- A contract for the sale of immoveable property is a contract that a sale of such property shall take place on terms settled between the parties.\nIt does not, of itself, create any interest in or charge on such property.\nSTATE AMENDMENT\nAssam.\nAmendment of section 54 of the Central Act 4 of 1882.--In Section 54 of the principal Act, in para 2, for the expression “by a registered instrument” the following expression shall be substituted, namely:---\n“by an instrument registered in the State of Assam, notwithstanding anything contained in the India Registration Act, 1908 (Act 16 of 1908) to the contrary.”\n[Vide Assam Act 10 of 1976, s. 2.]",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/d14c9fb7-6e00-40e1-bf32-affa1854cd1c",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:53.920476Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 7,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "16",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q2"
+    },
+    "result": {
+     "requested_act": "Specific Relief Act, 1963",
+     "requested_section": "16",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 16 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q2"
+     ],
+     "plan_act": "Specific Relief Act, 1963",
+     "act_name": "The Specific Relief Act, 1963",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "section_number": "16",
+     "section_title": "Personal bars to relief.",
+     "text": "Specific performance of a contract cannot be enforced in favour of a person--\n^1[(a) who has obtained substituted performance of contract under section 20; or]\n(b) who has become incapable of performing, or violates any essential term of, the contract that on his part remains to be performed, or acts in fraud of the contract, or wilfully acts at variance with, or in subversion of, the relation intended to be established by the contract; or\n(c) ^2[who fails to prove] that he has performed or has always been ready and willing to perform the essential terms of the contract which are to be performed by him, other than terms of the performance of which has been prevented or waived by the defendant.\nExplanation.--For the purposes of clause (c),--\n(i) where a contract involves the payment of money, it is not essential for the plaintiff to actually tender to the defendant or to deposit in court any money except when so directed by the court;\n(ii) the plaintiff ^3[must prove] performance of, or readiness and willingness to perform, the contract according to its true construction.",
+     "footnotes": [
+      "^1. Subs. by s. 7, ibid., for clause (a) (w.e.f. 1-10-2018).",
+      "^2.Subs. by s. 7, ibid., for who fails to aver and prove (w.e.f. 1-10-2018).",
+      "^3. Subs by s. 7, ibid., for must aver (w.e.f. 1-10-2018)."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/fa8970ee-e12e-4efb-8942-c2a2ff9917ad",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.511874Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 8,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "21",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q3, Q2"
+    },
+    "result": {
+     "requested_act": "Specific Relief Act, 1963",
+     "requested_section": "21",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 21 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q3",
+      "Q2"
+     ],
+     "plan_act": "Specific Relief Act, 1963",
+     "act_name": "The Specific Relief Act, 1963",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "section_number": "21",
+     "section_title": "Power to award compensation in certain cases.",
+     "text": "(1) In a suit for specific performance of a contract, the plaintiff may also claim compensation for its breach ^1[in addition to] such performance.\n(2) If, in any such suit, the court decides that specific performance ought not to be granted, but that there is a contract between the parties which has been broken by the defendant, and that the plaintiff is entitled to compensation for that breach, it shall award him such compensation accordingly.\n(3) If, in any such suit, the court decides that specific performance ought to be granted, but that it is not sufficient to satisfy the justice of the case, and that some compensation for breach of the contract should also be made to the plaintiff, it shall award him such compensation accordingly.\n(4) In determining the amount of any compensation awarded under this section, the court shall be guided by the principles specified in section 73 of the Indian Contract Act, 1872 (9 of 1872).\n(5) No compensation shall be awarded under this section unless the plaintiff has claimed such compensation in his plaint:\nProvided that where the plaintiff has not claimed any such compensation in the plaint, the court shall, at any stage of the proceeding, allow him to amend the plaint on such terms as may be just, for including a claim for such compensation.\nExplanation.The circumstances that the contract has become incapable of specific performance does not preclude the court from exercising the jurisdiction conferred by this section.",
+     "footnotes": [
+      "^1. Subs. by Act 18 of 2018, s. 11, for , either in addition to, or in substitution of, (w.e.f. 1-10-2018)"
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/a482e8b6-8e94-43b5-8a6b-fe35b326c3ee",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.511874Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 9,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "40",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q3"
+    },
+    "result": {
+     "requested_act": "Specific Relief Act, 1963",
+     "requested_section": "40",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 40 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q3"
+     ],
+     "plan_act": "Specific Relief Act, 1963",
+     "act_name": "The Specific Relief Act, 1963",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "section_number": "40",
+     "section_title": "Damages in lieu of, or in addition to, injunction.",
+     "text": "(1) The plaintiff in a suit for perpetual injunction under section 38, or mandatory injunction under section 39, may claim damages either in addition to, or in substitution for, such injunction and the court may, if it thinks fit, award such damages.\n(2) No relief for damages shall be granted under this section unless the plaintiff has claimed such relief in his plaint:\nProvided that where no such damages have been claimed in the plaint, the court shall, at any stage of the proceedings, allow the plaintiff to amend the plaint on such terms as may be just for including such claim.\n(3) The dismissal of a suit to prevent the breach of an obligation existing in favour of the plaintiff shall bar his right to sue for damages for such breach.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/735828fc-7fc1-4306-96cc-3f798830b515",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.511874Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 10,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "5",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "supporting for Q1"
+    },
+    "result": {
+     "requested_act": "Specific Relief Act, 1963",
+     "requested_section": "5",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 5 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q1"
+     ],
+     "plan_act": "Specific Relief Act, 1963",
+     "act_name": "The Specific Relief Act, 1963",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "section_number": "5",
+     "section_title": "Recovery of specific immovable property.",
+     "text": "A person entitled to the possession of specific immovable property may recover it in the manner provided by the Code of Civil Procedure, 1908 (5 of 1908).",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/73c104ab-55fe-46e6-8bd8-b0743eb23170",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.511874Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   }
+  ],
+  "schedules": [
+   {
+    "act_name": "The Transfer of Property Act, 1882",
+    "act_id": "AC_CEN_3_20_00042_188204_1523272233671",
+    "title": "THE SCHEDULE",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/76f92a0f-30da-4557-9e51-2612c7b1a495/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "model",
+    "note": ""
+   },
+   {
+    "act_name": "The Specific Relief Act, 1963",
+    "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+    "title": "THE SCHEDULE",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/fbb759a9-91e3-4d4a-8d1c-b5317bd3c406/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "model",
+    "note": ""
+   }
+  ],
+  "picker": {
+   "offered": {
+    "The Transfer of Property Act, 1882": 51,
+    "The Specific Relief Act, 1963": 46,
+    "The Indian Contract Act, 1872": 54
+   },
+   "shortened": {
+    "The Transfer of Property Act, 1882": 148,
+    "The Indian Contract Act, 1872": 268
+   },
+   "picked": [
+    {
+     "pick_id": "A2-10",
+     "act_name": "Specific Relief Act, 1963",
+     "section": "10",
+     "question_ids": [
+      "Q1",
+      "Q2"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-73",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "73",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A2-15",
+     "act_name": "Specific Relief Act, 1963",
+     "section": "15",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A2-14",
+     "act_name": "Specific Relief Act, 1963",
+     "section": "14",
+     "question_ids": [
+      "Q2"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-74",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "74",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-54",
+     "act_name": "Transfer of Property Act, 1882",
+     "section": "54",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A2-16",
+     "act_name": "Specific Relief Act, 1963",
+     "section": "16",
+     "question_ids": [
+      "Q2"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A2-21",
+     "act_name": "Specific Relief Act, 1963",
+     "section": "21",
+     "question_ids": [
+      "Q3",
+      "Q2"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A2-40",
+     "act_name": "Specific Relief Act, 1963",
+     "section": "40",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A2-5",
+     "act_name": "Specific Relief Act, 1963",
+     "section": "5",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A2-23",
+     "act_name": "Specific Relief Act, 1963",
+     "section": "23",
+     "question_ids": [
+      "Q2"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A3-75",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "75",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A1-55",
+     "act_name": "Transfer of Property Act, 1882",
+     "section": "55",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "supporting"
+    }
+   ],
+   "not_on_the_list": [],
+   "unread_acts": {},
+   "replacements": [],
+   "chosen_by": "model",
+   "problem": ""
+  }
+ },
+ "findings_diagnostics": [
+  {
+   "attempt": 1,
+   "outcome": "accepted",
+   "estimated_tokens": 4463,
+   "text_budget": 11000,
+   "evidence": [
+    {
+     "act_name": "Specific Relief Act, 1963",
+     "section": "10",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/7e49946c-61e9-4b33-8306-7833a5b5b37f",
+     "text_complete": true,
+     "origin": "section_picker",
+     "total_chars": 170,
+     "shown_chars": 170,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1",
+      "Q2"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "73",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 9541,
+     "shown_chars": 1484,
+     "shown_units": [
+      "the operative text",
+      "Illustration (a)"
+     ],
+     "omitted_units": [
+      "Illustration (b)",
+      "Illustration (c)",
+      "Illustration (d)",
+      "Illustration (e)",
+      "Illustration (f)",
+      "Illustration (g)",
+      "Illustration (h)",
+      "Illustration (i)",
+      "Illustration (j)",
+      "Illustration (k)",
+      "Illustration (l)",
+      "Illustration (m)",
+      "Illustration (n)",
+      "Illustration (o)",
+      "Illustration (p)",
+      "Illustration (q)",
+      "Illustration (r)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text; Illustration (a)); terms matched in the text shown: performance, damage, contract",
+     "question_ids": [
+      "Q3"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Specific Relief Act, 1963",
+     "section": "15",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/09cd407a-09fe-4935-a415-1b36cde1d64e",
+     "text_complete": true,
+     "origin": "section_picker",
+     "total_chars": 2063,
+     "shown_chars": 2063,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Specific Relief Act, 1963",
+     "section": "14",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c698465a-bf35-442b-bcef-f2eb957cb280",
+     "text_complete": true,
+     "origin": "section_picker",
+     "total_chars": 535,
+     "shown_chars": 535,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q2"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "74",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/457aacbc-644b-4202-a3cb-1bc539e60bdd",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 3140,
+     "shown_chars": 1869,
+     "shown_units": [
+      "the operative text",
+      "Illustration (a)",
+      "Illustration (b)",
+      "Illustration (c)"
+     ],
+     "omitted_units": [
+      "Illustration (d)",
+      "Illustration (e)",
+      "Illustration (f)",
+      "Illustration (g)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text; Illustrations (a), (b)); terms matched in the text shown: performance, damage, contract",
+     "question_ids": [
+      "Q3"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Transfer of Property Act, 1882",
+     "section": "54",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/d14c9fb7-6e00-40e1-bf32-affa1854cd1c",
+     "text_complete": true,
+     "origin": "section_picker",
+     "total_chars": 1323,
+     "shown_chars": 1323,
+     "shown_units": [
+      "the operative text",
+      "State amendments"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Specific Relief Act, 1963",
+     "section": "16",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/fa8970ee-e12e-4efb-8942-c2a2ff9917ad",
+     "text_complete": true,
+     "origin": "section_picker",
+     "total_chars": 1087,
+     "shown_chars": 1087,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q2"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Specific Relief Act, 1963",
+     "section": "21",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/a482e8b6-8e94-43b5-8a6b-fe35b326c3ee",
+     "text_complete": true,
+     "origin": "section_picker",
+     "total_chars": 1484,
+     "shown_chars": 1484,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)",
+      "sub-section (3)",
+      "sub-section (4)",
+      "sub-section (5)"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q2",
+      "Q3"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Specific Relief Act, 1963",
+     "section": "40",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/735828fc-7fc1-4306-96cc-3f798830b515",
+     "text_complete": true,
+     "origin": "section_picker",
+     "total_chars": 745,
+     "shown_chars": 745,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)",
+      "sub-section (3)"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q3"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Specific Relief Act, 1963",
+     "section": "5",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/73c104ab-55fe-46e6-8bd8-b0743eb23170",
+     "text_complete": true,
+     "origin": "section_picker",
+     "total_chars": 154,
+     "shown_chars": 154,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [],
+     "structure_known": true
+    }
+   ],
+   "corrections_sent": [],
+   "feedback": [],
+   "rejected_output": null,
+   "calls": [
+    {
+     "step": "research_plan",
+     "outcome": "rate_limited",
+     "reused": false,
+     "spaced_seconds": 12.3,
+     "status_code": 429,
+     "waited_seconds": 19.0,
+     "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3483, Requested 6866. Please try again in 17.6175s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+     "step": "research_plan",
+     "outcome": "ok",
+     "reused": false,
+     "spaced_seconds": 0.0,
+     "status_code": null,
+     "waited_seconds": 0.0,
+     "error": null
+    }
+   ],
+   "error": null
+  }
+ ],
+ "findings": {
+  "original_query": "A seller signed an agreement to sell land, accepted an advance payment, and subsequently refused to complete the transaction. Can the buyer seek specific performance or compensation?",
+  "question_results": [
+   {
+    "question_id": "Q1",
+    "question": "Under Indian law, does a buyer of land have a right to specific performance of a sale agreement?",
+    "related_issue_ids": [
+     "I1",
+     "I3"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "A buyer of land, being a party to the sale contract, may seek specific performance of the agreement, provided the contract is not excluded by the provisions of sections 14 or 16 and the buyer is ready and willing to perform his part.",
+      "act_name": "Specific Relief Act, 1963",
+      "section": "15",
+      "supporting_excerpt": "Except as otherwise provided by this Chapter, the specific performance of a contract may be obtained by--",
+      "further_passages": [
+       {
+        "evidence_id": "E7",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "15",
+        "part": "clause (a)",
+        "text": "(a) any party thereto;"
+       },
+       {
+        "evidence_id": "E8",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "15",
+        "part": "clause (b)",
+        "text": "(b) the representative in interest or the principal, of any party thereto:\nProvided that where the learning, skill, solvency or any personal quality of such party is a material ingredient in the contract, or where the contract provides that his interest shall not be assigned, his representative in interest or his principal shall not be entitled to specific performance of the contract, unless such party has already performed his part of the contract, or the performance thereof by his representative in interest, or his principal, has been accepted by the other party;"
+       },
+       {
+        "evidence_id": "E1",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "10",
+        "part": "the operative text",
+        "text": "^1[The specific performance of a contract shall be enforced by the court subject to the provisions contained in sub-section (2) of section 11, section 14 and section 16.]"
+       },
+       {
+        "evidence_id": "E28",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "16",
+        "part": "opening words of the operative text",
+        "text": "Specific performance of a contract cannot be enforced in favour of a person--"
+       },
+       {
+        "evidence_id": "E31",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "16",
+        "part": "clause (c)",
+        "text": "(c) ^2[who fails to prove] that he has performed or has always been ready and willing to perform the essential terms of the contract which are to be performed by him, other than terms of the performance of which has been prevented or waived by the defendant.\nExplanation.--For the purposes of clause (c),--\n(i) where a contract involves the payment of money, it is not essential for the plaintiff to actually tender to the defendant or to deposit in court any money except when so directed by the court;\n(ii) the plaintiff ^3[must prove] performance of, or readiness and willingness to perform, the contract according to its true construction."
+       }
+      ],
+      "evidence_ids": [
+       "E6",
+       "E7",
+       "E8",
+       "E1",
+       "E28",
+       "E31"
+      ],
+      "source_part": "opening words of the operative text",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/09cd407a-09fe-4935-a415-1b36cde1d64e",
+      "conditions": [
+       "subject to the provisions of section 11, section 14 and section 16 of the Specific Relief Act",
+       "buyer must be a party to the contract or its authorized representative",
+       "buyer must prove he has performed or is ready and willing to perform the essential terms",
+       "contract must not fall within the categories barred in section 14 (e.g., continuous duty, personal qualification, determinable nature)",
+       "buyer must not have obtained substituted performance under section 20"
+      ],
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "number_not_in_passage",
+        "message": "The statement uses 20, which the cited text does not contain."
+       },
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "condition_not_mentioned",
+        "message": "The cited text has a condition that the finding does not mention: \"subject to the provisions contained in sub-section (2) of section 11\"."
+       }
+      ]
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "case_law_not_searched",
+      "message": "The plan expects this question to need court decisions, which were not searched."
+     }
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What are the statutory criteria and equitable considerations for granting specific performance in land sale contracts?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "Specific performance of a land sale contract is granted only when (i) the contract is not among those listed in section 14 as non‑enforceable, (ii) the plaintiff is a party or authorized representative as per section 15, (iii) the plaintiff can show he has performed or is ready and willing to perform the essential terms, and (iv) the plaintiff has not obtained substituted performance, become incapable, or violated essential terms; the court may refuse specific performance and instead award compensation under section 21.",
+      "act_name": "Specific Relief Act, 1963",
+      "section": "10",
+      "supporting_excerpt": "^1[The specific performance of a contract shall be enforced by the court subject to the provisions contained in sub-section (2) of section 11, section 14 and section 16.]",
+      "further_passages": [
+       {
+        "evidence_id": "E16",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "14",
+        "part": "the operative text",
+        "text": "^1The following contracts cannot be specifically enforced, namely:--\n(a) where a party to the contract has obtained substituted performance of contract in accordance with the provisions of section 20;\n(b) a contract, the performance of which involves the performance of a continuous duty which the court cannot supervise;\n(c) a contract which is so dependent on the personal qualifications of the parties that the court cannot enforce specific performance of its material terms; and\n(d) a contract which is in its nature determinable.]"
+       },
+       {
+        "evidence_id": "E6",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "15",
+        "part": "opening words of the operative text",
+        "text": "Except as otherwise provided by this Chapter, the specific performance of a contract may be obtained by--"
+       },
+       {
+        "evidence_id": "E7",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "15",
+        "part": "clause (a)",
+        "text": "(a) any party thereto;"
+       },
+       {
+        "evidence_id": "E8",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "15",
+        "part": "clause (b)",
+        "text": "(b) the representative in interest or the principal, of any party thereto:\nProvided that where the learning, skill, solvency or any personal quality of such party is a material ingredient in the contract, or where the contract provides that his interest shall not be assigned, his representative in interest or his principal shall not be entitled to specific performance of the contract, unless such party has already performed his part of the contract, or the performance thereof by his representative in interest, or his principal, has been accepted by the other party;"
+       },
+       {
+        "evidence_id": "E28",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "16",
+        "part": "opening words of the operative text",
+        "text": "Specific performance of a contract cannot be enforced in favour of a person--"
+       },
+       {
+        "evidence_id": "E29",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "16",
+        "part": "clause (a)",
+        "text": "^1[(a) who has obtained substituted performance of contract under section 20; or]"
+       },
+       {
+        "evidence_id": "E30",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "16",
+        "part": "clause (b)",
+        "text": "(b) who has become incapable of performing, or violates any essential term of, the contract that on his part remains to be performed, or acts in fraud of the contract, or wilfully acts at variance with, or in subversion of, the relation intended to be established by the contract; or"
+       },
+       {
+        "evidence_id": "E31",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "16",
+        "part": "clause (c)",
+        "text": "(c) ^2[who fails to prove] that he has performed or has always been ready and willing to perform the essential terms of the contract which are to be performed by him, other than terms of the performance of which has been prevented or waived by the defendant.\nExplanation.--For the purposes of clause (c),--\n(i) where a contract involves the payment of money, it is not essential for the plaintiff to actually tender to the defendant or to deposit in court any money except when so directed by the court;\n(ii) the plaintiff ^3[must prove] performance of, or readiness and willingness to perform, the contract according to its true construction."
+       },
+       {
+        "evidence_id": "E32",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "21",
+        "part": "sub-section (1)",
+        "text": "(1) In a suit for specific performance of a contract, the plaintiff may also claim compensation for its breach ^1[in addition to] such performance."
+       },
+       {
+        "evidence_id": "E33",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "21",
+        "part": "sub-section (2)",
+        "text": "(2) If, in any such suit, the court decides that specific performance ought not to be granted, but that there is a contract between the parties which has been broken by the defendant, and that the plaintiff is entitled to compensation for that breach, it shall award him such compensation accordingly."
+       },
+       {
+        "evidence_id": "E34",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "21",
+        "part": "sub-section (3)",
+        "text": "(3) If, in any such suit, the court decides that specific performance ought to be granted, but that it is not sufficient to satisfy the justice of the case, and that some compensation for breach of the contract should also be made to the plaintiff, it shall award him such compensation accordingly."
+       }
+      ],
+      "evidence_ids": [
+       "E1",
+       "E16",
+       "E6",
+       "E7",
+       "E8",
+       "E28",
+       "E29",
+       "E30",
+       "E31",
+       "E32",
+       "E33",
+       "E34"
+      ],
+      "source_part": "the operative text",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/7e49946c-61e9-4b33-8306-7833a5b5b37f",
+      "conditions": [
+       "contract must not be of a type barred by section 14 (substituted performance, continuous duty, personal qualification, determinable nature)",
+       "plaintiff must be a party to the contract or its representative",
+       "plaintiff must prove performance or readiness and willingness to perform the essential terms",
+       "plaintiff must not have obtained substituted performance under section 20",
+       "plaintiff must not be incapable of performing or have violated essential terms",
+       "court may decide not to grant specific performance and award compensation instead"
+      ],
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "condition_not_mentioned",
+        "message": "The cited text has a condition that the finding does not mention: \"subject to the provisions contained in sub-section (2) of section 11\"."
+       },
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "condition_not_mentioned",
+        "message": "The cited text has a condition that the finding does not mention: \"Provided that where the learning, skill, solvency or any personal quality of such party is a material ingredient in the contract, or where the contract ...\"."
+       }
+      ]
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "case_law_not_searched",
+      "message": "The plan expects this question to need court decisions, which were not searched."
+     }
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "If specific performance is denied, what damages are available to the buyer under the Transfer of Property Act and Indian Contract Act?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "If specific performance is denied, the buyer may claim monetary compensation for loss or damage caused by the seller's breach under section 73 of the Indian Contract Act, with the amount guided by the principles in that section and by section 21 of the Specific Relief Act; where the contract stipulates a penalty, the buyer may also claim reasonable compensation not exceeding the stipulated amount under section 74.",
+      "act_name": "Indian Contract Act, 1872",
+      "section": "73",
+      "supporting_excerpt": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it.",
+      "further_passages": [
+       {
+        "evidence_id": "E3",
+        "act_name": "Indian Contract Act, 1872",
+        "section": "73",
+        "part": "the operative text, paragraph 2",
+        "text": "Such compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach."
+       },
+       {
+        "evidence_id": "E4",
+        "act_name": "Indian Contract Act, 1872",
+        "section": "73",
+        "part": "the operative text, paragraph 3",
+        "text": "Compensation for failure to discharge obligation resembling those created by contract.When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract.\nExplanation.In estimating the loss or damage arising from a breach of contract, the means which existed of remedying the inconvenience caused by the non-performance of the contract must be taken into account."
+       },
+       {
+        "evidence_id": "E32",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "21",
+        "part": "sub-section (1)",
+        "text": "(1) In a suit for specific performance of a contract, the plaintiff may also claim compensation for its breach ^1[in addition to] such performance."
+       },
+       {
+        "evidence_id": "E33",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "21",
+        "part": "sub-section (2)",
+        "text": "(2) If, in any such suit, the court decides that specific performance ought not to be granted, but that there is a contract between the parties which has been broken by the defendant, and that the plaintiff is entitled to compensation for that breach, it shall award him such compensation accordingly."
+       },
+       {
+        "evidence_id": "E34",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "21",
+        "part": "sub-section (3)",
+        "text": "(3) If, in any such suit, the court decides that specific performance ought to be granted, but that it is not sufficient to satisfy the justice of the case, and that some compensation for breach of the contract should also be made to the plaintiff, it shall award him such compensation accordingly."
+       },
+       {
+        "evidence_id": "E35",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "21",
+        "part": "sub-section (4)",
+        "text": "(4) In determining the amount of any compensation awarded under this section, the court shall be guided by the principles specified in section 73 of the Indian Contract Act, 1872 (9 of 1872)."
+       },
+       {
+        "evidence_id": "E17",
+        "act_name": "Indian Contract Act, 1872",
+        "section": "74",
+        "part": "the operative text",
+        "text": "^1[When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.\nExplanation.-- A stipulation for increased interest from the date of default may be a stipulation by way of penalty.]\nException.-- When any person enters into any bail-bond, recognizance or other instrument of the same nature, or, under the provisions of any law, or under the orders of the ^2 [Central Government] or of any ^3[State Government], gives any bond for the performance of any public duty or act in which the public are interested, he shall be liable, upon breach of the condition of any such instrument, to pay the whole sum mentioned therein.\nExplanation.-- A person who enters into a contract with Government does not necessarily thereby undertake any public duty, or promise to do an act in which the public are interested."
+       },
+       {
+        "evidence_id": "E18",
+        "act_name": "Indian Contract Act, 1872",
+        "section": "74",
+        "part": "Illustration (a)",
+        "text": "Illustrations\n(a) A contracts with B to pay B Rs. 1,000, if he fails to pay B Rs. 500 on a given day. A fails to pay B Rs. 500 on that day. B is entitled to recover from A such compensation, not exceeding Rs. 1,000, as the Court considers reasonable."
+       },
+       {
+        "evidence_id": "E19",
+        "act_name": "Indian Contract Act, 1872",
+        "section": "74",
+        "part": "Illustration (b)",
+        "text": "(b) A contracts with B that, if A practises as a surgeon within Calcutta, he will pay B Rs. 5,000. A practises as a surgeon in Calcutta. B is entitled to such compensation; not exceeding Rs. 5,000, as the Court considers reasonable."
+       },
+       {
+        "evidence_id": "E20",
+        "act_name": "Indian Contract Act, 1872",
+        "section": "74",
+        "part": "Illustration (c)",
+        "text": "(c) A gives a recognizance binding him in a penalty of Rs. 500 to appear in Court on a certain day. He forfeits his recognizance. He is liable to pay the whole penalty."
+       }
+      ],
+      "evidence_ids": [
+       "E2",
+       "E3",
+       "E4",
+       "E32",
+       "E33",
+       "E34",
+       "E35",
+       "E17",
+       "E18",
+       "E19",
+       "E20"
+      ],
+      "source_part": "the operative text, paragraph 1",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+      "conditions": [
+       "compensation limited to loss or damage that naturally arose in the usual course of things or was known to the parties at the time of contract",
+       "remote or indirect loss is excluded",
+       "claim for compensation must be made in the plaint (or amended later as permitted)",
+       "where a penalty clause exists, compensation is reasonable and does not exceed the stipulated amount",
+       "court determines the amount following the principles of section 73"
+      ],
+      "notes": []
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "case_law_not_searched",
+      "message": "The plan expects this question to need court decisions, which were not searched."
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "act_name": "Specific Relief Act, 1963",
+    "section": "10",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/7e49946c-61e9-4b33-8306-7833a5b5b37f",
+    "section_title": "Cases in which specific performance of contract enforceable.",
+    "from_plan": true,
+    "origin": "section_picker",
+    "note": "Section 10 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [
+     "^1. Subs. by Act 18 of 2018, s 3, for section 10 (w.e.f. 1-10-2018)."
+    ],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "73",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+    "section_title": "Compensation for loss or damage caused by breach of contract.",
+    "from_plan": true,
+    "origin": "section_picker",
+    "note": "Section 73 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "the operative text",
+     "Illustration (a)"
+    ],
+    "omitted_units": [
+     "Illustration (b)",
+     "Illustration (c)",
+     "Illustration (d)",
+     "Illustration (e)",
+     "Illustration (f)",
+     "Illustration (g)",
+     "Illustration (h)",
+     "Illustration (i)",
+     "Illustration (j)",
+     "Illustration (k)",
+     "Illustration (l)",
+     "Illustration (m)",
+     "Illustration (n)",
+     "Illustration (o)",
+     "Illustration (p)",
+     "Illustration (q)",
+     "Illustration (r)"
+    ],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Specific Relief Act, 1963",
+    "section": "15",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/09cd407a-09fe-4935-a415-1b36cde1d64e",
+    "section_title": "Who may obtain specific performance.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 15 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [
+     "^1. Ins. by Act 18 of 2018, s. 6 (w.e.f. 1-10-2018)."
+    ],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Specific Relief Act, 1963",
+    "section": "14",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/c698465a-bf35-442b-bcef-f2eb957cb280",
+    "section_title": "Contracts not specifically enforceable.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 14 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [
+     "^1. Subs. by Act 18 of 2018, s. 5, for section 14 (w.e.f. 1-10-2018)."
+    ],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "74",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/457aacbc-644b-4202-a3cb-1bc539e60bdd",
+    "section_title": "Compensation for breach of contract where penalty stipulated for.",
+    "from_plan": true,
+    "origin": "section_picker",
+    "note": "Section 74 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "the operative text",
+     "Illustration (a)",
+     "Illustration (b)",
+     "Illustration (c)"
+    ],
+    "omitted_units": [
+     "Illustration (d)",
+     "Illustration (e)",
+     "Illustration (f)",
+     "Illustration (g)"
+    ],
+    "footnotes": [
+     "^1. Subs. by Act 6 of 1899, s. 4, for the first paragraph of s. 74.",
+     "^2. Subs. by the A.O. 1937, for \"Government of India\".",
+     "^3. Subs. by the A.O. 1950, for \"Provincial Government\".",
+     "^4. Added by Act 6 of 1899, s. 4."
+    ],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Transfer of Property Act, 1882",
+    "section": "54",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/d14c9fb7-6e00-40e1-bf32-affa1854cd1c",
+    "section_title": "“Sale” defined.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 54 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text",
+     "State amendments"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Specific Relief Act, 1963",
+    "section": "16",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/fa8970ee-e12e-4efb-8942-c2a2ff9917ad",
+    "section_title": "Personal bars to relief.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 16 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [
+     "^1. Subs. by s. 7, ibid., for clause (a) (w.e.f. 1-10-2018).",
+     "^2.Subs. by s. 7, ibid., for who fails to aver and prove (w.e.f. 1-10-2018).",
+     "^3. Subs by s. 7, ibid., for must aver (w.e.f. 1-10-2018)."
+    ],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Specific Relief Act, 1963",
+    "section": "21",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/a482e8b6-8e94-43b5-8a6b-fe35b326c3ee",
+    "section_title": "Power to award compensation in certain cases.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 21 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)",
+     "sub-section (3)",
+     "sub-section (4)",
+     "sub-section (5)"
+    ],
+    "omitted_units": [],
+    "footnotes": [
+     "^1. Subs. by Act 18 of 2018, s. 11, for , either in addition to, or in substitution of, (w.e.f. 1-10-2018)"
+    ],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Specific Relief Act, 1963",
+    "section": "40",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/735828fc-7fc1-4306-96cc-3f798830b515",
+    "section_title": "Damages in lieu of, or in addition to, injunction.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 40 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)",
+     "sub-section (3)"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Specific Relief Act, 1963",
+    "section": "5",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/73c104ab-55fe-46e6-8bd8-b0743eb23170",
+    "section_title": "Recovery of specific immovable property.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 5 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Specific Relief Act, 1963",
+    "section": "23",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "75",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Transfer of Property Act, 1882",
+    "section": "55",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   }
+  ],
+  "limitations": [
+   "The statutory text comes from India Code and is not legally verified. Whether it is currently in force, and whether it applies to the user's facts, is not established.",
+   "Automatic checks confirm that every quoted passage is official text that was retrieved. They cannot confirm that a statement interprets it correctly. A lawyer should check each statement against its passage.",
+   "Facts not given that could change the answer: Whether the contract was registered as required for immovable property. | Exact amount of advance payment and whether full consideration was paid. | Any clause in the agreement limiting or waiving specific performance. | Whether the buyer gave formal notice of breach before seeking relief. | Time elapsed between breach and the present inquiry.",
+   "The Transfer of Property Act, 1882 has 148 sections. Only the 51 that seem closest to the question were considered. Another one may matter.",
+   "The Indian Contract Act, 1872 has 268 sections. Only the 54 that seem closest to the question were considered. Another one may matter.",
+   "The Transfer of Property Act, 1882: not read, because the layout could not be split safely into entries. It may matter: THE SCHEDULE (https://indiacode.gov.in/server/api/core/bitstreams/76f92a0f-30da-4557-9e51-2612c7b1a495/content)",
+   "The Specific Relief Act, 1963: not read, because the layout could not be split safely into entries. It may matter: THE SCHEDULE (https://indiacode.gov.in/server/api/core/bitstreams/fbb759a9-91e3-4d4a-8d1c-b5317bd3c406/content)",
+   "Only part of a section was reviewed. Not reviewed: Indian Contract Act, 1872, s. 73: Illustrations (b)-(r).",
+   "Only part of a section was reviewed. Not reviewed: Indian Contract Act, 1872, s. 74: Illustrations (d)-(g)."
+  ],
+  "outcome": "WARNING",
+  "withheld": []
+ },
+ "status": "completed",
+ "failed_step": null,
+ "error": null,
+ "failure": null,
+ "statute_lookups": 10
+}

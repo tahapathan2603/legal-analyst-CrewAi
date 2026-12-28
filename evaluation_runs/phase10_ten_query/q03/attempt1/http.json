@@ -1,0 +1,984 @@
+[
+ {
+  "n": 1,
+  "start": 0.65,
+  "stage": "analysing",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "api.groq.com",
+  "path": "/openai/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Legal Query Analyst. You are a meticulous legal research analyst specialising in Indian law. You plan research; you do not answer the legal question and you do not cite case law. Statutory references you recall from memory are leads for researchers to verify, never established facts, and you say how confident you are in each. You never invent case names, citations or quotations. You keep facts the user stated separate from your own assumptions, and you flag missing information that could change the answer.\nYour personal goal is: Understand a legal question, identify its jurisdiction and legal issues, and produce a precise research plan for other researchers."
+    },
+    {
+     "role": "user",
+     "content": "\nCurrent Task: Analyse the following legal query and plan the research needed to answer it. Do NOT answer the query itself.\n\nQUERY:\nI purchased a new refrigerator that stopped working shortly after delivery. The seller refuses to replace it or refund my money. What legal remedies and complaint procedures may be available?\n\nSteps:\n1. Jurisdiction. If the query states it, use stated_by_user. If places, currency or named statutes clearly imply it, use inferred_from_query. Otherwise set jurisdiction to 'Unknown' with basis unknown; if you still plan for a particular jurisdiction's law, record that as an explicit assumption.\n2. Facts vs assumptions. facts_provided holds only what the user actually stated, in their tense (a planned resignation is not a completed one). Everything else you take for granted goes in assumptions.\n3. Identify the distinct legal issues, each phrased as a question.\n4. List key legal concepts.\n5. Provision leads. You may suggest Acts and section numbers that could be relevant. Every suggestion is an UNVERIFIED research lead recalled from memory: set verification_status to 'unverified', rate your confidence honestly, and use section null when you know the Act but not the section. Mark origin mentioned_by_user only for Acts/sections the query itself names.\n6. Break the issues into specific research questions, link each to its issue ids, prioritise them, and name the source types needed.\n7. List information gaps that could change the answer.\n8. key_facts. Copy the user's own words, exactly and briefly. Use null when the query does not say; never fill in what is likely.\n\nThis is the expected criteria for your final answer: A research plan with jurisdiction and its basis, user-stated facts kept separate from assumptions, information gaps, legal issues, key concepts, unverified provision leads, and prioritised research questions linked to issues. No case names, citations, quotations or legal conclusions.\nyou MUST return the actual complete content as the final answer, not a summary.\n\nProvide your complete response:"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 8192,
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "KeyFacts": {
+        "description": "The user's own words for what decides which law to research. Code checks them\nand decides (src/tasks/fact_check.py); the model only quotes.",
+        "properties": {
+         "relationship": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Words copied from the query that show how the people involved are connected, e.g. 'my landlord', 'borrowed money from me'. null if the query does not say.",
+          "title": "Relationship"
+         },
+         "event": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Words copied from the query that say what was done or not done, e.g. 'has not returned my deposit'. null if it only says something bad happened.",
+          "title": "Event"
+         },
+         "topic": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Words copied from the query that name a legal topic or procedure the user asks about, e.g. 'bail', 'file a consumer complaint'. null for a general wish such as 'legal action' or 'my rights'.",
+          "title": "Topic"
+         }
+        },
+        "required": [
+         "relationship",
+         "event",
+         "topic"
+        ],
+        "title": "KeyFacts",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "LegalIssue": {
+        "properties": {
+         "issue_id": {
+          "description": "Short unique id such as 'I1', 'I2'.",
+          "title": "Issue Id",
+          "type": "string"
+         },
+         "issue": {
+          "description": "The legal issue, phrased as a question.",
+          "title": "Issue",
+          "type": "string"
+         },
+         "why_it_matters": {
+          "description": "Why resolving this issue is needed to answer the query.",
+          "title": "Why It Matters",
+          "type": "string"
+         }
+        },
+        "required": [
+         "issue_id",
+         "issue",
+         "why_it_matters"
+        ],
+        "title": "LegalIssue",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "ProvisionLead": {
+        "description": "A statutory reference recalled from model knowledge.\n\nAlways an UNVERIFIED research lead: it tells the researcher where to look,\nnot what the law says. Verification happens in later components.",
+        "properties": {
+         "act": {
+          "description": "Full name and year of the Act, e.g. 'Indian Contract Act, 1872'.",
+          "title": "Act",
+          "type": "string"
+         },
+         "section": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Section number such as '74' or '18(1)', or null if only the Act is suggested. Recalled from memory, so it may be wrong.",
+          "title": "Section"
+         },
+         "origin": {
+          "description": "'mentioned_by_user' only if the user's query names this Act or section; otherwise 'analyst_suggestion'.",
+          "enum": [
+           "mentioned_by_user",
+           "analyst_suggestion"
+          ],
+          "title": "Origin",
+          "type": "string"
+         },
+         "verification_status": {
+          "const": "unverified",
+          "description": "Always 'unverified': this reference has not been checked against an official source.",
+          "title": "Verification Status",
+          "type": "string"
+         },
+         "confidence": {
+          "description": "Your confidence that this Act/section exists and is relevant. This is a recall estimate, NOT a verification.",
+          "enum": [
+           "high",
+           "medium",
+           "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+         },
+         "reason": {
+          "description": "Why this provision may be relevant.",
+          "title": "Reason",
+          "type": "string"
+         }
+        },
+        "required": [
+         "act",
+         "section",
+         "origin",
+         "verification_status",
+         "confidence",
+         "reason"
+        ],
+        "title": "ProvisionLead",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "ResearchQuestion": {
+        "properties": {
+         "question_id": {
+          "description": "Short unique id such as 'Q1', 'Q2'.",
+          "title": "Question Id",
+          "type": "string"
+         },
+         "question": {
+          "description": "A specific, researchable question.",
+          "title": "Question",
+          "type": "string"
+         },
+         "related_issue_ids": {
+          "description": "issue_id values from legal_issues this question helps resolve.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Related Issue Ids",
+          "type": "array"
+         },
+         "priority": {
+          "enum": [
+           "high",
+           "medium",
+           "low"
+          ],
+          "title": "Priority",
+          "type": "string"
+         },
+         "source_types": {
+          "description": "Kinds of sources most likely to answer this question.",
+          "items": {
+           "enum": [
+            "statute",
+            "case_law",
+            "regulation_or_rules",
+            "government_notification",
+            "secondary_commentary"
+           ],
+           "type": "string"
+          },
+          "title": "Source Types",
+          "type": "array"
+         }
+        },
+        "required": [
+         "question_id",
+         "question",
+         "related_issue_ids",
+         "priority",
+         "source_types"
+        ],
+        "title": "ResearchQuestion",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "properties": {
+       "original_query": {
+        "description": "The user's query, copied verbatim.",
+        "title": "Original Query",
+        "type": "string"
+       },
+       "jurisdiction": {
+        "description": "e.g. 'India'. Use exactly 'Unknown' when not stated or clearly implied.",
+        "title": "Jurisdiction",
+        "type": "string"
+       },
+       "jurisdiction_basis": {
+        "enum": [
+         "stated_by_user",
+         "inferred_from_query",
+         "unknown"
+        ],
+        "title": "Jurisdiction Basis",
+        "type": "string"
+       },
+       "jurisdiction_reason": {
+        "description": "One sentence: what in the query determines the jurisdiction, or why it is unknown.",
+        "title": "Jurisdiction Reason",
+        "type": "string"
+       },
+       "areas_of_law": {
+        "description": "e.g. 'Contract law', 'Tenancy law'.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Areas Of Law",
+        "type": "array"
+       },
+       "facts_provided": {
+        "description": "Facts the user explicitly stated. Nothing inferred.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Facts Provided",
+        "type": "array"
+       },
+       "assumptions": {
+        "description": "Everything you assumed that the user did not state, including the jurisdiction you planned for if it was not stated.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Assumptions",
+        "type": "array"
+       },
+       "information_gaps": {
+        "description": "Missing facts or clarifications that could change the answer.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Information Gaps",
+        "type": "array"
+       },
+       "key_facts": {
+        "$ref": "#/$defs/KeyFacts"
+       },
+       "legal_issues": {
+        "items": {
+         "$ref": "#/$defs/LegalIssue"
+        },
+        "title": "Legal Issues",
+        "type": "array"
+       },
+       "key_concepts": {
+        "description": "Legal doctrines or concepts to research, e.g. 'liquidated damages'.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Key Concepts",
+        "type": "array"
+       },
+       "provision_leads": {
+        "description": "Unverified statutory leads for the researcher to check.",
+        "items": {
+         "$ref": "#/$defs/ProvisionLead"
+        },
+        "title": "Provision Leads",
+        "type": "array"
+       },
+       "research_questions": {
+        "items": {
+         "$ref": "#/$defs/ResearchQuestion"
+        },
+        "title": "Research Questions",
+        "type": "array"
+       }
+      },
+      "required": [
+       "original_query",
+       "jurisdiction",
+       "jurisdiction_basis",
+       "jurisdiction_reason",
+       "areas_of_law",
+       "facts_provided",
+       "assumptions",
+       "information_gaps",
+       "key_facts",
+       "legal_issues",
+       "key_concepts",
+       "provision_leads",
+       "research_questions"
+      ],
+      "title": "ResearchPlan",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "ResearchPlan",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.2
+  },
+  "status": 200,
+  "seconds": 3.7,
+  "rate_headers": {
+   "x-ratelimit-limit-requests": "100",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "81",
+   "x-ratelimit-remaining-tokens": "5637",
+   "x-ratelimit-reset-requests": "4h33m36s",
+   "x-ratelimit-reset-tokens": "17.722s"
+  },
+  "response_body": {
+   "id": "chatcmpl-e83a1d4d-982d-4b44-8f47-97639507fea6",
+   "object": "chat.completion",
+   "created": 1798463012,
+   "model": "openai/gpt-oss-120b",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\"original_query\":\"I purchased a new refrigerator that stopped working shortly after delivery. The seller refuses to replace it or refund my money. What legal remedies and complaint procedures may be available?\",\"jurisdiction\":\"Unknown\",\"jurisdiction_basis\":\"unknown\",\"jurisdiction_reason\":\"The query does not mention any location, currency, or statute that would identify a jurisdiction.\",\"areas_of_law\":[\"Consumer law\",\"Sale of Goods law\",\"Contract law\"],\"facts_provided\":[\"I purchased a new refrigerator that stopped working shortly after delivery.\",\"The seller refuses to replace it or refund my money.\"],\"assumptions\":[\"The purchase was made in India.\",\"The seller is a retailer or dealer who supplies consumer goods.\",\"The transaction is covered by Indian consumer protection legislation.\",\"The refrigerator was purchased for personal use, not for resale or commercial purpose.\",\"The purchase price is within the monetary limits of the district consumer forum (up to Rs. 1 crore).\",\"The buyer has not yet filed any formal complaint with any consumer forum.\"],\"information_gaps\":[\"Exact date of purchase and delivery\",\"Amount paid for the refrigerator\",\"Whether the refrigerator was bought online or offline\",\"Terms of any warranty provided by the seller or manufacturer\",\"Whether the buyer has made any prior written complaint to the seller\",\"Any correspondence or notice sent to the seller\",\"Whether the seller is a registered dealer under the Consumer Protection Act\",\"Whether the buyer wishes to pursue repair, replacement, or refund specifically\",\"Any statutory or contractual limitation period already elapsed\"],\"key_facts\":{\"event\":\"purchased a new refrigerator that stopped working shortly after delivery\",\"relationship\":\"seller\",\"topic\":\"legal remedies and complaint procedures may be available\"},\"legal_issues\":[{\"issue_id\":\"I1\",\"issue\":\"What remedies are available to a consumer when purchased goods are defective and the seller refuses replacement or refund?\",\"why_it_matters\":\"Determines the substantive rights of the buyer to obtain redress.\"},{\"issue_id\":\"I2\",\"issue\":\"What procedural steps must be followed to file a complaint against a seller for defective goods under the Consumer Protection framework?\",\"why_it_matters\":\"Guides the buyer on how to initiate and pursue a consumer dispute.\"},{\"issue_id\":\"I3\",\"issue\":\"Does the Sale of Goods Act provide independent remedies for defective goods that can be invoked alongside consumer protection provisions?\",\"why_it_matters\":\"Identifies alternative statutory bases for relief.\"},{\"issue_id\":\"I4\",\"issue\":\"What is the monetary jurisdictional threshold for filing a complaint in the appropriate consumer forum?\",\"why_it_matters\":\"Ensures the complaint is filed in the correct forum based on the value of the transaction.\"},{\"issue_id\":\"I5\",\"issue\":\"What are the limitation periods for bringing a claim for defective goods under Indian law?\",\"why_it_matters\":\"Prevents the claim from being time‑barred.\"}],\"key_concepts\":[\"Consumer rights\",\"Defective goods\",\"Right to replacement\",\"Right to refund\",\"Consumer dispute redressal\",\"Warranty\",\"Implied condition of quality\",\"Section 2(1)(g) Consumer Protection Act\",\"Section 12 Consumer Protection Act\",\"Section 14‑16 Consumer Protection Act\",\"Section 20‑21 Consumer Protection Act\",\"Section 15 Sale of Goods Act\",\"Section 16 Sale of Goods Act\",\"Section 73 Indian Contract Act\"],\"provision_leads\":[{\"act\":\"Consumer Protection Act, 2019\",\"section\":\"2(1)(g)\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"high\",\"reason\":\"Defines \\\"consumer\\\" and may capture the buyer's status.\"},{\"act\":\"Consumer Protection Act, 2019\",\"section\":\"12\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"high\",\"reason\":\"Provides the right to be heard and to seek redress.\"},{\"act\":\"Consumer Protection Act, 2019\",\"section\":\"14\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"high\",\"reason\":\"Specifies the right to seek a replacement, repair or refund.\"},{\"act\":\"Consumer Protection Act, 2019\",\"section\":\"16\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"high\",\"reason\":\"Details the procedure for filing a complaint before consumer forums.\"},{\"act\":\"Consumer Protection Act, 2019\",\"section\":\"20\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"high\",\"reason\":\"Sets jurisdictional monetary limits for district, state and national consumer commissions.\"},{\"act\":\"Consumer Protection Act, 2019\",\"section\":\"21\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"high\",\"reason\":\"Provides limitation period (three years) for filing consumer complaints.\"},{\"act\":\"Sale of Goods Act, 1930\",\"section\":\"15\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"medium\",\"reason\":\"Implied condition that goods shall be of merchantable quality; breach may give rise to remedy.\"},{\"act\":\"Sale of Goods Act, 1930\",\"section\":\"16\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"medium\",\"reason\":\"Implied condition that goods shall correspond with description; relevant if description was given.\"},{\"act\":\"Indian Contract Act, 1872\",\"section\":\"73\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"medium\",\"reason\":\"Provides for damages for breach of contract, which may be an alternative remedy.\"}],\"research_questions\":[{\"question_id\":\"Q1\",\"question\":\"What specific remedies (replacement, repair, refund) does the Consumer Protection Act, 2019 provide for a consumer with defective goods?\",\"related_issue_ids\":[\"I1\"],\"priority\":\"high\",\"source_types\":[\"statute\",\"secondary_commentary\"]},{\"question_id\":\"Q2\",\"question\":\"What is the step‑by‑step procedure for filing a complaint in a district consumer forum for defective goods, including required documents and fees?\",\"related_issue_ids\":[\"I2\"],\"priority\":\"high\",\"source_types\":[\"statute\",\"government_notification\",\"secondary_commentary\"]},{\"question_id\":\"Q3\",\"question\":\"How does the Sale of Goods Act, 1930 complement or overlap with the Consumer Protection Act in providing remedies for defective goods?\",\"related_issue_ids\":[\"I3\"],\"priority\":\"medium\",\"source_types\":[\"statute\",\"case_law\",\"secondary_commentary\"]},{\"question_id\":\"Q4\",\"question\":\"What are the monetary limits for district, state and national consumer forums under the Consumer Protection Act, 2019?\",\"related_issue_ids\":[\"I4\"],\"priority\":\"medium\",\"source_types\":[\"statute\",\"government_notification\"]},{\"question_id\":\"Q5\",\"question\":\"What is the limitation period for filing a consumer complaint under the Consumer Protection Act, 2019, and does it differ for claims under the Sale of Goods Act?\",\"related_issue_ids\":[\"I5\"],\"priority\":\"medium\",\"source_types\":[\"statute\",\"case_law\"]}]}",
+      "reasoning": "We need to output JSON matching ResearchPlan schema. Fill fields.\n\nFirst, parse query: \"I purchased a new refrigerator that stopped working shortly after delivery. The seller refuses to replace it or refund my money. What legal remedies and complaint procedures may be available?\" No jurisdiction stated. Could infer India? Not explicit. Could be any. We need decide. Probably assume India? But instruction: If places, currency, named statutes imply, use inferred. No such. So jurisdiction = \"Unknown\", basis \"unknown\". But we may still plan for a particular jurisdiction's law, record as explicit assumption. We could assume Indian consumer law. So we set jurisdiction \"Unknown\" with basis unknown, but add assumption \"Assume Indian jurisdiction (India) for analysis\". That satisfies.\n\nNow facts_provided: list statements: \"I purchased a new refrigerator that stopped working shortly after delivery.\" \"The seller refuses to replace it or refund my money.\" That's it.\n\nAssumptions: include that purchase was a consumer transaction, that seller is a retailer, that transaction was in India, that consumer protection law applies, that the refrigerator is a goods under Sale of Goods Act, etc.\n\nInformation_gaps: need details: date of purchase, warranty terms, mode of purchase (online/offline), whether any complaint made to seller, any consumer forum, amount paid, any contract terms, whether the seller is a registered dealer, etc.\n\nKey concepts: \"Consumer protection\", \"Sale of Goods\", \"Defect in goods\", \"Right to repair/replacement/refund\", \"Consumer dispute redressal\", \"Warranty\", \"Section 15 of Consumer Protection Act\", \"Section 16\", \"Section 19\", \"Section 2(1)(g) of Consumer Protection Act\", \"Section 16 of Sale of Goods Act\", \"Section 19 of Sale of Goods Act\", \"Section 2(1) of Sale of Goods Act\", \"Section 73 of Indian Contract Act\", maybe \"Section 16 of Consumer Protection Act 2019\", \"Consumer Forum jurisdiction\", \"Cooling off period\", \"Consumer grievance redressal mechanisms\", \"Consumer Commission\".\n\nProvision leads: Suggest Acts: Consumer Protection Act, 2019 (or 1986). Sale of Goods Act, 1930. Indian Contract Act, 1872. Possibly the Specific Relief Act? Provide sections: For Consumer Protection Act: Section 2(1)(g) definition of consumer, Section 12 right to be heard, Section 14-16 remedies. Section 20-21 jurisdiction. Confidence high.\n\nSale of Goods Act: Section 15 (implied condition as to quality), Section 16 (sale by description), Section 18 (sale by sample), Section 19 (sale by description). Confidence medium.\n\nIndian Contract Act: Section 73 (damages for breach). Confidence medium.\n\nNow legal issues: distinct questions.\n\nIssue I1: What remedies are available to a consumer under Indian law when purchased goods are defective and seller refuses replacement or refund? (Why matters: to determine rights.)\n\nIssue I2: What are the procedural steps for filing a complaint against a seller for defective goods under the Consumer Protection Act? (Why matters: to guide complaint process.)\n\nIssue I3: Does the Sale of Goods Act provide any remedies independent of consumer protection statutes for defective goods? (Why matters: alternative legal basis.)\n\nIssue I4: What is the jurisdictional threshold (monetary limit) for filing a complaint in consumer forums? (Why matters: to know appropriate forum.)\n\nIssue I5: Are there any time limits (prescription) for filing a complaint for defective goods? (Why matters: to ensure claim is timely.)\n\nNow research questions: each linked to issue ids.\n\nPriorities: high for I1 and I2, medium for I3, I4, I5.\n\nSource types: statutes, case law, secondary commentary, government notifications (e.g., consumer forum guidelines).\n\nNow key_concepts list.\n\nKey_facts: copy user words: event: \"purchased a new refrigerator that stopped working shortly after delivery\"; relationship: \"seller\"; topic: \"legal remedies and complaint procedures\". Use null for any missing.\n\nNow compile JSON.\n\nNeed to ensure all required fields present.\n\nFields: original_query, jurisdiction, jurisdiction_basis, jurisdiction_reason, areas_of_law, facts_provided, assumptions, information_gaps, key_facts, legal_issues, key_concepts, provision_leads, research_questions.\n\nareas_of_law: \"Consumer law\", \"Sale of Goods law\", maybe \"Contract law\". Provide array.\n\nkey_facts object with event, relationship, topic.\n\nNow produce JSON compact (no pretty). Ensure strings escaped.\n\nLet's craft.\n\nLegal issues array objects with issue_id, issue, why_it_matters.\n\nResearch questions array objects with question_id, question, related_issue_ids, priority, source_types.\n\nProvision leads array objects with act, section, origin, verification_status, confidence, reason.\n\nNow produce final JSON."
+     },
+     "logprobs": null,
+     "finish_reason": "stop"
+    }
+   ],
+   "usage": {
+    "queue_time": 0.169800963,
+    "prompt_tokens": 2022,
+    "prompt_time": 0.060107106,
+    "completion_tokens": 2446,
+    "completion_time": 3.27138391,
+    "total_tokens": 4468,
+    "total_time": 3.331491016,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1015
+    }
+   },
+   "usage_breakdown": null,
+   "system_fingerprint": "fp_0e5d888e19",
+   "x_groq": {
+    "id": "req_01maybzc2cewmbn0ywxh5qrx04",
+    "seed": 1283796942
+   },
+   "service_tier": "on_demand"
+  }
+ },
+ {
+  "n": 2,
+  "start": 4.52,
+  "stage": "choosing",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "api.groq.com",
+  "path": "/openai/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a legal research librarian for Indian statutes. You choose which sections a lawyer should read. You see titles, not the full text, so you never say what the law is."
+    },
+    {
+     "role": "user",
+     "content": "For each question, choose ids from the lists below.\n- core: must be read to answer the question. Think of the right or duty itself, the remedy, its conditions and exceptions, who decides and how to apply, and any time limit, as far as the question asks for them.\n- supporting: may add something.\n- Choose few. A title that only shares a word with the question is not a reason.\n- A title may say it in other words than the user: \"Dissolution of marriage\" is a divorce.\n- If no title fits, leave both lists empty. Use only ids that are listed.\n- Some titles are followed by one line of the section, in quotes, because its words are close to a question. That is not a recommendation: a section without a line may matter more.\n\nTHE USER'S QUERY:\nI purchased a new refrigerator that stopped working shortly after delivery. The seller refuses to replace it or refund my money. What legal remedies and complaint procedures may be available?\n\nQUESTIONS:\nQ1: What specific remedies (replacement, repair, refund) does the Consumer Protection Act, 2019 provide for a consumer with defective goods?\nQ2: What is the step‑by‑step procedure for filing a complaint in a district consumer forum for defective goods, including required documents and fees?\nQ3: How does the Sale of Goods Act, 1930 complement or overlap with the Consumer Protection Act in providing remedies for defective goods?\nQ4: What are the monetary limits for district, state and national consumer forums under the Consumer Protection Act, 2019?\nQ5: What is the limitation period for filing a consumer complaint under the Consumer Protection Act, 2019, and does it differ for claims under the Sale of Goods Act?\n\nCONTENTS:\nA1: The Consumer Protection Act, 2019\nA1-1 Short title, extent, commencement and application | \"(4) Save as otherwise expressly provided by the Central Government, by notification, this Act shall apply to all goods and services.\"\nA1-2 Definitions\nA1-3 Central Consumer Protection Council\nA1-4 Procedure for meetings of Central Council\nA1-5 Objects of Central Council\nA1-6 State Consumer Protection Councils\nA1-7 Objects of State Council\nA1-8 District Consumer Protection Council | \"(2) The District Council shall be an advisory council and consist of the following members, namely:-- (a) the Collector of the district (by whatever name called), who ...\"\nA1-9 Objects of District Council\nA1-10 Establishment of Central Consumer Protection Authority\nA1-11 Qualifications, method of recruitment, etc., of Chief Commissioner and Commissioners\nA1-12 Vacancy, etc., not to invalidate proceedings of Central Authority\nA1-13 Appointment of officers, experts, professionals and other employees of Central Authority\nA1-14 Procedure of Central Authority\nA1-15 Investigation Wing\nA1-16 Power of District Collector\nA1-17 Complaints to authorities\nA1-18 Powers and functions of Central Authority | \"(b) file complaints before the District Commission, the State Commission or the National Commission, as the case may be, under this Act;\"\nA1-19 Power of Central Authority to refer matter for investigation or to other Regulator\nA1-20 Power of Central Authority to recall goods, etc\nA1-21 Power of Central Authority to issue directions and penalties against false or misleading advertisements\nA1-22 Search and seizure\nA1-23 Designation of any statutory authority or body to function as Central Authority\nA1-24 Appeal\nA1-25 Grants by Central Government\nA1-26 Accounts and audit\nA1-27 Furnishing of annual reports, etc\nA1-28 Establishment of District Consumer Disputes Redressal Commission\nA1-29 Qualifications, etc., of President and members of District Commission\nA1-30 Salaries, allowances and other terms and conditions of service of President and members of District Commission\nA1-31 Transitional provision\nA1-32 Vacancy in office of member of District Commission\nA1-33 Officers and other employees of District Commission\nA1-34 Jurisdiction of District Commission\nA1-35 Manner in which complaint shall be made | \"(1) A complaint, in relation to any goods sold or delivered or agreed to be sold or delivered or any service provided or agreed to be provided, may be filed with a ...\"\nA1-36 Proceedings before District Commission\nA1-37 Reference to mediation\nA1-38 Procedure on admission of complaint | \"(2) Where the complaint relates to any goods, the District Commission shall,-- (a) refer a copy of the admitted complaint, within twenty-one days from the date of its ...\"\nA1-39 Findings of District Commission | \"(1) Where the District Commission is satisfied that the goods complained against suffer from any of the defects specified in the complaint or that any of the allegations ...\"\nA1-40 Review by District Commission in certain cases\nA1-41 Appeal against order of District Commission\nA1-42 Establishment of State Consumer Disputes Redressal Commission\nA1-43 Qualifications, etc., of President and members of State Commission\nA1-44 Salaries, allowances and other terms and conditions of service of President and members of State Commission\nA1-45 Transitional provision\nA1-46 Officers and employees of State Commission\nA1-47 Jurisdiction of State Commission\nA1-48 Transfer of cases\nA1-49 Procedure applicable to State Commission\nA1-50 Review by State Commission in certain cases\nA1-51 Appeal to National Commission\nA1-52 Hearing of appeal\nA1-53 Establishment of National Consumer Disputes Redressal Commission\nA1-54 Composition of National Commission\nA1-55 Qualifications, etc., of President and members of National Commission\nA1-56 Transitional provision\nA1-57 Other officers and employees of National Commission\nA1-58 Jurisdiction of National Commission\nA1-59 Procedure applicable to National Commission\nA1-60 Review by National Commission in certain cases\nA1-61 Power to set aside ex parte orders\nA1-62 Transfer of cases\nA1-63 Vacancy in office of President of National Commission\nA1-64 Vacancies or defects in appointment not to invalidate orders\nA1-65 Service of notice, etc\nA1-66 Experts to assist National Commission or State Commission\nA1-67 Appeal against order of National Commission\nA1-68 Finality of orders\nA1-69 Limitation period | \"(1) The District Commission, the State Commission or the National Commission shall not admit a complaint unless it is filed within two years from the date on which the ...\"\nA1-70 Administrative control | \"(4) The National Commission and the State Commissions shall furnish to the Central Government periodically or as and when required, any information including the ...\"\nA1-71 Enforcement of orders of District Commission, State Commission and National Commission\nA1-72 Penalty for non-compliance of order\nA1-73 Appeal against order passed under section 72\nA1-74 Establishment of consumer mediation cell\nA1-75 Empanelment of mediators\nA1-76 Nomination of mediators from panel\nA1-77 Duty of mediator to disclose certain facts\nA1-78 Replacement of mediator in certain cases | \"Where the District Commission or the State Commission or the National Commission, as the case may be, is satisfied, on the information furnished by the mediator or on ...\"\nA1-79 Procedure for mediation\nA1-80 Settlement through mediation\nA1-81 Recording settlement and passing of order\nA1-82 Application of Chapter\nA1-83 Product liability action 84. Liability of product manufacturer\nA1-84 Liability of product manufacturer\nA1-85 Liability of product service provider\nA1-86 Liability of product sellers\nA1-87 Exceptions to product liability action\nA1-88 Penalty for non-compliance of direction of Central Authority\nA1-89 Punishment for false or misleading advertisement\nA1-90 Punishment for manufacturing for sale or storing, selling or distributing or importing products containing adulterant\nA1-91 Punishment for manufacturing for sale or for storing or selling or distributing or importing spurious goods\nA1-92 Cognizance of offence by court\nA1-93 Vexatious search\nA1-94 Measures to prevent unfair trade practices in e-commerce, direct selling, etc\nA1-95 Presidents, members, Chief Commissioner, Commissioner and certain officers to be public servants\nA1-96 Compounding of offences\nA1-97 Manner of crediting penalty\nA1-98 Protection of action taken in good faith\nA1-99 Power to give directions by Central Government\nA1-100 Act not in derogation of any other\nA1-101 Power of Central Government to make rules\nA1-102 Power of State Government to make rules\nA1-103 Power of National Commission to make regulations\nA1-104 Power of Central Authority to make regulations\nA1-105 Rules and regulations to be laid before each House of Parliament\nA1-106 Power to Remove Difficulties\nA1-107 Repeal and savings\n\nA2: The Sale of Goods Act, 1930\nA2-1 Short title, extent and commencement\nA2-2 Definitions\nA2-3 Application of provisions of Act 9 of 1872\nA2-4 Sale and agreement to sell\nA2-5 Contract of sale how made\nA2-6 Existing or future goods\nA2-7 Goods perishing before making of contract\nA2-8 Goods perishing before sale but after agreement to sell\nA2-9 Ascertainment of price\nA2-10 Agreement to sell at valuation\nA2-11 Stipulations as to time\nA2-12 Condition and warranty\nA2-13 When condition to be treated as warranty\nA2-14 Implied undertaking as to title, etc\nA2-15 Sale by description\nA2-16 Implied conditions as to quality or fitness\nA2-17 Sale by sample\nA2-18 Goods must be ascertained\nA2-19 Property passes when intended to pass\nA2-20 Specific goods in a deliverable state\nA2-21 Specific goods to be put into a deliverable state\nA2-22 Specific goods in a deliverable state, when the seller has to do anything thereto in order to ascertain price\nA2-23 Sale of unascertained goods and appropriation\nA2-24 Goods sent on approval or “on sale or return”\nA2-25 Reservation of right of disposal\nA2-26 Risk prima facie passes with property\nA2-27 Sale by person not the owner\nA2-28 Sale by one of joint owners\nA2-29 Sale by person in possession under voidable contract | \"When the seller of goods has obtained possession thereof under a contract voidable under section 19 or section 19A of the Indian Contract Act, 1872 (9 of 1872), but the ...\"\nA2-30 Seller or buyer in possession after sale\nA2-31 Duties of seller and buyer\nA2-32 Payment and delivery are concurrent conditions\nA2-33 Delivery\nA2-34 Effect of part delivery\nA2-35 Buyer to apply for delivery\nA2-36 Rules as to delivery\nA2-37 Delivery of wrong quantity\nA2-38 Instalment deliveries\nA2-39 Delivery to carrier or wharfinger\nA2-40 Risk where goods are delivered at distant place\nA2-41 Buyer’s right of examining the goods\nA2-42 Acceptance\nA2-43 Buyer not bound to return rejected goods\nA2-44 Liability of buyer for neglecting or refusing delivery of goods\nA2-45 “Unpaid seller” defined\nA2-46 Unpaid seller’s rights\nA2-47 Seller’s lien\nA2-48 Part delivery\nA2-49 Termination of lien\nA2-50 Right of stoppage in transit\nA2-51 Duration of transit\nA2-52 How stoppage in transit is effected\nA2-53 Effect of sub-sale or pledge by buyer\nA2-54 Sale not generally rescinded by lien or stoppage in transit\nA2-55 Suit for price\nA2-56 Damages for non-acceptance\nA2-57 Damages for non-delivery\nA2-58 Specific performance\nA2-59 Remedy for breach of warranty\nA2-60 Repudiation of contract before due date\nA2-61 Interest by way of damages and special damages\nA2-62 Exclusion of implied terms and conditions\nA2-63 Reasonable time a question of fact\nA2-64 Auction sale\nA2-64A In contracts of sale, amount of increased or decreased taxes to be added or deducted\nA2-66 Savings\n\nA3: The Indian Contract Act, 1872 (only 57 of its 268 sections are listed)\nA3-10 What agreements are contracts\nA3-21 Effect of mistakes as to law\nA3-24 Agreement void, if considerations and objects unlawful in part\nA3-25 Agreement without consideration, void, unless it is in writing and registered, or is a promise to compensate for something done, or is a promise to pay a debt barred by limitation law\nA3-26 Agreement in restraint of marriage, void\nA3-27 Agreement in restraint of trade, void\nA3-28 Agreements in restraint of legal proceeding void\nA3-29 Agreements void for uncertainty\nA3-32 Enforcement of contracts contingent on an event happening\nA3-37 Obligation of parties to contracts\nA3-38 Effect of refusal to accept offer of performance\nA3-39 Effect of refusal of party to perform promise wholly\nA3-45 Devolution of joint rights\nA3-51 Promisor not bound to perform, unless reciprocal promisee ready and willing to perform\nA3-60 Application of payment where debt to be discharged is not indicated\nA3-61 Application of payment where neither party appropriates\nA3-62 Effect of novation, rescission, and alteration of contract\nA3-63 Promise may dispense with or remit performance of promise\nA3-66 Mode of communicating or revoking rescission of voidable contract\nA3-67 Effect of neglect of promisee to afford promisor reasonable facilities for performance\nA3-68 Claim for necessaries supplied to person incapable of contracting, or on his account\nA3-69 Reimbursement of person paying money due by another, in payment of which he is interested\nA3-72 Liability of person to whom money is paid, or thing delivered, by mistake or under coercion\nA3-73 Compensation for loss or damage caused by breach of contract\nA3-74 Compensation for breach of contract where penalty stipulated for\nA3-75 Party rightfully rescinding contract, entitled to compensation\nA3-139 Discharge of surety of creditor's act or omission impairing surety's eventual remedy\nA3-146 Co-sureties liable to contribute equally\nA3-147 Liability of co-sureties bound in different sums\nA3-148 \"Bailment\", \"bailor\" and \"bailee\" defined\nA3-149 Delivery to bailee how made\nA3-153 Termination of bailment by bailee's act inconsistent with conditions\nA3-166 Bailee not responsible on re-delivery to bailor without title\nA3-167 Right of third person claiming goods bailed\nA3-168 Right of finder of goods\nA3-169 When finder of thing commonly on sale may sell it\nA3-176 Pawnee's right where pawnor makes default\nA3-178 Pledge by mercantile agent\nA3-179 Pledge where pawnor has only a limited interest\nA3-189 Agent's authority in an emergency | \"Illustrations (a) An agent for sale may have goods repaired if it be necessary.\"\nA3-194 Relation between principal and person duly appointed by agent to act in business of agency\nA3-196 Right of person as to acts done for him without his authority\nA3-197 Ratification may be expressed or implied\nA3-198 Knowledge requisite for valid ratification\nA3-205 Compensation for revocation by principal, or renunciation by agent\nA3-208 When termination of agent's authority takes effect as to agent, and as to third persons\nA3-209 Agent's duty on termination of agency by principal's death or insanity\nA3-210 Termination of sub-agent's authority\nA3-212 Skill and diligence required from agent\nA3-219 When agent's remuneration becomes due | \"but an agent may detain moneys received by him on account of goods sold, although the whole of the goods consigned to him for sale may not have been sold, or although ...\"\nA3-222 Agent to be indemnified against consequences of lawful acts\nA3-223 Agent to be indemnified against consequences of acts done in good faith\nA3-225 Compensation to agent for injury caused by principal's neglect\nA3-226 Enforcement and consequences of agent's contracts\nA3-227 Principal how far bound, when agent exceeds authority\nA3-230 Agent cannot personally enforce, nor be bound by, contracts on behalf of principal\nA3-231 Rights of parties to a contract made by agent not disclosed"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 3000,
+   "reasoning_effort": "low",
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "QuestionPicks": {
+        "properties": {
+         "question_id": {
+          "title": "Question Id",
+          "type": "string"
+         },
+         "core": {
+          "description": "Ids of sections that must be read to answer the question. At most 4.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Core",
+          "type": "array"
+         },
+         "supporting": {
+          "description": "Ids of sections that may add something. At most 2.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Supporting",
+          "type": "array"
+         }
+        },
+        "required": [
+         "question_id",
+         "core",
+         "supporting"
+        ],
+        "title": "QuestionPicks",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "properties": {
+       "picks": {
+        "items": {
+         "$ref": "#/$defs/QuestionPicks"
+        },
+        "title": "Picks",
+        "type": "array"
+       }
+      },
+      "required": [
+       "picks"
+      ],
+      "title": "SectionPicks",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "SectionPicks",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.0
+  },
+  "status": 429,
+  "seconds": 0.12,
+  "rate_headers": {
+   "retry-after": "3",
+   "x-ratelimit-limit-requests": "100",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "81",
+   "x-ratelimit-remaining-tokens": "4040",
+   "x-ratelimit-reset-requests": "4h33m36s",
+   "x-ratelimit-reset-tokens": "29.7s"
+  },
+  "response_body": {
+   "error": {
+    "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3960, Requested 4330. Please try again in 2.175s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+    "type": "tokens",
+    "code": "rate_limit_exceeded"
+   }
+  }
+ },
+ {
+  "n": 3,
+  "start": 8.66,
+  "stage": "choosing",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "api.groq.com",
+  "path": "/openai/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a legal research librarian for Indian statutes. You choose which sections a lawyer should read. You see titles, not the full text, so you never say what the law is."
+    },
+    {
+     "role": "user",
+     "content": "For each question, choose ids from the lists below.\n- core: must be read to answer the question. Think of the right or duty itself, the remedy, its conditions and exceptions, who decides and how to apply, and any time limit, as far as the question asks for them.\n- supporting: may add something.\n- Choose few. A title that only shares a word with the question is not a reason.\n- A title may say it in other words than the user: \"Dissolution of marriage\" is a divorce.\n- If no title fits, leave both lists empty. Use only ids that are listed.\n- Some titles are followed by one line of the section, in quotes, because its words are close to a question. That is not a recommendation: a section without a line may matter more.\n\nTHE USER'S QUERY:\nI purchased a new refrigerator that stopped working shortly after delivery. The seller refuses to replace it or refund my money. What legal remedies and complaint procedures may be available?\n\nQUESTIONS:\nQ1: What specific remedies (replacement, repair, refund) does the Consumer Protection Act, 2019 provide for a consumer with defective goods?\nQ2: What is the step‑by‑step procedure for filing a complaint in a district consumer forum for defective goods, including required documents and fees?\nQ3: How does the Sale of Goods Act, 1930 complement or overlap with the Consumer Protection Act in providing remedies for defective goods?\nQ4: What are the monetary limits for district, state and national consumer forums under the Consumer Protection Act, 2019?\nQ5: What is the limitation period for filing a consumer complaint under the Consumer Protection Act, 2019, and does it differ for claims under the Sale of Goods Act?\n\nCONTENTS:\nA1: The Consumer Protection Act, 2019\nA1-1 Short title, extent, commencement and application | \"(4) Save as otherwise expressly provided by the Central Government, by notification, this Act shall apply to all goods and services.\"\nA1-2 Definitions\nA1-3 Central Consumer Protection Council\nA1-4 Procedure for meetings of Central Council\nA1-5 Objects of Central Council\nA1-6 State Consumer Protection Councils\nA1-7 Objects of State Council\nA1-8 District Consumer Protection Council | \"(2) The District Council shall be an advisory council and consist of the following members, namely:-- (a) the Collector of the district (by whatever name called), who ...\"\nA1-9 Objects of District Council\nA1-10 Establishment of Central Consumer Protection Authority\nA1-11 Qualifications, method of recruitment, etc., of Chief Commissioner and Commissioners\nA1-12 Vacancy, etc., not to invalidate proceedings of Central Authority\nA1-13 Appointment of officers, experts, professionals and other employees of Central Authority\nA1-14 Procedure of Central Authority\nA1-15 Investigation Wing\nA1-16 Power of District Collector\nA1-17 Complaints to authorities\nA1-18 Powers and functions of Central Authority | \"(b) file complaints before the District Commission, the State Commission or the National Commission, as the case may be, under this Act;\"\nA1-19 Power of Central Authority to refer matter for investigation or to other Regulator\nA1-20 Power of Central Authority to recall goods, etc\nA1-21 Power of Central Authority to issue directions and penalties against false or misleading advertisements\nA1-22 Search and seizure\nA1-23 Designation of any statutory authority or body to function as Central Authority\nA1-24 Appeal\nA1-25 Grants by Central Government\nA1-26 Accounts and audit\nA1-27 Furnishing of annual reports, etc\nA1-28 Establishment of District Consumer Disputes Redressal Commission\nA1-29 Qualifications, etc., of President and members of District Commission\nA1-30 Salaries, allowances and other terms and conditions of service of President and members of District Commission\nA1-31 Transitional provision\nA1-32 Vacancy in office of member of District Commission\nA1-33 Officers and other employees of District Commission\nA1-34 Jurisdiction of District Commission\nA1-35 Manner in which complaint shall be made | \"(1) A complaint, in relation to any goods sold or delivered or agreed to be sold or delivered or any service provided or agreed to be provided, may be filed with a ...\"\nA1-36 Proceedings before District Commission\nA1-37 Reference to mediation\nA1-38 Procedure on admission of complaint | \"(2) Where the complaint relates to any goods, the District Commission shall,-- (a) refer a copy of the admitted complaint, within twenty-one days from the date of its ...\"\nA1-39 Findings of District Commission | \"(1) Where the District Commission is satisfied that the goods complained against suffer from any of the defects specified in the complaint or that any of the allegations ...\"\nA1-40 Review by District Commission in certain cases\nA1-41 Appeal against order of District Commission\nA1-42 Establishment of State Consumer Disputes Redressal Commission\nA1-43 Qualifications, etc., of President and members of State Commission\nA1-44 Salaries, allowances and other terms and conditions of service of President and members of State Commission\nA1-45 Transitional provision\nA1-46 Officers and employees of State Commission\nA1-47 Jurisdiction of State Commission\nA1-48 Transfer of cases\nA1-49 Procedure applicable to State Commission\nA1-50 Review by State Commission in certain cases\nA1-51 Appeal to National Commission\nA1-52 Hearing of appeal\nA1-53 Establishment of National Consumer Disputes Redressal Commission\nA1-54 Composition of National Commission\nA1-55 Qualifications, etc., of President and members of National Commission\nA1-56 Transitional provision\nA1-57 Other officers and employees of National Commission\nA1-58 Jurisdiction of National Commission\nA1-59 Procedure applicable to National Commission\nA1-60 Review by National Commission in certain cases\nA1-61 Power to set aside ex parte orders\nA1-62 Transfer of cases\nA1-63 Vacancy in office of President of National Commission\nA1-64 Vacancies or defects in appointment not to invalidate orders\nA1-65 Service of notice, etc\nA1-66 Experts to assist National Commission or State Commission\nA1-67 Appeal against order of National Commission\nA1-68 Finality of orders\nA1-69 Limitation period | \"(1) The District Commission, the State Commission or the National Commission shall not admit a complaint unless it is filed within two years from the date on which the ...\"\nA1-70 Administrative control | \"(4) The National Commission and the State Commissions shall furnish to the Central Government periodically or as and when required, any information including the ...\"\nA1-71 Enforcement of orders of District Commission, State Commission and National Commission\nA1-72 Penalty for non-compliance of order\nA1-73 Appeal against order passed under section 72\nA1-74 Establishment of consumer mediation cell\nA1-75 Empanelment of mediators\nA1-76 Nomination of mediators from panel\nA1-77 Duty of mediator to disclose certain facts\nA1-78 Replacement of mediator in certain cases | \"Where the District Commission or the State Commission or the National Commission, as the case may be, is satisfied, on the information furnished by the mediator or on ...\"\nA1-79 Procedure for mediation\nA1-80 Settlement through mediation\nA1-81 Recording settlement and passing of order\nA1-82 Application of Chapter\nA1-83 Product liability action 84. Liability of product manufacturer\nA1-84 Liability of product manufacturer\nA1-85 Liability of product service provider\nA1-86 Liability of product sellers\nA1-87 Exceptions to product liability action\nA1-88 Penalty for non-compliance of direction of Central Authority\nA1-89 Punishment for false or misleading advertisement\nA1-90 Punishment for manufacturing for sale or storing, selling or distributing or importing products containing adulterant\nA1-91 Punishment for manufacturing for sale or for storing or selling or distributing or importing spurious goods\nA1-92 Cognizance of offence by court\nA1-93 Vexatious search\nA1-94 Measures to prevent unfair trade practices in e-commerce, direct selling, etc\nA1-95 Presidents, members, Chief Commissioner, Commissioner and certain officers to be public servants\nA1-96 Compounding of offences\nA1-97 Manner of crediting penalty\nA1-98 Protection of action taken in good faith\nA1-99 Power to give directions by Central Government\nA1-100 Act not in derogation of any other\nA1-101 Power of Central Government to make rules\nA1-102 Power of State Government to make rules\nA1-103 Power of National Commission to make regulations\nA1-104 Power of Central Authority to make regulations\nA1-105 Rules and regulations to be laid before each House of Parliament\nA1-106 Power to Remove Difficulties\nA1-107 Repeal and savings\n\nA2: The Sale of Goods Act, 1930\nA2-1 Short title, extent and commencement\nA2-2 Definitions\nA2-3 Application of provisions of Act 9 of 1872\nA2-4 Sale and agreement to sell\nA2-5 Contract of sale how made\nA2-6 Existing or future goods\nA2-7 Goods perishing before making of contract\nA2-8 Goods perishing before sale but after agreement to sell\nA2-9 Ascertainment of price\nA2-10 Agreement to sell at valuation\nA2-11 Stipulations as to time\nA2-12 Condition and warranty\nA2-13 When condition to be treated as warranty\nA2-14 Implied undertaking as to title, etc\nA2-15 Sale by description\nA2-16 Implied conditions as to quality or fitness\nA2-17 Sale by sample\nA2-18 Goods must be ascertained\nA2-19 Property passes when intended to pass\nA2-20 Specific goods in a deliverable state\nA2-21 Specific goods to be put into a deliverable state\nA2-22 Specific goods in a deliverable state, when the seller has to do anything thereto in order to ascertain price\nA2-23 Sale of unascertained goods and appropriation\nA2-24 Goods sent on approval or “on sale or return”\nA2-25 Reservation of right of disposal\nA2-26 Risk prima facie passes with property\nA2-27 Sale by person not the owner\nA2-28 Sale by one of joint owners\nA2-29 Sale by person in possession under voidable contract | \"When the seller of goods has obtained possession thereof under a contract voidable under section 19 or section 19A of the Indian Contract Act, 1872 (9 of 1872), but the ...\"\nA2-30 Seller or buyer in possession after sale\nA2-31 Duties of seller and buyer\nA2-32 Payment and delivery are concurrent conditions\nA2-33 Delivery\nA2-34 Effect of part delivery\nA2-35 Buyer to apply for delivery\nA2-36 Rules as to delivery\nA2-37 Delivery of wrong quantity\nA2-38 Instalment deliveries\nA2-39 Delivery to carrier or wharfinger\nA2-40 Risk where goods are delivered at distant place\nA2-41 Buyer’s right of examining the goods\nA2-42 Acceptance\nA2-43 Buyer not bound to return rejected goods\nA2-44 Liability of buyer for neglecting or refusing delivery of goods\nA2-45 “Unpaid seller” defined\nA2-46 Unpaid seller’s rights\nA2-47 Seller’s lien\nA2-48 Part delivery\nA2-49 Termination of lien\nA2-50 Right of stoppage in transit\nA2-51 Duration of transit\nA2-52 How stoppage in transit is effected\nA2-53 Effect of sub-sale or pledge by buyer\nA2-54 Sale not generally rescinded by lien or stoppage in transit\nA2-55 Suit for price\nA2-56 Damages for non-acceptance\nA2-57 Damages for non-delivery\nA2-58 Specific performance\nA2-59 Remedy for breach of warranty\nA2-60 Repudiation of contract before due date\nA2-61 Interest by way of damages and special damages\nA2-62 Exclusion of implied terms and conditions\nA2-63 Reasonable time a question of fact\nA2-64 Auction sale\nA2-64A In contracts of sale, amount of increased or decreased taxes to be added or deducted\nA2-66 Savings\n\nA3: The Indian Contract Act, 1872 (only 57 of its 268 sections are listed)\nA3-10 What agreements are contracts\nA3-21 Effect of mistakes as to law\nA3-24 Agreement void, if considerations and objects unlawful in part\nA3-25 Agreement without consideration, void, unless it is in writing and registered, or is a promise to compensate for something done, or is a promise to pay a debt barred by limitation law\nA3-26 Agreement in restraint of marriage, void\nA3-27 Agreement in restraint of trade, void\nA3-28 Agreements in restraint of legal proceeding void\nA3-29 Agreements void for uncertainty\nA3-32 Enforcement of contracts contingent on an event happening\nA3-37 Obligation of parties to contracts\nA3-38 Effect of refusal to accept offer of performance\nA3-39 Effect of refusal of party to perform promise wholly\nA3-45 Devolution of joint rights\nA3-51 Promisor not bound to perform, unless reciprocal promisee ready and willing to perform\nA3-60 Application of payment where debt to be discharged is not indicated\nA3-61 Application of payment where neither party appropriates\nA3-62 Effect of novation, rescission, and alteration of contract\nA3-63 Promise may dispense with or remit performance of promise\nA3-66 Mode of communicating or revoking rescission of voidable contract\nA3-67 Effect of neglect of promisee to afford promisor reasonable facilities for performance\nA3-68 Claim for necessaries supplied to person incapable of contracting, or on his account\nA3-69 Reimbursement of person paying money due by another, in payment of which he is interested\nA3-72 Liability of person to whom money is paid, or thing delivered, by mistake or under coercion\nA3-73 Compensation for loss or damage caused by breach of contract\nA3-74 Compensation for breach of contract where penalty stipulated for\nA3-75 Party rightfully rescinding contract, entitled to compensation\nA3-139 Discharge of surety of creditor's act or omission impairing surety's eventual remedy\nA3-146 Co-sureties liable to contribute equally\nA3-147 Liability of co-sureties bound in different sums\nA3-148 \"Bailment\", \"bailor\" and \"bailee\" defined\nA3-149 Delivery to bailee how made\nA3-153 Termination of bailment by bailee's act inconsistent with conditions\nA3-166 Bailee not responsible on re-delivery to bailor without title\nA3-167 Right of third person claiming goods bailed\nA3-168 Right of finder of goods\nA3-169 When finder of thing commonly on sale may sell it\nA3-176 Pawnee's right where pawnor makes default\nA3-178 Pledge by mercantile agent\nA3-179 Pledge where pawnor has only a limited interest\nA3-189 Agent's authority in an emergency | \"Illustrations (a) An agent for sale may have goods repaired if it be necessary.\"\nA3-194 Relation between principal and person duly appointed by agent to act in business of agency\nA3-196 Right of person as to acts done for him without his authority\nA3-197 Ratification may be expressed or implied\nA3-198 Knowledge requisite for valid ratification\nA3-205 Compensation for revocation by principal, or renunciation by agent\nA3-208 When termination of agent's authority takes effect as to agent, and as to third persons\nA3-209 Agent's duty on termination of agency by principal's death or insanity\nA3-210 Termination of sub-agent's authority\nA3-212 Skill and diligence required from agent\nA3-219 When agent's remuneration becomes due | \"but an agent may detain moneys received by him on account of goods sold, although the whole of the goods consigned to him for sale may not have been sold, or although ...\"\nA3-222 Agent to be indemnified against consequences of lawful acts\nA3-223 Agent to be indemnified against consequences of acts done in good faith\nA3-225 Compensation to agent for injury caused by principal's neglect\nA3-226 Enforcement and consequences of agent's contracts\nA3-227 Principal how far bound, when agent exceeds authority\nA3-230 Agent cannot personally enforce, nor be bound by, contracts on behalf of principal\nA3-231 Rights of parties to a contract made by agent not disclosed"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 3000,
+   "reasoning_effort": "low",
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "QuestionPicks": {
+        "properties": {
+         "question_id": {
+          "title": "Question Id",
+          "type": "string"
+         },
+         "core": {
+          "description": "Ids of sections that must be read to answer the question. At most 4.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Core",
+          "type": "array"
+         },
+         "supporting": {
+          "description": "Ids of sections that may add something. At most 2.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Supporting",
+          "type": "array"
+         }
+        },
+        "required": [
+         "question_id",
+         "core",
+         "supporting"
+        ],
+        "title": "QuestionPicks",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "properties": {
+       "picks": {
+        "items": {
+         "$ref": "#/$defs/QuestionPicks"
+        },
+        "title": "Picks",
+        "type": "array"
+       }
+      },
+      "required": [
+       "picks"
+      ],
+      "title": "SectionPicks",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "SectionPicks",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.0
+  },
+  "status": 200,
+  "seconds": 1.19,
+  "rate_headers": {
+   "x-ratelimit-limit-requests": "100",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "80",
+   "x-ratelimit-remaining-tokens": "252",
+   "x-ratelimit-reset-requests": "4h48m0s",
+   "x-ratelimit-reset-tokens": "58.11s"
+  },
+  "response_body": {
+   "id": "chatcmpl-2be4cf07-6ab7-4652-8fd6-13db7558c7c6",
+   "object": "chat.completion",
+   "created": 1798463017,
+   "model": "openai/gpt-oss-120b",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"picks\": [\n    {\n      \"question_id\": \"Q1\",\n      \"core\": [\"A1-86\", \"A1-83\"],\n      \"supporting\": [\"A1-35\"]\n    },\n    {\n      \"question_id\": \"Q2\",\n      \"core\": [\"A1-35\", \"A1-38\", \"A1-34\"],\n      \"supporting\": [\"A1-36\"]\n    },\n    {\n      \"question_id\": \"Q3\",\n      \"core\": [\"A2-16\", \"A2-59\", \"A2-12\"],\n      \"supporting\": [\"A2-46\"]\n    },\n    {\n      \"question_id\": \"Q4\",\n      \"core\": [\"A1-34\", \"A1-47\", \"A1-58\"],\n      \"supporting\": []\n    },\n    {\n      \"question_id\": \"Q5\",\n      \"core\": [\"A1-69\"],\n      \"supporting\": []\n    }\n  ]\n}",
+      "reasoning": "We need to output SectionPicks JSON with picks for each question. Identify relevant ids.\n\nQ1: remedies under CPA 2019 for defective goods. Likely sections about replacement, repair, refund. Look at A1-86 Liability of product sellers, A1-83 Product liability action, A1-39 Findings, A1-35 Manner complaint, but remedies maybe A1-86. Also A1-84 etc. Choose core: A1-86, A1-83 maybe. Also A1-39? But core remedies. I'll pick A1-86 and A1-83. Supporting maybe A1-35.\n\nQ2: procedure filing complaint district consumer forum. Core: A1-35 Manner in which complaint shall be made, A1-38 Procedure on admission, A1-34 Jurisdiction of District Commission maybe. Also A1-69 Limitation period not needed. So core: A1-35, A1-38, A1-34. Supporting: A1-36 Proceedings before District Commission.\n\nQ3: Sale of Goods Act complement overlap. Core: A2-16 Implied conditions as to quality or fitness, A2-59 Remedy for breach of warranty, A2-12 Condition and warranty. Supporting: A2-46 Unpaid seller’s rights maybe.\n\nQ4: monetary limits for district, state, national forums. Core: A1-34 Jurisdiction of District Commission (has limits), A1-47 Jurisdiction of State Commission, A1-58 Jurisdiction of National Commission. Supporting maybe A1-69 Limitation period not needed.\n\nQ5: limitation period for filing consumer complaint and difference for Sale of Goods Act. Core: A1-69 Limitation period. For Sale of Goods Act limitation maybe not specified; maybe none. Could include A2-63 Reasonable time a question of fact? Not. Might leave supporting empty.\n\nNow construct JSON."
+     },
+     "logprobs": null,
+     "finish_reason": "stop"
+    }
+   ],
+   "usage": {
+    "queue_time": 0.058847596,
+    "prompt_tokens": 3989,
+    "prompt_time": 0.091600173,
+    "completion_tokens": 624,
+    "completion_time": 0.922467488,
+    "total_tokens": 4613,
+    "total_time": 1.014067661,
+    "completion_tokens_details": {
+     "reasoning_tokens": 398
+    }
+   },
+   "usage_breakdown": null,
+   "system_fingerprint": "fp_5ecd3bf5f0",
+   "x_groq": {
+    "id": "req_01maybzks2e26r62ngymm5631x",
+    "seed": 1773320296
+   },
+   "service_tier": "on_demand"
+  }
+ },
+ {
+  "n": 4,
+  "start": 41.84,
+  "stage": "researching",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "api.groq.com",
+  "path": "/openai/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Legal Researcher. You are a careful legal researcher for Indian law. You work only from the statutory text you are given, retrieved from India Code. You never write statutory text from memory, never invent case law or citations, and never describe retrieved text as legally verified. When a retrieval failed or a question needs sources you do not have, you say so plainly instead of filling the gap.\nYour personal goal is: Analyse official statutory text retrieved for a legal research plan, and report exactly what that text does and does not establish."
+    },
+    {
+     "role": "user",
+     "content": "\nCurrent Task: Answer the research questions using ONLY the numbered passages below.\n\nUSER'S QUERY:\nI purchased a new refrigerator that stopped working shortly after delivery. The seller refuses to replace it or refund my money. What legal remedies and complaint procedures may be available?\n\nRESEARCH QUESTIONS:\n- Q1 [high]: What specific remedies (replacement, repair, refund) does the Consumer Protection Act, 2019 provide for a consumer with defective goods?\n- Q2 [high]: What is the step‑by‑step procedure for filing a complaint in a district consumer forum for defective goods, including required documents and fees?\n- Q3 [medium]: How does the Sale of Goods Act, 1930 complement or overlap with the Consumer Protection Act in providing remedies for defective goods?\n- Q4 [medium]: What are the monetary limits for district, state and national consumer forums under the Consumer Protection Act, 2019?\n- Q5 [medium]: What is the limitation period for filing a consumer complaint under the Consumer Protection Act, 2019, and does it differ for claims under the Sale of Goods Act?\n\nRETRIEVED TEXT:\nSECTION 1: Consumer Protection Act, 2019, s. 86 (Liability of product sellers) | PARTLY SHOWN; not shown: clauses (d), (e)\n[E1] A product seller who is not a product manufacturer shall be liable in a product liability action, if--\n[E2] (a) he has exercised substantial control over the designing, testing, manufacturing, packaging or labelling of a product that caused harm; or\n[E3] (b) he has altered or modified the product and such alteration or modification was the substantial factor in causing the harm; or\n[E4] (c) he has made an express warranty of a product independent of any express warranty made by a manufacturer and such product failed to conform to the express warranty made by the product seller which caused the harm; or\n[not shown: clauses (d), (e)]\n\nSECTION 2: Consumer Protection Act, 2019, s. 35 (Manner in which complaint shall be made) | shown whole\n[E5] (1) A complaint, in relation to any goods sold or delivered or agreed to be sold or delivered or any service provided or agreed to be provided, may be filed with a District Commission by--\n[E6] (a) the consumer,--\n(i) to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided; or\n(ii) who alleges unfair trade practice in respect of such goods or service;\n[E7] (b) any recognised consumer association, whether the consumer to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided, or who alleges unfair trade practice in respect of such goods or service, is a member of such association or not;\n[E8] (c) one or more consumers, where there are numerous consumers having the same interest, with the permission of the District Commission, on behalf of, or for the benefit of, all consumers so interested; or\n[E9] (d) the Central Government, the Central Authority or the State Government, as the case may be:\nProvided that the complaint under this sub-section may be filed electronically in such manner as may be prescribed.\nExplanation.--For the purposes of this sub-section, \"recognised consumer association\" means any voluntary consumer association registered under any law for the time being in force.\n[E10] (2) Every complaint filed under sub-section (1) shall be accompanied with such fee and payable in such manner, including electronic form, as may be prescribed.\n\nSECTION 3: Sale of Goods Act, 1930, s. 16 (Implied conditions as to quality or fitness) | PARTLY SHOWN; not shown: sub-sections (3), (4)\n[E11] Subject to the provisions of this Act and of any other law for the time being in force, there is no implied warranty or condition as to the quality or fitness for any particular purpose of goods supplied under a contract of sale, except as follows:—\n[E12] (1) Where the buyer, expressly or by implication, makes known to the seller the particular purpose for which the goods are required, so as to show that the buyer relies on the seller's skill or judgment, and the goods are of a description which it is in the course of the sellers business to supply (whether he is the manufacturer or producer or not), there is an implied condition that the goods shall be reasonably fit for such purpose:\nProvided that, in the case of a contract for the sale of a specified article under its patent or other trade name, there is no implied condition as to its fitness for any particular purpose.\n[E13] (2) Where goods are bought by description from a seller who deals in goods of that description (whether he is the manufacturer or producer or not), there is an implied condition that the goods shall be of merchantable quality:\nProvided that, if the buyer has examined the goods, there shall be no implied condition as regards defects which such examination ought to have revealed.\n[not shown: sub-sections (3), (4)]\n\nSECTION 4: Consumer Protection Act, 2019, s. 34 (Jurisdiction of District Commission) | shown whole\n[E14] (1) Subject to the other provisions of this Act, the District Commission shall have jurisdiction to entertain complaints where the value of the goods or services paid as consideration does not exceed one crore rupees:\nProvided that where the Central Government deems it necessary so to do, it may prescribe such other value, as it deems fit.\n[E15] (2) A complaint shall be instituted in a District Commission within the local limits of whose jurisdiction,--\n[E16] (a) the opposite party or each of the opposite parties, where there are more than one, at the time of the institution of the complaint, ordinarily resides or carries on business or has a branch office or personally works for gain; or\n[E17] (b) any of the opposite parties, where there are more than one, at the time of the institution of the complaint, actually and voluntarily resides, or carries on business or has a branch office, or personally works for gain, provided that in such case the permission of the District Commission is given; or\n[E18] (c) the cause of action, wholly or in part, arises; or\n[E19] (d) the complainant resides or personally works for gain.\n[E20] (3) The District Commission shall ordinarily function in the district headquarters and may perform its functions at such other place in the district, as the State Government may, in consultation with the State Commission, notify in the Official Gazette from time to time.\n\nSECTION 5: Consumer Protection Act, 2019, s. 69 (Limitation period) | shown whole\n[E21] (1) The District Commission, the State Commission or the National Commission shall not admit a complaint unless it is filed within two years from the date on which the cause of action has arisen.\n[E22] (2) Notwithstanding anything contained in sub-section (1), a complaint may be entertained after the period specified in sub-section (1), if the complainant satisfies the District Commission, the State Commission or the National Commission, as the case may be, that he had sufficient cause for not filing the complaint within such period:\nProvided that no such complaint shall be entertained unless the District Commission or the State Commission or the National Commission, as the case may be, records its reasons for condoning such delay.\n\nSECTION 6: Consumer Protection Act, 2019, s. 83 (Product liability action 84. Liability of product manufacturer) | shown whole\n[E23] A product liability action may be brought by a complainant against a product manufacturer or a product service provider or a product seller, as the case may be, for any harm caused to him on account of a defective product.\n\nSECTION 7: Consumer Protection Act, 2019, s. 38 (Procedure on admission of complaint) | PARTLY SHOWN; not shown: sub-sections (1), (3)-(12); clauses (e)-(g) of sub-section (2)\n[not shown: sub-section (1)]\n[E24] (2) Where the complaint relates to any goods, the District Commission shall,--\n[E25] (a) refer a copy of the admitted complaint, within twenty-one days from the date of its admission to the opposite party mentioned in the complaint directing him to give his version of the case within a period of thirty days or such extended period not exceeding fifteen days as may be granted by it;\n[E26] (b) if the opposite party on receipt of a complaint referred to him under clause (a) denies or disputes the allegations contained in the complaint, or omits or fails to take any action to represent his case within the time given by the District Commission, proceed to settle the consumer dispute in the manner specified in clauses (c) to (g);\n[E27] (c) if the complaint alleges a defect in the goods which cannot be determined without proper analysis or test of the goods, obtain a sample of the goods from the complainant, seal it and authenticate it in the manner as may be prescribed and refer the sample so sealed to the appropriate laboratory along with a direction that such laboratory to make an analysis or test, whichever may be necessary, with a view to finding out whether such goods suffer from any defect alleged in the complaint or from any other defect and to report its findings thereon to the District Commission within a period of forty-five days of the receipt of the reference or within such extended period as may be granted by it;\n[E28] (d) before any sample of the goods is referred to any appropriate laboratory under clause (c), require the complainant to deposit to the credit of the Commission such fees as may be specified, for payment to the appropriate laboratory for carrying out the necessary analysis or test in relation to the goods in question;\n[not shown: clauses (e)-(g) of sub-section (2)]\n[not shown: sub-sections (3)-(12)]\n\nSECTION 8: Sale of Goods Act, 1930, s. 59 (Remedy for breach of warranty) | PARTLY SHOWN; not shown: sub-section (2)\n[E29] (1) Where there is a breach of warranty by file seller, or where the buyer elects or is compelled to treat any breach of a condition on the part of the seller as a breach of warranty, the buyer is not by reason only of such breach of warranty entitled to reject the goods; but he may—\n(a) set up against the seller the breach of warranty in diminution or extinction of the price; or\n(b) sue the seller for damages for breach of warranty.\n[not shown: sub-section (2)]\n\nSECTION 9: Consumer Protection Act, 2019, s. 47 (Jurisdiction of State Commission) | PARTLY SHOWN; not shown: sub-sections (2), (3); clause (d) of sub-section (4)\n[E30] (1) Subject to the other provisions of this Act, the State Commission shall have jurisdiction--\n[E31] (a) to entertain--\n(i) complaints where the value of the goods or services paid as consideration, exceeds rupees one crore, but does not exceed rupees ten crore:\nProvided that where the Central Government deems it necessary so to do, it may prescribe such other value, as it deems fit;\n(ii) complaints against unfair contracts, where the value of goods or services paid as consideration does not exceed ten crore rupees;\n(iii) appeals against the orders of any District Commission within the State; and\n[E32] (b) to call for the records and pass appropriate orders in any consumer dispute which is pending before or has been decided by any District Commission within the State, where it appears to the State Commission that such District Commission has exercised a jurisdiction not vested in it by law, or has failed to exercise a jurisdiction so vested or has acted in exercise of its jurisdiction illegally or with material irregularity.\n[not shown: sub-sections (2), (3)]\n[E33] (4) A complaint shall be instituted in a State Commission within the limits of whose jurisdiction,--\n[E34] (a) the opposite party or each of the opposite parties, where there are more than one, at the time of the institution of the complaint, ordinarily resides or carries on business or has a branch office or personally works for gain; or\n[E35] (b) any of the opposite parties, where there are more than one, at the time of the institution of the complaint, actually and voluntarily resides, or carries on business or has a branch office or personally works for gain, provided in such case, the permission of the State Commission is given; or\n[E36] (c) the cause of action, wholly or in part, arises; or\n[not shown: clause (d) of sub-section (4)]\n\nSECTION 10: Sale of Goods Act, 1930, s. 12 (Condition and warranty) | PARTLY SHOWN; not shown: sub-section (2)\n[E37] (1) A stipulation in a contract of sale with reference to goods which are the subject thereof may be a condition or a warranty.\n[not shown: sub-section (2)]\n[E38] (3) A warranty is a stipulation collateral to the main purpose of the contract, the breach of which gives rise to a claim for damages but not to a right to reject the goods and treat the contract as repudiated.\n[E39] (4) Whether a stipulation in a contract of sale is a condition or a warranty depends in each case on the construction of the contract. A stipulation may be a condition, though called a warranty in the contract.\n\nNOT RETRIEVED (you know nothing about what these say):\n- Consumer Protection Act, 2019, s. 58\n- Consumer Protection Act, 2019, s. 36\n- Sale of Goods Act, 1930, s. 46\n\nRules:\n1. A finding is one statement in your own words plus evidence_ids: the passages that support it, e.g. [\"E3\"]. Do not copy statutory text, section lists or URLs; the passages are added to the report for you.\n2. Say no more than the cited passages say. Do not use a section for something it is not about. conditions: list what the statement depends on, such as \"before\", \"within\", \"provided that\", \"unless\", \"subject to\", \"as may be prescribed\". A rule without its condition misleads the reader; do not repeat the statement there.\n3. Report every passage that bears on a question, including one that cuts the other way.\n4. status: answered (fully; gap_type none, gap null), partially_answered (findings and a gap), or unanswered (no findings, a gap).\n5. gap: one sentence on what is not answered. Not finding something here does not mean the law lacks it: parts marked \"not shown\" and texts under NOT RETRIEVED may contain it.\n\nThis is the expected criteria for your final answer: One entry per research question: status, findings with evidence_ids, gap_type and gap.\nyou MUST return the actual complete content as the final answer, not a summary.\n\nProvide your complete response:"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 8192,
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "AnswerFinding": {
+        "properties": {
+         "statement": {
+          "description": "What the cited passages establish for this question, in your own words.",
+          "title": "Statement",
+          "type": "string"
+         },
+         "evidence_ids": {
+          "description": "Ids of the passages that support the statement, e.g. ['E3'].",
+          "items": {
+           "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+         },
+         "conditions": {
+          "description": "Every condition, time limit, proviso and exception in the cited passages on which the statement depends, one short phrase each. Empty only if they have none.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+         }
+        },
+        "required": [
+         "statement",
+         "evidence_ids",
+         "conditions"
+        ],
+        "title": "AnswerFinding",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "AnswerQuestion": {
+        "properties": {
+         "question_id": {
+          "title": "Question Id",
+          "type": "string"
+         },
+         "status": {
+          "enum": [
+           "answered",
+           "partially_answered",
+           "unanswered"
+          ],
+          "title": "Status",
+          "type": "string"
+         },
+         "findings": {
+          "description": "Empty if unanswered.",
+          "items": {
+           "$ref": "#/$defs/AnswerFinding"
+          },
+          "title": "Findings",
+          "type": "array"
+         },
+         "gap_type": {
+          "description": "Main reason the question is not fully answered; 'none' if answered.",
+          "enum": [
+           "none",
+           "not_in_text_shown",
+           "section_not_retrieved",
+           "needs_case_law",
+           "needs_rules_or_notifications",
+           "needs_facts"
+          ],
+          "title": "Gap Type",
+          "type": "string"
+         },
+         "gap": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "One sentence: which part is not answered. null only if answered.",
+          "title": "Gap"
+         }
+        },
+        "required": [
+         "question_id",
+         "status",
+         "findings",
+         "gap_type",
+         "gap"
+        ],
+        "title": "AnswerQuestion",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "description": "What the Legal Researcher returns (the response_format sent to Groq).",
+      "properties": {
+       "question_results": {
+        "description": "Exactly one entry per research question.",
+        "items": {
+         "$ref": "#/$defs/AnswerQuestion"
+        },
+        "title": "Question Results",
+        "type": "array"
+       }
+      },
+      "required": [
+       "question_results"
+      ],
+      "title": "ResearcherAnswer",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "ResearcherAnswer",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.2
+  },
+  "status": 429,
+  "seconds": 0.12,
+  "rate_headers": {
+   "retry-after": "15",
+   "x-ratelimit-limit-requests": "100",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "80",
+   "x-ratelimit-remaining-tokens": "4402",
+   "x-ratelimit-reset-requests": "4h48m0s",
+   "x-ratelimit-reset-tokens": "26.985s"
+  },
+  "response_body": {
+   "error": {
+    "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3598, Requested 6323. Please try again in 14.4075s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+    "type": "tokens",
+    "code": "rate_limit_exceeded"
+   }
+  }
+ },
+ {
+  "n": 5,
+  "start": 57.99,
+  "stage": "researching",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "api.groq.com",
+  "path": "/openai/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Legal Researcher. You are a careful legal researcher for Indian law. You work only from the statutory text you are given, retrieved from India Code. You never write statutory text from memory, never invent case law or citations, and never describe retrieved text as legally verified. When a retrieval failed or a question needs sources you do not have, you say so plainly instead of filling the gap.\nYour personal goal is: Analyse official statutory text retrieved for a legal research plan, and report exactly what that text does and does not establish."
+    },
+    {
+     "role": "user",
+     "content": "\nCurrent Task: Answer the research questions using ONLY the numbered passages below.\n\nUSER'S QUERY:\nI purchased a new refrigerator that stopped working shortly after delivery. The seller refuses to replace it or refund my money. What legal remedies and complaint procedures may be available?\n\nRESEARCH QUESTIONS:\n- Q1 [high]: What specific remedies (replacement, repair, refund) does the Consumer Protection Act, 2019 provide for a consumer with defective goods?\n- Q2 [high]: What is the step‑by‑step procedure for filing a complaint in a district consumer forum for defective goods, including required documents and fees?\n- Q3 [medium]: How does the Sale of Goods Act, 1930 complement or overlap with the Consumer Protection Act in providing remedies for defective goods?\n- Q4 [medium]: What are the monetary limits for district, state and national consumer forums under the Consumer Protection Act, 2019?\n- Q5 [medium]: What is the limitation period for filing a consumer complaint under the Consumer Protection Act, 2019, and does it differ for claims under the Sale of Goods Act?\n\nRETRIEVED TEXT:\nSECTION 1: Consumer Protection Act, 2019, s. 86 (Liability of product sellers) | PARTLY SHOWN; not shown: clauses (d), (e)\n[E1] A product seller who is not a product manufacturer shall be liable in a product liability action, if--\n[E2] (a) he has exercised substantial control over the designing, testing, manufacturing, packaging or labelling of a product that caused harm; or\n[E3] (b) he has altered or modified the product and such alteration or modification was the substantial factor in causing the harm; or\n[E4] (c) he has made an express warranty of a product independent of any express warranty made by a manufacturer and such product failed to conform to the express warranty made by the product seller which caused the harm; or\n[not shown: clauses (d), (e)]\n\nSECTION 2: Consumer Protection Act, 2019, s. 35 (Manner in which complaint shall be made) | shown whole\n[E5] (1) A complaint, in relation to any goods sold or delivered or agreed to be sold or delivered or any service provided or agreed to be provided, may be filed with a District Commission by--\n[E6] (a) the consumer,--\n(i) to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided; or\n(ii) who alleges unfair trade practice in respect of such goods or service;\n[E7] (b) any recognised consumer association, whether the consumer to whom such goods are sold or delivered or agreed to be sold or delivered or such service is provided or agreed to be provided, or who alleges unfair trade practice in respect of such goods or service, is a member of such association or not;\n[E8] (c) one or more consumers, where there are numerous consumers having the same interest, with the permission of the District Commission, on behalf of, or for the benefit of, all consumers so interested; or\n[E9] (d) the Central Government, the Central Authority or the State Government, as the case may be:\nProvided that the complaint under this sub-section may be filed electronically in such manner as may be prescribed.\nExplanation.--For the purposes of this sub-section, \"recognised consumer association\" means any voluntary consumer association registered under any law for the time being in force.\n[E10] (2) Every complaint filed under sub-section (1) shall be accompanied with such fee and payable in such manner, including electronic form, as may be prescribed.\n\nSECTION 3: Sale of Goods Act, 1930, s. 16 (Implied conditions as to quality or fitness) | PARTLY SHOWN; not shown: sub-sections (3), (4)\n[E11] Subject to the provisions of this Act and of any other law for the time being in force, there is no implied warranty or condition as to the quality or fitness for any particular purpose of goods supplied under a contract of sale, except as follows:—\n[E12] (1) Where the buyer, expressly or by implication, makes known to the seller the particular purpose for which the goods are required, so as to show that the buyer relies on the seller's skill or judgment, and the goods are of a description which it is in the course of the sellers business to supply (whether he is the manufacturer or producer or not), there is an implied condition that the goods shall be reasonably fit for such purpose:\nProvided that, in the case of a contract for the sale of a specified article under its patent or other trade name, there is no implied condition as to its fitness for any particular purpose.\n[E13] (2) Where goods are bought by description from a seller who deals in goods of that description (whether he is the manufacturer or producer or not), there is an implied condition that the goods shall be of merchantable quality:\nProvided that, if the buyer has examined the goods, there shall be no implied condition as regards defects which such examination ought to have revealed.\n[not shown: sub-sections (3), (4)]\n\nSECTION 4: Consumer Protection Act, 2019, s. 34 (Jurisdiction of District Commission) | shown whole\n[E14] (1) Subject to the other provisions of this Act, the District Commission shall have jurisdiction to entertain complaints where the value of the goods or services paid as consideration does not exceed one crore rupees:\nProvided that where the Central Government deems it necessary so to do, it may prescribe such other value, as it deems fit.\n[E15] (2) A complaint shall be instituted in a District Commission within the local limits of whose jurisdiction,--\n[E16] (a) the opposite party or each of the opposite parties, where there are more than one, at the time of the institution of the complaint, ordinarily resides or carries on business or has a branch office or personally works for gain; or\n[E17] (b) any of the opposite parties, where there are more than one, at the time of the institution of the complaint, actually and voluntarily resides, or carries on business or has a branch office, or personally works for gain, provided that in such case the permission of the District Commission is given; or\n[E18] (c) the cause of action, wholly or in part, arises; or\n[E19] (d) the complainant resides or personally works for gain.\n[E20] (3) The District Commission shall ordinarily function in the district headquarters and may perform its functions at such other place in the district, as the State Government may, in consultation with the State Commission, notify in the Official Gazette from time to time.\n\nSECTION 5: Consumer Protection Act, 2019, s. 69 (Limitation period) | shown whole\n[E21] (1) The District Commission, the State Commission or the National Commission shall not admit a complaint unless it is filed within two years from the date on which the cause of action has arisen.\n[E22] (2) Notwithstanding anything contained in sub-section (1), a complaint may be entertained after the period specified in sub-section (1), if the complainant satisfies the District Commission, the State Commission or the National Commission, as the case may be, that he had sufficient cause for not filing the complaint within such period:\nProvided that no such complaint shall be entertained unless the District Commission or the State Commission or the National Commission, as the case may be, records its reasons for condoning such delay.\n\nSECTION 6: Consumer Protection Act, 2019, s. 83 (Product liability action 84. Liability of product manufacturer) | shown whole\n[E23] A product liability action may be brought by a complainant against a product manufacturer or a product service provider or a product seller, as the case may be, for any harm caused to him on account of a defective product.\n\nSECTION 7: Consumer Protection Act, 2019, s. 38 (Procedure on admission of complaint) | PARTLY SHOWN; not shown: sub-sections (1), (3)-(12); clauses (e)-(g) of sub-section (2)\n[not shown: sub-section (1)]\n[E24] (2) Where the complaint relates to any goods, the District Commission shall,--\n[E25] (a) refer a copy of the admitted complaint, within twenty-one days from the date of its admission to the opposite party mentioned in the complaint directing him to give his version of the case within a period of thirty days or such extended period not exceeding fifteen days as may be granted by it;\n[E26] (b) if the opposite party on receipt of a complaint referred to him under clause (a) denies or disputes the allegations contained in the complaint, or omits or fails to take any action to represent his case within the time given by the District Commission, proceed to settle the consumer dispute in the manner specified in clauses (c) to (g);\n[E27] (c) if the complaint alleges a defect in the goods which cannot be determined without proper analysis or test of the goods, obtain a sample of the goods from the complainant, seal it and authenticate it in the manner as may be prescribed and refer the sample so sealed to the appropriate laboratory along with a direction that such laboratory to make an analysis or test, whichever may be necessary, with a view to finding out whether such goods suffer from any defect alleged in the complaint or from any other defect and to report its findings thereon to the District Commission within a period of forty-five days of the receipt of the reference or within such extended period as may be granted by it;\n[E28] (d) before any sample of the goods is referred to any appropriate laboratory under clause (c), require the complainant to deposit to the credit of the Commission such fees as may be specified, for payment to the appropriate laboratory for carrying out the necessary analysis or test in relation to the goods in question;\n[not shown: clauses (e)-(g) of sub-section (2)]\n[not shown: sub-sections (3)-(12)]\n\nSECTION 8: Sale of Goods Act, 1930, s. 59 (Remedy for breach of warranty) | PARTLY SHOWN; not shown: sub-section (2)\n[E29] (1) Where there is a breach of warranty by file seller, or where the buyer elects or is compelled to treat any breach of a condition on the part of the seller as a breach of warranty, the buyer is not by reason only of such breach of warranty entitled to reject the goods; but he may—\n(a) set up against the seller the breach of warranty in diminution or extinction of the price; or\n(b) sue the seller for damages for breach of warranty.\n[not shown: sub-section (2)]\n\nSECTION 9: Consumer Protection Act, 2019, s. 47 (Jurisdiction of State Commission) | PARTLY SHOWN; not shown: sub-sections (2), (3); clause (d) of sub-section (4)\n[E30] (1) Subject to the other provisions of this Act, the State Commission shall have jurisdiction--\n[E31] (a) to entertain--\n(i) complaints where the value of the goods or services paid as consideration, exceeds rupees one crore, but does not exceed rupees ten crore:\nProvided that where the Central Government deems it necessary so to do, it may prescribe such other value, as it deems fit;\n(ii) complaints against unfair contracts, where the value of goods or services paid as consideration does not exceed ten crore rupees;\n(iii) appeals against the orders of any District Commission within the State; and\n[E32] (b) to call for the records and pass appropriate orders in any consumer dispute which is pending before or has been decided by any District Commission within the State, where it appears to the State Commission that such District Commission has exercised a jurisdiction not vested in it by law, or has failed to exercise a jurisdiction so vested or has acted in exercise of its jurisdiction illegally or with material irregularity.\n[not shown: sub-sections (2), (3)]\n[E33] (4) A complaint shall be instituted in a State Commission within the limits of whose jurisdiction,--\n[E34] (a) the opposite party or each of the opposite parties, where there are more than one, at the time of the institution of the complaint, ordinarily resides or carries on business or has a branch office or personally works for gain; or\n[E35] (b) any of the opposite parties, where there are more than one, at the time of the institution of the complaint, actually and voluntarily resides, or carries on business or has a branch office or personally works for gain, provided in such case, the permission of the State Commission is given; or\n[E36] (c) the cause of action, wholly or in part, arises; or\n[not shown: clause (d) of sub-section (4)]\n\nSECTION 10: Sale of Goods Act, 1930, s. 12 (Condition and warranty) | PARTLY SHOWN; not shown: sub-section (2)\n[E37] (1) A stipulation in a contract of sale with reference to goods which are the subject thereof may be a condition or a warranty.\n[not shown: sub-section (2)]\n[E38] (3) A warranty is a stipulation collateral to the main purpose of the contract, the breach of which gives rise to a claim for damages but not to a right to reject the goods and treat the contract as repudiated.\n[E39] (4) Whether a stipulation in a contract of sale is a condition or a warranty depends in each case on the construction of the contract. A stipulation may be a condition, though called a warranty in the contract.\n\nNOT RETRIEVED (you know nothing about what these say):\n- Consumer Protection Act, 2019, s. 58\n- Consumer Protection Act, 2019, s. 36\n- Sale of Goods Act, 1930, s. 46\n\nRules:\n1. A finding is one statement in your own words plus evidence_ids: the passages that support it, e.g. [\"E3\"]. Do not copy statutory text, section lists or URLs; the passages are added to the report for you.\n2. Say no more than the cited passages say. Do not use a section for something it is not about. conditions: list what the statement depends on, such as \"before\", \"within\", \"provided that\", \"unless\", \"subject to\", \"as may be prescribed\". A rule without its condition misleads the reader; do not repeat the statement there.\n3. Report every passage that bears on a question, including one that cuts the other way.\n4. status: answered (fully; gap_type none, gap null), partially_answered (findings and a gap), or unanswered (no findings, a gap).\n5. gap: one sentence on what is not answered. Not finding something here does not mean the law lacks it: parts marked \"not shown\" and texts under NOT RETRIEVED may contain it.\n\nThis is the expected criteria for your final answer: One entry per research question: status, findings with evidence_ids, gap_type and gap.\nyou MUST return the actual complete content as the final answer, not a summary.\n\nProvide your complete response:"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 8192,
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "AnswerFinding": {
+        "properties": {
+         "statement": {
+          "description": "What the cited passages establish for this question, in your own words.",
+          "title": "Statement",
+          "type": "string"
+         },
+         "evidence_ids": {
+          "description": "Ids of the passages that support the statement, e.g. ['E3'].",
+          "items": {
+           "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+         },
+         "conditions": {
+          "description": "Every condition, time limit, proviso and exception in the cited passages on which the statement depends, one short phrase each. Empty only if they have none.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+         }
+        },
+        "required": [
+         "statement",
+         "evidence_ids",
+         "conditions"
+        ],
+        "title": "AnswerFinding",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "AnswerQuestion": {
+        "properties": {
+         "question_id": {
+          "title": "Question Id",
+          "type": "string"
+         },
+         "status": {
+          "enum": [
+           "answered",
+           "partially_answered",
+           "unanswered"
+          ],
+          "title": "Status",
+          "type": "string"
+         },
+         "findings": {
+          "description": "Empty if unanswered.",
+          "items": {
+           "$ref": "#/$defs/AnswerFinding"
+          },
+          "title": "Findings",
+          "type": "array"
+         },
+         "gap_type": {
+          "description": "Main reason the question is not fully answered; 'none' if answered.",
+          "enum": [
+           "none",
+           "not_in_text_shown",
+           "section_not_retrieved",
+           "needs_case_law",
+           "needs_rules_or_notifications",
+           "needs_facts"
+          ],
+          "title": "Gap Type",
+          "type": "string"
+         },
+         "gap": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "One sentence: which part is not answered. null only if answered.",
+          "title": "Gap"
+         }
+        },
+        "required": [
+         "question_id",
+         "status",
+         "findings",
+         "gap_type",
+         "gap"
+        ],
+        "title": "AnswerQuestion",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "description": "What the Legal Researcher returns (the response_format sent to Groq).",
+      "properties": {
+       "question_results": {
+        "description": "Exactly one entry per research question.",
+        "items": {
+         "$ref": "#/$defs/AnswerQuestion"
+        },
+        "title": "Question Results",
+        "type": "array"
+       }
+      },
+      "required": [
+       "question_results"
+      ],
+      "title": "ResearcherAnswer",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "ResearcherAnswer",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.2
+  },
+  "status": 200,
+  "seconds": 3.54,
+  "rate_headers": {
+   "x-ratelimit-limit-requests": "100",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "79",
+   "x-ratelimit-remaining-tokens": "2055",
+   "x-ratelimit-reset-requests": "5h2m24s",
+   "x-ratelimit-reset-tokens": "44.587s"
+  },
+  "response_body": {
+   "id": "chatcmpl-44f0ff53-2994-40f1-b319-afc6984b1474",
+   "object": "chat.completion",
+   "created": 1798463069,
+   "model": "openai/gpt-oss-120b",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"question_results\": [\n    {\n      \"question_id\": \"Q1\",\n      \"status\": \"unanswered\",\n      \"findings\": [],\n      \"gap_type\": \"not_in_text_shown\",\n      \"gap\": \"The retrieved passages do not specify the remedies such as replacement, repair, or refund under the Consumer Protection Act, 2019.\"\n    },\n    {\n      \"question_id\": \"Q2\",\n      \"status\": \"partially_answered\",\n      \"findings\": [\n        {\n          \"statement\": \"A consumer may file a complaint with the District Commission for defective goods.\",\n          \"evidence_ids\": [\"E5\", \"E6\"],\n          \"conditions\": [\n            \"the complainant is the consumer to whom the goods were sold or delivered\",\n            \"complaint may be filed electronically as prescribed\"\n          ]\n        },\n        {\n          \"statement\": \"The complaint must be accompanied by the prescribed fee.\",\n          \"evidence_ids\": [\"E10\"],\n          \"conditions\": [\n            \"fee payable in the manner prescribed\"\n          ]\n        },\n        {\n          \"statement\": \"After admission, the District Commission refers the complaint to the opposite party within twenty‑one days, giving the opposite party thirty days (or up to fifteen days extension) to file a response.\",\n          \"evidence_ids\": [\"E24\", \"E25\"],\n          \"conditions\": [\n            \"referral within twenty‑one days of admission\",\n            \"response period of thirty days, extendable by up to fifteen days\"\n          ]\n        },\n        {\n          \"statement\": \"If the defect cannot be determined without analysis, the Commission may obtain a sealed sample, send it to a laboratory, and require the complainant to deposit fees for the test.\",\n          \"evidence_ids\": [\"E27\", \"E28\"],\n          \"conditions\": [\n            \"defect requires proper analysis or test\",\n            \"fees to be deposited by complainant as specified\"\n          ]\n        }\n      ],\n      \"gap_type\": \"not_in_text_shown\",\n      \"gap\": \"The passages do not list the specific documents required to be filed with the complaint or the exact fee amounts.\"\n    },\n    {\n      \"question_id\": \"Q3\",\n      \"status\": \"answered\",\n      \"findings\": [\n        {\n          \"statement\": \"The Consumer Protection Act, 2019 provides a product liability action against a seller or manufacturer for harm caused by a defective product.\",\n          \"evidence_ids\": [\"E23\"],\n          \"conditions\": []\n        },\n        {\n          \"statement\": \"Section 86 imposes liability on a product seller who gives an express warranty that the product fails to conform, among other bases of liability.\",\n          \"evidence_ids\": [\"E1\", \"E4\"],\n          \"conditions\": [\n            \"seller has made an express warranty independent of the manufacturer\",\n            \"product failed to conform to that warranty\"\n          ]\n        },\n        {\n          \"statement\": \"The Sale of Goods Act, 1930 imposes implied conditions that goods must be reasonably fit for a known purpose (E12) and of merchantable quality (E13).\",\n          \"evidence_ids\": [\"E12\", \"E13\"],\n          \"conditions\": [\n            \"buyer makes known the particular purpose and relies on seller's skill\",\n            \"goods are bought by description from a seller dealing in that description\"\n          ]\n        },\n        {\n          \"statement\": \"When a breach of warranty occurs under the Sale of Goods Act, the buyer may claim a reduction or extinction of price or sue for damages, but not reject the goods.\",\n          \"evidence_ids\": [\"E29\"],\n          \"conditions\": [\n            \"breach is of a warranty rather than a condition\"\n          ]\n        }\n      ],\n      \"gap_type\": \"none\",\n      \"gap\": null\n    },\n    {\n      \"question_id\": \"Q4\",\n      \"status\": \"partially_answered\",\n      \"findings\": [\n        {\n          \"statement\": \"The District Commission has jurisdiction over complaints where the value of goods or services does not exceed one crore rupees.\",\n          \"evidence_ids\": [\"E14\"],\n          \"conditions\": []\n        },\n        {\n          \"statement\": \"The State Commission has jurisdiction over complaints where the value exceeds one crore rupees but does not exceed ten crore rupees.\",\n          \"evidence_ids\": [\"E31\"],\n          \"conditions\": []\n        }\n      ],\n      \"gap_type\": \"not_in_text_shown\",\n      \"gap\": \"The monetary limit for the National Commission is not provided in the retrieved passages.\"\n    },\n    {\n      \"question_id\": \"Q5\",\n      \"status\": \"partially_answered\",\n      \"findings\": [\n        {\n          \"statement\": \"A consumer complaint must be filed within two years from the date the cause of action arose.\",\n          \"evidence_ids\": [\"E21\"],\n          \"conditions\": []\n        },\n        {\n          \"statement\": \"The court may condone a delay beyond two years if the complainant shows sufficient cause, and the court must record reasons for condonation.\",\n          \"evidence_ids\": [\"E22\"],\n          \"conditions\": [\n            \"complainant satisfies the commission of sufficient cause\",\n            \"court records reasons for condoning delay\"\n          ]\n        }\n      ],\n      \"gap_type\": \"not_in_text_shown\",\n      \"gap\": \"No information is provided on the limitation period for claims under the Sale of Goods Act, 1930.\"\n    }\n  ]\n}",
+      "reasoning": "We need to answer each question based on provided passages.\n\nQ1: What specific remedies (replacement, repair, refund) does the Consumer Protection Act, 2019 provide for a consumer with defective goods? Passages: we have s.86 liability of product sellers (express warranty etc.) but not specific remedies. s.83 product liability action may be brought. s.35 manner of complaint. s.38 procedure. No explicit mention of replacement, repair, refund. So we cannot answer fully. We have no passage stating remedies. So gap.\n\nQ2: step‑by‑step procedure for filing a complaint in a district consumer forum for defective goods, including required documents and fees. Passages: s.35 (complaint may be filed by consumer etc., may be filed electronically, fee to be paid as prescribed). s.38 (procedure on admission: referral to opposite party, etc.) Also s.34 jurisdiction, s.34 (where to file). But required documents not mentioned. So we can outline steps based on these: filing complaint with District Commission, must be accompanied by fee, may be electronic, then admission, referral to opposite party, etc. Provide findings with conditions. That seems answerable partially; missing documents specifics. So partially answered.\n\nQ3: How does Sale of Goods Act, 1930 complement or overlap with CPA 2019 providing remedies for defective goods? Passages: s.16 implied conditions, s.59 remedy for breach of warranty (damages, price reduction), s.12 condition vs warranty. CPA provides product liability action, etc. Overlap: both provide remedies for defective goods; CPA allows complaint and relief; SGA provides implied conditions and warranty, breach leads to damages or price reduction. So we can state overlap. Provide findings.\n\nQ4: monetary limits for district, state and national consumer forums under CPA 2019. Passages: s.34 district up to 1 crore; s.47 state commission jurisdiction 1-10 crore; national not shown. So we can answer district and state; national not provided. So partially answered.\n\nQ5: limitation period for filing consumer complaint under CPA 2019, and does it differ for claims under Sale of Goods Act? Passage s.69 gives 2 years, with condonation. No mention of SGA limitation period. So answer limitation period, note no info on SGA difference. So partially answered.\n\nNow construct JSON per schema.\n\nWe need array question_results each with question_id (e.g., \"Q1\") status, findings array, gap_type, gap.\n\nFindings objects: statement, evidence_ids, conditions.\n\nLet's craft.\n\nQ1: status \"unanswered\" because no remedy text. gap_type \"not_in_text_shown\" (since not shown). gap sentence: \"The retrieved passages do not specify the remedies such as replacement, repair, or refund under the Consumer Protection Act, 2019.\"\n\nFindings empty array.\n\nQ2: status \"partially_answered\". Findings: step 1: complaint may be filed by consumer etc. evidence E5-E6 etc. conditions: \"by consumer who bought goods\", \"may be filed electronically as prescribed\". step 2: fee must accompany complaint (E10). condition: \"as may be prescribed\". step 3: upon admission, copy sent to opposite party within 21 days, they have 30 days to respond (E24-E25). condition: \"within 21 days\", \"within 30 days or extended up to 15 days\". step 4: if dispute about defect, sample may be taken for lab analysis (E27-E28). condition: \"if defect cannot be determined without analysis\", \"fees to be deposited\". Provide separate findings maybe combine. Provide conditions list.\n\nGap: missing required documents list and exact fee amounts. gap_type \"not_in_text_shown\". Gap sentence.\n\nQ3: status \"answered\" (we have enough). Findings: Overlap: both statutes impose liability for defective goods; CPA allows product liability action (E23) and liability of seller (E1-E4). SGA imposes implied conditions of fitness/merchantable quality (E11-E13) and remedies of price reduction or damages for breach of warranty (E29). Conditions: \"where seller has expressed warranty\", \"where buyer makes known purpose\", etc.\n\nQ4: status \"partially_answered\". Findings: District limit up to 1 crore (E14). State limit 1-10 crore (E31). National limit not in retrieved text. Gap_type \"not_in_text_shown\". Gap sentence.\n\nQ5: status \"partially_answered\". Findings: limitation period 2 years (E21). Conditionally extendable (E22). No info on SGA limitation period. Gap_type \"not_in_text_shown\". Gap sentence.\n\nNow construct JSON.\n\nMake sure each finding includes statement, evidence_ids, conditions array.\n\nLet's draft.\n\n"
+     },
+     "logprobs": null,
+     "finish_reason": "stop"
+    }
+   ],
+   "usage": {
+    "queue_time": 0.282539905,
+    "prompt_tokens": 3877,
+    "prompt_time": 0.119863044,
+    "completion_tokens": 2160,
+    "completion_time": 3.002251781,
+    "total_tokens": 6037,
+    "total_time": 3.122114825,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1010
+    }
+   },
+   "usage_breakdown": null,
+   "system_fingerprint": "fp_81398fd456",
+   "x_groq": {
+    "id": "req_01mayc1412ekas5zpe6g0khrt2",
+    "seed": 1252972978
+   },
+   "service_tier": "on_demand"
+  }
+ }
+]

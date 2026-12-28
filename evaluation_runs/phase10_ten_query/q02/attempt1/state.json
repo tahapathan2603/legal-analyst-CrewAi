@@ -1,0 +1,2009 @@
+{
+ "id": "0d578e1c-e4a9-457d-bb9c-ea459e9d6110",
+ "query": "A homebuyer paid for an apartment, but the developer has delayed possession beyond the promised date. What statutory remedies may be available, including refund and interest?",
+ "clarifications": "",
+ "proceed_without_clarification": false,
+ "facts": {
+  "enough": true,
+  "reason": "The query asks about a legal topic: delayed possession.",
+  "missing": []
+ },
+ "clarification": null,
+ "plan": {
+  "original_query": "A homebuyer paid for an apartment, but the developer has delayed possession beyond the promised date. What statutory remedies may be available, including refund and interest?",
+  "jurisdiction": "India",
+  "jurisdiction_basis": "inferred_from_query",
+  "jurisdiction_reason": "The query mentions a homebuyer, developer, and statutory remedies typical of Indian real estate law such as RERA and Consumer Protection Act.",
+  "areas_of_law": [
+   "Contract law",
+   "Real estate law",
+   "Consumer law"
+  ],
+  "facts_provided": [
+   "homebuyer paid for an apartment",
+   "developer has delayed possession beyond the promised date"
+  ],
+  "assumptions": [
+   "The purchase was made under a written contract.",
+   "The developer is a registered real estate developer.",
+   "The buyer seeks a refund of the purchase price and interest.",
+   "The project may be covered by the Real Estate (Regulation and Development) Act, 2016 (RERA).",
+   "Indian law governs the dispute."
+  ],
+  "information_gaps": [
+   "Exact date of payment and promised possession date.",
+   "Whether the project is RERA-registered.",
+   "Whether any notice of breach was served to the developer.",
+   "Terms of the contract regarding interest on delayed possession.",
+   "Whether the buyer has already filed any complaint with consumer forums or RERA.",
+   "Applicable interest rate under contract or statute."
+  ],
+  "key_facts": {
+   "relationship": "homebuyer and developer",
+   "event": "paid for an apartment",
+   "topic": "delayed possession"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Is the homebuyer entitled to a refund of the purchase price when the developer fails to deliver possession on time?",
+    "why_it_matters": "Determines the primary remedy the buyer can claim under statute or contract."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What interest, if any, is payable on the refunded amount or on the delayed possession?",
+    "why_it_matters": "Quantifies the monetary compensation beyond the principal refund."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What specific remedies does the Real Estate (Regulation and Development) Act, 2016 provide for delayed possession?",
+    "why_it_matters": "RERA contains dedicated enforcement mechanisms for homebuyers."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "Can the buyer invoke the Consumer Protection Act, 2019 for delayed possession, and what relief does it offer?",
+    "why_it_matters": "Consumer law may provide additional or alternative remedies."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "Are damages or specific performance available under the Indian Contract Act, 1872 or the Specific Relief Act, 1963 for delayed possession?",
+    "why_it_matters": "Traditional contract remedies may supplement statutory options."
+   }
+  ],
+  "key_concepts": [
+   "breach of contract",
+   "delayed possession",
+   "refund of consideration",
+   "statutory interest",
+   "RERA penalties",
+   "consumer rights",
+   "specific performance",
+   "damages under Section 73 Indian Contract Act"
+  ],
+  "provision_leads": [
+   {
+    "act": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "15",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 15 outlines developer's obligation to give possession on time."
+   },
+   {
+    "act": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "18",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 18 provides for penalties and compensation for failure to deliver possession."
+   },
+   {
+    "act": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "20",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 20 deals with filing complaints before the Real Estate Regulatory Authority."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "2(1)(g)",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Defines a consumer, potentially covering homebuyers."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "12",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Provides right to file complaint and seek relief."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "14",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Specifies types of relief, including refund and compensation."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Covers damages for breach of contract, relevant to delayed possession."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "74",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Provides for interest on delayed payment or performance."
+   },
+   {
+    "act": "Specific Relief Act, 1963",
+    "section": "10",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Allows specific performance of contracts, possibly to compel possession."
+   },
+   {
+    "act": "Specific Relief Act, 1963",
+    "section": "12",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Provides for injunctions, which may be relevant."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "Under Indian law, does a homebuyer have a right to a full refund of the purchase price when the developer fails to deliver possession on the promised date?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What statutory or contractual interest is payable on the refunded amount or for the period of delayed possession?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What remedies, including penalties, compensation, and enforcement mechanisms, does the Real Estate (Regulation and Development) Act, 2016 provide for delayed possession?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "case_law"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What relief can a homebuyer obtain under the Consumer Protection Act, 2019 for delayed possession of a residential unit?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "Are damages or specific performance available under the Indian Contract Act, 1872 or the Specific Relief Act, 1963 for a developer's failure to give possession, and how are they calculated?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ },
+ "resolved_acts": [
+  {
+   "requested": "Real Estate (Regulation and Development) Act, 2016",
+   "status": "matched",
+   "act": {
+    "title": "The Real Estate (Regulation and Development) Act, 2016.",
+    "act_id": "AC_CEN_17_19_00033_201616_1517807328405"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "Consumer Protection Act, 2019",
+   "status": "matched",
+   "act": {
+    "title": "The Consumer Protection Act, 2019",
+    "act_id": "AC_CEN_21_44_00007_201935_1596441164903"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "Indian Contract Act, 1872",
+   "status": "matched",
+   "act": {
+    "title": "The Indian Contract Act, 1872",
+    "act_id": "AC_CEN_3_20_00035_187209_1523268996428"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "Specific Relief Act, 1963",
+   "status": "matched",
+   "act": {
+    "title": "The Specific Relief Act, 1963",
+    "act_id": "AC_CEN_3_20_00009_196347_1517807320084"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  }
+ ],
+ "retrieval": {
+  "queue": {
+   "lookups": [
+    {
+     "position": 1,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "28",
+     "origin": "word_match",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q1, Q4, Q2, Q5"
+    },
+    {
+     "position": 2,
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "19",
+     "origin": "word_match",
+     "act_id": "AC_CEN_17_19_00033_201616_1517807328405",
+     "priority": "core for Q2"
+    },
+    {
+     "position": 3,
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "32",
+     "origin": "word_match",
+     "act_id": "AC_CEN_17_19_00033_201616_1517807328405",
+     "priority": "core for Q3"
+    },
+    {
+     "position": 4,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "22",
+     "origin": "word_match",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q5, Q2, Q4"
+    },
+    {
+     "position": 5,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "54",
+     "origin": "word_match",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q1"
+    },
+    {
+     "position": 6,
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "18",
+     "origin": "word_match",
+     "act_id": "AC_CEN_17_19_00033_201616_1517807328405",
+     "priority": "core for Q2, Q3"
+    },
+    {
+     "position": 7,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "181",
+     "origin": "word_match",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q4"
+    },
+    {
+     "position": 8,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "55",
+     "origin": "word_match",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q5"
+    },
+    {
+     "position": 9,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "word_match",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q1"
+    },
+    {
+     "position": 10,
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "40",
+     "origin": "word_match",
+     "act_id": "AC_CEN_17_19_00033_201616_1517807328405",
+     "priority": "core for Q3"
+    }
+   ],
+   "skipped": [
+    {
+     "act_name": "Specific Relief Act, 1963",
+     "section": "8",
+     "origin": "word_match",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "51",
+     "origin": "word_match",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "76",
+     "origin": "word_match",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "3",
+     "origin": "word_match",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    }
+   ],
+   "max_lookups": 10
+  },
+  "outcomes": [
+   {
+    "lookup": {
+     "position": 1,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "28",
+     "origin": "word_match",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q1, Q4, Q2, Q5"
+    },
+    "result": {
+     "requested_act": "Specific Relief Act, 1963",
+     "requested_section": "28",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 28 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q1",
+      "Q4",
+      "Q2",
+      "Q5"
+     ],
+     "plan_act": "Specific Relief Act, 1963",
+     "act_name": "The Specific Relief Act, 1963",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "section_number": "28",
+     "section_title": "Rescission in certain circumstances of contracts for the sale or lease of immovable property, the specific performance of which has been decreed.",
+     "text": "(1) Where in any suit a decree for specific performance of a contract for the sale or lease of immovable property has been made and the purchaser or lessee does not, within the period allowed by the decree or such further period as the court may allow, pay the purchase money or other sum which the court has ordered him to pay, the vendor or lessor may apply in the same suit in which the decree is made, to have the contract rescinded and on such application the court may, by order, rescind the contract either so far as regards the party in default or altogether, as the justice of the case may require.\n(2) Where a contract is rescinded under sub-section (1), the court--\n(a) shall direct the purchaser or the lessee, if he has obtained possession of the property under the contract, to restore such possession to the vendor or lessor; and\n(b) may direct payment to the vendor or lessor of all the rents and profits which have accrued in respect of the property from the date on which possession was so obtained by the purchaser or lessee until restoration of possession to the vendor or lessor, and, if the justice of the case so requires, the refund of any sum paid by the vendee or the lessee as earnest money or deposit in connection with the contract.\n(3) If the purchase or lessee pays the purchase money or other sum which he is ordered to pay under the decree within the period referred to in sub-section (1), the court may, on application made in the same suit, award the purchaser or lessee such further relief as he may be entitled to, including in appropriate cases all or any of the following reliefs, namely:--\n(a) the execution of a proper conveyance or lease by the vendor or lessor;\n(b) the delivery of possession, or partition and separate possession, of the property on the execution of such conveyance or lease.\n(4) No separate suit in respect of any relief which may be claimed under this section shall lie at the instance of a vendor, purchaser, lessor or lessee, as the case may be.\n(5) The costs of any proceedings under this section shall be in the discretion of the court.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/a7475437-a0f7-4d24-82b7-d922332a3433",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.511874Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 2,
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "19",
+     "origin": "word_match",
+     "act_id": "AC_CEN_17_19_00033_201616_1517807328405",
+     "priority": "core for Q2"
+    },
+    "result": {
+     "requested_act": "Real Estate (Regulation and Development) Act, 2016",
+     "requested_section": "19",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 19 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q2"
+     ],
+     "plan_act": "Real Estate (Regulation and Development) Act, 2016",
+     "act_name": "The Real Estate (Regulation and Development) Act, 2016.",
+     "act_id": "AC_CEN_17_19_00033_201616_1517807328405",
+     "section_number": "19",
+     "section_title": "Rights and duties of allottees.",
+     "text": "(1) The allottee shall be entitled to obtain the information relating to sanctioned plans, layout plans along with the specifications, approved by the competent authority and such other information as provided in this Act or the rules and regulations made thereunder or the agreement for sale signed with the promoter.\n(2) The allottee shall be entitled to know stage-wise time schedule of completion of the project, including the provisions for water, sanitation, electricity and other amenities and services as agreed to between the promoter and the allottee in accordance with the terms and conditions of the agreement for sale.\n(3) The allottee shall be entitled to claim the possession of apartment, plot or building, as the case may be, and the association of allottees shall be entitled to claim the possession of the common areas, as per the declaration given by the promoter under sub-clause (C) of clause (l) of sub-section (2) of section 4.\n(4) The allottee shall be entitled to claim the refund of amount paid along with interest at such rate as may be prescribed and compensation in the manner as provided under this Act, from the promoter, if the promoter fails to comply or is unable to give possession of the apartment, plot or building, as the case may be, in accordance with the terms of agreement for sale or due to discontinuance of his business as a developer on account of suspension or revocation of his registration under the provisions of this Act or the rules or regulations made thereunder.\n(5) The allottee shall be entitled to have the necessary documents and plans, including that of common areas, after handing over the physical possession of the apartment or plot or building as the case may be, by the promoter.\n(6) Every allottee, who has entered into an agreement for sale to take an apartment, plot or building as the case may be, under section 13, shall be responsible to make necessary payments in the manner and within the time as specified in the said agreement for sale and shall pay at the proper time and place, the share of the registration charges, municipal taxes, water and electricity charges, maintenance charges, ground rent, and other charges, if any.\n(7) The allottee shall be liable to pay interest, at such rate as may be prescribed, for any delay in payment towards any amount or charges to be paid under sub-section (6).\n(8) The obligations of the allottee under sub-section (6) and the liability towards interest under sub-section (7) may be reduced when mutually agreed to between the promoter and such allottee.\n(9) Every allottee of the apartment, plot or building as the case may be, shall participate towards the formation of an association or society or cooperative society of the allottees, or a federation of the same.\n(10) Every allottee shall take physical possession of the apartment, plot or building as the case may be, within a period of two months of the occupancy certificate issued for the said apartment, plot or building, as the case may be.\n(11) Every allottee shall participate towards registration of the conveyance deed of the apartment, plot or building, as the case may be, as provided under sub-section (1) of section 17 of this Act.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/985c11f7-a522-437b-81d4-02649e6dce3b",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:47.828065Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 3,
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "32",
+     "origin": "word_match",
+     "act_id": "AC_CEN_17_19_00033_201616_1517807328405",
+     "priority": "core for Q3"
+    },
+    "result": {
+     "requested_act": "Real Estate (Regulation and Development) Act, 2016",
+     "requested_section": "32",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 32 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q3"
+     ],
+     "plan_act": "Real Estate (Regulation and Development) Act, 2016",
+     "act_name": "The Real Estate (Regulation and Development) Act, 2016.",
+     "act_id": "AC_CEN_17_19_00033_201616_1517807328405",
+     "section_number": "32",
+     "section_title": "Functions of Authority for promotion of real estate sector.",
+     "text": "The Authority shall in order to facilitate the growth and promotion of a healthy, transparent, efficient and competitive real estate sector make recommendations to the appropriate Government or the competent authority, as the case may be, on,—\n(a) protection of interest of the allottees, promoter and real estate agent;\n(b) creation of a single window system for ensuring time bound project approvals and clearances for timely completion of the project;\n(c) creation of a transparent and robust grievance redressal mechanism against acts of omission and commission of competent authorities and their officials;\n(d) measures to encourage investment in the real estate sector including measures to increase financial assistance to affordable housing segment;\n(e) measures to encourage construction of environmentally sustainable and affordable housing, promoting standardisation and use of appropriate construction materials, fixtures, fittings and construction techniques;\n(f) measures to encourage grading of projects on various parameters of development including grading of promoters;\n(g) measures to facilitate amicable conciliation of disputes between the promoters and the allottees through dispute settlement forums set up by the consumer or promoter associations;\n(h) measures to facilitate digitization of land records and system towards conclusive property titles with title guarantee;\n(i) to render advice to the appropriate Government in matters relating to the development of real estate sector;\n(j) any other issue that the Authority may think necessary for the promotion of the real estate sector.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/3e9272a1-7f78-40ed-a6a6-3ddc7763864e",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:47.828065Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 4,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "22",
+     "origin": "word_match",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q5, Q2, Q4"
+    },
+    "result": {
+     "requested_act": "Specific Relief Act, 1963",
+     "requested_section": "22",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 22 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q5",
+      "Q2",
+      "Q4"
+     ],
+     "plan_act": "Specific Relief Act, 1963",
+     "act_name": "The Specific Relief Act, 1963",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "section_number": "22",
+     "section_title": "Power to grant relief for possession, partition, refund of earnest money, etc.",
+     "text": "(1) Notwithstanding anything to the contrary contained in the Code of Civil Procedure,1908 (5 of 1908), any person suing for the specific performance of a contract for the transfer of immovable property may, in an appropriate case, ask for--\n(a) possession, or partition and separate possession, of the property in addition to such performance; or\n(b) any other relief to which he may be entitled, including the refund of any earnest money or deposit paid or ^1[made by] him, in case his claim for specific performance is refused.\n(2) No relief under clause (a) or clause (b) of sub-section (1) shall be granted by the court unless it has been specifically claimed:\nProvident that where the plaintiff has not claimed any such relief in the plaint, the court shall, at any stage of the proceeding, allow him to amend the plaint on such terms as may be just for including a claim for such relief.\n(3) The power of the court to grant relief under clause (b) of sub-section (1) shall be without prejudice to its powers to award compensation under section 21.",
+     "footnotes": [
+      "^1. Subs. by Act 52 of 1964, s. 3, and the Second Schedule, for made to (w.e.f. 29-12-1964)."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/8e12dd85-629a-4550-abd8-3cc4fc48e1d8",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.511874Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 5,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "54",
+     "origin": "word_match",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q1"
+    },
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "requested_section": "54",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 54 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q1"
+     ],
+     "plan_act": "Indian Contract Act, 1872",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "54",
+     "section_title": "Effect of default as to that promise which should be first performed, in contract consisting of reciprocal promises.",
+     "text": "When a contract consists of reciprocal promises, such that one of them cannot be performed, or that its performance cannot be claimed till the other has been performed, and the promisor of the promise last mentioned fails to perform it, such promisor cannot claim the performance of the reciprocal promise, and must make compensation to the other party to the contract for any loss which such other party may sustain by the non-performance of the contract.\nIllustrations\n(a) A hires B's ship to take in and convey, from Calcutta to the Mauritius, a cargo to be provided by A, B receiving a certain freight for its conveyance. A does not provide any cargo for the ship. A cannot claim the performance of B's promise, and must make compensation to B for the loss which B sustains by the non-performance of the contract.\n(b) A contracts with B to execute certain builder's work for a fixed price, B supplying the scaffolding and timber necessary for the work. B refuses to furnish any scaffolding or timber, and the work cannot be executed. A need not execute the work, and B is bound to make compensation to A for any loss caused to him by the non-performance of the contract.\n(c) A contracts with B to deliver to him, at a specified price, certain merchandise on board a ship which cannot arrive for a month, and B engages to pay for the merchandise within a week from the date of the contract. B does not pay within the week. A's promise to deliver need not be performed, and B must make compensation.\n(d) A promises B to sell him one hundred bales of merchandise, to be delivered next day, and B promises A to pay for them within a month. A does not deliver according to his promise. B's promise to pay need not be performed, and A must make compensation.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/73996ee2-4e0e-43ce-9067-5c1b9ac4b52e",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:51.777486Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 6,
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "18",
+     "origin": "word_match",
+     "act_id": "AC_CEN_17_19_00033_201616_1517807328405",
+     "priority": "core for Q2, Q3"
+    },
+    "result": {
+     "requested_act": "Real Estate (Regulation and Development) Act, 2016",
+     "requested_section": "18",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 18 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q2",
+      "Q3"
+     ],
+     "plan_act": "Real Estate (Regulation and Development) Act, 2016",
+     "act_name": "The Real Estate (Regulation and Development) Act, 2016.",
+     "act_id": "AC_CEN_17_19_00033_201616_1517807328405",
+     "section_number": "18",
+     "section_title": "Return of amount and compensation.",
+     "text": "(1) If the promoter fails to complete or is unable to give possession of an apartment, plot or building,—\n(a) in accordance with the terms of the agreement for sale or, as the case may be, duly completed by the date specified therein; or\n(b) due to discontinuance of his business as a developer on account of suspension or revocation of the registration under this Act or for any other reason,\nhe shall be liable on demand to the allottees, in case the allottee wishes to withdraw from the project, without prejudice to any other remedy available, to return the amount received by him in respect of that apartment, plot, building, as the case may be, with interest at such rate as may be prescribed in this behalf including compensation in the manner as provided under this Act:\nProvided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed.\n(2) The promoter shall compensate the allottees in case of any loss caused to him due to defective title of the land, on which the project is being developed or has been developed, in the manner as provided under this Act, and the claim for compensation under this subsection shall not be barred by limitation provided under any law for the time being in force.\n(3) If the promoter fails to discharge any other obligations imposed on him under this Act or the rules or regulations made thereunder or in accordance with the terms and conditions of the agreement for sale, he shall be liable to pay such compensation to the allottees, in the manner as provided under this Act.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/0b000f69-17c4-465e-a7e0-cad878af1f02",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:47.828065Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 7,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "181",
+     "origin": "word_match",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q4"
+    },
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "requested_section": "181",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 181 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q4"
+     ],
+     "plan_act": "Indian Contract Act, 1872",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "181",
+     "section_title": "Apportionment of relief or compensation obtained by such suits.",
+     "text": "Whatever is obtained by way of relief or compensation in any such suit shall, as between the bailor and the bailee, be dealt with according to their respective interests.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/0127a621-51ac-4d82-9594-c77e648786d2",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:51.777486Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 8,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "55",
+     "origin": "word_match",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q5"
+    },
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "requested_section": "55",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 55 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q5"
+     ],
+     "plan_act": "Indian Contract Act, 1872",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "55",
+     "section_title": "Effect of failure to perform at fixed time, in contract in which time is essential.",
+     "text": "When a party to a contract promises to do a certain thing at or before a specified time, or certain things at or before specified times, and fails to do any such thing at or before the specified time, the contract, or so much of it as has not been performed, becomes voidable at the option of the promisee, if the intention of the parties was that time should be of the essence of the contract.\nEffect of such failure when time is not essential.--If it was not the intention of the parties that time should be of the essence of the contract, the contract does not become voidable by the failure to do such thing at or before the specified time; but the promisee is entitled to compensation from the promisor for any loss occasioned to him by such failure.\nEffect of acceptance of performance at time other than that agreed upon.--If, in case of a contract voidable on account of the promisor's failure to perform his promise at the time agreed, the promisee accepts performance of such promise at any time other than that agreed, the promisee cannot claim compensation for any loss occasioned by the non-performance of the promise at the time agreed, unless, at the time of such acceptance, he gives notice to the promisor of his intention to do so.^1\nSTATE AMENDMENT\nUttar Pradesh.--\nAmendment of section 55.--In section 55 of the Principal Act, in the third paragraph, for the words \"unless at the time of such acceptance he gives notice to the promiser of his intention to do so\", the words \"where at the time of such acceptance he has waived his right to do so\" shall be substituted.\"\n[Vide Uttar Pradesh 57 of 1976, s. 26]",
+     "footnotes": [
+      "^1. C.f. ss. 62 and 63, infra."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/8ee89645-2e7e-4271-817d-0d96631ccbd6",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:51.777486Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 9,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "word_match",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q1"
+    },
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "requested_section": "73",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 73 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q1"
+     ],
+     "plan_act": "Indian Contract Act, 1872",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "73",
+     "section_title": "Compensation for loss or damage caused by breach of contract.",
+     "text": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it.\nSuch compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach.\nCompensation for failure to discharge obligation resembling those created by contract.When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract.\nExplanation.In estimating the loss or damage arising from a breach of contract, the means which existed of remedying the inconvenience caused by the non-performance of the contract must be taken into account.\nIllustrations\n(a) A contracts to sell and deliver 50 maunds of saltpetre to B, at a certain price to be paid on delivery. A breaks his promise. B is entitled to receive from A, by way of compensation, the sum, if any, by which the contract price falls short of the price for which B might have obtained 50 maunds of saltpetre of like quality at the time when the saltpetre ought to have been delivered.\n(b) A hires Bs ship to go to Bombay, and there take on board, on the first of January, a cargo, which A is to provide, and to bring it to Calcutta, the freight to be paid when earned. Bs ship does not go to Bombay, but A has opportunities of procuring suitable conveyance for the cargo upon terms as advantageous as those on which he had chartered the ship. A avails himself of those opportunities, but is put to trouble and expense in doing so. A is entitled to receive compensation from B in respect of such trouble and expense.\n(c) A contracts to buy of B, at a stated price, 50 maunds of rice, no time being fixed for delivery. A afterwards informs B that he will not accept the rice if tendered to him. B is entitled to receive from A, by way of compensation, the amount, if any, by which the contract price exceeds that which B can obtain for the rice at the time when A informs B that he will not accept it.\n(d) A contracts to buy B's ship for 60,000 rupees, but breaks his promise. A must pay to B, by way of compensation, the excess, if any, of the contract price over the price which B can obtain for the ship at the time of the breach of promise.\n(e) A, the owner of a boat, contracts with B to take a cargo of jute to Mirzapur, for sale at that place, starting on a specified day. The boat, owing to some avoidable cause, does not start at the time appointed, whereby the arrival of the cargo at Mirzapur is delayed beyond the time when it would have arrived if the boat had sailed according to the contract. After that date, and before the arrival of the cargo, the price of jute falls. The measure of the compensation payable to B by A is the difference between the price which B could have obtained for the cargo at Mirzapur at the time when it would have arrived if forwarded in due course, and its market price at the time when it actually arrived.\n(f) A contracts to repair B's house in a certain manner, and receives payment in advance. A repairs the house, but not according to contract. B is entitled to recover from A the cost of making the repairs conform to the contract.\n(g) A contracts to let his ship to B for a year, from the first of January, for a certain price. Freights rise, and, on the first of January, the hire obtainable for the ship is higher than the contract price. A breaks his promise. He must pay to B, by way of compensation, a sum equal to the difference between the contract price and the price for which B could hire a similar ship for a year on and from the first of January.\n(h) A contracts to supply B with a certain quantity of iron at a fixed price, being a higher price than that for which A could procure and deliver the iron. B wrongfully refuses to receive the iron. B must pay to A, by way of compensation, the difference between the contract price of the iron and the sum for which A could have obtained and delivered it.\n(i) A delivers to B, a common carrier, a machine, to be conveyed, without delay, to A's mill, informing B that his mill is stopped for want of the machine. B unreasonably delays the delivery of the machine, and A, in consequence, loses a profitable contract with the Government. A is entitled to receive from B, by way of compensation, the average amount of profit which would have been made by the working of the mill during the time that delivery of it was delayed, but not the loss sustained through the loss of the Government contract.\n(j) A, having contracted with B to supply B with 1,000 tons of iron at 100 rupees a ton, to be delivered at a stated time, contracts with C for the purchase of 1,000 tons of iron at 80 rupees a ton, telling C that he does so for the purpose of performing his contract with B. C fails to perform his contract with A, who cannot procure other iron, and B, in consequence, rescinds the contract. C must pay to A 20,000 rupees, being the profit which A would have made by the performance of his contract with B.\n(k) A contracts with B to make and deliver to B, by a fixed day, for a specified price, a certain piece of machinery. A does not deliver the piece of machinery at the time specified, and in consequence of this, B is obliged to procure another at a higher piece than that which he was to have paid to A, and is prevented from performing a contract which B had made with a third person at the time of his contract with A (but which had not been then communicated to A), and is compelled to make compensation for breach of that contract. A must pay to B, by way of compensation, the difference between the contract price of the price of machinery and the sum paid by B for another, but not the sum paid by B to the third person by way of compensation.\n(l) A, a builder, contracts to erect and finish a house by the first of January, in order that B may give possession of it at that time to C, to whom B has contracted to let it. A is informed of the contract between B and C. A builds the house so badly that, before the first of January, it falls down and has to be re-built by B, who, in consequence, loses the rent which he was to have received from C, and is obliged to make compensation to C for the breach of his contract. A must make compensation to B for the cost of rebuilding the house, for the rent lost, and for the compensation made to C.\n(m) A sells certain merchandise to B, warranting it to be of a particular quality, and B, in reliance upon this warranty, sells it to C with a similar warranty. The goods prove to be not according to the warranty, and B becomes liable to pay C a sum of money by way of compensation. B is entitled to be reimbursed this sum by A.\n(n) A contracts to pay a sum of money to B on a day specified. A does not pay the money on that day, B, in consequence of not receiving the money on that day, is unable to pay his debts, and is totally ruined. A is not liable to make good to B anything except the principal sum he contracted to pay, together with interest up to the day of payment.\n(o) A contracts to deliver 50 maunds of saltpetre to B on the first of January, at a certain price. B afterwards, before the first of January, contracts to sell the saltpetre to C at a price higher than the market price of the first of January. A breaks his promise.\nIn estimating the compensation payable by A to B, the market price of the first of January, and not the profit which would have arisen to B from the sale to C, is to be taken into account.\n(p) A contracts to sell and deliver 500 bales of cotton to B on a fixed day. A knows nothing of Bs mode of conducting his business. A breaks his promise, and B, having no cotton, is obliged to close his mill. A is not responsible to B for the loss caused to B by the closing of the mill.\n(q) A contracts to sell and deliver to B, on the first of January, certain cloth which B intends to manufacture into caps of a particular kind, for which there is no demand, except at that season. The cloth is not delivered till after the appointed time, and too late to be used that year in making caps. B is entitled to receive from A, by way of compensation, the difference between the contract price of the cloth and its market price at the time of delivery, but not the profits which he expected to obtain by making caps, nor the expenses which he has been put to in making preparation for the manufacture.\n(r) A, a ship-owner, contracts with B to convey him from Calcutta to Sydney in A's ship, sailing on the first of January, and B pays to A, by way of deposit, one-half of his passage-money. The ship does not sail on the first of January, and B, after being in consequence detained in Calcutta for some time and thereby put to some expense, proceeds to Sydney in another vessel, and, in consequence, arriving too late in Sydney, loses a sum of money. A is liable to repay to B his deposit, with interest, and the expense to which he is put by his detention in Calcutta, and the excess, if any, of the passage-money paid for the second ship over that agreed upon for the first, but not the sum of money which B lost by arriving in Sydney too late.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:51.777486Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 10,
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "40",
+     "origin": "word_match",
+     "act_id": "AC_CEN_17_19_00033_201616_1517807328405",
+     "priority": "core for Q3"
+    },
+    "result": {
+     "requested_act": "Real Estate (Regulation and Development) Act, 2016",
+     "requested_section": "40",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 40 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q3"
+     ],
+     "plan_act": "Real Estate (Regulation and Development) Act, 2016",
+     "act_name": "The Real Estate (Regulation and Development) Act, 2016.",
+     "act_id": "AC_CEN_17_19_00033_201616_1517807328405",
+     "section_number": "40",
+     "section_title": "Recovery of interest or penalty or compensation and enforcement of order, etc.",
+     "text": "(1) If a promoter or an allottee or a real estate agent, as the case may be, fails to pay any interest or penalty or compensation imposed on him, by the adjudicating officer or the Regulatory Authority or the Appellate Authority, as the case may be, under this Act or the rules and regulations made thereunder, it shall be recoverable from such promoter or allottee or real estate agent, in such manner as may be prescribed as an arrears of land revenue.\n(2) If any adjudicating officer or the Regulatory Authority or the Appellate Tribunal, as the case may be, issues any order or directs any person to do any act, or refrain from doing any act, which it is empowered to do under this Act or the rules or regulations made thereunder, then in case of failure by any person to comply with such order or direction, the same shall be enforced, in such manner as may be prescribed.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/03b0e878-4424-4b0c-9a2f-5d2af464f9b0",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:47.828065Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   }
+  ],
+  "schedules": [
+   {
+    "act_name": "The Specific Relief Act, 1963",
+    "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+    "title": "THE SCHEDULE",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/fbb759a9-91e3-4d4a-8d1c-b5317bd3c406/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "words",
+    "note": ""
+   }
+  ],
+  "picker": {
+   "offered": {
+    "The Real Estate (Regulation and Development) Act, 2016.": 92,
+    "The Consumer Protection Act, 2019": 107,
+    "The Indian Contract Act, 1872": 51,
+    "The Specific Relief Act, 1963": 46
+   },
+   "shortened": {
+    "The Indian Contract Act, 1872": 268
+   },
+   "picked": [
+    {
+     "pick_id": "A4-28",
+     "act_name": "Specific Relief Act, 1963",
+     "section": "28",
+     "question_ids": [
+      "Q1",
+      "Q4",
+      "Q2",
+      "Q5"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-19",
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "19",
+     "question_ids": [
+      "Q2"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-32",
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "32",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A4-22",
+     "act_name": "Specific Relief Act, 1963",
+     "section": "22",
+     "question_ids": [
+      "Q5",
+      "Q2",
+      "Q4"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-54",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "54",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-18",
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "18",
+     "question_ids": [
+      "Q2",
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-181",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "181",
+     "question_ids": [
+      "Q4"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-55",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "55",
+     "question_ids": [
+      "Q5"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-73",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "73",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-40",
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "40",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A4-8",
+     "act_name": "Specific Relief Act, 1963",
+     "section": "8",
+     "question_ids": [
+      "Q5"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-51",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "51",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-76",
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "76",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A2-3",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "3",
+     "question_ids": [
+      "Q4"
+     ],
+     "level": "core"
+    }
+   ],
+   "not_on_the_list": [],
+   "unread_acts": {},
+   "replacements": [],
+   "chosen_by": "words",
+   "problem": "The model provider refused the request as too large. No statutory text was removed to make it fit."
+  }
+ },
+ "findings_diagnostics": [
+  {
+   "attempt": 1,
+   "outcome": "accepted",
+   "estimated_tokens": 4490,
+   "text_budget": 9660,
+   "evidence": [
+    {
+     "act_name": "Specific Relief Act, 1963",
+     "section": "28",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/a7475437-a0f7-4d24-82b7-d922332a3433",
+     "text_complete": false,
+     "origin": "word_match",
+     "total_chars": 2103,
+     "shown_chars": 1228,
+     "shown_units": [
+      "sub-section (2)",
+      "sub-section (3)"
+     ],
+     "omitted_units": [
+      "sub-section (1)",
+      "sub-section (4)",
+      "sub-section (5)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-sections (2), (3)); terms matched in the text shown: refund, purchase, deliver, possession, date, period, relief, obtain, contract",
+     "question_ids": [
+      "Q1",
+      "Q2",
+      "Q4",
+      "Q5"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "19",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/985c11f7-a522-437b-81d4-02649e6dce3b",
+     "text_complete": false,
+     "origin": "word_match",
+     "total_chars": 3216,
+     "shown_chars": 1293,
+     "shown_units": [
+      "sub-section (3)",
+      "sub-section (4)",
+      "sub-section (7)",
+      "sub-section (10)"
+     ],
+     "omitted_units": [
+      "sub-section (1)",
+      "sub-section (2)",
+      "sub-section (5)",
+      "sub-section (6)",
+      "sub-section (8)",
+      "sub-section (9)",
+      "sub-section (11)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-sections (3), (4), (7), (10)); terms matched in the text shown: interest, refund, amount, period, delay, possession",
+     "question_ids": [
+      "Q2"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "32",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/3e9272a1-7f78-40ed-a6a6-3ddc7763864e",
+     "text_complete": false,
+     "origin": "word_match",
+     "total_chars": 1612,
+     "shown_chars": 1273,
+     "shown_units": [
+      "clause (a)",
+      "clause (b)",
+      "clause (c)",
+      "clause (d)",
+      "clause (f)",
+      "clause (g)",
+      "clause (i)",
+      "clause (j)",
+      "the opening and closing words of the operative text"
+     ],
+     "omitted_units": [
+      "clause (e)",
+      "clause (h)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text); terms matched in the text shown: including, mechanism, real, estate, development",
+     "question_ids": [
+      "Q3"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Specific Relief Act, 1963",
+     "section": "22",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/8e12dd85-629a-4550-abd8-3cc4fc48e1d8",
+     "text_complete": true,
+     "origin": "word_match",
+     "total_chars": 1054,
+     "shown_chars": 1054,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)",
+      "sub-section (3)"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q2",
+      "Q4",
+      "Q5"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "54",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/73996ee2-4e0e-43ce-9067-5c1b9ac4b52e",
+     "text_complete": false,
+     "origin": "word_match",
+     "total_chars": 1756,
+     "shown_chars": 456,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [
+      "Illustration (a)",
+      "Illustration (b)",
+      "Illustration (c)",
+      "Illustration (d)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text); terms matched in the text shown: fail, promis",
+     "question_ids": [
+      "Q1"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "18",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/0b000f69-17c4-465e-a7e0-cad878af1f02",
+     "text_complete": false,
+     "origin": "word_match",
+     "total_chars": 1677,
+     "shown_chars": 1364,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)"
+     ],
+     "omitted_units": [
+      "sub-section (3)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-sections (1), (2)); terms matched in the text shown: interest, amount, delay, possession, including, compensation",
+     "question_ids": [
+      "Q2",
+      "Q3"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "181",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/0127a621-51ac-4d82-9594-c77e648786d2",
+     "text_complete": true,
+     "origin": "word_match",
+     "total_chars": 170,
+     "shown_chars": 170,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q4"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "55",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/8ee89645-2e7e-4271-817d-0d96631ccbd6",
+     "text_complete": false,
+     "origin": "word_match",
+     "total_chars": 1627,
+     "shown_chars": 1251,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [
+      "State amendments"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text); terms matched in the text shown: performance, contract, failure, give",
+     "question_ids": [
+      "Q5"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "73",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+     "text_complete": false,
+     "origin": "word_match",
+     "total_chars": 9541,
+     "shown_chars": 1081,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [
+      "Illustration (a)",
+      "Illustration (b)",
+      "Illustration (c)",
+      "Illustration (d)",
+      "Illustration (e)",
+      "Illustration (f)",
+      "Illustration (g)",
+      "Illustration (h)",
+      "Illustration (i)",
+      "Illustration (j)",
+      "Illustration (k)",
+      "Illustration (l)",
+      "Illustration (m)",
+      "Illustration (n)",
+      "Illustration (o)",
+      "Illustration (p)",
+      "Illustration (q)",
+      "Illustration (r)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text); terms matched in the text shown: fail",
+     "question_ids": [
+      "Q1"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "40",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/03b0e878-4424-4b0c-9a2f-5d2af464f9b0",
+     "text_complete": false,
+     "origin": "word_match",
+     "total_chars": 877,
+     "shown_chars": 454,
+     "shown_units": [
+      "sub-section (1)"
+     ],
+     "omitted_units": [
+      "sub-section (2)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-section (1)); terms matched in the text shown: compensation, real, estate",
+     "question_ids": [
+      "Q3"
+     ],
+     "structure_known": true
+    }
+   ],
+   "corrections_sent": [],
+   "feedback": [],
+   "rejected_output": null,
+   "calls": [
+    {
+     "step": "research_plan",
+     "outcome": "ok",
+     "reused": false,
+     "spaced_seconds": 0.0,
+     "status_code": null,
+     "waited_seconds": 0.0,
+     "error": null
+    }
+   ],
+   "error": null
+  }
+ ],
+ "findings": {
+  "original_query": "A homebuyer paid for an apartment, but the developer has delayed possession beyond the promised date. What statutory remedies may be available, including refund and interest?",
+  "question_results": [
+   {
+    "question_id": "Q1",
+    "question": "Under Indian law, does a homebuyer have a right to a full refund of the purchase price when the developer fails to deliver possession on the promised date?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "A homebuyer (allottee) is entitled to a full refund of the amount paid if the promoter fails to give possession as per the sale agreement.",
+      "act_name": "Real Estate (Regulation and Development) Act, 2016",
+      "section": "19",
+      "supporting_excerpt": "(4) The allottee shall be entitled to claim the refund of amount paid along with interest at such rate as may be prescribed and compensation in the manner as provided under this Act, from the promoter, if the promoter fails to comply or is unable to give possession of the apartment, plot or building, as the case may be, in accordance with the terms of agreement for sale or due to discontinuance of his business as a developer on account of suspension or revocation of his registration under the provisions of this Act or the rules or regulations made thereunder.",
+      "further_passages": [
+       {
+        "evidence_id": "E20",
+        "act_name": "Real Estate (Regulation and Development) Act, 2016",
+        "section": "18",
+        "part": "opening words of sub-section (1)",
+        "text": "(1) If the promoter fails to complete or is unable to give possession of an apartment, plot or building,—"
+       },
+       {
+        "evidence_id": "E21",
+        "act_name": "Real Estate (Regulation and Development) Act, 2016",
+        "section": "18",
+        "part": "clause (a) of sub-section (1)",
+        "text": "(a) in accordance with the terms of the agreement for sale or, as the case may be, duly completed by the date specified therein; or"
+       },
+       {
+        "evidence_id": "E22",
+        "act_name": "Real Estate (Regulation and Development) Act, 2016",
+        "section": "18",
+        "part": "clause (b) of sub-section (1)",
+        "text": "(b) due to discontinuance of his business as a developer on account of suspension or revocation of the registration under this Act or for any other reason,"
+       },
+       {
+        "evidence_id": "E23",
+        "act_name": "Real Estate (Regulation and Development) Act, 2016",
+        "section": "18",
+        "part": "closing words of sub-section (1)",
+        "text": "he shall be liable on demand to the allottees, in case the allottee wishes to withdraw from the project, without prejudice to any other remedy available, to return the amount received by him in respect of that apartment, plot, building, as the case may be, with interest at such rate as may be prescribed in this behalf including compensation in the manner as provided under this Act:\nProvided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed."
+       }
+      ],
+      "evidence_ids": [
+       "E4",
+       "E20",
+       "E21",
+       "E22",
+       "E23"
+      ],
+      "source_part": "sub-section (4)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/985c11f7-a522-437b-81d4-02649e6dce3b",
+      "conditions": [
+       "promoter fails to give possession in accordance with the agreement for sale",
+       "refund is payable on demand if the allottee wishes to withdraw from the project",
+       "interest at the rate prescribed under the Act is also payable"
+      ],
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "condition_not_mentioned",
+        "message": "The cited text has a condition that the finding does not mention: \"Provided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the ...\"."
+       }
+      ]
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "case_law_not_searched",
+      "message": "The plan expects this question to need court decisions, which were not searched."
+     }
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What statutory or contractual interest is payable on the refunded amount or for the period of delayed possession?",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "Interest on the refunded amount or for the period of delayed possession is payable at the rate prescribed under the Act.",
+      "act_name": "Real Estate (Regulation and Development) Act, 2016",
+      "section": "19",
+      "supporting_excerpt": "(4) The allottee shall be entitled to claim the refund of amount paid along with interest at such rate as may be prescribed and compensation in the manner as provided under this Act, from the promoter, if the promoter fails to comply or is unable to give possession of the apartment, plot or building, as the case may be, in accordance with the terms of agreement for sale or due to discontinuance of his business as a developer on account of suspension or revocation of his registration under the provisions of this Act or the rules or regulations made thereunder.",
+      "further_passages": [
+       {
+        "evidence_id": "E20",
+        "act_name": "Real Estate (Regulation and Development) Act, 2016",
+        "section": "18",
+        "part": "opening words of sub-section (1)",
+        "text": "(1) If the promoter fails to complete or is unable to give possession of an apartment, plot or building,—"
+       },
+       {
+        "evidence_id": "E21",
+        "act_name": "Real Estate (Regulation and Development) Act, 2016",
+        "section": "18",
+        "part": "clause (a) of sub-section (1)",
+        "text": "(a) in accordance with the terms of the agreement for sale or, as the case may be, duly completed by the date specified therein; or"
+       },
+       {
+        "evidence_id": "E22",
+        "act_name": "Real Estate (Regulation and Development) Act, 2016",
+        "section": "18",
+        "part": "clause (b) of sub-section (1)",
+        "text": "(b) due to discontinuance of his business as a developer on account of suspension or revocation of the registration under this Act or for any other reason,"
+       },
+       {
+        "evidence_id": "E23",
+        "act_name": "Real Estate (Regulation and Development) Act, 2016",
+        "section": "18",
+        "part": "closing words of sub-section (1)",
+        "text": "he shall be liable on demand to the allottees, in case the allottee wishes to withdraw from the project, without prejudice to any other remedy available, to return the amount received by him in respect of that apartment, plot, building, as the case may be, with interest at such rate as may be prescribed in this behalf including compensation in the manner as provided under this Act:\nProvided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed."
+       }
+      ],
+      "evidence_ids": [
+       "E4",
+       "E20",
+       "E21",
+       "E22",
+       "E23"
+      ],
+      "source_part": "sub-section (4)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/985c11f7-a522-437b-81d4-02649e6dce3b",
+      "conditions": [
+       "interest at such rate as may be prescribed",
+       "interest is payable for every month of delay till possession if the allottee does not withdraw"
+      ],
+      "notes": []
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "case_law_not_searched",
+      "message": "The plan expects this question to need court decisions, which were not searched."
+     }
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What remedies, including penalties, compensation, and enforcement mechanisms, does the Real Estate (Regulation and Development) Act, 2016 provide for delayed possession?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "RERA provides the following remedies for delayed possession: the allottee may claim possession, obtain a refund of the amount paid with interest, receive compensation, and enforcement of any award can be effected as arrears of land revenue.",
+      "act_name": "Real Estate (Regulation and Development) Act, 2016",
+      "section": "19",
+      "supporting_excerpt": "(3) The allottee shall be entitled to claim the possession of apartment, plot or building, as the case may be, and the association of allottees shall be entitled to claim the possession of the common areas, as per the declaration given by the promoter under sub-clause (C) of clause (l) of sub-section (2) of section 4.",
+      "further_passages": [
+       {
+        "evidence_id": "E4",
+        "act_name": "Real Estate (Regulation and Development) Act, 2016",
+        "section": "19",
+        "part": "sub-section (4)",
+        "text": "(4) The allottee shall be entitled to claim the refund of amount paid along with interest at such rate as may be prescribed and compensation in the manner as provided under this Act, from the promoter, if the promoter fails to comply or is unable to give possession of the apartment, plot or building, as the case may be, in accordance with the terms of agreement for sale or due to discontinuance of his business as a developer on account of suspension or revocation of his registration under the provisions of this Act or the rules or regulations made thereunder."
+       },
+       {
+        "evidence_id": "E6",
+        "act_name": "Real Estate (Regulation and Development) Act, 2016",
+        "section": "19",
+        "part": "sub-section (10)",
+        "text": "(10) Every allottee shall take physical possession of the apartment, plot or building as the case may be, within a period of two months of the occupancy certificate issued for the said apartment, plot or building, as the case may be."
+       },
+       {
+        "evidence_id": "E20",
+        "act_name": "Real Estate (Regulation and Development) Act, 2016",
+        "section": "18",
+        "part": "opening words of sub-section (1)",
+        "text": "(1) If the promoter fails to complete or is unable to give possession of an apartment, plot or building,—"
+       },
+       {
+        "evidence_id": "E21",
+        "act_name": "Real Estate (Regulation and Development) Act, 2016",
+        "section": "18",
+        "part": "clause (a) of sub-section (1)",
+        "text": "(a) in accordance with the terms of the agreement for sale or, as the case may be, duly completed by the date specified therein; or"
+       },
+       {
+        "evidence_id": "E22",
+        "act_name": "Real Estate (Regulation and Development) Act, 2016",
+        "section": "18",
+        "part": "clause (b) of sub-section (1)",
+        "text": "(b) due to discontinuance of his business as a developer on account of suspension or revocation of the registration under this Act or for any other reason,"
+       },
+       {
+        "evidence_id": "E23",
+        "act_name": "Real Estate (Regulation and Development) Act, 2016",
+        "section": "18",
+        "part": "closing words of sub-section (1)",
+        "text": "he shall be liable on demand to the allottees, in case the allottee wishes to withdraw from the project, without prejudice to any other remedy available, to return the amount received by him in respect of that apartment, plot, building, as the case may be, with interest at such rate as may be prescribed in this behalf including compensation in the manner as provided under this Act:\nProvided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed."
+       },
+       {
+        "evidence_id": "E32",
+        "act_name": "Real Estate (Regulation and Development) Act, 2016",
+        "section": "40",
+        "part": "sub-section (1)",
+        "text": "(1) If a promoter or an allottee or a real estate agent, as the case may be, fails to pay any interest or penalty or compensation imposed on him, by the adjudicating officer or the Regulatory Authority or the Appellate Authority, as the case may be, under this Act or the rules and regulations made thereunder, it shall be recoverable from such promoter or allottee or real estate agent, in such manner as may be prescribed as an arrears of land revenue."
+       }
+      ],
+      "evidence_ids": [
+       "E3",
+       "E4",
+       "E6",
+       "E20",
+       "E21",
+       "E22",
+       "E23",
+       "E32"
+      ],
+      "source_part": "sub-section (3)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/985c11f7-a522-437b-81d4-02649e6dce3b",
+      "conditions": [
+       "promoter fails to give possession as per the agreement for sale or due to suspension/revocation of registration",
+       "refund and interest are payable at the rate prescribed under the Act",
+       "compensation is payable in the manner provided under the Act",
+       "recovery of interest, penalty or compensation is by way of arrears of land revenue"
+      ],
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "condition_not_mentioned",
+        "message": "The cited text has a condition that the finding does not mention: \"within a period of two months of the occupancy certificate issued for the said apartment\"."
+       },
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "condition_not_mentioned",
+        "message": "The cited text has a condition that the finding does not mention: \"Provided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the ...\"."
+       }
+      ]
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "case_law_not_searched",
+      "message": "The plan expects this question to need court decisions, which were not searched."
+     }
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What relief can a homebuyer obtain under the Consumer Protection Act, 2019 for delayed possession of a residential unit?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "status": "unanswered",
+    "findings": [],
+    "unanswered_reason": "No provisions of the Consumer Protection Act, 2019 relating to relief for delayed possession are present in the retrieved passages. A section that was not retrieved may answer this. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "section_not_retrieved",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "absence_partly_shown",
+      "message": "This says something is missing, but part of the text was not reviewed: Specific Relief Act, 1963, s. 28: sub-sections (1), (4), (5)."
+     }
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "Are damages or specific performance available under the Indian Contract Act, 1872 or the Specific Relief Act, 1963 for a developer's failure to give possession, and how are they calculated?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "Under the Specific Relief Act, a court may order specific performance, delivery of possession, or refund of earnest money if specific performance is refused.",
+      "act_name": "Specific Relief Act, 1963",
+      "section": "22",
+      "supporting_excerpt": "(1) Notwithstanding anything to the contrary contained in the Code of Civil Procedure,1908 (5 of 1908), any person suing for the specific performance of a contract for the transfer of immovable property may, in an appropriate case, ask for--\n(a) possession, or partition and separate possession, of the property in addition to such performance; or\n(b) any other relief to which he may be entitled, including the refund of any earnest money or deposit paid or ^1[made by] him, in case his claim for specific performance is refused.",
+      "further_passages": [
+       {
+        "evidence_id": "E17",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "22",
+        "part": "sub-section (2)",
+        "text": "(2) No relief under clause (a) or clause (b) of sub-section (1) shall be granted by the court unless it has been specifically claimed:\nProvident that where the plaintiff has not claimed any such relief in the plaint, the court shall, at any stage of the proceeding, allow him to amend the plaint on such terms as may be just for including a claim for such relief."
+       },
+       {
+        "evidence_id": "E18",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "22",
+        "part": "sub-section (3)",
+        "text": "(3) The power of the court to grant relief under clause (b) of sub-section (1) shall be without prejudice to its powers to award compensation under section 21."
+       }
+      ],
+      "evidence_ids": [
+       "E16",
+       "E17",
+       "E18"
+      ],
+      "source_part": "sub-section (1)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/8e12dd85-629a-4550-abd8-3cc4fc48e1d8",
+      "conditions": [
+       "relief must be specifically claimed in the plaint",
+       "court may also award compensation under section 21"
+      ],
+      "notes": []
+     },
+     {
+      "statement": "If a contract for sale of immovable property is rescinded, the court may direct restoration of possession to the vendor and refund of any earnest money or deposit paid.",
+      "act_name": "Specific Relief Act, 1963",
+      "section": "28",
+      "supporting_excerpt": "(2) Where a contract is rescinded under sub-section (1), the court--\n(a) shall direct the purchaser or the lessee, if he has obtained possession of the property under the contract, to restore such possession to the vendor or lessor; and\n(b) may direct payment to the vendor or lessor of all the rents and profits which have accrued in respect of the property from the date on which possession was so obtained by the purchaser or lessee until restoration of possession to the vendor or lessor, and, if the justice of the case so requires, the refund of any sum paid by the vendee or the lessee as earnest money or deposit in connection with the contract.",
+      "further_passages": [
+       {
+        "evidence_id": "E2",
+        "act_name": "Specific Relief Act, 1963",
+        "section": "28",
+        "part": "sub-section (3)",
+        "text": "(3) If the purchase or lessee pays the purchase money or other sum which he is ordered to pay under the decree within the period referred to in sub-section (1), the court may, on application made in the same suit, award the purchaser or lessee such further relief as he may be entitled to, including in appropriate cases all or any of the following reliefs, namely:--\n(a) the execution of a proper conveyance or lease by the vendor or lessor;\n(b) the delivery of possession, or partition and separate possession, of the property on the execution of such conveyance or lease."
+       }
+      ],
+      "evidence_ids": [
+       "E1",
+       "E2"
+      ],
+      "source_part": "sub-section (2)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/a7475437-a0f7-4d24-82b7-d922332a3433",
+      "conditions": [
+       "contract rescinded under sub‑section (1) of section 28",
+       "court may direct payment of rents and refund of earnest money if justice of the case so requires"
+      ],
+      "notes": []
+     },
+     {
+      "statement": "The Indian Contract Act provides that when time is of the essence and the promoter fails to deliver possession by the stipulated date, the contract becomes voidable and the buyer is entitled to compensation for loss caused by the breach.",
+      "act_name": "Indian Contract Act, 1872",
+      "section": "55",
+      "supporting_excerpt": "When a party to a contract promises to do a certain thing at or before a specified time, or certain things at or before specified times, and fails to do any such thing at or before the specified time, the contract, or so much of it as has not been performed, becomes voidable at the option of the promisee, if the intention of the parties was that time should be of the essence of the contract.",
+      "further_passages": [
+       {
+        "evidence_id": "E27",
+        "act_name": "Indian Contract Act, 1872",
+        "section": "55",
+        "part": "the operative text, paragraph 2",
+        "text": "Effect of such failure when time is not essential.--If it was not the intention of the parties that time should be of the essence of the contract, the contract does not become voidable by the failure to do such thing at or before the specified time; but the promisee is entitled to compensation from the promisor for any loss occasioned to him by such failure."
+       },
+       {
+        "evidence_id": "E28",
+        "act_name": "Indian Contract Act, 1872",
+        "section": "55",
+        "part": "the operative text, paragraph 3",
+        "text": "Effect of acceptance of performance at time other than that agreed upon.--If, in case of a contract voidable on account of the promisor's failure to perform his promise at the time agreed, the promisee accepts performance of such promise at any time other than that agreed, the promisee cannot claim compensation for any loss occasioned by the non-performance of the promise at the time agreed, unless, at the time of such acceptance, he gives notice to the promisor of his intention to do so.^1"
+       },
+       {
+        "evidence_id": "E29",
+        "act_name": "Indian Contract Act, 1872",
+        "section": "73",
+        "part": "the operative text, paragraph 1",
+        "text": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it."
+       },
+       {
+        "evidence_id": "E30",
+        "act_name": "Indian Contract Act, 1872",
+        "section": "73",
+        "part": "the operative text, paragraph 2",
+        "text": "Such compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach."
+       },
+       {
+        "evidence_id": "E31",
+        "act_name": "Indian Contract Act, 1872",
+        "section": "73",
+        "part": "the operative text, paragraph 3",
+        "text": "Compensation for failure to discharge obligation resembling those created by contract.When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract.\nExplanation.In estimating the loss or damage arising from a breach of contract, the means which existed of remedying the inconvenience caused by the non-performance of the contract must be taken into account."
+       }
+      ],
+      "evidence_ids": [
+       "E26",
+       "E27",
+       "E28",
+       "E29",
+       "E30",
+       "E31"
+      ],
+      "source_part": "the operative text, paragraph 1",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/8ee89645-2e7e-4271-817d-0d96631ccbd6",
+      "conditions": [
+       "time is essential as intended by the parties",
+       "promisor fails to perform at or before the specified time",
+       "compensation is for loss that naturally arose in the usual course of things or was known to the parties, and not for remote or indirect loss"
+      ],
+      "notes": []
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "case_law_not_searched",
+      "message": "The plan expects this question to need court decisions, which were not searched."
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "act_name": "Specific Relief Act, 1963",
+    "section": "28",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/a7475437-a0f7-4d24-82b7-d922332a3433",
+    "section_title": "Rescission in certain circumstances of contracts for the sale or lease of immovable property, the specific performance of which has been decreed.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 28 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "sub-section (2)",
+     "sub-section (3)"
+    ],
+    "omitted_units": [
+     "sub-section (1)",
+     "sub-section (4)",
+     "sub-section (5)"
+    ],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "19",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/985c11f7-a522-437b-81d4-02649e6dce3b",
+    "section_title": "Rights and duties of allottees.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 19 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "sub-section (3)",
+     "sub-section (4)",
+     "sub-section (7)",
+     "sub-section (10)"
+    ],
+    "omitted_units": [
+     "sub-section (1)",
+     "sub-section (2)",
+     "sub-section (5)",
+     "sub-section (6)",
+     "sub-section (8)",
+     "sub-section (9)",
+     "sub-section (11)"
+    ],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "32",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/3e9272a1-7f78-40ed-a6a6-3ddc7763864e",
+    "section_title": "Functions of Authority for promotion of real estate sector.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 32 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "clause (a)",
+     "clause (b)",
+     "clause (c)",
+     "clause (d)",
+     "clause (f)",
+     "clause (g)",
+     "clause (i)",
+     "clause (j)",
+     "the opening and closing words of the operative text"
+    ],
+    "omitted_units": [
+     "clause (e)",
+     "clause (h)"
+    ],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "Specific Relief Act, 1963",
+    "section": "22",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/8e12dd85-629a-4550-abd8-3cc4fc48e1d8",
+    "section_title": "Power to grant relief for possession, partition, refund of earnest money, etc.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 22 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)",
+     "sub-section (3)"
+    ],
+    "omitted_units": [],
+    "footnotes": [
+     "^1. Subs. by Act 52 of 1964, s. 3, and the Second Schedule, for made to (w.e.f. 29-12-1964)."
+    ],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "54",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/73996ee2-4e0e-43ce-9067-5c1b9ac4b52e",
+    "section_title": "Effect of default as to that promise which should be first performed, in contract consisting of reciprocal promises.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 54 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [
+     "Illustration (a)",
+     "Illustration (b)",
+     "Illustration (c)",
+     "Illustration (d)"
+    ],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "18",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/0b000f69-17c4-465e-a7e0-cad878af1f02",
+    "section_title": "Return of amount and compensation.",
+    "from_plan": true,
+    "origin": "word_match",
+    "note": "Section 18 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)"
+    ],
+    "omitted_units": [
+     "sub-section (3)"
+    ],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "181",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/0127a621-51ac-4d82-9594-c77e648786d2",
+    "section_title": "Apportionment of relief or compensation obtained by such suits.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 181 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "55",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/8ee89645-2e7e-4271-817d-0d96631ccbd6",
+    "section_title": "Effect of failure to perform at fixed time, in contract in which time is essential.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 55 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [
+     "State amendments"
+    ],
+    "footnotes": [
+     "^1. C.f. ss. 62 and 63, infra."
+    ],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "73",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/c7db8712-e6b6-4ece-893a-1937cf76bbcd",
+    "section_title": "Compensation for loss or damage caused by breach of contract.",
+    "from_plan": true,
+    "origin": "word_match",
+    "note": "Section 73 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [
+     "Illustration (a)",
+     "Illustration (b)",
+     "Illustration (c)",
+     "Illustration (d)",
+     "Illustration (e)",
+     "Illustration (f)",
+     "Illustration (g)",
+     "Illustration (h)",
+     "Illustration (i)",
+     "Illustration (j)",
+     "Illustration (k)",
+     "Illustration (l)",
+     "Illustration (m)",
+     "Illustration (n)",
+     "Illustration (o)",
+     "Illustration (p)",
+     "Illustration (q)",
+     "Illustration (r)"
+    ],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "40",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/03b0e878-4424-4b0c-9a2f-5d2af464f9b0",
+    "section_title": "Recovery of interest or penalty or compensation and enforcement of order, etc.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 40 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "sub-section (1)"
+    ],
+    "omitted_units": [
+     "sub-section (2)"
+    ],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "Specific Relief Act, 1963",
+    "section": "8",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "51",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "76",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "3",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   }
+  ],
+  "limitations": [
+   "The statutory text comes from India Code and is not legally verified. Whether it is currently in force, and whether it applies to the user's facts, is not established.",
+   "Automatic checks confirm that every quoted passage is official text that was retrieved. They cannot confirm that a statement interprets it correctly. A lawyer should check each statement against its passage.",
+   "Facts not given that could change the answer: Exact date of payment and promised possession date. | Whether the project is RERA-registered. | Whether any notice of breach was served to the developer. | Terms of the contract regarding interest on delayed possession. | Whether the buyer has already filed any complaint with consumer forums or RERA.",
+   "The sections were chosen by shared words, because the model could not choose them from the Acts' own lists of sections (The model provider refused the request as too large. No statutory text was removed to make it fit). Relevant sections are more likely to be missing.",
+   "The Indian Contract Act, 1872 has 268 sections. Only the 51 that seem closest to the question were considered. Another one may matter.",
+   "No section was chosen from the list of sections of: The Consumer Protection Act, 2019.",
+   "The Specific Relief Act, 1963: not read, because the layout could not be split safely into entries. It may matter: THE SCHEDULE (https://indiacode.gov.in/server/api/core/bitstreams/fbb759a9-91e3-4d4a-8d1c-b5317bd3c406/content)",
+   "Only part of a section was reviewed. Not reviewed: Specific Relief Act, 1963, s. 28: sub-sections (1), (4), (5).",
+   "Only part of a section was reviewed. Not reviewed: Real Estate (Regulation and Development) Act, 2016, s. 19: sub-sections (1), (2), (5), (6), (8), (9), (11).",
+   "Only part of a section was reviewed. Not reviewed: Real Estate (Regulation and Development) Act, 2016, s. 32: clauses (e), (h).",
+   "Only part of a section was reviewed. Not reviewed: Indian Contract Act, 1872, s. 54: Illustrations (a)-(d).",
+   "Only part of a section was reviewed. Not reviewed: Real Estate (Regulation and Development) Act, 2016, s. 18: sub-section (3).",
+   "Only part of a section was reviewed. Not reviewed: Indian Contract Act, 1872, s. 55: State amendments.",
+   "Only part of a section was reviewed. Not reviewed: Indian Contract Act, 1872, s. 73: Illustrations (a)-(r).",
+   "Only part of a section was reviewed. Not reviewed: Real Estate (Regulation and Development) Act, 2016, s. 40: sub-section (2)."
+  ],
+  "outcome": "WARNING",
+  "withheld": []
+ },
+ "status": "completed",
+ "failed_step": null,
+ "error": null,
+ "failure": null,
+ "statute_lookups": 10
+}

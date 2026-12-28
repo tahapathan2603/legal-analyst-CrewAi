@@ -1,0 +1,264 @@
+{
+ "id": "0535a40e-6dd2-47fb-b9b3-0317ae66a684",
+ "query": "Someone treated me unfairly and caused me financial loss. Can I take legal action?",
+ "clarifications": "",
+ "proceed_without_clarification": false,
+ "facts": {
+  "enough": false,
+  "reason": "The query does not say how the people involved are connected or what happened.",
+  "missing": [
+   "how the people involved are connected",
+   "what happened"
+  ]
+ },
+ "clarification": {
+  "query": "Someone treated me unfairly and caused me financial loss. Can I take legal action?",
+  "questions": [
+   "Who is the other person or organisation to you? For example your employer, landlord, a relative, or someone you bought from, sold to or lent money to.",
+   "What exactly happened? Say what was agreed or expected, and what they did or refused to do.",
+   "When did it happen, and is anything about it in writing?"
+  ],
+  "known_facts": [
+   "Someone treated me unfairly and caused me financial loss."
+  ],
+  "message": "There is not enough information to tell which law to research, so nothing was looked up. Answer what you can and run the query again with the added facts, or choose to go ahead without them."
+ },
+ "plan": {
+  "original_query": "Someone treated me unfairly and caused me financial loss. Can I take legal action?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "User did not specify any jurisdiction or location.",
+  "areas_of_law": [
+   "Civil law",
+   "Contract law",
+   "Consumer law",
+   "Tort law"
+  ],
+  "facts_provided": [
+   "Someone treated me unfairly and caused me financial loss."
+  ],
+  "assumptions": [
+   "Assume Indian jurisdiction for analysis.",
+   "Assume the unfair treatment is a civil matter rather than a criminal offence."
+  ],
+  "information_gaps": [
+   "Nature of the relationship between the parties (e.g., contract, consumer, employment).",
+   "Specific facts describing how the unfair treatment occurred.",
+   "Whether any written agreement or terms exist between the parties.",
+   "Exact amount of financial loss suffered.",
+   "Any communications or notices exchanged regarding the dispute.",
+   "Whether any criminal complaint has already been filed.",
+   "Applicable state law if the matter is governed by a specific Indian state."
+  ],
+  "key_facts": {
+   "relationship": null,
+   "event": "treated me unfairly and caused me financial loss",
+   "topic": "legal action"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "What legal causes of action are available for unfair treatment resulting in financial loss?",
+    "why_it_matters": "Identifies the appropriate legal pathway for the claimant."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What elements must be proven to establish a claim for financial loss due to unfair treatment under Indian law?",
+    "why_it_matters": "Determines the evidentiary burden and viability of the claim."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "What remedies (e.g., damages, injunctions) are available for such a claim?",
+    "why_it_matters": "Helps assess the potential relief the claimant can obtain."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "Are there specific statutes that may apply to unfair treatment causing financial loss?",
+    "why_it_matters": "Guides statutory research and possible statutory causes of action."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "What limitation period applies to filing a civil claim for financial loss due to unfair treatment?",
+    "why_it_matters": "Ensures the claim is brought within the permissible time frame."
+   }
+  ],
+  "key_concepts": [
+   "unfair treatment",
+   "financial loss",
+   "civil liability",
+   "tort",
+   "contract breach",
+   "consumer protection",
+   "misrepresentation",
+   "negligence",
+   "damages",
+   "remedies"
+  ],
+  "provision_leads": [
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 73 deals with compensation for loss or damage caused by breach of contract, which may be relevant if the unfair treatment involves a contractual relationship."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Provides protection against unfair trade practices and may offer a cause of action for consumers suffering financial loss."
+   },
+   {
+    "act": "Indian Penal Code, 1860",
+    "section": "420",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "Section 420 addresses cheating, which could be relevant if the unfair treatment involved fraudulent deception causing loss."
+   },
+   {
+    "act": "Competition Act, 2002",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "Covers unfair trade practices that may affect competition and could be invoked in certain unfair treatment scenarios."
+   },
+   {
+    "act": "Indian Evidence Act, 1872",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Sets out evidentiary rules necessary to prove financial loss and unfair treatment."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "Identify the possible civil causes of action in India for a claim based on unfair treatment leading to financial loss.",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Determine the legal elements required to establish a claim for financial loss due to unfair treatment under Indian law.",
+    "related_issue_ids": [
+     "I2"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What remedies (damages, injunctions, specific performance) are available for such claims?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Which specific statutes in India may provide a cause of action for unfair treatment causing financial loss?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "What is the limitation period for filing civil claims for financial loss due to unfair treatment in India?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ },
+ "resolved_acts": [
+  {
+   "requested": "Indian Contract Act, 1872",
+   "status": "matched",
+   "act": {
+    "title": "The Indian Contract Act, 1872",
+    "act_id": "AC_CEN_3_20_00035_187209_1523268996428"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "Consumer Protection Act, 2019",
+   "status": "matched",
+   "act": {
+    "title": "The Consumer Protection Act, 2019",
+    "act_id": "AC_CEN_21_44_00007_201935_1596441164903"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "Indian Penal Code, 1860",
+   "status": "name_not_matched",
+   "act": null,
+   "replaced_by": [],
+   "candidates": [],
+   "note": "No central Act in India Code's list of 26 December 2026 was matched to this name."
+  },
+  {
+   "requested": "Competition Act, 2002",
+   "status": "matched",
+   "act": {
+    "title": "The Competition Act, 2002",
+    "act_id": "AC_CEN_22_29_00005_200312_1517807324781"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "Indian Evidence Act, 1872",
+   "status": "name_not_matched",
+   "act": null,
+   "replaced_by": [],
+   "candidates": [],
+   "note": "No central Act in India Code's list of 26 December 2026 was matched to this name."
+  }
+ ],
+ "retrieval": null,
+ "findings_diagnostics": [],
+ "findings": null,
+ "status": "needs_clarification",
+ "failed_step": null,
+ "error": null,
+ "failure": null,
+ "statute_lookups": 0
+}

@@ -1,0 +1,38 @@
+{
+ "id": "cd13d8e7-408c-402a-ad64-51d684dcc244",
+ "query": "Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?",
+ "clarifications": "",
+ "proceed_without_clarification": false,
+ "facts": null,
+ "clarification": null,
+ "plan": null,
+ "resolved_acts": [],
+ "retrieval": null,
+ "findings_diagnostics": [],
+ "findings": null,
+ "status": "failed",
+ "failed_step": "analyse_query",
+ "error": "Query Analyst failed: The model provider's daily allowance or the account's credit is used up. Retrying now cannot work. The provider says to try again from about 18:52 on 28 December. (Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 195481, Requested 5354. Please try again in 6m0.72s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}})",
+ "failure": {
+  "kind": "quota_exhausted",
+  "step": "analyse_query",
+  "explanation": "The model provider's daily allowance or the account's credit is used up. Retrying now cannot work. The provider says to try again from about 18:52 on 28 December.",
+  "original_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 195481, Requested 5354. Please try again in 6m0.72s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+  "can_retry_later": true,
+  "retry_after_seconds": 361.0,
+  "calls": [
+   {
+    "step": "analyse_query",
+    "outcome": "quota_exhausted",
+    "reused": false,
+    "spaced_seconds": 0.0,
+    "status_code": 429,
+    "waited_seconds": 0.0,
+    "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 195481, Requested 5354. Please try again in 6m0.72s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+   }
+  ],
+  "completed_steps": [],
+  "evidence_retrieved": []
+ },
+ "statute_lookups": 0
+}

@@ -7,7 +7,7 @@ Offline tests are in tests/test_legal_research_flow.py.
 Run from the project root:
     .venv/bin/python -m scripts.run_legal_research_flow                     # default query
     .venv/bin/python -m scripts.run_legal_research_flow "your legal question"
-Options: --facts TEXT, --proceed-anyway, --old-search (keyword search instead of the choice), --save-state FILE (final flow state as JSON),
+Options: --facts TEXT, --proceed-anyway, --save-state FILE (final flow state as JSON),
          --fresh (do not use saved answers), --verbose
 Exit code: 0 findings, 1 failed, 2 more facts needed.
 """
@@ -19,7 +19,6 @@ from pathlib import Path
 
 from scripts.run_legal_researcher import (
     DEFAULT_QUERY,
-    show_discovery,
     show_findings,
     show_plan,
     show_questions,
@@ -48,7 +47,6 @@ def main() -> int:
     parser.add_argument("query", nargs="?", default=DEFAULT_QUERY)
     parser.add_argument("--facts", default="", help="Facts to add to the query, e.g. answers to the questions asked")
     parser.add_argument("--proceed-anyway", action="store_true", help="Research even if the facts are insufficient")
-    parser.add_argument("--old-search", action="store_true", help="Find sections by keyword search, as before Phase 10.3")
     parser.add_argument("--save-state", type=Path)
     parser.add_argument("--fresh", action="store_true", help="Ask the model again instead of using a saved answer")
     parser.add_argument("--verbose", action="store_true")
@@ -56,7 +54,7 @@ def main() -> int:
     if args.fresh:
         os.environ["LLM_CACHE"] = "fresh"
 
-    flow = LegalResearchFlow(verbose_agents=args.verbose, use_picker=False if args.old_search else None)
+    flow = LegalResearchFlow(verbose_agents=args.verbose)
     print(f"=== Legal Research Flow (state id {flow.state.id})\n  query: {args.query}")
     started = time.perf_counter()
     try:
@@ -74,19 +72,9 @@ def main() -> int:
     if state.plan:
         print("\n  RESEARCH PLAN (from analyse_query)")
         show_plan(state.plan)
-    if state.picker_problem:
-        print(f"\n  SECTIONS COULD NOT BE CHOSEN FROM THE CONTENTS LISTS: {state.picker_problem}")
-    if state.discovery or state.discovery_error:
-        print("\n  INDIA CODE DISCOVERY (from discover_provisions)")
-        if state.discovery:
-            show_discovery(state.discovery)
-        if state.discovery_error:
-            print(f"    ERROR: {state.discovery_error}")
     if state.retrieval:
-        print("\n  STATUTE RETRIEVAL (from retrieve_provisions, code only)")
+        print("\n  SECTIONS (from choose_sections)")
         show_retrieval(state.retrieval)
-        for check in state.section_checks:
-            print(f"    section check: {check.act_name}, s.{check.section}: {check.outcome} | {check.message}")
     if state.findings:
         print("\n  RESEARCH FINDINGS (from research_plan)")
         show_findings(state.findings)

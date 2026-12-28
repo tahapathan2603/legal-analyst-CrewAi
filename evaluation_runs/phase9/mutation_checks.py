@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 F, R, E = "src/guardrails/research_findings.py", "src/guardrails/findings_review.py", "src/config/llm_errors.py"
 S = "src/legislation/schedules.py"
-Q, I = "src/tasks/retrieval_queue.py", "src/tools/india_code_index.py"
+N, I = "src/tasks/source_notes.py", "src/tools/india_code_index.py"
 P, L = "src/tasks/section_picker.py", "src/flows/legal_research_flow.py"
 K, C = "src/tasks/fact_check.py", "src/guardrails/conditions.py"
 D = "src/config/llm_requests.py"
@@ -38,7 +38,7 @@ MUTATIONS = {
     "'...' in the middle of a quote ignored": (F, 'text = re.sub(r"^\\s*\\.{3,}|\\.{3,}\\s*$", " ", text)', 'text = re.sub(r"\\.{3,}", " ", text)'),
     "contradicted absence claim in a finding kept": (R, 'if found := contradiction(" ".join([answer.statement, *conditions]), lookups):', "if found := None:"),
     "contradicted absence claim in a gap kept": (R, "refused = contradiction(gap, about, evidence)", "refused = None"),
-    "final evidence check skipped": ("src/tasks/legal_research.py", "if problems := find_evidence_problems(draft, plan, evidence, discovered):", "if problems := []:"),
+    "final evidence check skipped": ("src/tasks/legal_research.py", "if problems := find_evidence_problems(draft, plan, evidence):", "if problems := []:"),
     "invented source URL accepted": (F, "elif p.source_url != actual.source_url:", "elif False:"),
     "footnotes left out of the report": (F, "footnotes=list(shown.result.footnotes) if shown is not None else [],", ""),
     "daily quota retried": (E, "if failure.kind not in RETRYABLE or", "if failure.kind not in RETRYABLE | {'quota_exhausted'} or"),
@@ -49,10 +49,7 @@ MUTATIONS = {
     "insufficient facts ignored": ("src/flows/legal_research_flow.py", 'return "clarify" if stop else "research"', 'return "research"'),
     "partial repeal read as a replacement": (I, r're.search(r"\b(?:of|in|under|to)\s+(?:the\s+)?$", opening[:m.start()], re.IGNORECASE)', "False"),
     "later mention read as a repeal": (I, "maxsplit=1, flags=re.IGNORECASE)[0]", "maxsplit=1, flags=re.IGNORECASE) and text"),
-    "one of several replacements chosen": ("src/tasks/provision_discovery.py", "if len(found) == 1 and", "if found and"),
-    "wrong title no longer ranks last": (Q, 'support = {"verified": VERIFIED, "mismatch": WRONG_TITLE}.get(outcome, SUGGESTED_ONLY)', 'support = {"verified": VERIFIED}.get(outcome, SUGGESTED_ONLY)'),
-    "unmatched Act left out of the report": (Q, "for name in reversed(unmatched.values()):", "for name in ():"),
-    "failed name lookup stated as law": (Q, "This does not show that the Act does not exist or is not in force.", "The Act is not in force."),
+    "failed name lookup stated as law": (N, "This does not show that the Act does not exist or is not in force.", "The Act is not in force."),
     "analyst's form sent twice": ("src/tasks/query_analysis.py", "        response_model=ResearchPlan,\n", ""),
     "the word null taken as a section": ("src/schemas/research_plan.py", 'in ("", "null", "none", "n/a")', 'in ()'),
     "sections of the wrong Act counted": ("evaluation/score.py", "return _act(act), section.upper()", "return '', section.upper()"),
@@ -63,18 +60,23 @@ MUTATIONS = {
     "footnote read as law": (S, "if _FOOTNOTE.match(line):", "if False:"),
     "repeated headings read as law": (S, "if columns and (n :=", "if False and (n :="),
     "old copy not marked": ("src/legislation/store.py", 'update={"stale": True}', "update={}"),
-    "Schedule not read, not reported": (Q, "for group in not_read.values():", "for group in ():"),
-    "Schedule entry's origin lost": (F, 'origin = shown.result.selected_by', "pass"),
+    "Schedule not read, not reported": (N, "for group in not_read.values():", "for group in ():"),
+    "Schedule entry's origin lost": (F, 'return result.selected_by', 'return "other"'),
     "made-up section id accepted": (P, "if pick_id not in known or qid not in order:", "if pick_id.split('-')[0] not in {a.key for a in contents}:"),
     "section the user named not read": (P, "for i in sorted(user_explicit_leads(plan)):", "for i in ():"),
     "old Act's number used in its replacement": (P, "if act is None or lookup_key(act.plan_act, None) != lookup_key(act.name, None):", "if act is None:"),
     "one of two replacements chosen for the list": (P, "if len(found) == 1:", "if found:"),
     "sections over the limit not named": (P, "            skipped.append(SkippedLookup(act_name=p.act_name", "            [].append(SkippedLookup(act_name=p.act_name"),
-    "failed choice stops the run": (L, "        except LLMStopped as stopped:\n            problem =", "        except ZeroDivisionError as stopped:\n            problem ="),
-    "error while choosing stops the run": (L, "        except Exception as error:\n            problem =", "        except ZeroDivisionError as error:\n            problem ="),
-    "failed choice not reported": (L, "+ self._picker_limitations()", ""),
-    "unread Act not reported": (Q, "for name, why in picker.unread_acts.items() if name not in found]", "for name, why in ()]"),
-    "shortened list not reported": (Q, "for title, total in picker.shortened.items()]", "for title, total in ()]"),
+    "failed choice stops the run": (P, "    except LLMStopped as stopped:\n        problem =", "    except ZeroDivisionError as stopped:\n        problem ="),
+    "failed choice not reported": (N, 'if picker.problem and picker.chosen_by == "words":', "if False:"),
+    "choice by words passed off as the model's": (P, 'update={"chosen_by": "words", "problem": problem}', 'update={"problem": problem}'),
+    "empty choice by the model accepted": (P, "        if run.results:\n            return run", "        return run"),
+    "nothing could be read, not reported": (N, "    elif picker.problem:", "    elif False:"),
+    "section never read reported as looked up": (F, "        if key not in recorded:\n", "        if False:\n"),
+    "section that was read left out of the report": (F, "if not lookup.names & reported_lookups:", "if False:"),
+    "analyst's guess taken for the user's section": (P, "for i in sorted(user_explicit_leads(plan)):", "for i in [i for i, l in enumerate(plan.provision_leads) if l.section]:"),
+    "unread Act not reported": (N, "for name, why in picker.unread_acts.items() if name not in found]", "for name, why in ()]"),
+    "shortened list not reported": (N, "for title, total in picker.shortened.items()]", "for title, total in ()]"),
     "used-up day on SambaNova retried": (E, "or _day_used_up(chain) or", "or"),
     "key without a known prefix saved": (E, "for key in configured_keys():", "for key in ():"),
     "missing key falls back to Groq": ("src/config/settings.py", 'if not api_key or api_key.startswith("your_"):', "if False:"),
@@ -92,7 +94,6 @@ MUTATIONS = {
     "changeable figure not flagged": (R, "if power := changeable_figure(quoted):", "if power := None:"),
     "'the law has no such rule' not flagged": (R, "if any(c.general and c.topic and _NAMES_LAW", "if any(False and _NAMES_LAW"),
     "made-up condition not flagged": (R, "if (words := telling(condition)) and not in_text.intersection(words):", "if False:"),
-    "weak hits compete with strong ones": (Q, "for tier in ([c for c in candidates if c[3]], [c for c in candidates if not c[3]]):", "for tier in (list(candidates),):"),
 }
 
 

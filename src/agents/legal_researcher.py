@@ -1,14 +1,13 @@
 """Legal Researcher agent: analyses retrieved statutory text against a research plan.
 
 It no longer retrieves anything. Which provisions are looked up is decided and
-done by code (src/tasks/retrieval_queue.py) with the statute_retrieval tool;
+done before it runs (src/tasks/section_picker.py);
 the researcher receives the exact results and turns them into findings.
 """
 
 from crewai import LLM, Agent
 
 from src.config.llm import get_llm
-from src.tasks.retrieval_queue import MAX_RETRIEVALS  # noqa: F401  (re-exported for callers)
 
 
 def create_legal_researcher(llm: LLM | None = None, verbose: bool = False) -> Agent:

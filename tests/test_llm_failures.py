@@ -19,10 +19,8 @@ from src.config.llm_errors import (
 )
 from src.flows.legal_research_flow import LegalResearchFlowError
 from src.tasks.legal_research import run_legal_research
-from tests.test_legal_research_flow import make_flow
-from tests.test_legal_researcher import fake_fetch, final, findings_dict, s74_plan  # noqa: F401
-from src.tools.statute_retrieval_tool import StatuteRetrievalTool
-from tests.test_statute_retrieval import mock_client
+from tests.acts import lead, make_flow, read_sections, with_leads
+from tests.test_legal_researcher import ScriptedLLM, final, findings_dict, s74_plan  # noqa: F401
 
 FAKE_KEY = "gsk_" + "notarealkey123456"
 DAILY = ("Rate limit reached for model `openai/gpt-oss-120b` in organization `org_abc123` service tier `on_demand` on "
@@ -168,16 +166,12 @@ def groq(monkeypatch):
     (500, "internal", "server_error", 3),
 ])
 def test_the_real_client_stops_cleanly(groq, s74_plan, status, message, kind, requests):  # noqa: F811
-    from src.schemas.retrieval import LookupOutcome, RetrievalRun
-    from src.tasks.retrieval_queue import build_retrieval_queue
-    queue = build_retrieval_queue(s74_plan)
-    run = RetrievalRun(queue=queue, outcomes=[LookupOutcome(lookup=queue.lookups[0],
-                                                            result=fake_fetch(s74_plan.provision_leads[0].act, "74"))])
+    run = read_sections(s74_plan)
     groq.status, groq.message, groq.requests = status, message, 0
 
     def go():
         try:
-            run_legal_research(create_legal_researcher(), s74_plan, retrieval=run)
+            run_legal_research(create_legal_researcher(), s74_plan, run)
         except LLMStopped as stopped:
             return stopped
     stopped = finishes(go, 30)
@@ -218,21 +212,22 @@ def test_crewais_repeats_of_an_empty_answer_are_recorded(groq, monkeypatch, s74_
 
 
 def test_the_flow_ends_with_a_failure_report(s74_plan, waits):  # noqa: F811
-    flow, llm, tool = make_flow([s74_plan, ApiError(429, DAILY)])
+    flow, llm = make_flow([s74_plan, ApiError(429, DAILY)])
     with pytest.raises(LegalResearchFlowError):
         flow.kickoff(inputs={"query": s74_plan.original_query})
     f = flow.state.failure
     assert (f.kind, f.step, f.can_retry_later) == ("quota_exhausted", "research_plan", True)
     assert f.retry_after_seconds == pytest.approx(1036.8) and waits == []
-    assert f.completed_steps == ["analyse_query", "discover_provisions", "retrieve_provisions"]
+    assert f.completed_steps == ["analyse_query", "choose_sections"]
     assert len(f.evidence_retrieved) == 1 and f.evidence_retrieved[0].endswith("s. 74")
-    assert [(c.step, c.outcome) for c in f.calls] == [("analyse_query", "ok"), ("research_plan", "quota_exhausted")]
+    assert [(c.step, c.outcome) for c in f.calls] == [
+        ("analyse_query", "ok"), ("pick_sections", "ok"), ("research_plan", "quota_exhausted")]
     assert "tokens per day" in f.original_error and "org_abc123" not in flow.state.model_dump_json()
     assert flow.state.retrieval is not None and flow.state.findings is None
 
 
 def test_an_analyst_failure_is_reported_too(s74_plan):  # noqa: F811
-    flow, llm, tool = make_flow([ApiError(503, "down")])
+    flow, llm = make_flow([ApiError(503, "down")] * 9)
     with pytest.raises(LegalResearchFlowError):
         flow.kickoff(inputs={"query": s74_plan.original_query})
     f = flow.state.failure
@@ -244,9 +239,20 @@ def test_a_first_answer_survives_a_failed_second_request(s74_plan):  # noqa: F81
     data = findings_dict()
     data["question_results"][1].update(status="answered", unanswered_reason=None, findings=[
         {"statement": "Courts decide.", "act_name": "x", "section": "1", "supporting_excerpt": "nowhere to be found at all"}])
-    from tests.test_legal_researcher import ScriptedLLM
     agent = create_legal_researcher(llm=ScriptedLLM([final(data), ApiError(429, DAILY)]))
-    run = run_legal_research(agent, s74_plan, tool=StatuteRetrievalTool(http_client=mock_client()))
+    run = run_legal_research(agent, s74_plan, read_sections(s74_plan))
     assert run.findings.question_results[0].findings and not run.findings.question_results[1].findings
     assert [a.outcome for a in run.diagnostics] == ["partly_accepted", "failed"]
     assert any("this report uses the first answer" in l for l in run.findings.limitations)
+
+
+def test_a_used_up_day_while_choosing_leaves_the_choice_to_code(rera_plan, waits):
+    """The run goes on: the sections are read without the model, and the report will say so."""
+    plan = with_leads(rera_plan, [lead()])  # no section named, so only a choice can give text
+    flow, llm = make_flow([plan, ApiError(429, DAILY), ApiError(429, DAILY)], read=None)
+    with pytest.raises(LegalResearchFlowError):
+        flow.kickoff(inputs={"query": plan.original_query})
+    f = flow.state.failure
+    assert f.step == "research_plan" and [(c.step, c.outcome) for c in f.calls] == [
+        ("analyse_query", "ok"), ("pick_sections", "quota_exhausted"), ("research_plan", "quota_exhausted")]
+    assert flow.state.retrieval.picker.chosen_by == "words" and f.evidence_retrieved and waits == []

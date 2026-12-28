@@ -5,28 +5,26 @@ articles 1 to 114 were compared by eye with the official PDF.
 """
 
 import json
-from datetime import UTC, datetime, timedelta
+from datetime import timedelta
 from pathlib import Path
 
 import httpx
 import pytest
 
-from src.flows.legal_research_flow import LegalResearchFlow
 from src.guardrails.findings_review import passage_index
 from src.guardrails.research_findings import find_evidence_problems
 from src.legislation.registry import build_registry, saved_registry
 from src.legislation.resolver import resolve_act, resolve_plan_acts
-from src.legislation.schedules import is_repealed, pick_entries, plan_words, schedule_evidence, split_schedule
-from src.legislation.store import ActSchedules, ActStore, StoredSchedule, StoreUnavailable
-from src.schemas.discovery import ActReplacement
+from src.legislation.schedules import is_repealed, pick_entries, split_schedule
+from src.legislation.store import ActStore, StoredSchedule, StoreUnavailable
 from src.schemas.research_plan import ResearchPlan
+from src.schemas.retrieval import ActReplacement
 from src.tasks.legal_research import recorded_evidence, render_evidence
-from src.tasks.provision_discovery import _words
-from src.tasks.retrieval_queue import retrieval_limitations, retrieve_for_plan
+from src.tasks.search_words import _words
+from src.tasks.source_notes import source_notes
 from src.tools.india_code import _LookupFailed, find_act, search_all
-from tests.test_flow_discovery import offline_discover, rera_plan  # noqa: F401
-from tests.test_india_code_index import FakeIndex, tool
-from tests.test_legal_research_flow import FlowLLM
+from tests.acts import Store, make_flow, rera_findings
+from tests.helpers import scripted_answer
 
 FIXTURES = Path(__file__).parent / "fixtures"
 LIMITATION = (FIXTURES / "india_code" / "limitation_schedule.txt").read_text(encoding="utf-8")
@@ -306,17 +304,6 @@ def test_words_that_describe_every_entry_pick_nothing(articles):
 # --- A Schedule entry as evidence ----------------------------------------------------------
 
 
-class FakeStore(ActStore):
-    def __init__(self, *schedules, fail=False, stale=False):
-        self._schedules, self._fail, self._stale = schedules, fail, stale
-
-    def schedules(self, act_id):
-        if self._fail:
-            raise StoreUnavailable("India Code did not answer usefully (ConnectError).")
-        return ActSchedules(act_id=act_id, retrieved_at=datetime(2026, 12, 1, tzinfo=UTC), stale=self._stale,
-                            schedules=list(self._schedules))
-
-
 def schedule(text=LIMITATION, title="THE SCHEDULE"):
     return StoredSchedule(title=title, text=text, source_url="https://item", pdf_url="https://pdf")
 
@@ -331,20 +318,32 @@ def loan():
     return plan, resolved
 
 
-def test_q05_is_shown_the_article_on_money_lent(loan):
+def choose(loan, *schedules, model_answers=True, **store):
+    """The run when the model picks article 19, or (model_answers=False) cannot be reached."""
+    from src.config.llm_errors import LLMCallBudget
+    from src.legislation.store import StoredSection
+    from src.tasks.section_picker import choose_sections
+    from tests.test_legal_researcher import ScriptedLLM
+
+    bar = StoredSection(number="3", title="Bar of limitation.", text="Every suit instituted after the prescribed period shall be dismissed.",
+                        footnotes=[], marked_repealed=False, source_url="https://item/3")
     plan, resolved = loan
-    run = retrieve_for_plan(plan, tool(), store=FakeStore(schedule()), resolved=resolved)
-    assert run.lookups_made == 0  # it uses none of the five lookups
-    evidence = recorded_evidence(plan, run.results, retrieval=run)
-    prompt = render_evidence(evidence)
-    assert "SCHEDULE 1: Limitation Act, 1963, Schedule, article " in prompt
+    llm = ScriptedLLM([], read=("S1-19",)) if model_answers else ScriptedLLM(["not json"], read=None)
+    return choose_sections(plan, resolved, Store({LIM_ID: [bar]}, schedules=schedules, **store), LLMCallBudget(), llm=llm)
+
+
+@pytest.mark.parametrize("model_answers, how", [(True, "chosen by the model"), (False, "picked by shared words")])
+def test_q05_is_shown_the_article_on_money_lent(loan, model_answers, how):
+    run = choose(loan, schedule(), model_answers=model_answers)
+    prompt = render_evidence(recorded_evidence(loan[0], run.results))
+    assert "Limitation Act, 1963, Schedule, article 19" in prompt
     assert "19. For money payable for money lent. Three years. When the loan is made." in prompt
     assert "columns: Description of suit Period of limitation Time from which period begins to run" in prompt
     [found] = [r for r in run.results if r.section_number == "Schedule, article 19"]
     assert (found.source_type, found.act_id, found.web_url) == ("schedule", LIM_ID, "https://pdf")
     assert "Compare it with the official PDF" in found.limitations[0]
-    note = " ".join(retrieval_limitations(None, run))
-    assert "has 137 articles. Only articles 19, 21, " in note and "Another may fit the facts better: https://pdf" in note
+    note = " ".join(source_notes(run))
+    assert "has 137 articles. Only article" in note and how in note and "Another may fit the facts better: https://pdf" in note
 
 
 def test_a_finding_from_a_schedule_passes_the_checks_and_a_changed_period_does_not(loan):
@@ -353,9 +352,8 @@ def test_a_finding_from_a_schedule_passes_the_checks_and_a_changed_period_does_n
     from src.schemas.research_findings import ResearcherAnswer
     from src.tasks.legal_research import provision_reports
 
-    plan, resolved = loan
-    run = retrieve_for_plan(plan, tool(), store=FakeStore(schedule()), resolved=resolved)
-    evidence = recorded_evidence(plan, run.results, retrieval=run)
+    plan, run = loan[0], choose(loan, schedule())
+    evidence = recorded_evidence(plan, run.results)
     [eid] = [i for i, (_, p) in passage_index(evidence).items() if p.text.startswith("19. ")]
 
     def draft(statement):
@@ -371,54 +369,40 @@ def test_a_finding_from_a_schedule_passes_the_checks_and_a_changed_period_does_n
     [finding] = good.question_results[0].findings
     assert (finding.section, finding.notes) == ("Schedule, article 19", [])
     provisions = attach_provenance(good, plan, evidence=evidence).provisions
-    assert {p.origin for p in provisions} == {"schedule_match"}
+    assert {p.origin for p in provisions} == {"section_picker"}
     wrong = draft("A suit for money lent must be brought within 12 years.")
     assert [n.code for n in wrong.question_results[0].findings[0].notes] == ["number_not_in_passage"]
 
 
-@pytest.mark.parametrize("store, words", [
-    (FakeStore(schedule("Some words without numbers.")), "The Limitation Act, 1963: not read"),
-    (FakeStore(schedule(None)), "not read"),
-    (FakeStore(schedule("1. Apples.\n2. Pears.\n3. Plums.")), "None shares enough words"),
-    (FakeStore(fail=True), "could not be checked"),
+@pytest.mark.parametrize("schedules, store, words", [
+    ([schedule("Some words without numbers.")], {}, "The Limitation Act, 1963: not read"),
+    ([schedule(None)], {}, "not read"),
+    ([schedule("1. Apples.\n2. Pears.\n3. Plums.")], {}, "None shares enough words"),
+    ([], {"no_schedules": True}, "could not be checked"),
 ])
-def test_a_schedule_that_gives_nothing_is_reported_with_the_reason(loan, store, words):
-    plan, resolved = loan
-    run = retrieve_for_plan(plan, tool(), store=store, resolved=resolved)
-    assert run.outcomes == []
-    [note] = retrieval_limitations(None, run)
-    assert words in note
+def test_a_schedule_that_gives_nothing_is_reported_with_the_reason(loan, schedules, store, words):
+    run = choose(loan, *schedules, **store)
+    assert not any(r.source_type == "schedule" for r in run.results)
+    assert len([n for n in source_notes(run) if words in n]) == 1
 
 
 def test_an_act_with_five_unread_schedules_gets_one_note(loan):
-    plan, resolved = loan
-    store = FakeStore(*(schedule("x", f"SCHEDULE {n}") for n in range(5)), schedule("Rep. by Act 1 of 1900."))
-    [note] = retrieval_limitations(None, retrieve_for_plan(plan, tool(), store=store, resolved=resolved))
+    run = choose(loan, *(schedule("x", f"SCHEDULE {n}") for n in range(5)), schedule("Rep. by Act 1 of 1900."))
+    [note] = [n for n in source_notes(run) if "SCHEDULE" in n]
     assert "SCHEDULE 0" in note and "SCHEDULE 4" in note
 
 
-def test_an_old_copy_says_so(loan):
-    plan, _ = loan
-    outcomes, _ = schedule_evidence(plan, {LIM_ID: ("Limitation Act, 1963", "The Limitation Act, 1963")},
-                                    FakeStore(schedule(), stale=True), 1)
-    assert "copy saved on 01 December 2026" in outcomes[0].result.limitations[0]
+def test_an_old_copy_of_a_schedule_says_so(loan):
+    [article] = choose(loan, schedule(), stale=True).results
+    assert "copy saved on 01 December 2026" in article.limitations[0]
 
 
 # --- The Flow ---------------------------------------------------------------------------------
 
 
-def test_the_flow_resolves_names_and_reports_schedules(rera_plan):  # noqa: F811
-    from tests.test_flow_discovery import happy_replies
-
-    flow = LegalResearchFlow(llm=FlowLLM(happy_replies(rera_plan)), statute_tool=tool(), discover=offline_discover(),
-                             index=FakeIndex(), store=FakeStore(schedule("no numbers")), suppress_flow_events=True)
+def test_the_flow_resolves_names_and_reports_schedules(rera_plan):
+    flow, _ = make_flow([rera_plan, scripted_answer(rera_findings())], store=Store(schedules=[schedule("no numbers")]))
     result = flow.kickoff(inputs={"query": rera_plan.original_query})
     assert flow.state.status == "completed"
     assert {r.status for r in flow.state.resolved_acts} == {"matched"}
     assert any("not read" in l and "https://pdf" in l for l in result.limitations)
-
-
-def test_a_flow_with_its_own_india_code_never_opens_the_live_store():
-    assert LegalResearchFlow(discover=offline_discover(), suppress_flow_events=True)._store() is None
-    assert LegalResearchFlow(statute_tool=tool(), suppress_flow_events=True)._store() is None
-    assert isinstance(LegalResearchFlow(suppress_flow_events=True)._store(), ActStore)

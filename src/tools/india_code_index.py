@@ -1,20 +1,14 @@
-"""Small questions to India Code that cost one request and save a wasted lookup.
+"""Which central Act says it repeals this one? One request to India Code, no LLM, read-only.
 
-  section_titles   what are sections 12, 14 and 15 of this Act actually about?
-                   (Phase 8: nearly every Consumer Protection Act number the analyst
-                   recalled was from the repealed 1986 Act.)
-  replacements     which central Act says it repeals this one? Read from the "Repeal
-                   and savings" sections of the Acts themselves, never from memory.
-
-No LLM. Read-only. A failed request is an IndexUnavailable, which callers record and
-carry on without: these answers improve the order of lookups, they are never evidence.
+Read from the "Repeal and savings" sections of the Acts themselves, never from memory.
+A failed request is an IndexUnavailable, which callers record and carry on without.
 """
 
 import re
 
 import httpx
 
-from src.schemas.discovery import ActReplacement
+from src.schemas.retrieval import ActReplacement
 from src.tools.india_code import (
     ITEM_URL,
     _escape_phrase,
@@ -26,9 +20,7 @@ from src.tools.india_code import (
     _without_year,
     html_to_text,
 )
-from src.tools.india_code_discovery import _SAFE_ACT_ID
 
-_SAFE_SECTION = re.compile(r"^\d+[A-Z]{0,3}$")
 YEAR_WITHIN_CHARS = 25  # "the Industrial Disputes Act, 1947 (14 of 1947)"
 
 
@@ -68,20 +60,6 @@ class IndiaCodeIndex:
         finally:
             if self._client is None:
                 client.close()
-
-    def section_titles(self, act_id: str, sections: list[str]) -> dict[str, str]:
-        """{section number: official title}, for those the Act has."""
-        wanted = [s for s in dict.fromkeys(s.upper() for s in sections) if _SAFE_SECTION.match(s)]
-        if not wanted or not _SAFE_ACT_ID.match(act_id):
-            return {}
-        items = self._items(f"dc.identifier.collection:SECTION AND dc.identifier.act_id:{act_id} "
-                            f"AND dc.identifier.section_number:({' OR '.join(wanted)})")
-        titles = {}
-        for item in items:
-            number = (_meta(item, "dc.identifier.section_number") or "").upper()
-            if _meta(item, "dc.identifier.act_id") == act_id and number in wanted:
-                titles[number] = _meta(item, "dc.title") or ""
-        return titles
 
     def replacements(self, act_name: str) -> list[ActReplacement]:
         """The central Acts whose repeal section lists `act_name`. None, one or several:

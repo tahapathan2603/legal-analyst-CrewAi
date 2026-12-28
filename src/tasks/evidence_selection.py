@@ -42,7 +42,7 @@ _BELONGS_TO_PREVIOUS = ("proviso", "exception", "explanation", "clause", "subcla
 
 
 def _term_pattern(term: str) -> re.Pattern[str]:
-    """As discovery matches: a term matches a word starting with it ('refund' matches
+    """A term matches a word starting with it ('refund' matches
     'refunds'), close to India Code's own light stemming."""
     return re.compile(rf"\b{re.escape(term)}\w*", re.IGNORECASE)
 

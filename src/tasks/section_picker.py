@@ -1,7 +1,8 @@
-"""Phase 10.3: choose sections from an Act's own contents list, not from memory.
+"""Choose sections from an Act's own contents list, not from memory. choose_sections() runs:
 
   load_contents     code   the plan's Acts, whole, from the store
-  pick_sections     LLM    one request: which titles matter for which question?
+  ask_picker        LLM    one request: which titles matter for which question?
+  picks_by_words    code   instead, if the model cannot answer: the sections sharing most words
   picked_retrieval  code   the chosen texts, as the retrieval run the later steps expect
 
 The model sees section numbers and titles, with one line of text for a few of them, and answers with ids from the
@@ -21,26 +22,27 @@ from crewai.llms.base_llm import BaseLLM
 from pydantic import BaseModel, Field
 
 from src.config.llm import get_llm
-from src.config.llm_errors import LLMCallBudget
+from src.config.llm_errors import EXPLANATIONS, LLMCallBudget, LLMStopped
 from src.guardrails.research_findings import lookup_key
 from src.guardrails.research_plan import user_explicit_leads
 from src.legislation.resolver import ResolvedAct, official_name
 from src.legislation.schedules import SplitSchedule, _label, _result, is_repealed, pick_entries, plan_words, split_schedule
 from src.legislation.store import ActSchedules, ActSections, ActStore, StoredSection, StoreUnavailable
-from src.schemas.discovery import ActReplacement, ScheduleNotice
 from src.schemas.research_plan import ResearchPlan
 from src.schemas.retrieval import (
+    ActReplacement,
     LookupOutcome,
     PickedSection,
     PickerRecord,
     QueuedLookup,
     RetrievalQueue,
     RetrievalRun,
+    ScheduleNotice,
     SkippedLookup,
 )
 from src.schemas.statute import StatuteRetrievalInput, StatuteRetrievalResult
-from src.tasks.provision_discovery import _words
-from src.tasks.retrieval_queue import NOT_MATCHED_MEANS
+from src.tasks.search_words import _words
+from src.tasks.source_notes import NOT_MATCHED_MEANS
 from src.tools.india_code import STANDARD_LIMITATIONS
 from src.tools.india_code_index import IndexUnavailable
 
@@ -50,6 +52,7 @@ NEIGHBOURS_OF = 10
 SCHEDULE_LIST = 25
 ENTRY_CHARS = 110
 MAX_PICKED = 10  # goes with TEXT_BUDGET_CHARS: more sections need more room (evaluation_runs/phase10_picker/REPORT.md)
+WORD_PICKS = 4  # sections per question when code has to choose
 MAX_HINTS = 12  # sections shown with a line of their text, over all Acts
 HINT_CHARS = 170
 _PRIORITY = {"high": 0, "medium": 1, "low": 2}
@@ -286,9 +289,23 @@ def accept_picks(plan: ResearchPlan, contents: Sequence[ActContents], picks: Sec
     return record.model_copy(update={"picked": list(chosen.values()), "not_on_the_list": list(dict.fromkeys(refused))})
 
 
-def pick_sections(llm: BaseLLM, plan: ResearchPlan, contents: Sequence[ActContents], record: PickerRecord,
-                  calls: LLMCallBudget) -> PickerRecord:
-    return accept_picks(plan, contents, ask_picker(llm, plan, contents, calls), record)
+def picks_by_words(plan: ResearchPlan, contents: Sequence[ActContents]) -> SectionPicks:
+    """Without the model: for each question the sections, of all Acts together, that share
+    the most words with it. Schedule entries that match the plan are read too, as supporting."""
+    act_of = {id(s): act for act in contents for s in act.offered}
+    sections = [s for act in contents for s in act.offered]
+    entries = []
+    for act in contents:
+        ids = {(k, n): i for i, k, n, _ in act.entries}
+        for k, split in act.split.items():
+            entries += [ids[k, e.number] for e in pick_entries(split, plan_words(plan, act.plan_act)) if (k, e.number) in ids]
+    picks = []
+    for n, q in enumerate(plan.research_questions):
+        words = _word_stems(_words(q.question, set()))
+        best = rank_sections(sections, words)[:WORD_PICKS] if words else []
+        picks.append(QuestionPicks(question_id=q.question_id, core=[f"{act_of[id(s)].key}-{s.number}" for s in best],
+                                   supporting=[] if n else entries))
+    return SectionPicks(picks=picks)
 
 
 def section_result(act: ActContents, section: StoredSection, **more) -> StatuteRetrievalResult:
@@ -307,7 +324,7 @@ def section_result(act: ActContents, section: StoredSection, **more) -> StatuteR
         source_url=section.source_url, retrieved_at=act.stored.retrieved_at, limitations=limits + STANDARD_LIMITATIONS, **more)
 
 
-def schedule_notices(contents: Sequence[ActContents], shown: Sequence[str]) -> list[ScheduleNotice]:
+def schedule_notices(contents: Sequence[ActContents], shown: Sequence[str], chosen_by: str) -> list[ScheduleNotice]:
     """What was done with each Schedule of the Acts read. `shown`: pick ids."""
     notices = []
     for act in contents:
@@ -323,7 +340,7 @@ def schedule_notices(contents: Sequence[ActContents], shown: Sequence[str]) -> l
             notices.append(ScheduleNotice(
                 act_name=act.title, act_id=act.act_id, title=schedule.title, source_url=schedule.pdf_url or schedule.source_url,
                 outcome="shown" if entries else "none_matched" if split else "not_read", entry_word=split.word if split else "",
-                entries=len(split.entries) if split else 0, shown=entries, chosen_by="model"))
+                entries=len(split.entries) if split else 0, shown=entries, chosen_by=chosen_by))
     return notices
 
 
@@ -336,6 +353,7 @@ def picked_retrieval(plan: ResearchPlan, contents: Sequence[ActContents], record
     outcomes: list[LookupOutcome] = []
     skipped: list[SkippedLookup] = []
     seen: set[tuple[str, str]] = set()
+    origin = "section_picker" if record.chosen_by == "model" else "word_match"
     picked = {(by_key[p.pick_id.split("-")[0]].act_id, p.section): p for p in record.picked}
 
     def add(act: ActContents, section: str, origin: str, result: StatuteRetrievalResult, priority: str) -> None:
@@ -368,20 +386,39 @@ def picked_retrieval(plan: ResearchPlan, contents: Sequence[ActContents], record
         if (act.act_id, p.section) in seen:
             continue
         if len(outcomes) >= most:
-            skipped.append(SkippedLookup(act_name=p.act_name, section=p.section, origin="section_picker",
+            skipped.append(SkippedLookup(act_name=p.act_name, section=p.section, origin=origin,
                                          reason=f"chosen from the contents list, but over the limit of {most} sections"))
             continue
-        more = {"selected_by": "section_picker", "for_questions": p.question_ids, "plan_act": act.plan_act}
+        more = {"selected_by": origin, "for_questions": p.question_ids, "plan_act": act.plan_act}
         why = f"{p.level} for {', '.join(p.question_ids)}"
         if m := re.fullmatch(r"A\d+-S(\d+)-(\d+)", p.pick_id):
             k, n = int(m.group(1)), int(m.group(2))
             split, schedule = act.split[k], act.schedules.schedules[k - 1]
             result = _result(act.name, act.title, act.act_id, p.section, schedule, split, split.entries[n - 1],
                              act.schedules.retrieved_at, act.schedules.stale)
-            add(act, p.section, "section_picker", result.model_copy(update=more), why)
+            add(act, p.section, origin, result.model_copy(update=more), why)
         else:
             section = next(s for s in act.stored.sections if s.number == p.section)
-            add(act, p.section, "section_picker", section_result(act, section, **more), why)
+            add(act, p.section, origin, section_result(act, section, **more), why)
     return RetrievalRun(queue=RetrievalQueue(lookups=[o.lookup for o in outcomes], skipped=skipped, max_lookups=most),
                         outcomes=outcomes, schedules=schedule_notices(contents, [p.pick_id for p in record.picked if (
-                            by_key[p.pick_id.split("-")[0]].act_id, p.section) in seen]), picker=record)
+                            by_key[p.pick_id.split("-")[0]].act_id, p.section) in seen], record.chosen_by), picker=record)
+
+
+def choose_sections(plan: ResearchPlan, resolved: Sequence[ResolvedAct], store: ActStore, calls: LLMCallBudget,
+                    llm: BaseLLM | None = None, replacements: Callable[[str], list[ActReplacement]] | None = None,
+                    ) -> RetrievalRun:
+    """Load the plan's Acts, let the model choose, read what was chosen. If the model cannot
+    choose, code does (picks_by_words) and the record says so, and why."""
+    contents, record = load_contents(plan, resolved, store, replacements)
+    if not contents:
+        return picked_retrieval(plan, contents, record.model_copy(update={"problem": "none of the Acts named in the plan could be read"}))
+    try:
+        run = picked_retrieval(plan, contents, accept_picks(plan, contents, ask_picker(llm or create_picker_llm(), plan, contents, calls), record))
+        if run.results:
+            return run
+        problem = "the model found no fitting section in the lists"
+    except LLMStopped as stopped:
+        problem = EXPLANATIONS[stopped.failure.kind]
+    record = record.model_copy(update={"chosen_by": "words", "problem": problem})
+    return picked_retrieval(plan, contents, accept_picks(plan, contents, picks_by_words(plan, contents), record))

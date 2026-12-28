@@ -228,3 +228,14 @@ def test_only_successful_retrievals_are_cached():
     down = retrieve_statute(ICA, "74", client=mock_client(status=503))
     assert _cache_only_retrieved(None, ok) is True
     assert _cache_only_retrieved(None, down) is False
+
+
+def test_start_run_clears_results_and_usage():
+    """One tool instance can serve several runs: each starts without the results and the count of the last."""
+    tool = StatuteRetrievalTool(http_client=mock_client())
+    tool.max_usage_count = 5
+    tool.run(act_name=ICA, section="74")
+    assert len(tool.results) == 1 and tool.current_usage_count == 1
+    tool.start_run()
+    assert tool.results == [] and tool.current_usage_count == 0
+    assert tool.max_usage_count == 5  # the limit itself is kept

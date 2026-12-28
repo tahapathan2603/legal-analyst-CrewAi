@@ -2,22 +2,19 @@
 and the Acts are small made-up ones, except where a saved live reply is named."""
 
 import json
-from datetime import UTC, datetime
 
 import pytest
 
 from evaluation.compare_pickers import HELD_OUT, RUNS
 from evaluation.score import load_cases
 from src.config.llm_errors import LLMCallBudget
-from src.flows.legal_research_flow import LegalResearchFlow
 from src.guardrails.research_findings import find_evidence_problems
-from src.legislation.registry import ActRecord, saved_registry
+from src.legislation.registry import saved_registry
 from src.legislation.resolver import ResolvedAct, resolve_plan_acts
-from src.legislation.store import ActSchedules, ActSections, ActStore, StoredSchedule, StoredSection, StoreUnavailable
-from src.schemas.discovery import ActReplacement
+from src.legislation.store import StoredSchedule, StoredSection
 from src.schemas.research_plan import ResearchPlan
+from src.schemas.retrieval import ActReplacement
 from src.tasks.legal_research import build_retrieved_material, missing_leads, recorded_evidence
-from src.tasks.retrieval_queue import retrieval_limitations
 from src.tasks.section_picker import (
     HINT_CHARS,
     MAX_HINTS,
@@ -25,22 +22,20 @@ from src.tasks.section_picker import (
     SectionPicks,
     _word_stems,
     accept_picks,
+    ask_picker,
+    choose_sections,
     load_contents,
     picked_retrieval,
     picker_messages,
-    pick_sections,
+    picks_by_words,
     rank_sections,
     shortlist,
 )
+from src.tasks.source_notes import source_notes
 from src.tools.india_code_index import IndexUnavailable
-from tests.test_flow_discovery import S18_EXCERPT, happy_replies, lead, offline_discover, rera_plan  # noqa: F401
-from tests.test_india_code_index import FakeIndex, tool
-from tests.test_legal_research_flow import FlowLLM
+from tests import acts as recorded_acts
+from tests.acts import ICA, ICA_ID, RERA, RERA_ID, S18_EXCERPT, lead
 from tests.test_legal_researcher import ScriptedLLM
-
-WHEN = datetime(2026, 12, 1, tzinfo=UTC)
-RERA, ICA = "Real Estate (Regulation and Development) Act, 2016", "Indian Contract Act, 1872"
-RERA_ID, ICA_ID = (next(a.act_id for a in saved_registry().acts if name in a.title) for name in (RERA, ICA))
 
 
 def section(number, title, text="This section says something of its own.", **more) -> StoredSection:
@@ -62,20 +57,9 @@ ICA_SECTIONS = [section("73", "Compensation for loss or damage caused by breach 
                 section("75", "Party rightfully rescinding contract, entitled to compensation.")]
 
 
-class Store(ActStore):
-    """Acts from memory; a missing one is an Act India Code does not answer for."""
-
-    def __init__(self, acts=None, schedules=(), stale=False):
-        self.acts = {RERA_ID: RERA_SECTIONS, ICA_ID: ICA_SECTIONS} if acts is None else acts
-        self._schedules, self._stale = schedules, stale
-
-    def sections(self, act_id):
-        if act_id not in self.acts:
-            raise StoreUnavailable("India Code did not answer usefully (ConnectError).")
-        return ActSections(act_id=act_id, retrieved_at=WHEN, stale=self._stale, sections=self.acts[act_id])
-
-    def schedules(self, act_id):
-        return ActSchedules(act_id=act_id, retrieved_at=WHEN, schedules=list(self._schedules))
+def Store(acts=None, **more):
+    """tests.acts.Store with the small made-up Acts above."""
+    return recorded_acts.Store({RERA_ID: RERA_SECTIONS, ICA_ID: ICA_SECTIONS} if acts is None else acts, **more)
 
 
 def picks(**by_question) -> SectionPicks:
@@ -84,7 +68,7 @@ def picks(**by_question) -> SectionPicks:
 
 
 @pytest.fixture
-def ready(rera_plan):  # noqa: F811
+def ready(rera_plan):
     """RERA (A1, no section named) and the Contract Act (A2, s.74 named by the user)."""
     plan, resolved = resolve_plan_acts(rera_plan, saved_registry())
     return plan, resolved, *load_contents(plan, resolved, Store())
@@ -109,7 +93,7 @@ def test_the_list_has_the_acts_own_numbers_and_titles_and_nothing_repealed(ready
     assert list(record.offered.values()) == [3, 3] and record.shortened == {}
 
 
-def test_the_analysts_own_section_numbers_are_not_passed_on(rera_plan):  # noqa: F811
+def test_the_analysts_own_section_numbers_are_not_passed_on(rera_plan):
     leads = [*(l.model_dump() for l in rera_plan.provision_leads), lead(section="61", reason="Penalty from memory.")]
     plan, resolved = resolve_plan_acts(ResearchPlan.model_validate(rera_plan.model_dump() | {"provision_leads": leads}), saved_registry())
     contents, _ = load_contents(plan, resolved, Store())
@@ -182,7 +166,7 @@ def test_a_long_act_is_shortened_and_the_report_says_so(ready):
     assert {"300", "301"} <= {s.number for s in contents[0].offered} and len(contents[0].offered) <= 60
     assert "of its 301 sections are listed" in contents[0].listing()
     run = read(plan, contents, record, picks(Q1=(["A1-300"], [])))
-    assert any("has 301 sections. Only the" in n for n in retrieval_limitations(None, run))
+    assert any("has 301 sections. Only the" in n for n in source_notes(run))
 
 
 def test_the_neighbours_of_the_best_matches_stay_in_a_short_list():
@@ -233,7 +217,7 @@ def test_what_goes_over_the_limit_is_named(ready):
     run = read(plan, contents, record, picks(Q1=(["A1-18", "A1-19", "A1-17"], [])), most=2)
     assert [s for _, s in sections_of(run)] == ["74", "18"]
     assert [(k.section, k.origin) for k in run.queue.skipped] == [("19", "section_picker"), ("17", "section_picker")]
-    assert [m.section for m in missing_leads(plan, set(), None, run)] == ["19", "17"]
+    assert [m.section for m in missing_leads(run)] == ["19", "17"]
     assert 5 <= MAX_PICKED <= 10
 
 
@@ -248,14 +232,14 @@ def test_the_text_is_the_acts_own_and_passes_the_evidence_checks(ready):
 
     plan, _, contents, record = ready
     run = read(plan, contents, record, picks(Q1=(["A1-19"], [])))
-    evidence = recorded_evidence(plan, run.results, retrieval=run)
+    evidence = recorded_evidence(plan, run.results)
     [eid] = [i for i, (_, p) in passage_index(evidence).items() if "claim the refund" in p.text]
     rows = [{"question_id": q.question_id, "status": "unanswered", "findings": [], "gap_type": "section_not_retrieved",
              "gap": "The passages do not answer this."} for q in plan.research_questions]
     rows[0] |= {"status": "answered", "gap_type": "none", "gap": None, "findings": [
         {"statement": "An allottee may claim a refund of the amount paid with interest.", "evidence_ids": [eid]}]}
     draft = review_answer(ResearcherAnswer.model_validate({"question_results": rows}), plan, evidence,
-                          provision_reports(evidence, missing_leads(plan, set(), None, run))).draft
+                          provision_reports(evidence, missing_leads(run))).draft
     assert find_evidence_problems(draft, plan, evidence) == []
     [finding] = draft.question_results[0].findings
     assert (finding.section, finding.source_url) == ("19", "https://item/19")
@@ -263,12 +247,12 @@ def test_the_text_is_the_acts_own_and_passes_the_evidence_checks(ready):
     assert origins == {("74", "user_explicit"), ("19", "section_picker")}
 
 
-def test_the_analysts_guesses_are_not_listed_as_missing(rera_plan):  # noqa: F811
+def test_the_analysts_guesses_are_not_listed_as_missing(rera_plan):
     leads = [*(l.model_dump() for l in rera_plan.provision_leads), lead(section="61", reason="Penalty.")]
     plan, resolved = resolve_plan_acts(ResearchPlan.model_validate(rera_plan.model_dump() | {"provision_leads": leads}), saved_registry())
     contents, record = load_contents(plan, resolved, Store())
     run = read(plan, contents, record, picks(Q1=(["A1-18"], [])))
-    material, _ = build_retrieved_material(plan, run.results, retrieval=run)
+    material = build_retrieved_material(plan, run)
     assert "61" not in material and "SECTION 2: Real Estate" in material and "NOT RETRIEVED" not in material
 
 
@@ -277,8 +261,8 @@ def test_an_act_that_cannot_be_read_is_reported(ready):
     contents, record = load_contents(plan, resolved, Store({RERA_ID: RERA_SECTIONS}))
     run = read(plan, contents, record, picks(Q1=(["A1-18"], [])))
     assert [(k.section, k.origin) for k in run.queue.skipped] == [("74", "user_explicit")]
-    assert any(n.startswith(f"{ICA} was not read: India Code did not answer") for n in retrieval_limitations(None, run))
-    material, _ = build_retrieved_material(plan, run.results, retrieval=run)
+    assert any(n.startswith(f"{ICA} was not read: India Code did not answer") for n in source_notes(run))
+    material = build_retrieved_material(plan, run)
     assert f"NOT RETRIEVED (you know nothing about what these say):\n- {ICA}, s. 74" in material
 
 
@@ -287,7 +271,7 @@ def test_an_act_nothing_was_chosen_from_is_reported(ready):
     plan = plan.model_copy(update={"original_query": "Can I claim a refund?"})  # names no section
     contents, record = load_contents(plan, resolved, Store())
     run = read(plan, contents, record, picks(Q1=(["A1-18"], [])))
-    assert "No section was chosen from the list of sections of: The Indian Contract Act, 1872." in retrieval_limitations(None, run)
+    assert "No section was chosen from the list of sections of: The Indian Contract Act, 1872." in source_notes(run)
 
 
 def test_an_old_copy_says_so(ready):
@@ -308,7 +292,7 @@ def replaced_by(*names):
 
 
 @pytest.fixture
-def old_act(rera_plan):  # noqa: F811
+def old_act(rera_plan):
     query = f"Can I claim a refund under section 18 of the {OLD}?"
     leads = [lead(OLD, "18", origin="mentioned_by_user")]
     plan = ResearchPlan.model_validate(rera_plan.model_dump() | {"original_query": query, "provision_leads": leads})
@@ -322,14 +306,14 @@ def test_one_replacement_is_read_but_the_old_section_number_is_not_used_in_it(ol
     assert sections_of(run) == [("section_picker", "19")]
     assert (run.results[0].act_name, run.results[0].plan_act) == (contents[0].title, OLD)
     assert [(k.act_name, k.section) for k in run.queue.skipped] == [(OLD, "18")]
-    assert any("named as repealed by" in n and "s. 92" in n and "searched instead" in n for n in retrieval_limitations(None, run))
+    assert any("named as repealed by" in n and "s. 92" in n and "searched instead" in n for n in source_notes(run))
 
 
 def test_no_choice_is_made_between_two_replacements(old_act):
     plan, resolved = old_act
     contents, record = load_contents(plan, resolved, Store(), replaced_by(RERA, ICA))
     assert contents == [] and OLD in record.unread_acts
-    notes = retrieval_limitations(None, picked_retrieval(plan, contents, record))
+    notes = source_notes(picked_retrieval(plan, contents, record))
     assert len(notes) == 1 and "No choice was made" in notes[0]
 
 
@@ -341,9 +325,24 @@ def test_an_unknown_name_is_never_called_repealed(old_act):
 
     for ask in (None, lambda _: [], down):
         contents, record = load_contents(plan, resolved, Store(), ask)
-        [note] = retrieval_limitations(None, picked_retrieval(plan, contents, record))
+        [note] = source_notes(picked_retrieval(plan, contents, record))
         assert "does not show that the Act does not exist or is not in force" in note
         assert ("could not be checked" in note) == (ask is down)
+
+
+def test_an_act_is_offered_once_however_often_the_plan_names_it(old_act, ready):
+    """Under two names, or as the Act that replaced another one of the plan."""
+    plan, resolved, *_ = ready
+    contents, _ = load_contents(plan, [*resolved, *resolved, *old_act[1]], Store(), replaced_by(RERA))
+    assert [a.act_id for a in contents] == [RERA_ID, ICA_ID] and contents[0].plan_act == RERA
+
+
+def test_a_named_subsection_is_its_section_and_is_read_once(rera_plan):
+    plan, resolved = resolve_plan_acts(recorded_acts.with_leads(rera_plan, [lead(section="18(1)")]), saved_registry())
+    contents, record = load_contents(plan, resolved, Store())
+    run = read(plan, contents, record, picks(Q1=(["A1-18", "A1-19"], [])))
+    assert sections_of(run) == [("user_explicit", "18"), ("section_picker", "19")]
+    assert run.results[0].requested_section == "18(1)" and run.queue.skipped == []
 
 
 # --- Schedules ---------------------------------------------------------------------------------
@@ -359,9 +358,9 @@ def test_schedule_entries_can_be_chosen_and_the_rest_is_reported(ready):
     [entry] = run.results
     assert (entry.source_type, entry.selected_by, entry.section_number) == ("schedule", "section_picker", "Schedule, item 1")
     assert run.lookups_made == 0 and run.picker.not_on_the_list == ["A1-S1-9"]
-    assert any("Only item 1 was shown, chosen by the model" in n for n in retrieval_limitations(None, run))
+    assert any("Only item 1 was shown, chosen by the model" in n for n in source_notes(run))
     none = read(plan, contents, record, picks(Q1=(["A1-18"], [])))
-    assert any("None was chosen as relevant" in n and "https://pdf" in n for n in retrieval_limitations(None, none))
+    assert any("None was chosen as relevant" in n and "https://pdf" in n for n in source_notes(none))
 
 
 # --- The request ---------------------------------------------------------------------------------
@@ -369,69 +368,53 @@ def test_schedule_entries_can_be_chosen_and_the_rest_is_reported(ready):
 
 @pytest.mark.parametrize("as_text", [False, True])
 def test_the_model_is_asked_once_with_the_required_form(ready, as_text):
-    plan, _, contents, record = ready
+    plan, _, contents, _ = ready
     reply = picks(Q1=(["A1-18"], []))
-    llm, calls = ScriptedLLM([reply.model_dump_json() if as_text else reply]), LLMCallBudget()
-    got = pick_sections(llm, plan, contents, record, calls)
-    assert [p.pick_id for p in got.picked] == ["A1-18"]
+    llm, calls = ScriptedLLM([reply.model_dump_json() if as_text else reply], read=None), LLMCallBudget()
+    assert ask_picker(llm, plan, contents, calls) == reply
     assert [c.step for c in calls.calls] == ["pick_sections"] and llm.calls[0]["response_model"] is SectionPicks
 
 
-# --- The Flow --------------------------------------------------------------------------------------
+# --- When the model cannot choose (through the Flow: tests/test_flow_sections.py) --------------------
 
 
-def flow_with(replies, store=None):
-    return LegalResearchFlow(llm=FlowLLM(replies), statute_tool=tool(), discover=offline_discover(), index=FakeIndex(),
-                             store=store or Store(), use_picker=True, suppress_flow_events=True)
+def choose(plan, resolved, store, reply):
+    return choose_sections(plan, resolved, store, LLMCallBudget(), llm=ScriptedLLM([reply] * 3, read=None))
 
 
-def test_the_flow_reads_the_chosen_sections_and_skips_the_search(rera_plan):  # noqa: F811
-    plan_reply, *answers = happy_replies(rera_plan)
-    flow = flow_with([plan_reply, picks(Q1=(["A1-18"], [])), *answers])
-    result = flow.kickoff(inputs={"query": rera_plan.original_query})
-    state = flow.state
-    assert (state.status, state.picker_problem, state.discovery) == ("completed", None, None)
-    assert [r.section_number for r in state.retrieval.results] == ["74", "18"] and state.statute_lookups == 2
-    assert [c.step for c in flow.calls.calls] == ["analyse_query", "pick_sections", "research_plan"]
-    assert not any("keyword search" in l for l in result.limitations)
+def test_code_takes_the_sections_sharing_most_words_with_each_question(ready):
+    plan, resolved, *_ = ready
+    questions = [plan.research_questions[0].model_copy(update={"question_id": i, "question": q}) for i, q in (
+        ("Q1", "When must the promoter return the amount?"), ("Q2", "What compensation follows a breach of contract?"))]
+    plan = plan.model_copy(update={"research_questions": questions, "original_query": "My builder is late."})
+    run = choose(plan, resolved, Store(), "not json")
+    assert run.picker.chosen_by == "words" and "could not be read" in run.picker.problem
+    assert run.outcomes[0].result.section_number == "18" and run.outcomes[0].lookup.origin == "word_match"
+    by_question = {q: {p.section for p in run.picker.picked if q in p.question_ids} for q in ("Q1", "Q2")}
+    assert "18" in by_question["Q1"] and {"73", "74"} <= by_question["Q2"]
+    assert all(r.selected_by == "word_match" for r in run.results)
 
 
-@pytest.mark.parametrize("reply, store, reason", [
-    ("not json", None, "could not be read"),
-    (picks(Q1=(["A1-99"], [])), None, "no fitting section"),
-    (None, Store({}), "none of the Acts"),
-])
-def test_if_the_choice_fails_the_old_search_runs_and_the_report_says_so(rera_plan, reply, store, reason):  # noqa: F811
-    query = "Can I claim a refund for my late flat?"  # names no section, so nothing is read for certain
-    leads = [lead()]
-    plan = ResearchPlan.model_validate(rera_plan.model_dump() | {
-        "original_query": query, "provision_leads": leads, "key_facts": {"relationship": None, "event": None, "topic": query}})
-    plan_reply, *answers = happy_replies(plan)
-    flow = flow_with([plan_reply, *([reply] if reply else []), *answers], store)
-    result = flow.kickoff(inputs={"query": query})
-    assert flow.state.status == "completed" and flow.state.discovery is not None
-    assert reason in flow.state.picker_problem
-    assert "Expecting value" not in flow.state.picker_problem  # plain words, not the parser's
-    assert flow.state.retrieval.picker is None and flow.state.retrieval.results
-    assert any("found by keyword search" in l and "more likely to be missing" in l for l in result.limitations)
+def test_a_section_the_user_named_needs_no_replacement_choice(ready):
+    """The model found nothing else: that is an answer, not a failure."""
+    plan, resolved, *_ = ready
+    run = choose(plan, resolved, Store(), picks())
+    assert sections_of(run) == [("user_explicit", "74")] and (run.picker.chosen_by, run.picker.problem) == ("model", "")
 
 
-def test_an_error_in_the_program_does_not_stop_the_run_either(rera_plan, monkeypatch):  # noqa: F811
-    def broken(*_):
-        raise ValueError("bad gsk_" + "a" * 40)
+def test_schedule_entries_are_matched_by_words_too(ready):
+    plan, resolved, *_ = ready
+    schedule = StoredSchedule(title="THE SCHEDULE", text="1. Refund of the interest on possession. Three years.\n2. Pears.\n3. Plums.",
+                              source_url="https://item", pdf_url="https://pdf")
+    run = choose(plan, resolved[:1], Store(schedules=[schedule]), "not json")
+    [entry] = [r for r in run.results if r.source_type == "schedule"]
+    assert (entry.section_number, entry.selected_by) == ("Schedule, item 1", "word_match")
+    assert any("Only item 1 was shown, picked by shared words" in n for n in source_notes(run))
 
-    monkeypatch.setattr("src.flows.legal_research_flow.load_contents", broken)
-    flow = flow_with(happy_replies(rera_plan))
-    flow.kickoff(inputs={"query": rera_plan.original_query})
-    assert flow.state.status == "completed"
-    assert flow.state.picker_problem.startswith("ValueError") and "gsk_a" not in flow.state.picker_problem
 
-
-def test_the_old_search_can_be_asked_for(rera_plan):  # noqa: F811
-    flow = flow_with(happy_replies(rera_plan))
-    flow.use_picker = False
-    flow.kickoff(inputs={"query": rera_plan.original_query})
-    assert flow.state.status == "completed" and flow.state.picker_problem is None and flow.state.retrieval.picker is None
+def test_the_same_words_give_the_same_choice(ready):
+    plan, _, contents, _ = ready
+    assert picks_by_words(plan, contents) == picks_by_words(plan, contents)
 
 
 # --- The trial's records ------------------------------------------------------------------------------

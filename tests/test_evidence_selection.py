@@ -20,10 +20,8 @@ from src.guardrails.research_findings import (
     lookup_key,
     unqualified_absence_claim,
 )
-from src.schemas.discovery import PlanDiscovery
 from src.schemas.research_findings import ResearchFindings, ResearchFindingsDraft
 from src.schemas.research_plan import ResearchPlan
-from src.schemas.retrieval import RetrievalRun
 from src.schemas.statute import StatuteRetrievalResult
 from src.tasks.evidence_selection import (
     MIN_USEFUL_CHARS,
@@ -44,8 +42,8 @@ from src.tasks.legal_research import (
     evidence_refs,
     recorded_evidence,
 )
-from src.tasks.provision_discovery import act_question_words, act_terms
 from src.tasks.statute_structure import classify_line, compact_labels, parse_section, parse_units
+from tests.acts import saved_retrieval
 from tests.test_legal_researcher import ScriptedLLM
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -299,25 +297,22 @@ STAGE3_BUDGET = 6000  # the budget of the saved run: tight enough that s. 19 is 
 @pytest.fixture
 def stage3():
     plan = ResearchPlan.model_validate(STAGE3["plan"])
-    discovery = PlanDiscovery.model_validate(STAGE3["discovery"])
-    run = RetrievalRun.model_validate(STAGE3["retrieval"])
-    return plan, discovery, run
+    return plan, saved_retrieval(STAGE3["retrieval"])
 
 
 def test_task_2_sees_what_was_shown_and_what_was_not(stage3):
-    plan, discovery, run = stage3
-    material, complete = build_retrieved_material(plan, run.results, STAGE3_BUDGET, discovery, run)
+    plan, run = stage3
+    material = build_retrieved_material(plan, run, STAGE3_BUDGET)
     s19 = next(b for b in material.split("\n\n") if ", s. 19 (" in b)
     assert "PARTLY SHOWN; not shown: sub-sections (2), (5), (6), (8)-(11)" in s19
     assert "[not shown: sub-sections (8)-(11)]" in s19
-    assert complete[lookup_key("The Real Estate (Regulation and Development) Act, 2016.", "19")] is False
     s32 = next(b for b in material.split("\n\n") if ", s. 32 (" in b)
     assert "| shown whole" in s32 and "not shown" not in s32
 
 
 def test_recorded_evidence_carries_runs_units_and_questions(stage3):
-    plan, discovery, run = stage3
-    evidence = {l.result.requested_section: l for l in recorded_evidence(plan, run.results, STAGE3_BUDGET, discovery, run)}
+    plan, run = stage3
+    evidence = {l.result.requested_section: l for l in recorded_evidence(plan, run.results, STAGE3_BUDGET)}
     s19 = evidence["19"]
     assert len(s19.runs) == 3 and "\n".join(s19.runs) == s19.shown_text
     assert s19.shown_units == ("sub-section (1)", "sub-section (3)", "sub-section (4)", "sub-section (7)")
@@ -327,8 +322,8 @@ def test_recorded_evidence_carries_runs_units_and_questions(stage3):
 
 
 def test_diagnostics_record_coverage_without_statutory_text(stage3):
-    plan, discovery, run = stage3
-    refs = {r.section: r for r in evidence_refs(plan, run.results, STAGE3_BUDGET, discovery)}
+    plan, run = stage3
+    refs = {r.section: r for r in evidence_refs(plan, run.results, STAGE3_BUDGET)}
     assert refs["19"].total_chars == 3216 and refs["19"].shown_chars < 3216 and not refs["19"].text_complete
     assert refs["19"].omitted_units[0] == "sub-section (2)" and refs["19"].structure_known is True
     assert "sub-section (4)" in refs["19"].shown_units and refs["19"].question_ids == ["Q3", "Q4", "Q5", "Q6"]
@@ -482,14 +477,14 @@ def test_reporting_two_sections_that_point_different_ways_is_legitimate_analysis
 def test_rera_s19_refund_subsection_now_reaches_task_2(stage3):
     """Before: the first 951 of 3,216 characters, ending before sub-section (4).
     Now: the sub-sections matching the plan, (4) among them."""
-    plan, discovery, run = stage3
+    plan, run = stage3
     s19 = next(r for r in run.results if r.requested_section == "19")
     previous_limit = dict(zip([r.requested_section for r in run.results],
                               allocate_text_budget([len(r.text) for r in run.results], STAGE3_BUDGET)))["19"]
     previously_shown, _ = cut_text(s19.text, previous_limit)
     assert len(previously_shown) == 951 and "(4) The allottee shall be entitled to claim the refund" not in previously_shown
 
-    evidence = {l.result.requested_section: l for l in recorded_evidence(plan, run.results, STAGE3_BUDGET, discovery, run)}
+    evidence = {l.result.requested_section: l for l in recorded_evidence(plan, run.results, STAGE3_BUDGET)}
     now = evidence["19"]
     assert "(4) The allottee shall be entitled to claim the refund of amount paid along with interest" in now.shown_text
     assert "sub-section (4)" in now.shown_units and not now.text_complete
@@ -498,8 +493,8 @@ def test_rera_s19_refund_subsection_now_reaches_task_2(stage3):
 
 
 def test_the_saved_quotes_are_still_in_the_text_shown(stage3):
-    plan, discovery, run = stage3
-    evidence = {l.result.requested_section: l for l in recorded_evidence(plan, run.results, STAGE3_BUDGET, discovery, run)}
+    plan, run = stage3
+    evidence = {l.result.requested_section: l for l in recorded_evidence(plan, run.results, STAGE3_BUDGET)}
     quotes = [(f["section"], f["supporting_excerpt"]) for q in STAGE3["findings"]["question_results"] for f in q["findings"]]
     assert len(quotes) == 3
     for section, quote in quotes:
@@ -509,7 +504,7 @@ def test_the_saved_quotes_are_still_in_the_text_shown(stage3):
 def test_the_saved_wrong_absence_claim_is_rejected(stage3):
     """The live run said the retrieved provisions contained no refund clause while
     s.19(4) was unseen. Against the text that run was shown, the claim is refused."""
-    plan, discovery, run = stage3
+    plan, run = stage3
     s19 = next(r for r in run.results if r.requested_section == "19")
     shown, _ = cut_text(s19.text, 951)
     then = [RecordedLookup(frozenset({lookup_key(s19.requested_act, "19")}), s19, shown, False, question_ids=frozenset({"Q3"}))]
@@ -520,21 +515,18 @@ def test_the_saved_wrong_absence_claim_is_rejected(stage3):
 
 
 def test_the_new_request_still_fits_the_token_limit(stage3):
-    plan, discovery, run = stage3
+    plan, run = stage3
     agent = create_legal_researcher(llm=ScriptedLLM([]))
-    task = create_findings_task(agent, plan, run.results, TEXT_BUDGET_CHARS, discovery, retrieval=run)
+    task = create_findings_task(agent, plan, run, TEXT_BUDGET_CHARS)
     assert estimate_request_tokens(task, agent) <= PROMPT_TOKEN_LIMIT
 
 
-def test_the_flow_records_coverage_in_findings_and_diagnostics(monkeypatch):
-    from tests.test_flow_discovery import answer, make_flow, rera_findings
-    from tests.test_flow_discovery import rera_plan as _rera_plan  # noqa: F401
-    import copy
+def test_the_flow_records_coverage_in_findings_and_diagnostics(rera_plan, monkeypatch):
+    from tests.acts import make_flow, rera_findings
+    from tests.helpers import scripted_answer
     monkeypatch.setattr("src.tasks.legal_research.TEXT_BUDGET_CHARS", STAGE3_BUDGET)
-    plan_data = json.loads((FIXTURES / "research_plan_flat_delay.json").read_text())
-    plan = _rera_plan.__wrapped__(copy.deepcopy(plan_data))
-    flow, llm, tool = make_flow([plan, answer(rera_findings())])
-    flow.kickoff(inputs={"query": plan.original_query})
+    flow, llm = make_flow([rera_plan, scripted_answer(rera_findings())])
+    flow.kickoff(inputs={"query": rera_plan.original_query})
     state = flow.state
     assert state.status == "completed"
     by_section = {p.section: p for p in state.findings.provisions}
@@ -547,10 +539,10 @@ def test_the_flow_records_coverage_in_findings_and_diagnostics(monkeypatch):
 
 def test_final_findings_carry_code_set_coverage(stage3):
     from src.guardrails.research_findings import attach_provenance
-    plan, discovery, run = stage3
-    evidence = recorded_evidence(plan, run.results, STAGE3_BUDGET, discovery, run)
+    plan, run = stage3
+    evidence = recorded_evidence(plan, run.results, STAGE3_BUDGET)
     saved = ResearchFindingsDraft.model_validate(STAGE3["findings"])
-    final = attach_provenance(saved, plan, discovery.provisions, evidence=evidence)
+    final = attach_provenance(saved, plan, evidence=evidence)
     by_section = {p.section: p for p in final.provisions}
     assert by_section["19"].coverage == "partial" and "sub-section (4)" in by_section["19"].shown_units
     assert by_section["19"].omitted_units[0] == "sub-section (2)"

@@ -1,7 +1,6 @@
-"""Legal research: code retrieves the statutes, the Legal Researcher analyses them.
+"""Legal research: the Legal Researcher analyses the statutory text that was read.
 
-Retrieval (code, src/tasks/retrieval_queue.py): the model does not choose what is
-    looked up and cannot skip an eligible provision.
+Sections (src/tasks/section_picker.py): chosen and read before this step.
 Findings (Task 2, the researcher): one request, no tools. The prompt shows the
     retrieved text as numbered passages ([E1], [E2], ...). The model returns
     statements and passage ids (ResearcherAnswer); it copies nothing.
@@ -39,15 +38,12 @@ from src.guardrails.research_findings import (
     Passage,
     RecordedLookup,
     attach_provenance,
-    eligible_leads,
     find_evidence_problems,
     lookup_key,
     make_findings_guardrail,
-    plan_section_leads,
-    provenance_lookup,
+    origin_of,
 )
 from src.schemas.diagnostics import EvidenceRef, FindingsAttempt
-from src.schemas.discovery import PlanDiscovery
 from src.schemas.research_findings import ProvisionReport, ResearcherAnswer, ResearchFindings
 from src.schemas.research_plan import ResearchPlan
 from src.schemas.retrieval import RetrievalRun
@@ -58,10 +54,9 @@ from src.tasks.evidence_selection import (  # noqa: F401  (allocate_text_budget,
     cut_text,
     prepare_evidence,
 )
-from src.tasks.provision_discovery import _words, act_question_words, act_terms
-from src.tasks.retrieval_queue import retrieval_limitations, retrieve_for_plan
+from src.tasks.search_words import _words, act_question_words, act_terms
+from src.tasks.source_notes import source_notes
 from src.tasks.statute_structure import compact_labels
-from src.tools.statute_retrieval_tool import StatuteRetrievalTool
 
 _PRIORITY_ORDER = {"high": 0, "medium": 1, "low": 2}
 
@@ -102,42 +97,30 @@ class ShownResult(NamedTuple):
 
 
 def shown_results(
-    plan: ResearchPlan, results: list[StatuteRetrievalResult], text_budget: int, discovery: PlanDiscovery | None
+    plan: ResearchPlan, results: Sequence[StatuteRetrievalResult], text_budget: int
 ) -> dict[LookupKey, ShownResult]:
-    """What Task 2 is shown of each eligible lookup, within the text budget. Used
+    """What Task 2 is shown of each section read, within the text budget. Used
     for the prompt AND the guardrail's evidence, so the two cannot differ.
 
-    The parts of each section are chosen by src/tasks/evidence_selection.py from
-    the Act's own plan terms (the words that found the section), never from the
-    model, and everything not shown is named."""
-    allowed = eligible_leads(plan, discovery.provisions if discovery else [])
+    The parts of each section are chosen by src/tasks/evidence_selection.py with the
+    words of the questions, never by the model, and everything not shown is named."""
     used: dict[LookupKey, StatuteRetrievalResult] = {}
     for r in results:
-        key = lookup_key(r.requested_act, r.requested_section)
-        if key in allowed or r.selected_by:
-            used.setdefault(key, r)  # first result per lookup
+        used.setdefault(lookup_key(r.requested_act, r.requested_section), r)
     retrieved = [key for key, r in used.items() if r.retrieval_status == "retrieved" and r.text]
-    # A section of a replacement Act is read with the terms of the Act the plan named.
-    named = {lookup_key(name, None)[0]: d.replaces for d in (discovery.provisions if discovery else []) if d.replaces
-             for name in (d.lead_act, d.candidate.act_name)}
 
-    def plan_act(key: LookupKey) -> str:
-        return used[key].plan_act or named.get(key[0], used[key].requested_act)
-
-    def scope(key: LookupKey) -> tuple[list[str], dict[str, list[str]]]:
+    def scope(r: StatuteRetrievalResult) -> tuple[list[str], dict[str, list[str]]]:
         """The words that decide which parts matter: of the questions the section was
-        picked for, or else of the Act's part of the plan."""
-        if wanted := used[key].for_questions:
+        picked for, or else of the Act's part of the plan (under the plan's name for it,
+        if this Act replaced the one the plan named)."""
+        if r.for_questions:
             by_question = {q.question_id: list(dict.fromkeys(_words(q.question, set())))
-                           for q in plan.research_questions if q.question_id in wanted}
+                           for q in plan.research_questions if q.question_id in r.for_questions}
             return list(dict.fromkeys(w for words in by_question.values() for w in words)), by_question
-        return act_terms(plan, plan_act(key)), act_question_words(plan, plan_act(key))
+        act = r.plan_act or r.requested_act
+        return act_terms(plan, act), act_question_words(plan, act)
 
-    selected = prepare_evidence(
-        [(used[key].text, *scope(key)) for key in retrieved],
-        text_budget,
-    )
-    chosen = dict(zip(retrieved, selected))
+    chosen = dict(zip(retrieved, prepare_evidence([(used[key].text, *scope(used[key])) for key in retrieved], text_budget)))
     return {
         key: (ShownResult(r, chosen[key].shown_text, chosen[key].complete, chosen[key]) if key in chosen
               else ShownResult(r, "", False, None))
@@ -145,34 +128,12 @@ def shown_results(
     }
 
 
-def performed_lookups(retrieval: RetrievalRun) -> list[set[LookupKey]]:
-    """The lookups actually made, each as the set of names it may be reported
-    under (as queued, as passed to the tool, and the plan's name for a discovered
-    section). A duplicate's names join the lookup it duplicated."""
-    groups: dict[int, set[LookupKey]] = {}
-    for o in retrieval.outcomes:
-        if o.result is None:
-            continue
-        names = {lookup_key(o.lookup.act_name, o.lookup.section),
-                 lookup_key(o.result.requested_act, o.result.requested_section)}
-        if o.lookup.lead_act:
-            names.add(lookup_key(o.lookup.lead_act, o.lookup.section))
-        groups.setdefault(o.duplicate_of or o.lookup.position, set()).update(names)
-    return list(groups.values())
-
-
 def recorded_evidence(
-    plan: ResearchPlan,
-    results: list[StatuteRetrievalResult],
-    text_budget: int = TEXT_BUDGET_CHARS,
-    discovery: PlanDiscovery | None = None,
-    retrieval: RetrievalRun | None = None,
+    plan: ResearchPlan, results: Sequence[StatuteRetrievalResult], text_budget: int = TEXT_BUDGET_CHARS,
 ) -> list[RecordedLookup]:
-    """The single record of what Task 2 is shown: each lookup, its result and its
+    """The single record of what Task 2 is shown: each section, its text and its
     numbered passages. The prompt is rendered from it and the review checks against
-    it, so an id cannot mean two things. `retrieval` adds the other names a lookup
-    may be reported under."""
-    groups = performed_lookups(retrieval) if retrieval is not None else []
+    it, so an id cannot mean two things."""
     count = 0
 
     def passages(e: SelectedEvidence | None) -> tuple[Passage, ...]:
@@ -186,69 +147,30 @@ def recorded_evidence(
 
     return [
         RecordedLookup(
-            frozenset({key}.union(*(g for g in groups if key in g))), s.result, s.text, s.complete,
+            frozenset({key}), s.result, s.text, s.complete,
             shown_runs=s.evidence.runs if s.evidence else (),
             shown_units=tuple(s.evidence.included) if s.evidence else (),
             omitted=tuple(s.evidence.omitted) if s.evidence else (),
             question_ids=frozenset(s.evidence.question_ids) if s.evidence else frozenset(),
             passages=passages(s.evidence),
         )
-        for key, s in shown_results(plan, results, text_budget, discovery).items()
+        for key, s in shown_results(plan, results, text_budget).items()
     ]
 
 
 class MissingLead(NamedTuple):
-    """Something the plan or discovery pointed to that was not looked up."""
+    """A section that was named or chosen but not read, or an Act that could not be read."""
 
     act_name: str
-    section: str  # "none given" for an Act-only lead
+    section: str  # "none given" for an Act
     reason: str
 
 
-def missing_leads(plan: ResearchPlan, looked_up: set[LookupKey], discovery: PlanDiscovery | None = None,
-                  retrieval: RetrievalRun | None = None) -> list[MissingLead]:
-    """Every lead without a result, with code's reason. If the sections were chosen from
-    the Acts' contents lists, the analyst's section numbers were only guesses about what
-    is there, so they are not reported as missing."""
-    if retrieval is not None and retrieval.picker is not None:
-        return [MissingLead(k.act_name, k.section, k.reason) for k in retrieval.queue.skipped] + [
-            MissingLead(act, "none given", why) for act, why in retrieval.picker.unread_acts.items()]
-    discovered = discovery.provisions if discovery else []
-    reasons: dict[LookupKey, str] = {}
-    if retrieval is not None:
-        for skip in retrieval.queue.skipped:
-            reasons[lookup_key(skip.act_name, skip.section)] = skip.reason
-        for o in retrieval.outcomes:
-            if o.result is None:
-                reasons[lookup_key(o.lookup.act_name, o.lookup.section)] = f"the lookup failed: {o.error}"
-    outcomes = {lookup_key(o.lead_act, None)[0]: o for o in (discovery.leads if discovery else [])}
-    missing: list[MissingLead] = []
-    for lead in plan.provision_leads:
-        if lead.section:
-            if lookup_key(lead.act, lead.section) not in looked_up:
-                reason = reasons.get(lookup_key(lead.act, lead.section), "not looked up during retrieval")
-                missing.append(MissingLead(lead.act, lead.section, reason))
-            continue
-        outcome = outcomes.get(lookup_key(lead.act, None)[0])
-        if outcome is None:
-            missing.append(MissingLead(lead.act, "none given", "the plan gives no section number, so no search was done"))
-        elif not outcome.selected_sections:
-            held_back = [d for d in outcome.decisions if not d.retained]
-            if outcome.skipped_reason:
-                why = outcome.skipped_reason
-            elif held_back:
-                why = "India Code search found only weak candidates, not looked up: " + "; ".join(
-                    f"s. {d.section_number} ({d.reason})" for d in held_back)
-            else:
-                why = f"{outcome.result.discovery_status}: {outcome.result.message}"
-            missing.append(MissingLead(lead.act, "none given", why))
-    for d in discovered:
-        keys = {lookup_key(d.candidate.act_name, d.candidate.section_number),
-                lookup_key(d.lead_act, d.candidate.section_number)}
-        if not keys & (looked_up | plan_section_leads(plan)):  # plan leads are listed above
-            reason = next((reasons[k] for k in keys if k in reasons), "not looked up during retrieval")
-            missing.append(MissingLead(d.candidate.act_name, d.candidate.section_number, reason))
-    return missing
+def missing_leads(retrieval: RetrievalRun) -> list[MissingLead]:
+    """The analyst's section numbers are only guesses about what an Act contains, so
+    they are not reported as missing."""
+    return [MissingLead(k.act_name, k.section, k.reason) for k in retrieval.queue.skipped] + [
+        MissingLead(act, "none given", why) for act, why in retrieval.picker.unread_acts.items()]
 
 
 def render_evidence(evidence: Sequence[RecordedLookup], missing: Sequence[MissingLead] = ()) -> str:
@@ -276,19 +198,9 @@ def render_evidence(evidence: Sequence[RecordedLookup], missing: Sequence[Missin
     return "\n".join(parts)
 
 
-def build_retrieved_material(
-    plan: ResearchPlan,
-    results: list[StatuteRetrievalResult],
-    text_budget: int = TEXT_BUDGET_CHARS,
-    discovery: PlanDiscovery | None = None,
-    retrieval: RetrievalRun | None = None,
-) -> tuple[str, dict[LookupKey, bool]]:
-    """The prompt's evidence block and, per lookup, whether its whole text is shown.
-    Results that are neither a plan lead nor a discovered section are left out."""
-    evidence = recorded_evidence(plan, results, text_budget, discovery, retrieval)
-    looked_up = set().union(*(l.names for l in evidence)) if evidence else set()
-    material = render_evidence(evidence, missing_leads(plan, looked_up, discovery, retrieval))
-    return material, {lookup_key(l.result.requested_act, l.result.requested_section): l.text_complete for l in evidence}
+def build_retrieved_material(plan: ResearchPlan, retrieval: RetrievalRun, text_budget: int = TEXT_BUDGET_CHARS) -> str:
+    """The prompt's evidence block."""
+    return render_evidence(recorded_evidence(plan, retrieval.results, text_budget), missing_leads(retrieval))
 
 
 # --- Task 2: findings --------------------------------------------------------------
@@ -296,18 +208,16 @@ def build_retrieved_material(
 def create_findings_task(
     agent: Agent,
     plan: ResearchPlan,
-    results: list[StatuteRetrievalResult],
+    retrieval: RetrievalRun,
     text_budget: int = TEXT_BUDGET_CHARS,
-    discovery: PlanDiscovery | None = None,
     corrections: Sequence[str] = (),
     record=None,
-    retrieval: RetrievalRun | None = None,
 ) -> Task:
     """Task 2: statements with passage ids, from the retrieved text. No tools.
 
     `corrections` say what was refused in the previous answer; `record` receives
     every guardrail check (was the answer readable?)."""
-    material, _ = build_retrieved_material(plan, results, text_budget, discovery, retrieval)
+    material = build_retrieved_material(plan, retrieval, text_budget)
     task = Task(
         name="legal_findings",
         description=(
@@ -389,16 +299,15 @@ def estimate_request_tokens(task: Task, agent: Agent) -> int:
     return math.ceil(chars / CHARS_PER_TOKEN)
 
 
-def evidence_refs(plan, results, text_budget, discovery) -> list[EvidenceRef]:
+def evidence_refs(plan, results, text_budget) -> list[EvidenceRef]:
     """Identifiers of the provisions a Task 2 request shows (no statutory text)."""
-    origin_of = provenance_lookup(plan, discovery.provisions if discovery else [])
     refs = []
-    for s in shown_results(plan, results, text_budget, discovery).values():
+    for s in shown_results(plan, results, text_budget).values():
         e = s.evidence
         refs.append(EvidenceRef(
             act_name=s.result.requested_act, section=s.result.requested_section,
             retrieval_status=s.result.retrieval_status, source_url=s.result.source_url,
-            text_complete=s.complete, origin=s.result.selected_by or origin_of(s.result.requested_act, s.result.requested_section)[0],
+            text_complete=s.complete, origin=origin_of(plan, s.result),
             total_chars=len(s.result.text or ""), shown_chars=len(s.text),
             shown_units=list(e.included) if e else [], omitted_units=list(e.omitted) if e else [],
             selection_reason=e.reason if e else None, question_ids=list(e.question_ids) if e else [],
@@ -408,26 +317,9 @@ def evidence_refs(plan, results, text_budget, discovery) -> list[EvidenceRef]:
 
 
 def lookup_notes(retrieval: RetrievalRun) -> dict[LookupKey, str]:
-    """What happened to every queued or skipped lookup, in code's words."""
-    notes = {lookup_key(k.act_name, k.section): f"Not looked up: {k.reason}." for k in retrieval.queue.skipped}
-    for o in retrieval.outcomes:
-        text = o.result.message if o.result is not None else f"The lookup failed: {o.error}"
-        for act in (o.lookup.act_name, o.lookup.lead_act or o.lookup.act_name):
-            notes[lookup_key(act, o.lookup.section)] = text
-    return notes
-
-
-def held_back_notes(discovery: PlanDiscovery | None) -> dict[LookupKey, str]:
-    """Candidates discovery found but did not offer for retrieval, with its reason."""
-    return {
-        lookup_key(act, d.section_number): f"Not looked up: {d.reason}."
-        for lead in (discovery.leads if discovery else []) for d in lead.decisions if not d.retained
-        for act in (lead.lead_act, lead.result.act_name or lead.lead_act)
-    }
-
-
-def lead_notes(missing: Sequence[MissingLead]) -> dict[LookupKey, str]:
-    return {lookup_key(m.act_name, m.section): f"Not looked up: {m.reason}." for m in missing}
+    """What happened to every section and Act, in code's words."""
+    return {lookup_key(m.act_name, m.section): f"Not looked up: {m.reason}." for m in missing_leads(retrieval)} | {
+        lookup_key(o.lookup.act_name, o.lookup.section): o.result.message for o in retrieval.outcomes}
 
 
 def provision_reports(evidence: Sequence[RecordedLookup], missing: Sequence[MissingLead]) -> list[ProvisionReport]:
@@ -472,19 +364,18 @@ class ReportIntegrityError(RuntimeError):
 
 
 class ResearchRun(NamedTuple):
-    retrieval: RetrievalRun  # what code looked up, and every result
     findings_task: Task
     findings: ResearchFindings
     text_budget: int  # statutory text characters Task 2 was given
     diagnostics: list[FindingsAttempt] = []  # one record per answer asked for
 
 
-def _fitted_findings_task(agent, plan, results, budget, discovery, corrections, record, retrieval):
+def _fitted_findings_task(agent, plan, retrieval, budget, corrections, record):
     """Build Task 2; if its estimate exceeds PROMPT_TOKEN_LIMIT, give the statutory
     text a smaller share (never below MIN_TEXT_BUDGET; whole parts are chosen again,
     and what no longer fits is named). Returns (task, budget, estimate)."""
     while True:
-        task = create_findings_task(agent, plan, results, budget, discovery, corrections, record, retrieval)
+        task = create_findings_task(agent, plan, retrieval, budget, corrections, record)
         estimate = estimate_request_tokens(task, agent)
         if estimate <= PROMPT_TOKEN_LIMIT or budget <= MIN_TEXT_BUDGET:
             return task, budget, estimate
@@ -498,41 +389,34 @@ def _outcome(review: Review) -> str:
 def run_legal_research(
     agent: Agent,
     plan: ResearchPlan,
-    discovery: PlanDiscovery | None = None,
+    retrieval: RetrievalRun,
     diagnostics: list[FindingsAttempt] | None = None,
-    retrieval: RetrievalRun | None = None,
-    tool: StatuteRetrievalTool | None = None,
     calls: LLMCallBudget | None = None,
     limitations: Sequence[str] = (),
 ) -> ResearchRun:
-    """Retrieve (code), analyse (Task 2, the researcher), then assemble and review (code).
+    """Analyse the text that was read (Task 2, the researcher), then assemble and review (code).
 
-    `retrieval` is a finished retrieval run (the Flow's retrieve_provisions step);
-    without one, the plan is retrieved here with `tool`. `calls` is the run's request
-    budget, shared with the analyst's step. `limitations` are added to the report.
+    `calls` is the run's request budget, shared with the earlier steps. `limitations` are
+    added to the report.
 
     Raises LLMStopped if a request failed for good and no earlier answer is usable,
     FindingsRejectedError if no answer is. Every answer is recorded in `diagnostics`
     (the caller's list, if given, so it survives a failure)."""
-    if retrieval is None:
-        retrieval = retrieve_for_plan(plan, tool or StatuteRetrievalTool(), discovery)
     calls = calls or LLMCallBudget()
-    results = retrieval.results
+    results, missing = retrieval.results, missing_leads(retrieval)
     attempts = diagnostics if diagnostics is not None else []
     checks: list[tuple[ResearcherAnswer | None, str, str | None]] = []  # what the guardrail saw
 
-    best = None  # (review, task, budget, evidence, missing)
+    best = None  # (review, task, budget, evidence)
     corrections: list[str] = []
-    notes = [*limitations, *retrieval_limitations(discovery, retrieval)]
+    notes = [*limitations, *source_notes(retrieval)]
     for number in range(1, MAX_ANSWERS + 1):
         checks.clear()
         task, budget, estimate = _fitted_findings_task(
-            agent, plan, results, TEXT_BUDGET_CHARS, discovery, corrections,
-            lambda *check: checks.append(check), retrieval)
-        evidence = recorded_evidence(plan, results, budget, discovery, retrieval)
-        missing = missing_leads(plan, set().union(*(l.names for l in evidence)), discovery, retrieval)
+            agent, plan, retrieval, TEXT_BUDGET_CHARS, corrections, lambda *check: checks.append(check))
+        evidence = recorded_evidence(plan, results, budget)
         entry = dict(attempt=number, estimated_tokens=estimate, text_budget=budget,
-                     evidence=evidence_refs(plan, results, budget, discovery), corrections_sent=list(corrections))
+                     evidence=evidence_refs(plan, results, budget), corrections_sent=list(corrections))
         first_call = len(calls.calls)
         answer, problem = None, None
         try:
@@ -563,23 +447,20 @@ def run_legal_research(
         attempts.append(FindingsAttempt(**entry, outcome=_outcome(review), feedback=review.problems,
                                         rejected_output=answer.model_dump() if review.problems else None))
         if review.usable and (best is None or review.score >= best[0].score):
-            best = (review, task, budget, evidence, missing)
+            best = (review, task, budget, evidence)
         if not review.corrections:
             break
         corrections = format_corrections(review.corrections)
 
     if best is None:
         raise FindingsRejectedError(attempts)
-    review, task, budget, evidence, missing = best
+    review, task, budget, evidence = best
     draft = review.draft
     if late := [n for n in notes if n not in draft.limitations]:
         draft = draft.model_copy(update={"limitations": [*draft.limitations, *late]})
-    discovered = discovery.provisions if discovery else []
-    if problems := find_evidence_problems(draft, plan, evidence, discovered):
+    if problems := find_evidence_problems(draft, plan, evidence):
         raise ReportIntegrityError("The assembled report failed its evidence check: " + "; ".join(problems)[:600])
-    held_back = held_back_notes(discovery)
-    over_limit = {lookup_key(k.act_name, k.section) for k in retrieval.queue.skipped if k.origin == "section_picker"}
-    findings = attach_provenance(draft, plan, discovered, held_back | lead_notes(missing) | lookup_notes(retrieval),
-                                 held_back, evidence, over_limit)
+    not_read = {lookup_key(k.act_name, k.section): k.origin for k in retrieval.queue.skipped}
+    findings = attach_provenance(draft, plan, lookup_notes(retrieval), evidence, not_read)
     findings = findings.model_copy(update={"outcome": report_outcome(review), "withheld": review.withheld})
-    return ResearchRun(retrieval, task, findings, budget, attempts)
+    return ResearchRun(task, findings, budget, attempts)

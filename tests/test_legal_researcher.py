@@ -2,45 +2,29 @@
 
 Two kinds of test:
   * Unit tests of the plan -> inputs hand-off and the evidence guardrail.
-  * End-to-end runs: code retrieves the plan's provisions with the existing
-    StatuteRetrievalTool (India Code replaced by mocked HTTP), then the real
-    CrewAI findings task runs with a ScriptedLLM playing the model. The model
-    has no tools and never decides what is retrieved.
+  * End-to-end runs: code reads the plan's sections from recorded India Code
+    text (tests/acts.py), then the real CrewAI findings task runs with a
+    ScriptedLLM playing the model, which has no tools.
 """
 
 import json
+import re
 
-import httpx
 import pytest
 from crewai.llms.base_llm import BaseLLM
 from pydantic import ValidationError
 
 from src.agents.legal_researcher import create_legal_researcher
 from src.guardrails.research_findings import RecordedLookup, find_evidence_problems, lookup_key
-from src.schemas.research_findings import ResearcherAnswer, ResearchFindings
+from src.schemas.research_findings import ResearcherAnswer, ResearchFindings, ResearchFindingsDraft
 from src.schemas.research_plan import ResearchPlan
 from src.schemas.statute import StatuteRetrievalResult
-from src.tasks.legal_research import (
-    TEXT_BUDGET_CHARS,
-    allocate_text_budget,
-    build_retrieved_material,
-    create_findings_task,
-    cut_text,
-    research_inputs_from_plan,
-    run_legal_research,
-)
+from src.tasks.legal_research import create_findings_task, research_inputs_from_plan, run_legal_research
+from src.tasks.section_picker import QuestionPicks, SectionPicks
 from src.tools.india_code import retrieve_statute
-from src.tools.statute_retrieval_tool import StatuteRetrievalTool
+from tests.acts import ICA, S74_EXCERPT, S74_URL, Store, read_sections
 from tests.helpers import scripted_answer
-from tests.test_statute_retrieval import EMPTY_SEARCH, S74_UUID, mock_client
-
-ICA = "Indian Contract Act, 1872"
-S74_URL = f"https://indiacode.gov.in/server/api/core/items/{S74_UUID}"
-S74_EXCERPT = (
-    "the party complaining of the breach is entitled, whether or not actual damage "
-    "or loss is proved to have been caused thereby, to receive from the party who "
-    "has broken the contract reasonable compensation"
-)
+from tests.test_statute_retrieval import EMPTY_SEARCH, mock_client
 
 
 # --- Fixtures and helpers ----------------------------------------------------
@@ -64,14 +48,14 @@ def s74_plan(plan_data) -> ResearchPlan:
     return ResearchPlan.model_validate(plan_data)
 
 
-def with_lead_section(plan: ResearchPlan, section: str | None) -> ResearchPlan:
-    """The same plan, but its single lead points at another section (or none)."""
+def with_lead_section(plan: ResearchPlan, section: str) -> ResearchPlan:
+    """The same plan, but the user names another section."""
     lead = plan.provision_leads[0].model_copy(update={"section": section})
-    return plan.model_copy(update={"provision_leads": [lead]})
+    return plan.model_copy(update={"provision_leads": [lead], "original_query": plan.original_query.replace("74", section)})
 
 
 def fake_fetch(act: str, section: str) -> StatuteRetrievalResult:
-    """A recorded lookup result, from the same mocked India Code the tool uses."""
+    """A recorded lookup result, from mocked India Code."""
     if section == "74":
         return retrieve_statute(act, section, client=mock_client())
     if section == "9999":
@@ -81,10 +65,9 @@ def fake_fetch(act: str, section: str) -> StatuteRetrievalResult:
 
 def provision(section="74", status="retrieved", url=S74_URL, title="Compensation for breach of contract where penalty stipulated for.",
               text_complete=None):
-    return {"act_name": ICA, "section": section, "from_plan": True, "retrieval_status": status,
+    return {"act_name": ICA, "section": section, "retrieval_status": status,
             "text_complete": status == "retrieved" if text_complete is None else text_complete,
-            "verification_status": "unverified", "source_url": url, "section_title": title,
-            "note": "test"}
+            "verification_status": "unverified", "source_url": url, "section_title": title}
 
 
 def q2_unanswered():
@@ -123,7 +106,7 @@ def recorded(data: dict, fetch=fake_fetch, complete: bool | None = None) -> list
 
 
 def problems_for(data: dict, plan: ResearchPlan) -> list[str]:
-    return find_evidence_problems(ResearchFindings.model_validate(data), plan, recorded(data))
+    return find_evidence_problems(ResearchFindingsDraft.model_validate(data), plan, recorded(data))
 
 
 class ScriptedLLM(BaseLLM):
@@ -132,10 +115,15 @@ class ScriptedLLM(BaseLLM):
 
     supports_function_calling() is False, so CrewAI uses its text protocol
     (Action / Action Input / Final Answer), which a script can produce.
+
+    When it is asked to choose sections, it chooses those numbered `read` from the
+    list it is shown, outside the queue of replies. read=None: its choice is a reply.
     """
 
-    def __init__(self, replies: list[str]):
+    def __init__(self, replies: list[str], read=()):
         super().__init__(model="scripted-test-llm")
+        self._read = read
+        self.pick_prompts: list[str] = []
         self._replies = list(replies)
         self.prompts: list[str] = []
         self.calls: list[dict] = []  # what CrewAI passed on each call
@@ -143,6 +131,11 @@ class ScriptedLLM(BaseLLM):
     def call(self, messages, tools=None, callbacks=None, available_functions=None,
              from_task=None, from_agent=None, response_model=None):
         text = messages if isinstance(messages, str) else "\n".join(str(m.get("content")) for m in messages)
+        if response_model is SectionPicks and self._read is not None:
+            self.pick_prompts.append(text)
+            ids = [i for n in self._read for i in re.findall(rf"^(A\d+-{n}) ", text, re.MULTILINE)]
+            first = re.search(r"^(Q\d+): ", text, re.MULTILINE).group(1)
+            return SectionPicks(picks=[QuestionPicks(question_id=first, core=ids, supporting=[])])
         self.prompts.append(text)
         self.calls.append({"task": getattr(from_task, "name", None), "tools": tools,
                            "response_model": response_model})
@@ -158,13 +151,11 @@ class ScriptedLLM(BaseLLM):
 final = scripted_answer
 
 
-def run_researcher(plan, replies, client):
-    """Code retrieves the plan's leads with the tool; the scripted model only writes findings."""
+def run_researcher(plan, replies, store=None):
+    """The section the user named is read; the scripted model only writes findings."""
     llm = ScriptedLLM(replies)
-    tool = StatuteRetrievalTool(http_client=client)
-    agent = create_legal_researcher(llm=llm)
-    run = run_legal_research(agent, plan, tool=tool)
-    return run, llm, tool, agent
+    retrieval = read_sections(plan, store=store)
+    return run_legal_research(create_legal_researcher(llm=llm), plan, retrieval), llm, retrieval
 
 
 # --- Receiving the plan ---------------------------------------------------------
@@ -184,7 +175,7 @@ def test_questions_ordered_by_priority(plan_data):
 
 def test_findings_task_contains_the_plan(s74_plan):
     agent = create_legal_researcher(llm=ScriptedLLM([]))
-    task = create_findings_task(agent, s74_plan, [])
+    task = create_findings_task(agent, s74_plan, read_sections(s74_plan))
     assert "What does the text of section 74 provide?" in task.description
     assert "{research_questions}" not in task.description  # interpolated
 
@@ -197,7 +188,7 @@ def test_researcher_has_no_tools():
 
 def test_findings_task_has_schema_but_no_tools(s74_plan):
     agent = create_legal_researcher(llm=ScriptedLLM([]))
-    task = create_findings_task(agent, s74_plan, [])
+    task = create_findings_task(agent, s74_plan, read_sections(s74_plan))
     assert task.output_pydantic is ResearcherAnswer and task.guardrail is not None
     assert task.response_model is ResearcherAnswer  # schema sent once, as response_format
     assert task.guardrail_max_retries == 0  # retries are run by run_legal_research, not CrewAI
@@ -207,43 +198,34 @@ def test_findings_task_has_schema_but_no_tools(s74_plan):
 # --- End to end: real agent loop, scripted model, mocked India Code ------------
 
 def test_successful_retrieval_end_to_end(s74_plan):
-    run, llm, tool, agent = run_researcher(
-        s74_plan, [final(findings_dict())], mock_client()
-    )
+    run, llm, retrieval = run_researcher(s74_plan, [final(findings_dict())])
     findings = run.findings
     assert isinstance(findings, ResearchFindings)
-    assert tool.current_usage_count == 1                              # the tool really ran
-    assert "When a contract has been broken" in llm.prompts[0]        # and its text reached the model
-    assert [(o.lookup.section, o.lookup.origin) for o in run.retrieval.outcomes] == [("74", "user_explicit")]
-    assert [r.retrieval_status for r in tool.results] == ["retrieved"]  # and the tool recorded the result
+    assert "When a contract has been broken" in llm.prompts[0]        # the text reached the model
+    assert [(o.lookup.section, o.lookup.origin) for o in retrieval.outcomes] == [("74", "user_explicit")]
     p = findings.provisions[0]
     assert (p.retrieval_status, p.source_url, p.verification_status) == ("retrieved", S74_URL, "unverified")
     assert findings.question_results[1].status == "unanswered"        # case-law question
     assert run.findings_task.retry_count == 0
 
 
-def test_findings_task_gets_real_tool_results_built_by_code(s74_plan):
-    run, llm, tool, agent = run_researcher(
-        s74_plan, [final(findings_dict())], mock_client()
-    )
+def test_findings_task_gets_the_text_that_was_read(s74_plan):
+    run, llm, retrieval = run_researcher(s74_plan, [final(findings_dict())])
     task2_prompt = llm.prompts[0]
     assert "RETRIEVED TEXT:\nSECTION 1: Indian Contract Act, 1872, s. 74 (" in task2_prompt
     assert "[E1] ^1[When a contract has been broken" in task2_prompt
     assert S74_URL not in task2_prompt                                # the report gets it from the record
     assert run.findings.question_results[0].findings[0].source_url == S74_URL
-    assert "RETRIEVAL NOTES" not in task2_prompt                      # no model-written notes any more
-    assert "This is the context you're working with" not in task2_prompt  # in the description instead
 
 
 def test_the_model_only_writes_findings(s74_plan):
     """One LLM request: the findings task, with a schema and no tools."""
-    run, llm, tool, agent = run_researcher(s74_plan, [final(findings_dict())], mock_client())
+    run, llm, retrieval = run_researcher(s74_plan, [final(findings_dict())])
     assert [c["task"] for c in llm.calls] == ["legal_findings"]
     assert not llm.calls[0]["tools"]
     assert llm.calls[0]["response_model"] is ResearcherAnswer
     assert "You ONLY have access to the following tools" not in llm.prompts[0]
     assert "Format your final answer according to the following OpenAPI schema" not in llm.prompts[0]
-    assert agent.tools == []
 
 
 def test_section_not_found_end_to_end(s74_plan):
@@ -251,39 +233,29 @@ def test_section_not_found_end_to_end(s74_plan):
         q1_status="unanswered", q1_findings=[],
         provisions=[provision(section="9999", status="section_not_found", url=None, title=None)],
     )
-    run, llm, tool, agent = run_researcher(
-        with_lead_section(s74_plan, "9999"),
-        [final(data)],
-        mock_client(section=EMPTY_SEARCH),
-    )
+    run, llm, retrieval = run_researcher(
+        with_lead_section(s74_plan, "9999"), [final(data)])
     assert "s. 9999: section_not_found" in llm.prompts[0]
     assert run.findings.provisions[0].retrieval_status == "section_not_found"
     assert run.findings.question_results[0].findings == []
     assert run.findings_task.retry_count == 0
 
 
-def test_source_unavailable_end_to_end(s74_plan):
-    data = findings_dict(
-        q1_status="unanswered", q1_findings=[],
-        provisions=[provision(section="75", status="source_unavailable", url=None, title=None)],
-    )
-    run, llm, tool, agent = run_researcher(
-        with_lead_section(s74_plan, "75"),
-        [final(data)],
-        mock_client(status=503),
-    )
-    assert "source_unavailable" in llm.prompts[0]
-    assert run.findings.provisions[0].source_url is None
-    assert run.findings_task.retry_count == 0
+def test_an_act_that_cannot_be_read_end_to_end(s74_plan):
+    data = findings_dict(q1_status="unanswered", q1_findings=[], provisions=[])
+    run, llm, retrieval = run_researcher(
+        s74_plan, [final(data)], Store({}))
+    assert f"- {ICA}, s. 74" in llm.prompts[0].split("NOT RETRIEVED")[1]
+    s74, act = run.findings.provisions
+    assert (s74.section, s74.retrieval_status, s74.source_url, s74.origin) == ("74", "not_attempted", None, "user_explicit")
+    assert "could not be read" in s74.note and "India Code did not answer" in act.note
 
 
 def test_a_finding_without_real_evidence_is_refused_and_corrected_end_to_end(s74_plan):
     invented = findings_dict(excerpt="Penalty clauses are always void in India and courts ignore them.")
-    run, llm, tool, agent = run_researcher(
-        s74_plan, [final(invented), final(findings_dict())], mock_client()
-    )
+    run, llm, retrieval = run_researcher(
+        s74_plan, [final(invented), final(findings_dict())])
     assert [a.outcome for a in run.diagnostics] == ["rejected", "accepted"]  # sent back once
-    assert tool.current_usage_count == 1                              # the retry did not retrieve again
     assert "E999 is not the id of any passage shown" in llm.prompts[-1]  # with specific feedback
     assert "Previous result" not in llm.prompts[-1]                    # not resending the answer
     assert S74_EXCERPT in run.findings.question_results[0].findings[0].supporting_excerpt
@@ -291,9 +263,9 @@ def test_a_finding_without_real_evidence_is_refused_and_corrected_end_to_end(s74
 
 def test_amendment_footnotes_are_in_the_report_but_not_the_prompt(s74_plan):
     """Quotes keep India Code's "^1" markers, so the report must say what they refer to."""
-    run, llm, tool, agent = run_researcher(s74_plan, [final(findings_dict())], mock_client())
+    run, llm, retrieval = run_researcher(s74_plan, [final(findings_dict())])
     [p] = run.findings.provisions
-    assert p.footnotes == run.retrieval.results[0].footnotes and len(p.footnotes) == 4
+    assert p.footnotes == retrieval.results[0].footnotes and len(p.footnotes) == 4
     assert p.footnotes[0] == "^1. Subs. by Act 6 of 1899, s. 4, for the first paragraph of s. 74."
     assert not any(f in llm.prompts[0] for f in p.footnotes)
 
@@ -301,10 +273,20 @@ def test_amendment_footnotes_are_in_the_report_but_not_the_prompt(s74_plan):
 def test_the_model_cannot_misreport_a_url_or_status(s74_plan):
     """Whatever it is asked to believe, the record is inserted by code."""
     wrong = findings_dict(provisions=[provision(url="https://example.com/s74", status="section_not_found")])
-    run, llm, tool, agent = run_researcher(s74_plan, [final(wrong)], mock_client())
+    run, llm, retrieval = run_researcher(s74_plan, [final(wrong)])
     p = run.findings.provisions[0]
     assert (p.source_url, p.retrieval_status) == (S74_URL, "retrieved")
     assert not {"source_url", "retrieval_status", "supporting_excerpt"} & set(json.dumps(ResearcherAnswer.model_json_schema()).split('"'))
+
+
+def test_a_second_run_with_the_same_agent_sees_only_its_own_text(s74_plan):
+    agent = create_legal_researcher(llm=(llm := ScriptedLLM([final(findings_dict()), final(findings_dict(
+        q1_status="unanswered", q1_findings=[], provisions=[]))])))
+    other = with_lead_section(s74_plan, "73")
+    first = run_legal_research(agent, s74_plan, read_sections(s74_plan))
+    second = run_legal_research(agent, other, read_sections(other))
+    assert S74_EXCERPT in llm.prompts[0] and S74_EXCERPT not in llm.prompts[1]
+    assert [[p.section for p in r.findings.provisions] for r in (first, second)] == [["74"], ["73"]]
 
 
 # --- Guardrail rules (unit) ---------------------------------------------------

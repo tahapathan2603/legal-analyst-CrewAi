@@ -1,6 +1,8 @@
-"""Phase 10.3: does choosing from the contents list beat the old lookup queue?
+"""How many of the needed sections does the section picker find?
 
-Both get the same saved Phase 8 plans and are scored against evaluation/cases/.
+It gets the saved Phase 8 plans and is scored against evaluation/cases/, next to the choice
+code makes by shared words when the model cannot answer. The lookup queue it replaced
+found 14 of 24 (evaluation_runs/phase10_picker/REPORT.md; removed in Phase 10.7).
 
     .venv/bin/python -m evaluation.compare_pickers --ask run2  # LIVE: one model request per case
     .venv/bin/python -m evaluation.compare_pickers             # score what is saved, offline
@@ -23,10 +25,9 @@ from src.config.settings import get_settings
 from src.legislation.registry import saved_registry
 from src.legislation.resolver import resolve_plan_acts
 from src.legislation.store import ActStore
-from src.schemas.discovery import PlanDiscovery
 from src.schemas.research_plan import ResearchPlan
+from src.schemas.retrieval import ActReplacement
 from src.tasks.legal_research import TEXT_BUDGET_CHARS, shown_results
-from src.tasks.retrieval_queue import build_retrieval_queue
 from src.tasks.section_picker import (
     MAX_PICKED,
     ActContents,
@@ -38,6 +39,7 @@ from src.tasks.section_picker import (
     load_contents,
     picked_retrieval,
     picker_messages,
+    picks_by_words,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,29 +54,27 @@ class Item(NamedTuple):
     plan: ResearchPlan
     contents: list[ActContents]
     record: PickerRecord
-    discovery: PlanDiscovery | None = None
 
 
 def load_saved_plans() -> dict[str, Item]:
-    discoveries = json.loads((FIXTURES / "phase8_discoveries.json").read_text())
+    replaced = json.loads((FIXTURES / "phase8_replacements.json").read_text())  # as recorded on India Code
     # q09 should stop and ask for facts, so it has nothing to pick.
-    return {c.id: load(c, discoveries) for c in load_cases().values() if c.fact_decision == "proceed"}
+    return {c.id: load(c, replaced.get(c.id, [])) for c in load_cases().values() if c.fact_decision == "proceed"}
 
 
-def load(case: Case, discoveries: dict) -> Item:
+def load(case: Case, replacements: list[dict]) -> Item:
     plan = ResearchPlan.model_validate(json.loads((FIXTURES / "phase8" / f"{case.id}.json").read_text())["plan"])
     plan, resolved = resolve_plan_acts(plan, saved_registry())
-    discovery = PlanDiscovery.model_validate(discoveries[str(int(case.id[1:]))])
     found = {}
-    for r in discovery.replacements:
+    for r in map(ActReplacement.model_validate, replacements):
         found.setdefault(r.old_act, []).append(r)
     contents, record = load_contents(plan, resolved, ActStore(), lambda name: found.get(name, []))
-    return Item(case, plan, contents, record, discovery)
+    return Item(case, plan, contents, record)
 
 
 def load_held_out() -> dict[str, Item]:
     """Cases written before the model was asked about them. They have questions but no saved
-    analyst plan, so they test the picker, not the old queue."""
+    analyst plan."""
     items = {}
     for raw in json.loads(HELD_OUT.read_text()):
         case = Case.model_validate({k: v for k, v in raw.items() if k != "questions"})
@@ -117,38 +117,40 @@ def ask(run: Path, questions: dict[str, tuple[ResearchPlan, list[ActContents]]])
         print(case_id, "asked", usage.prompt_tokens, usage.completion_tokens, flush=True)
 
 
+def score(item: Item, picks: SectionPicks, cap: int = MAX_PICKED) -> tuple[list[str], list[str], int, int]:
+    """(needed sections read, needed sections shown to the analyst, useful sections read, sections read)"""
+    record = accept_picks(item.plan, item.contents, picks, item.record)
+    results = picked_retrieval(item.plan, item.contents, record, cap).results
+    found, useful, read = section_scores(item.case, [(r.act_name, r.section_number) for r in results if r.source_type == "section"])
+    shown = [s.result for s in shown_results(item.plan, results, TEXT_BUDGET_CHARS).values() if s.text]
+    seen = section_scores(item.case, [(r.act_name, r.section_number) for r in shown if r.source_type == "section"])[0]
+    return found, seen, useful, read
+
+
 def compare(run: Path, items: dict[str, Item], cap: int = MAX_PICKED) -> str:
     rows = [f"## {run.name}, at most {cap} sections", "",
-            "| Case | Needed | Old queue found | Picker found | Picker: shown to the analyst | Old useful | Picker useful | Tokens | Missed by the picker |",
+            "| Case | Needed | Model found | Shown to the analyst | Model useful | Words found | Words useful | Tokens | Missed by the model |",
             "|---|---|---|---|---|---|---|---|---|"]
     totals = [0] * 8
     for case_id, item in items.items():
         if not (run / f"{case_id}.json").exists():
             continue
-        case, plan, saved = item.case, item.plan, json.loads((run / f"{case_id}.json").read_text())
-        old = ([], 0, 0)  # a held-out case has no saved discovery, so there is no old queue to score
-        if item.discovery is not None:
-            old = section_scores(case, [(l.act_name, l.section) for l in build_retrieval_queue(plan, item.discovery).lookups])
-        record = accept_picks(plan, item.contents, SectionPicks.model_validate(saved["picks"]), item.record)
-        picked = picked_retrieval(plan, item.contents, record, cap)
-        new = section_scores(case, [(r.act_name, r.section_number) for r in picked.results if r.source_type == "section"])
-        shown = shown_results(plan, picked.results, TEXT_BUDGET_CHARS, None).values()
-        seen = section_scores(case, [(s.result.act_name, s.result.section_number) for s in shown if s.text and s.result.source_type == "section"])
-        core = [f"{a.act} s.{s}" for a in case.acts for s in a.core]
+        saved = json.loads((run / f"{case_id}.json").read_text())
+        found, seen, useful, read = score(item, SectionPicks.model_validate(saved["picks"]), cap)
+        by_words, _, words_useful, words_read = score(item, picks_by_words(item.plan, item.contents), cap)
+        core = [f"{a.act} s.{s}" for a in item.case.acts for s in a.core]
         tokens = saved["prompt_tokens"] + saved["completion_tokens"]
-        totals = [t + v for t, v in zip(totals, (len(core), len(old[0]), len(new[0]), len(seen[0]), *old[1:], *new[1:]))]
-        has_old = item.discovery is not None
-        rows.append(f"| {case_id} | {len(core)} | {len(old[0]) if has_old else '-'} | {len(new[0])} | {len(seen[0])} | "
-                    f"{_of(*old[1:]) if has_old else '-'} | {_of(*new[1:])} | {tokens} | "
-                    + ("; ".join(c for c in core if c not in new[0]) or "-") + " |")
-    n, old_found, new_found, seen_found, old_useful, old_all, new_useful, new_all = totals
-    rows.append(f"| **All** | {n} | {f'**{old_found}**' if old_all else '-'} | **{new_found}** | {seen_found} | "
-                f"{_of(old_useful, old_all) if old_all else '-'} | {_of(new_useful, new_all)} | | |")
+        row = (len(core), len(found), len(seen), useful, read, len(by_words), words_useful, words_read)
+        totals = [t + v for t, v in zip(totals, row)]
+        rows.append(f"| {case_id} | {row[0]} | {row[1]} | {row[2]} | {_of(useful, read)} | {row[5]} | {_of(words_useful, words_read)} | "
+                    f"{tokens} | " + ("; ".join(c for c in core if c not in found) or "-") + " |")
+    n, found, seen, useful, read, by_words, words_useful, words_read = totals
+    rows.append(f"| **All** | {n} | **{found}** | {seen} | {_of(useful, read)} | **{by_words}** | {_of(words_useful, words_read)} | | |")
     return "\n".join(rows) + "\n"
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Compare the section picker with the old lookup queue.")
+    parser = argparse.ArgumentParser(description="Score the section picker's saved choices.")
     parser.add_argument("--ask", metavar="NAME", help="LIVE: ask the model and save the replies under this name")
     parser.add_argument("--held-out", action="store_true", help="the cases of held_out_cases.json instead")
     parser.add_argument("--no-hints", action="store_true", help="titles only (with --ask or --sizes)")

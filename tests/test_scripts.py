@@ -1,4 +1,4 @@
-"""The two command-line scripts, run whole with a scripted model and a mock India Code."""
+"""The two command-line scripts, run whole with a scripted model and recorded Acts."""
 
 import sys
 
@@ -9,34 +9,35 @@ import pytest
 import scripts.run_legal_research_flow as flow_script
 import scripts.run_legal_researcher as steps_script
 from src.config.llm_requests import mode
-from tests.test_flow_discovery import RERA_IC, happy_replies, india_code, offline_discover, rera_plan  # noqa: F401
-from tests.test_india_code_index import FakeIndex
-from tests.test_legal_research_flow import FlowLLM
+from tests.acts import RERA, FakeIndex, Store, rera_findings
+from tests.helpers import scripted_answer
+from tests.test_legal_researcher import ScriptedLLM, s74_plan  # noqa: F401
 from tests.test_missing_facts import VAGUE, vague_plan  # noqa: F401
-from tests.test_legal_researcher import s74_plan  # noqa: F401
-from tests.test_retrieval_queue import tool
 
 SCRIPTS = [flow_script, steps_script]
+
+
+def happy_replies(plan):
+    return [plan, scripted_answer(rera_findings())]
 
 
 @pytest.fixture
 def run(monkeypatch, capsys):
     """Run a script's main() with these arguments; returns (exit code, output, llm)."""
     def go(script, replies, *arguments):
-        llm = FlowLLM(replies)
+        llm = ScriptedLLM(replies, read=("19", "18"))
         if script is flow_script:
             real = flow_script.LegalResearchFlow
             monkeypatch.setattr(script, "LegalResearchFlow", lambda **kw: real(
-                llm=llm, statute_tool=tool(), discover=offline_discover(), index=FakeIndex(), suppress_flow_events=True, **kw))
+                llm=llm, store=Store(), index=FakeIndex(), suppress_flow_events=True, **kw))
         else:
             for name in ("create_query_analyst", "create_legal_researcher"):
                 real_agent = getattr(steps_script, name)
                 monkeypatch.setattr(script, name, lambda make=real_agent, **kw: make(llm=llm, **kw))
-            real_discover = steps_script.discover_for_plan
-            monkeypatch.setattr(script, "discover_for_plan", lambda plan, index: real_discover(plan, offline_discover(), index=index))
-            monkeypatch.setattr(script, "StatuteRetrievalTool", tool)
+            real_choice = steps_script.choose_sections
+            monkeypatch.setattr(script, "choose_sections", lambda *args, **kw: real_choice(*args, llm=llm, **kw))
             monkeypatch.setattr(script, "IndiaCodeIndex", FakeIndex)
-            monkeypatch.setattr(script, "ActStore", lambda: None)
+            monkeypatch.setattr(script, "ActStore", Store)
         monkeypatch.setattr(sys, "argv", ["script", *arguments])
         code = script.main()
         return code, capsys.readouterr().out, llm
@@ -44,11 +45,12 @@ def run(monkeypatch, capsys):
 
 
 @pytest.mark.parametrize("script", SCRIPTS)
-def test_a_complete_run_prints_findings_sources_and_the_checks_limits(script, run, rera_plan):  # noqa: F811
+def test_a_complete_run_prints_findings_sources_and_the_checks_limits(script, run, rera_plan):
     code, out, _ = run(script, happy_replies(rera_plan), rera_plan.original_query)
     assert code == 0
-    assert "FINDING : On delay the promoter must return" in out and f"({RERA_IC}, s. 18, " in out
+    assert "FINDING : On delay the promoter must return" in out and f"({RERA}, s. 18, " in out
     assert "footnote: ^1. Subs. by Act 6 of 1899" in out
+    assert f"3. {RERA}, s. 18 | section_picker | retrieved | core for Q1" in out and "chosen by: model" in out
     assert "CHECKS BY CODE:" in out and "not whether the law is read correctly" in out
 
 
@@ -60,7 +62,7 @@ def test_too_few_facts_prints_the_questions(script, run, vague_plan):  # noqa: F
 
 
 @pytest.mark.parametrize("script", SCRIPTS)
-def test_added_facts_reach_the_model(script, run, rera_plan):  # noqa: F811
+def test_added_facts_reach_the_model(script, run, rera_plan):
     _, _, llm = run(script, happy_replies(rera_plan), "A builder is late.", "--facts", "The flat is in Pune.")
     assert "The flat is in Pune." in llm.prompts[0]
 

@@ -1,4 +1,4 @@
-"""Development diagnostics: the findings step (Task 2) and suggested sections.
+"""Development diagnostics: the findings step (Task 2).
 
 Kept apart from ResearchFindings: these records explain how the findings were
 produced (or why they were not), for debugging, and are never part of the
@@ -31,20 +31,6 @@ class EvidenceRef(BaseModel):
     selection_reason: str | None = Field(default=None, description="Why these parts were chosen (code's words).")
     question_ids: list[str] = Field(default_factory=list, description="Plan questions the shown text speaks to.")
     structure_known: bool | None = Field(default=None, description="False if the numbering was not understood.")
-
-
-class SectionCheck(BaseModel):
-    """Does a section the analyst suggested look like what the analyst said it is?
-    A word comparison made by code after retrieval; a warning, never a verdict on
-    the statutory text (src/tasks/section_check.py)."""
-
-    act_name: str
-    section: str
-    analyst_reason: str
-    section_title: str | None
-    outcome: Literal["title_matches", "text_matches", "possible_mismatch", "not_checked"]
-    shared_words: list[str] = Field(default_factory=list)
-    message: str
 
 
 class FindingsAttempt(BaseModel):

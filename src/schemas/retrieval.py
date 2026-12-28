@@ -1,58 +1,68 @@
-"""Deterministic statute retrieval: the lookup queue and what each lookup returned.
+"""Which sections were read, why, and what was left out.
 
-Built and run by code (src/tasks/retrieval_queue.py), not by the Legal
-Researcher: the model only analyses the results. Every queued lookup keeps its
-provenance, and every lead that was not looked up keeps the reason.
+Built by code (src/tasks/section_picker.py) from the sections the user named and those
+chosen from the Acts' own contents lists. Every section read keeps its provenance, and
+every one that was not read keeps the reason.
 """
 
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from src.schemas.discovery import ActReplacement, ScheduleNotice
 from src.schemas.statute import StatuteRetrievalResult
 
-MAX_RETRIEVALS = 5
-
 LookupOrigin = Literal[
-    "user_explicit",         # the user's query cites this section (checked by code): guaranteed priority
-    "analyst_suggestion",    # the Query Analyst recalled it: a candidate, not guaranteed
-    "india_code_discovery",  # India Code search found it: a candidate
-    "section_picker",        # the model chose it from the Act's contents list
-    "schedule_match",        # an entry of an Act's Schedule, picked by shared words
+    "user_explicit",   # the user's query cites this section (checked by code): always read
+    "section_picker",  # the model chose it from the Act's contents list
+    "word_match",      # code chose it by shared words, because the model could not
 ]
 
-# How each origin is explained, wherever it is shown (Task 2, findings, diagnostics).
+# How each origin is explained, wherever it is shown (findings, diagnostics).
 # The model never writes this: it is always looked up from the origin code decided.
 PROVENANCE_EXPLANATIONS = {
     "user_explicit": "Explicitly identified in the user's query.",
-    "analyst_suggestion": "Suggested by the query analyst.",
-    "india_code_discovery": "Identified through India Code section discovery.",
     "section_picker": "Chosen by the model from the Act's own list of sections.",
-    "schedule_match": "Picked from the Act's Schedule because it shares words with the question.",
+    "word_match": "Taken from the Act's own list of sections because it shares words with the question.",
     "plan_lead": "An Act named in the research plan without a section number.",
-    "other": "Not part of the research plan or of discovery.",
+    "other": "Not part of the research plan or of the sections chosen.",
 }
 
 
+class ActReplacement(BaseModel):
+    """A central Act whose "Repeal and savings" section lists an Act of the plan as
+    repealed. Found by code on India Code (src/tools/india_code_index.py)."""
+
+    old_act: str
+    new_act: str
+    new_act_id: str
+    repeal_section: str
+    source_url: str
+
+
+class ScheduleNotice(BaseModel):
+    """An Act has a Schedule on India Code, and what was done with its text."""
+
+    act_name: str
+    act_id: str
+    title: str
+    source_url: str = Field(description="The official PDF, or India Code's record if there is none.")
+    outcome: Literal["shown", "none_matched", "not_read", "unavailable"] = Field(
+        default="not_read", description="shown: some entries were given to the researcher; none_matched: read, but no "
+        "entry shares enough words with the plan; not_read: no text, or a layout the program cannot split safely.")
+    entry_word: str = ""  # "article" or "item"
+    entries: int = 0
+    shown: list[int] = Field(default_factory=list)
+    chosen_by: Literal["words", "model"] = "words"
+    note: str = ""
+
+
 class QueuedLookup(BaseModel):
-    position: int = Field(ge=1, description="Order of retrieval: user-explicit sections, then one "
-                          "candidate per Act, then further candidates.")
-    act_name: str = Field(description="Act name passed to statute retrieval.")
-    section: str = Field(description="Section passed to statute retrieval.")
+    position: int = Field(ge=1, description="Reading order: the user's sections, then the chosen ones.")
+    act_name: str
+    section: str
     origin: LookupOrigin
-    lead_act: str | None = Field(default=None, description="The Act-only plan lead, for a discovered section.")
-    act_id: str | None = Field(default=None, description="India Code act_id, when already known (discovery).")
-    discovery_rank: int | None = None
-    analyst_suggested: bool = Field(default=False, description="The Query Analyst suggested this section too "
-                                    "(with origin india_code_discovery: found by both).")
-    suggestion_check: Literal["consistent", "mismatch", "unknown"] | None = Field(
-        default=None, description="For a section both suggested and discovered: whether the analyst's reason "
-        "agrees with India Code's title and snippet (src/tasks/section_check.py). A mismatch loses the "
-        "combined-support priority.")
-    user_named_act: bool = Field(default=False, description="The user's query names this Act (checked by code); "
-                                 "Acts the analyst added on its own rank after it.")
-    priority: str = Field(default="", description="Why it was queued where it was, in code's words.")
+    act_id: str | None = None
+    priority: str = Field(default="", description="Why it was read, in code's words.")
 
 
 class SkippedLookup(BaseModel):
@@ -70,11 +80,7 @@ class RetrievalQueue(BaseModel):
 
 class LookupOutcome(BaseModel):
     lookup: QueuedLookup
-    result: StatuteRetrievalResult | None = Field(description="None only if the tool itself failed.")
-    error: str | None = Field(default=None, description="Unexpected tool error, if any.")
-    duplicate_of: int | None = Field(
-        default=None, description="Position of an earlier lookup that returned the same India Code section."
-    )
+    result: StatuteRetrievalResult
 
 
 class PickedSection(BaseModel):
@@ -86,7 +92,7 @@ class PickedSection(BaseModel):
 
 
 class PickerRecord(BaseModel):
-    """What the model was offered and what it chose (src/tasks/section_picker.py)."""
+    """What was offered and what was chosen (src/tasks/section_picker.py)."""
 
     offered: dict[str, int] = Field(default_factory=dict, description="Act -> sections and Schedule entries listed.")
     shortened: dict[str, int] = Field(default_factory=dict, description="Acts too long to list whole -> sections they have.")
@@ -94,6 +100,9 @@ class PickerRecord(BaseModel):
     not_on_the_list: list[str] = Field(default_factory=list, description="Ids the model made up. Dropped.")
     unread_acts: dict[str, str] = Field(default_factory=dict, description="Act of the plan -> why it was not offered.")
     replacements: list[ActReplacement] = Field(default_factory=list)
+    chosen_by: Literal["model", "words"] = Field(default="model", description="words: the model could not choose, so code "
+                                                 "took the sections sharing the most words with the questions.")
+    problem: str = Field(default="", description="Why the model could not choose, or why nothing could be offered.")
 
 
 class RetrievalRun(BaseModel):
@@ -101,14 +110,13 @@ class RetrievalRun(BaseModel):
     outcomes: list[LookupOutcome] = Field(default_factory=list)
     schedules: list[ScheduleNotice] = Field(default_factory=list, description="Schedules of the plan's Acts, "
                                             "and what was done with each.")
-    picker: PickerRecord | None = Field(default=None, description="Set if the sections were chosen from contents lists.")
+    picker: PickerRecord = Field(default_factory=PickerRecord)
 
     @property
     def results(self) -> list[StatuteRetrievalResult]:
-        """One result per distinct lookup, in retrieval order (failures included)."""
-        return [o.result for o in self.outcomes if o.result is not None and o.duplicate_of is None]
+        return [o.result for o in self.outcomes]
 
     @property
     def lookups_made(self) -> int:
-        """Sections looked up. Schedule entries come from the store and use no lookup."""
-        return sum(o.result is None or o.result.source_type != "schedule" for o in self.outcomes)
+        """Sections read, without Schedule entries."""
+        return sum(o.result.source_type != "schedule" for o in self.outcomes)

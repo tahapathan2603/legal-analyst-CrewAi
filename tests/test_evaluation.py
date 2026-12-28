@@ -2,14 +2,20 @@
 retrieval score, so a change that finds fewer of the needed sections fails here."""
 
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
+from evaluation.compare_pickers import RUNS, Item, score
 from evaluation.score import _status, load_cases, main, score_run, section_scores
-from src.schemas.discovery import PlanDiscovery
+from src.legislation.registry import saved_registry
+from src.legislation.resolver import resolve_plan_acts
+from src.legislation.schedules import Entry, SplitSchedule
+from src.legislation.store import ActSchedules, ActSections, StoredSchedule, StoredSection
 from src.schemas.research_plan import ResearchPlan
-from src.tasks.retrieval_queue import build_retrieval_queue
+from src.schemas.retrieval import PickerRecord
+from src.tasks.section_picker import ActContents, SectionPicks
 
 FIXTURES = Path(__file__).parent / "fixtures"
 RERA, ICA = "The Real Estate (Regulation and Development) Act, 2016", "The Indian Contract Act, 1872"
@@ -83,14 +89,30 @@ def test_the_report_says_it_is_provisional(tmp_path):
     assert (tmp_path / "out.md").read_text() == text
 
 
-def test_the_queue_finds_no_fewer_core_sections_than_it_did():
-    """14 of 24 with today's queue. Phase 10.3 must beat this; nothing may lower it."""
-    discoveries = json.loads((FIXTURES / "phase8_discoveries.json").read_text())
+def test_the_picker_finds_no_fewer_needed_sections_than_it_did():
+    """The model's saved choices of Phase 10.3, through today's limit and order. 20 of 24;
+    the search it replaced found 14. contents_lists.json has the section numbers offered then."""
+    lists = json.loads((FIXTURES / "contents_lists.json").read_text())
     found = {}
-    for n, discovery in discoveries.items():
-        case = CASES[f"q{int(n):02}"]
-        plan = ResearchPlan.model_validate(json.loads((FIXTURES / "phase8" / f"{case.id}.json").read_text())["plan"])
-        queue = build_retrieval_queue(plan, PlanDiscovery.model_validate(discovery))
-        found[case.id] = len(section_scores(case, [(l.act_name, l.section) for l in queue.lookups])[0])
+    for case_id, acts in lists.items():
+        plan = ResearchPlan.model_validate(json.loads((FIXTURES / "phase8" / f"{case_id}.json").read_text())["plan"])
+        item = Item(CASES[case_id], resolve_plan_acts(plan, saved_registry())[0], [contents(a) for a in acts], PickerRecord())
+        saved = json.loads((RUNS / "run3" / f"{case_id}.json").read_text())
+        found[case_id] = len(score(item, SectionPicks.model_validate(saved["picks"]))[0])
     assert sum(len(a.core) for c in CASES.values() for a in c.acts) == 24
-    assert sum(found.values()) >= 14, found
+    assert sum(found.values()) >= 20, found
+
+
+def contents(act: dict) -> ActContents:
+    """An Act as it was offered, without its text."""
+    now, link = datetime.now(UTC), "https://item"
+    sections = [StoredSection(number=n, title="t", text="x", footnotes=[], marked_repealed=False, source_url=link)
+                for n in act["sections"].split()]
+    lists = list(enumerate(act["schedules"], start=1))
+    return ActContents(
+        act["key"], act["name"], act["title"], act["act_id"], act["plan_act"],
+        ActSections(act_id=act["act_id"], retrieved_at=now, sections=sections), sections,
+        schedules=ActSchedules(act_id=act["act_id"], retrieved_at=now, schedules=[
+            StoredSchedule(title=s["title"], text="x", source_url=link, pdf_url=None) for _, s in lists]),
+        entries=[(f"{act['key']}-S{k}-{n}", k, n, "x") for k, s in lists for n in s["offered"]],
+        split={k: SplitSchedule("", "", "item", [Entry(n, "x") for n in range(1, s["entries"] + 1)]) for k, s in lists if s["entries"]})

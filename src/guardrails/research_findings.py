@@ -11,14 +11,13 @@ The task guardrail itself (make_findings_guardrail) only makes sure the answer
 can be read. What is in it is reviewed finding by finding afterwards, so one bad
 finding no longer throws away the good ones.
 
-Provenance (was a provision a plan lead or found by India Code discovery?) is
-not something the model reports: attach_provenance() derives it in code from
-the plan and the discovery results after the evidence check passes.
+Provenance (did the user name a section, or was it chosen?) is not something the
+model reports: attach_provenance() derives it in code after the evidence check passes.
 """
 
 import re
 from collections.abc import Callable, Iterable
-from typing import TYPE_CHECKING, Any, NamedTuple
+from typing import Any, NamedTuple
 
 from crewai.tasks.task_output import TaskOutput
 from pydantic import ValidationError
@@ -35,9 +34,6 @@ from src.schemas.research_findings import (
 )
 from src.schemas.research_plan import ResearchPlan
 from src.schemas.statute import StatuteRetrievalResult, cite
-
-if TYPE_CHECKING:
-    from src.schemas.discovery import DiscoveredProvision
 
 LookupKey = tuple[str, str]
 MIN_EXCERPT_CHARS = 20
@@ -110,22 +106,6 @@ def user_explicit_keys(plan: ResearchPlan) -> set[LookupKey]:
     return {lookup_key(plan.provision_leads[i].act, plan.provision_leads[i].section) for i in user_explicit_leads(plan)}
 
 
-def discovered_keys(discovered: Iterable["DiscoveredProvision"]) -> set[LookupKey]:
-    """Sections found by India Code discovery, under both the Act name India Code
-    gives and the plan lead's name (the researcher may use either)."""
-    keys = set()
-    for d in discovered:
-        keys.add(lookup_key(d.candidate.act_name, d.candidate.section_number))
-        keys.add(lookup_key(d.lead_act, d.candidate.section_number))
-    return keys
-
-
-def eligible_leads(plan: ResearchPlan, discovered: Iterable["DiscoveredProvision"] = ()) -> set[LookupKey]:
-    """What may be looked up: plan leads with an Act AND section, plus sections
-    that code discovered on India Code for Act-only leads."""
-    return plan_section_leads(plan) | discovered_keys(discovered)
-
-
 def _normalise(text: str) -> str:
     """Compare text ignoring only typography: whitespace, quote styles, India Code's
     footnote markers ("^1", "***"), a stray full stop stuck to the front of a word
@@ -143,18 +123,12 @@ def find_evidence_problems(
     findings: ResearchFindingsDraft | ResearchFindings,
     plan: ResearchPlan,
     evidence: Iterable[RecordedLookup],
-    discovered: Iterable["DiscoveredProvision"] = (),
 ) -> list[str]:
     """`evidence` is every lookup code made, as shown to the researcher. Each one
     must be reported, with its recorded status, URL and text_complete; nothing else
-    may be reported as looked up; and quotes must come from the text shown.
-    `discovered` are the sections code found for Act-only leads: they may be
-    looked up too. (Their provenance is set by code, not checked here.)"""
+    may be reported as looked up; and quotes must come from the text shown."""
     problems: list[str] = []
-    evidence, discovered = list(evidence), list(discovered)
-    allowed = eligible_leads(plan, discovered)
-    # Chosen from the Act's own contents, not from a lead.
-    allowed |= {name for l in evidence if l.result.selected_by for name in l.names}
+    evidence = list(evidence)
 
     # 1. Every plan question answered or explicitly marked unanswered, once.
     plan_ids = [q.question_id for q in plan.research_questions]
@@ -188,18 +162,8 @@ def find_evidence_problems(
                 problems.append(f"{label}: text_complete must be false for a provision that was not retrieved.")
             continue
         key = lookup_key(p.act_name, p.section)
-        if key in allowed and key not in recorded:
-            problems.append(
-                f"{label}: this provision was not looked up in this run, so record it as "
-                "not_attempted (it is listed under PLAN LEADS NOT LOOKED UP)."
-            )
-            continue
-        if key not in allowed:
-            problems.append(
-                f"{label}: only plan leads that give both an Act and a section may be looked up"
-                + (", or DISCOVERED PROVISIONS found on India Code" if discovered else "")
-                + ". Never choose a section number yourself; record an Act-only lead as not_attempted."
-            )
+        if key not in recorded:
+            problems.append(f"{label}: this provision was not looked up in this run, so record it as not_attempted.")
             continue
         truth[(p.act_name, p.section)] = recorded[key]
         actual, complete = recorded[key].result, recorded[key].text_complete
@@ -321,74 +285,37 @@ def make_findings_guardrail(record: CheckRecorder | None = None):
     return guardrail
 
 
-def provenance_lookup(
-    plan: ResearchPlan, discovered: Iterable["DiscoveredProvision"] = (), held_back: Iterable[LookupKey] = ()
-) -> Callable[[str, str], tuple[ProvisionOrigin, "DiscoveredProvision | None"]]:
-    """(act, section) -> where that provision came from, from the plan and
-    discovery results only. The one place this is decided for Task 2's input,
-    the findings and the diagnostics, so they cannot disagree.
-
-    user_explicit        a section the user's query cites
-    india_code_discovery a section India Code search found (the analyst may have
-                         suggested it as well), including `held_back` ones the
-                         relevance filter kept from being looked up
-    analyst_suggestion   a section only the Query Analyst suggested
-    plan_lead            an Act-only plan lead reported without a section
-                         (not looked up)
-    other                anything else (the guardrail rejects such lookups,
-                         so only a not_attempted entry can end up here)
-    """
-    plan_keys, user_keys = plan_section_leads(plan), user_explicit_keys(plan)
-    held_back = set(held_back)
-    act_only = {lookup_key(l.act, None)[0] for l in plan.provision_leads if not l.section}
-    found: dict[LookupKey, "DiscoveredProvision"] = {}
-    for d in discovered:
-        for key in (lookup_key(d.candidate.act_name, d.candidate.section_number),
-                    lookup_key(d.lead_act, d.candidate.section_number)):
-            found.setdefault(key, d)
-
-    def origin_of(act: str, section: str):
-        key = lookup_key(act, section)
-        if key in user_keys:
-            return "user_explicit", None
-        if key in found:
-            return "india_code_discovery", found[key]
-        if key in plan_keys:
-            return "analyst_suggestion", None
-        if key in held_back:
-            return "india_code_discovery", None
-        if key[0] in act_only and not re.search(r"\d", section or ""):
-            return "plan_lead", None
-        return "other", None
-
-    return origin_of
+def origin_of(plan: ResearchPlan, result: StatuteRetrievalResult) -> ProvisionOrigin:
+    """Where a section that was read came from. The one place this is decided for the
+    findings and the diagnostics, so they cannot disagree."""
+    if result.selected_by:
+        return result.selected_by
+    return "user_explicit" if lookup_key(result.requested_act, result.requested_section) in user_explicit_keys(plan) else "other"
 
 
 def attach_provenance(
     findings: ResearchFindingsDraft,
     plan: ResearchPlan,
-    discovered: Iterable["DiscoveredProvision"] = (),
     notes: dict[LookupKey, str] | None = None,
-    held_back: Iterable[LookupKey] = (),
     evidence: Iterable[RecordedLookup] = (),
-    picked_not_read: Iterable[LookupKey] = (),
+    not_read: dict[LookupKey, ProvisionOrigin] | None = None,
 ) -> ResearchFindings:
-    """Add provenance to every reported provision (provenance_lookup), code's
-    `notes` on what happened to each lookup, and, from `evidence` (what Task 2
-    was shown), how much of each provision was shown. Nothing here comes from
-    the model."""
-    origin_of, plan_keys = provenance_lookup(plan, discovered, held_back), plan_section_leads(plan)
+    """Add provenance to every reported provision, code's `notes` on what happened to
+    it, and, from `evidence` (what Task 2 was shown), how much of it was shown.
+    `not_read` gives the origin of the sections that were chosen or named but not
+    read. Nothing here comes from the model."""
+    plan_keys = plan_section_leads(plan)
     recorded = {name: lookup for lookup in evidence for name in lookup.names}
-    over_limit = set(picked_not_read)
     provisions = []
     for p in findings.provisions:
         key = lookup_key(p.act_name, p.section)
-        origin, d = origin_of(p.act_name, p.section)
         shown = recorded.get(key)
-        if shown is not None and shown.result.selected_by:
-            origin = shown.result.selected_by
-        elif key in over_limit and origin != "user_explicit":
-            origin = "section_picker"
+        if shown is not None:
+            origin = origin_of(plan, shown.result)
+        elif not re.search(r"\d", p.section):
+            origin = "plan_lead"
+        else:
+            origin = (not_read or {}).get(key, "other")
         if p.retrieval_status == "not_attempted" or shown is None:
             coverage, included, omitted = ("not_attempted" if p.retrieval_status == "not_attempted" else None), [], []
         elif shown.result.retrieval_status != "retrieved" or not shown.shown_text:
@@ -399,8 +326,7 @@ def attach_provenance(
             omitted = list(shown.omitted)
         provisions.append(ProvisionResult(
             **p.model_dump(include=set(ProvisionReport.model_fields)),
-            from_plan=key in plan_keys or origin == "plan_lead", origin=origin,
-            discovery_rank=d.candidate.rank if d else None, note=(notes or {}).get(key, ""),
+            from_plan=key in plan_keys or origin == "plan_lead", origin=origin, note=(notes or {}).get(key, ""),
             coverage=coverage, shown_units=included, omitted_units=omitted,
             footnotes=list(shown.result.footnotes) if shown is not None else [],
         ))

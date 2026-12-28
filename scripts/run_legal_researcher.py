@@ -1,7 +1,7 @@
 """LIVE demo of the research steps without the Flow (Groq + India Code).
 
-Query Analyst (LLM) -> ResearchPlan -> India Code discovery (code) -> statute
-retrieval queue (code) -> Legal Researcher findings (LLM, no tools). The same
+Query Analyst (LLM) -> ResearchPlan -> sections chosen from the Acts' contents
+lists (LLM) and read (code) -> Legal Researcher findings (LLM, no tools). The same
 functions the Flow runs (scripts/run_legal_research_flow.py is the usual entry
 point); this script is for working from a saved plan or watching each step.
 
@@ -10,9 +10,9 @@ Run from the project root:
     .venv/bin/python -m scripts.run_legal_researcher "your legal question"
     .venv/bin/python -m scripts.run_legal_researcher --plan plan.json      # skip the analyst
 Options: --facts TEXT, --proceed-anyway, --save-plan FILE, --save-findings FILE,
-         --no-discovery, --fresh (do not use saved answers), --verbose
+         --fresh (do not use saved answers), --verbose
 Exit code: 0 findings, 1 failed, 2 more facts needed.
-Offline tests: tests/test_legal_researcher.py, tests/test_retrieval_queue.py.
+Offline tests: tests/test_legal_researcher.py, tests/test_section_picker.py.
 """
 
 import argparse
@@ -25,19 +25,15 @@ from src.config.llm_errors import LLMCallBudget, LLMStopped, redact
 from src.legislation.registry import saved_registry
 from src.legislation.resolver import resolve_plan_acts
 from src.legislation.store import ActStore
-from src.schemas.discovery import PlanDiscovery
 from src.schemas.research_findings import ResearchFindings
 from src.schemas.research_plan import ResearchPlan
 from src.schemas.retrieval import RetrievalRun
 from src.schemas.statute import cite
 from src.tasks.fact_check import clarification, decide_facts, fact_limitations, with_added_facts
 from src.tasks.legal_research import FindingsRejectedError, run_legal_research
-from src.tasks.provision_discovery import discover_for_plan
 from src.tasks.query_analysis import create_query_analysis_task
-from src.tasks.retrieval_queue import retrieve_for_plan
-from src.tasks.section_check import check_suggested_sections
+from src.tasks.section_picker import choose_sections
 from src.tools.india_code_index import IndiaCodeIndex
-from src.tools.statute_retrieval_tool import StatuteRetrievalTool
 
 DEFAULT_QUERY = (
     "I paid a builder in Pune an advance of Rs 10 lakh for a flat in 2021. "
@@ -114,57 +110,25 @@ def show_findings(f: ResearchFindings) -> None:
     print(f"\n  CHECKS BY CODE: {f.outcome}. They cover sources and quotes, not whether the law is read correctly.")
 
 
-def show_discovery(discovery: PlanDiscovery) -> None:
-    print(f"    sections named by the user: {discovery.explicit_lookups} (lookup budget {discovery.lookup_budget})")
-    if not discovery.leads:
-        print("    (nothing to discover)")
-    for lead in discovery.leads:
-        print(f"    Act: {lead.lead_act}")
-        print(f"      search terms (from the plan): {lead.terms}")
-        if lead.result is None:
-            print(f"      SKIPPED: {lead.skipped_reason}")
-            continue
-        r = lead.result
-        print(f"      status: {r.discovery_status} | {r.message}")
-        print(f"      India Code act: {r.act_id} | {r.act_name}")
-        print(f"      query sent: {r.query_sent}")
-        for c in r.candidates:
-            print(f"      - rank {c.rank}: s.{c.section_number} {c.section_title} | matched {c.matched_terms} "
-                  f"| title_match {c.title_match} | {c.verification_status}")
-            print(f"        {c.source_url}")
-            print(f"        snippet: {c.snippet[:160]!r}...")
-        print(f"      offered to the retrieval queue: {lead.selected_sections or 'none'}")
-    for t in discovery.suggested_titles:
-        print(f"    suggested section checked: {t.act_name}, s.{t.section}: {t.outcome} | {t.title or 'no such section'}")
-    for r in discovery.replacements:
-        print(f"    repealed: {r.old_act}, by {r.new_act}, s.{r.repeal_section} | {r.source_url}")
-    for error in discovery.index_errors:
-        print(f"    NOT CHECKED: {error}")
-
-
 def show_retrieval(run: RetrievalRun) -> None:
-    """The retrieval queue code built, in the order it was run, and what was left out."""
+    """What was offered, what was read, in reading order, and what was left out."""
+    picker = run.picker
+    print(f"    offered: {picker.offered} | chosen by: {picker.chosen_by}" + (f" ({picker.problem})" if picker.problem else ""))
+    for act, why in picker.unread_acts.items():
+        print(f"    not read: {act}: {why}")
+    for r in picker.replacements:
+        print(f"    repealed: {r.old_act}, by {r.new_act}, s.{r.repeal_section} | {r.source_url}")
+    if picker.not_on_the_list:
+        print(f"    ids the model made up, dropped: {picker.not_on_the_list}")
     for o in run.outcomes:
-        q = o.lookup
-        origin = q.origin if q.discovery_rank is None else f"{q.origin} (India Code rank {q.discovery_rank})"
-        check = f" | analyst's reason vs title: {q.suggestion_check}" if q.suggestion_check else ""
-        if o.result is None:
-            outcome = f"ERROR: {o.error}"
-        else:
-            outcome = o.result.retrieval_status + (f" | duplicate of lookup {o.duplicate_of}" if o.duplicate_of else "")
-        print(f"    {q.position}. {cite(q.act_name, q.section)} | {origin}{check} | {outcome}")
-        if q.priority:
-            print(f"       priority: {q.priority}")
-        if o.result is not None and o.result.source_url:
+        print(f"    {o.lookup.position}. {cite(o.lookup.act_name, o.lookup.section)} | {o.lookup.origin} | "
+              f"{o.result.retrieval_status} | {o.lookup.priority}")
+        if o.result.source_url:
             print(f"       {o.result.source_url}")
     for skip in run.queue.skipped:
         print(f"    not looked up: {skip.act_name}, s.{skip.section} ({skip.origin}): {skip.reason}")
     for s in run.schedules:
         print(f"    {s.act_name}, {s.title}: {s.outcome} | {s.source_url}")
-    if run.picker is not None:
-        print(f"    offered to the model: {run.picker.offered}")
-        if run.picker.not_on_the_list:
-            print(f"    ids the model made up, dropped: {run.picker.not_on_the_list}")
 
 
 def main() -> int:
@@ -175,7 +139,6 @@ def main() -> int:
     parser.add_argument("--proceed-anyway", action="store_true", help="Research even if the facts are insufficient")
     parser.add_argument("--save-plan", type=Path)
     parser.add_argument("--save-findings", type=Path)
-    parser.add_argument("--no-discovery", action="store_true", help="Look up only the plan's own sections")
     parser.add_argument("--fresh", action="store_true", help="Ask the model again instead of using a saved answer")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
@@ -213,24 +176,13 @@ def research(args: argparse.Namespace, calls: LLMCallBudget) -> int:
         show_questions(clarification(plan, facts, query).questions)
         return 2
 
-    index = IndiaCodeIndex()
-    discovery = None
-    if not args.no_discovery:
-        print("\n=== India Code discovery (code, no LLM)")
-        discovery = discover_for_plan(plan, index=index)
-        show_discovery(discovery)
-
-    print("\n=== Statute retrieval queue (code, no LLM)")
-    tool = StatuteRetrievalTool()
-    retrieval = retrieve_for_plan(plan, tool, discovery, store=ActStore(), resolved=resolved)
+    print("\n=== Sections: chosen from the contents lists (LLM), read (code)")
+    retrieval = choose_sections(plan, resolved, ActStore(), calls, replacements=IndiaCodeIndex().replacements)
     show_retrieval(retrieval)
-    for check in check_suggested_sections(plan, retrieval):
-        print(f"    section check: {check.act_name}, s.{check.section}: {check.outcome} | {check.message}")
 
     print("\n=== Legal Researcher findings (LLM, no tools)")
     researcher = create_legal_researcher(verbose=args.verbose)
-    run = run_legal_research(researcher, plan, discovery=discovery, retrieval=retrieval, tool=tool,
-                             calls=calls, limitations=fact_limitations(plan))
+    run = run_legal_research(researcher, plan, retrieval, calls=calls, limitations=fact_limitations(plan))
     print(f"  answers: {', '.join(a.outcome for a in run.diagnostics)}; model requests: {calls.sent}, saved answers used: {calls.reused}; "
           f"statutory text budget {run.text_budget} characters")
     show_findings(run.findings)

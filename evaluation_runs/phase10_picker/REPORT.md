@@ -64,10 +64,12 @@ In the last live run the model did choose both. Section 59 was "core", section 3
 | Saved answers | Needed sections shown, before | after | Text of needed sections shown, before | after |
 |---|---|---|---|---|
 | New cases, 3 runs | 64 of 66 | 64 of 66 | 86% | 93% |
-| Original cases, 3 runs | 55 of 72 | **58 of 72** | 61% | 65% |
+| Original cases, 3 runs | 55 of 72 | **58 of 72** | 61% | 61% |
 | Live runs | 21 of 26 | **24 of 26** | 80% | 92% |
 
-  run3 alone: 20 of 24, and all 4 for q03. The largest analysis request grows to about 4,200 tokens. With Groq's varying extra that is about 7,500, under its limit of 8,000.
+  run3 alone: 20 of 24, and all 4 for q03.
+
+  **Corrected on 28 December.** This table first said 65% for the original cases. That left out our second limit: a request over 4,500 estimated tokens gets less text. With it, the original cases gain three needed sections but no more of their text overall, and some single queries (q01, q02, q07, q08) show slightly less. The other two rows were right. The second limit also keeps every request under Groq's 8,000 tokens a minute.
 - **The line shown for a section** is chosen with the words of every question the section matches, without the words of the Act's own title. Section 39 no longer gets the poor line in any saved plan. Of the other needed sections, the line got better for four and worse for three, by reading them.
 
 ### Tried and dropped
@@ -81,4 +83,4 @@ In the last live run the model did choose both. Section 59 was "core", section 3
 
 ## Files
 
-`run1`: original cases, titles only. `run2`: original cases with text lines. `held_out_titles`, `held_out_hints`: the new cases both ways. Score them offline with `python -m evaluation.compare_pickers [--held-out] [--cap N]`.
+`run1`: original cases, titles only. `run2`: original cases with text lines. `held_out_titles`, `held_out_hints`: the new cases both ways. Score them offline with `python -m evaluation.compare_pickers [--held-out] [--cap N]`. The old queue was removed in Phase 10.7 (`evaluation_runs/phase10_cleanup/REPORT.md`), so only its results are left, in the first table.

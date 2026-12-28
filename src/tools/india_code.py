@@ -20,7 +20,6 @@ No text is ever generated: every failure is returned as a status, not a guess.
 
 import re
 from datetime import UTC, datetime
-from html import unescape
 from html.parser import HTMLParser
 
 import httpx

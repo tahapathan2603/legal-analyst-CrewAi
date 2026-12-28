@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field
 
 from src.guardrails.research_findings import lookup_key
 from src.legislation.registry import ActRecord, Registry
-from src.schemas.discovery import ActReplacement
+from src.schemas.retrieval import ActReplacement
 from src.schemas.research_plan import ResearchPlan
 from src.tools.india_code import _normalise_act, _without_year
 

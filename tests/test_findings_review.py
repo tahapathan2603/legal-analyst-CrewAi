@@ -1,7 +1,6 @@
 """Phase 9: the three review layers, and the saved Phase 8 rejections replayed.
 
-tests/fixtures/phase8/ holds the ten evaluation queries: plan, discovery, retrieval
-and every rejected answer with the old guardrail's reasons. Offline.
+tests/fixtures/phase8/ holds the ten evaluation queries: plan, retrieval and every rejected answer with the old guardrail's reasons. Offline.
 """
 
 import json
@@ -18,11 +17,10 @@ from src.guardrails.findings_review import (
     review_answer,
 )
 from src.guardrails.research_findings import contradiction, find_evidence_problems, lookup_key, quote_problem
-from src.schemas.discovery import PlanDiscovery
 from src.schemas.research_findings import ResearcherAnswer
 from src.schemas.research_plan import ResearchPlan
-from src.schemas.retrieval import RetrievalRun
 from src.tasks.legal_research import TEXT_BUDGET_CHARS, missing_leads, provision_reports, recorded_evidence
+from tests.acts import saved_retrieval
 from tests.helpers import to_answer
 
 PHASE8 = Path(__file__).parent / "fixtures" / "phase8"
@@ -34,21 +32,18 @@ class Saved:
     def __init__(self, name: str):
         self.data = json.loads((PHASE8 / f"{name}.json").read_text())
         self.plan = ResearchPlan.model_validate(self.data["plan"])
-        self.discovery = PlanDiscovery.model_validate(self.data["discovery"]) if self.data["discovery"] else None
-        self.run = RetrievalRun.model_validate(self.data["retrieval"])
+        self.run = saved_retrieval(self.data["retrieval"])
 
     def attempt(self, number: int) -> dict:
         return next(r for r in self.data["rejected"] if r["attempt"] == number)
 
     def evidence(self, budget: int = TEXT_BUDGET_CHARS):
-        return recorded_evidence(self.plan, self.run.results, budget, self.discovery, self.run)
+        return recorded_evidence(self.plan, self.run.results, budget)
 
     def review(self, answer: dict, budget: int = TEXT_BUDGET_CHARS):
         evidence = self.evidence(budget)
-        missing = missing_leads(self.plan, set().union(*(l.names for l in evidence)), self.discovery, self.run)
-        review = review_answer(ResearcherAnswer.model_validate(answer), self.plan, evidence, provision_reports(evidence, missing))
-        discovered = self.discovery.provisions if self.discovery else []
-        assert find_evidence_problems(review.draft, self.plan, evidence, discovered) == []  # the second, strict check
+        review = review_answer(ResearcherAnswer.model_validate(answer), self.plan, evidence, provision_reports(evidence, missing_leads(self.run)))
+        assert find_evidence_problems(review.draft, self.plan, evidence) == []  # the second, strict check
         return review
 
     def replay(self, number: int):
@@ -359,7 +354,7 @@ def test_a_report_assembled_wrongly_is_never_returned(monkeypatch):
 
     def research():
         agent = create_legal_researcher(llm=ScriptedLLM(["Final Answer: " + json.dumps(answer)]))
-        return legal_research.run_legal_research(agent, saved.plan, discovery=saved.discovery, retrieval=saved.run)
+        return legal_research.run_legal_research(agent, saved.plan, saved.run)
 
     assert research().findings.outcome == "WARNING"
     monkeypatch.setattr(legal_research, "review_answer", tampering)

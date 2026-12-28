@@ -1,0 +1,595 @@
+{
+"q01": [
+{
+"key": "A1",
+"name": "Indian Contract Act, 1872",
+"title": "The Indian Contract Act, 1872",
+"act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+"plan_act": "Indian Contract Act, 1872",
+"sections": "6 7 12 15 16 18 19A 28 38 39 40 45 49 50 51 52 53 54 55 56 63 65 72 73 74 75 124 142 143 144 145 152 154 159 167 173 176 177 180 181 200 209 211 212 213 219 222 225 231 235",
+"schedules": [
+{
+"title": "SCHEDULE",
+"entries": 0,
+"offered": []
+}
+]
+},
+{
+"key": "A2",
+"name": "Real Estate (Regulation and Development) Act, 2016",
+"title": "The Real Estate (Regulation and Development) Act, 2016.",
+"act_id": "AC_CEN_17_19_00033_201616_1517807328405",
+"plan_act": "Real Estate (Regulation and Development) Act, 2016",
+"sections": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92",
+"schedules": []
+},
+{
+"key": "A3",
+"name": "Consumer Protection Act, 2019",
+"title": "The Consumer Protection Act, 2019",
+"act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+"plan_act": "Consumer Protection Act, 2019",
+"sections": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107",
+"schedules": []
+}
+],
+"q02": [
+{
+"key": "A1",
+"name": "Real Estate (Regulation and Development) Act, 2016",
+"title": "The Real Estate (Regulation and Development) Act, 2016.",
+"act_id": "AC_CEN_17_19_00033_201616_1517807328405",
+"plan_act": "Real Estate (Regulation and Development) Act, 2016",
+"sections": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92",
+"schedules": []
+},
+{
+"key": "A2",
+"name": "Indian Contract Act, 1872",
+"title": "The Indian Contract Act, 1872",
+"act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+"plan_act": "Indian Contract Act, 1872",
+"sections": "1 2 3 16 18 19A 22 23 24 25 27 28 29 38 39 43 45 50 51 52 53 54 55 56 63 64 65 66 72 73 74 75 124 125 127 129 134 140 142 143 144 145 167 173 177 181 200 209 212 215 232",
+"schedules": [
+{
+"title": "SCHEDULE",
+"entries": 0,
+"offered": []
+}
+]
+},
+{
+"key": "A3",
+"name": "Consumer Protection Act, 2019",
+"title": "The Consumer Protection Act, 2019",
+"act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+"plan_act": "Consumer Protection Act, 2019",
+"sections": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107",
+"schedules": []
+},
+{
+"key": "A4",
+"name": "Specific Relief Act, 1963",
+"title": "The Specific Relief Act, 1963",
+"act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+"plan_act": "Specific Relief Act, 1963",
+"sections": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 14A 15 16 17 18 19 20 20A 20B 20C 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42",
+"schedules": [
+{
+"title": "THE SCHEDULE",
+"entries": 0,
+"offered": []
+}
+]
+},
+{
+"key": "A5",
+"name": "Transfer of Property Act, 1882",
+"title": "The Transfer of Property Act, 1882",
+"act_id": "AC_CEN_3_20_00042_188204_1523272233671",
+"plan_act": "Transfer of Property Act, 1882",
+"sections": "3 5 6 7 16 34 35 43 45 49 50 52 53 53A 54 55 56 57 58 59 60 62 63 65 65A 67 67A 68 69 69A 71 72 73 76 77 82 83 84 91 92 105 108 111 114A 120 126 130 136",
+"schedules": [
+{
+"title": "THE SCHEDULE",
+"entries": 0,
+"offered": []
+}
+]
+}
+],
+"q03": [
+{
+"key": "A1",
+"name": "Consumer Protection Act, 2019",
+"title": "The Consumer Protection Act, 2019",
+"act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+"plan_act": "Consumer Protection Act, 2019",
+"sections": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107",
+"schedules": []
+},
+{
+"key": "A2",
+"name": "Sale of Goods Act, 1930",
+"title": "The Sale of Goods Act, 1930",
+"act_id": "AC_CEN_3_20_00059_193003_1523350185738",
+"plan_act": "Sale of Goods Act, 1930",
+"sections": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 64A 66",
+"schedules": []
+},
+{
+"key": "A3",
+"name": "Indian Contract Act, 1872",
+"title": "The Indian Contract Act, 1872",
+"act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+"plan_act": "Indian Contract Act, 1872",
+"sections": "9 18 19A 21 28 38 51 53 54 55 56 62 65 67 68 72 73 74 75 124 133 153 154 155 166 167 168 176 186 187 188 194 196 197 198 200 204 205 206 207 208 212 215 219 221 222 223 224 225 226 230 235",
+"schedules": [
+{
+"title": "SCHEDULE",
+"entries": 0,
+"offered": []
+}
+]
+}
+],
+"q04": [
+{
+"key": "A1",
+"name": "The Industrial Relations Code, 2020",
+"title": "The Industrial Relations Code, 2020",
+"act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+"plan_act": "Industrial Disputes Act, 1947",
+"sections": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104",
+"schedules": [
+{
+"title": "THE FIRST SCHEDULE",
+"entries": 11,
+"offered": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11
+]
+},
+{
+"title": "THE SECOND SCHEDULE",
+"entries": 0,
+"offered": []
+},
+{
+"title": "THE THIRD SCHEDULE",
+"entries": 11,
+"offered": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11
+]
+}
+]
+},
+{
+"key": "A2",
+"name": "Indian Contract Act, 1872",
+"title": "The Indian Contract Act, 1872",
+"act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+"plan_act": "Indian Contract Act, 1872",
+"sections": "5 15 16 17 25 27 28 29 37 38 55 65 70 72 73 74 75 124 125 152 153 154 161 162 163 168 170 176 177 179 180 187 196 199 200 201 202 204 205 206 208 209 210 211 221 222 223 224 232 235 237",
+"schedules": [
+{
+"title": "SCHEDULE",
+"entries": 0,
+"offered": []
+}
+]
+},
+{
+"key": "A3",
+"name": "The Code on Social Security, 2020",
+"title": "The Code on Social Security, 2020",
+"act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+"plan_act": "Payment of Gratuity Act, 1972",
+"sections": "1 2 3 26 33 34 35 36 42 49 51 52 53 54 55 56 58 59 60 62 65 68 73 74 75 76 77 78 82 83 84 85 86 87 88 91 93 99 122 123 124 125 139 140 143 154 155 156 157 161",
+"schedules": [
+{
+"title": "Fifth Schedule",
+"entries": 0,
+"offered": []
+},
+{
+"title": "First Schedule",
+"entries": 0,
+"offered": []
+},
+{
+"title": "Fourth Schedule",
+"entries": 0,
+"offered": []
+},
+{
+"title": "Second Schedule",
+"entries": 0,
+"offered": []
+},
+{
+"title": "Seventh Schedule",
+"entries": 9,
+"offered": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9
+]
+},
+{
+"title": "Sixth Schedule",
+"entries": 0,
+"offered": []
+},
+{
+"title": "Third Schedule",
+"entries": 0,
+"offered": []
+}
+]
+}
+],
+"q05": [
+{
+"key": "A1",
+"name": "Limitation Act, 1963",
+"title": "The Limitation Act, 1963",
+"act_id": "AC_CEN_3_20_00005_196336_1517807319297",
+"plan_act": "Limitation Act, 1963",
+"sections": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 29 30 31",
+"schedules": [
+{
+"title": "THE SCHEDULE",
+"entries": 137,
+"offered": [
+5,
+13,
+15,
+19,
+20,
+21,
+22,
+23,
+26,
+28,
+33,
+34,
+36,
+42,
+44,
+48,
+49,
+53,
+62,
+64,
+65,
+76,
+98,
+123,
+136
+]
+}
+]
+},
+{
+"key": "A2",
+"name": "Indian Contract Act, 1872",
+"title": "The Indian Contract Act, 1872",
+"act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+"plan_act": "Indian Contract Act, 1872",
+"sections": "16 18 19A 20 21 22 23 24 25 26 27 28 29 30 34 35 36 40 43 50 56 58 59 60 61 62 63 64 69 73 74 75 124 127 133 136 137 139 143 144 145 146 159 160 165 194 224 225 226 227",
+"schedules": [
+{
+"title": "SCHEDULE",
+"entries": 0,
+"offered": []
+}
+]
+}
+],
+"q06": [
+{
+"key": "A1",
+"name": "Transfer of Property Act, 1882",
+"title": "The Transfer of Property Act, 1882",
+"act_id": "AC_CEN_3_20_00042_188204_1523272233671",
+"plan_act": "Transfer of Property Act, 1882",
+"sections": "2 3 4 6 33 35 40 42 43 44 46 49 51 52 53A 54 55 56 57 58 59 65A 67 68 69 69A 70 72 73 76 79 83 84 91 102 103 104 106 111 114 114A 115 118 120 126 127 128 130 131",
+"schedules": [
+{
+"title": "THE SCHEDULE",
+"entries": 0,
+"offered": []
+}
+]
+},
+{
+"key": "A2",
+"name": "Indian Contract Act, 1872",
+"title": "The Indian Contract Act, 1872",
+"act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+"plan_act": "Indian Contract Act, 1872",
+"sections": "1 2 3 4 5 8 10 15 16 19A 22 23 24 25 26 27 28 38 39 40 50 52 54 56 65 67 69 72 73 74 75 134 141 145 169 180 181 182 201 202 208 212 214 215 216 219 221 222 223 231 232 238",
+"schedules": [
+{
+"title": "SCHEDULE",
+"entries": 0,
+"offered": []
+}
+]
+},
+{
+"key": "A3",
+"name": "Specific Relief Act, 1963",
+"title": "The Specific Relief Act, 1963",
+"act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+"plan_act": "Specific Relief Act, 1963",
+"sections": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 14A 15 16 17 18 19 20 20A 20B 20C 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42",
+"schedules": [
+{
+"title": "THE SCHEDULE",
+"entries": 0,
+"offered": []
+}
+]
+},
+{
+"key": "A4",
+"name": "Registration Act, 1908",
+"title": "The Registration Act, 1908",
+"act_id": "AC_CEN_18_43_00004_190816_1523340837338",
+"plan_act": "Registration Act, 1908",
+"sections": "1 2 3 5 6 7 8 10 11 12 13 14 15 16 16A 17 18 19 20 21 22 23 23A 24 25 26 27 28 29 30 31 32 32A 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 57 58 59 60 61 62 63 64 65 66 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91",
+"schedules": [
+{
+"title": "THE SCHEDULE",
+"entries": 0,
+"offered": []
+}
+]
+}
+],
+"q07": [
+{
+"key": "A1",
+"name": "Indian Contract Act, 1872",
+"title": "The Indian Contract Act, 1872",
+"act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+"plan_act": "Indian Contract Act, 1872",
+"sections": "2 15 25 26 27 28 50 53 54 59 60 62 64 65 66 69 70 72 73 74 75 124 128 134 139 140 142 143 144 145 154 169 173 175 176 177 178 178A 180 181 182 199 200 201 215 219 221 232 237 238",
+"schedules": [
+{
+"title": "SCHEDULE",
+"entries": 0,
+"offered": []
+}
+]
+},
+{
+"key": "A2",
+"name": "Specific Relief Act, 1963",
+"title": "The Specific Relief Act, 1963",
+"act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+"plan_act": "Specific Relief Act, 1963",
+"sections": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 14A 15 16 17 18 19 20 20A 20B 20C 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42",
+"schedules": [
+{
+"title": "THE SCHEDULE",
+"entries": 0,
+"offered": []
+}
+]
+},
+{
+"key": "A3",
+"name": "Real Estate (Regulation and Development) Act, 2016",
+"title": "The Real Estate (Regulation and Development) Act, 2016.",
+"act_id": "AC_CEN_17_19_00033_201616_1517807328405",
+"plan_act": "Real Estate (Regulation and Development) Act, 2016",
+"sections": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92",
+"schedules": []
+},
+{
+"key": "A4",
+"name": "Consumer Protection Act, 2019",
+"title": "The Consumer Protection Act, 2019",
+"act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+"plan_act": "Consumer Protection Act, 2019",
+"sections": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107",
+"schedules": []
+}
+],
+"q08": [
+{
+"key": "A1",
+"name": "Consumer Protection Act, 2019",
+"title": "The Consumer Protection Act, 2019",
+"act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+"plan_act": "Consumer Protection Act, 2019",
+"sections": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107",
+"schedules": []
+},
+{
+"key": "A2",
+"name": "Code of Civil Procedure, 1908",
+"title": "The Code of Civil Procedure, 1908",
+"act_id": "AC_CEN_3_20_00051_190805_1523340333624",
+"plan_act": "Code of Civil Procedure, 1908",
+"sections": "2 8 9 10 11 16 17 18 19 24 25 30 34 35 35A 35B 36 42 44 44A 45 51 75 76 78 79 80 81 82 88 89 90 91 94 95 96 98 100 103 105 107 114 115 116 125 136 137 138 143 144 145 148 148A 149 157",
+"schedules": [
+{
+"title": "THE FIFTH SCHEDULE",
+"entries": 0,
+"offered": []
+},
+{
+"title": "THE FIRST SCHEDULE",
+"entries": 0,
+"offered": []
+},
+{
+"title": "THE FOURTH SCHEDULE",
+"entries": 0,
+"offered": []
+},
+{
+"title": "THE SECOND SCHEDULE",
+"entries": 0,
+"offered": []
+},
+{
+"title": "THE THIRD SCHEDULE",
+"entries": 0,
+"offered": []
+}
+]
+}
+],
+"q10": [
+{
+"key": "A1",
+"name": "The Industrial Relations Code, 2020",
+"title": "The Industrial Relations Code, 2020",
+"act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+"plan_act": "Industrial Disputes Act, 1947",
+"sections": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104",
+"schedules": [
+{
+"title": "THE FIRST SCHEDULE",
+"entries": 11,
+"offered": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11
+]
+},
+{
+"title": "THE SECOND SCHEDULE",
+"entries": 0,
+"offered": []
+},
+{
+"title": "THE THIRD SCHEDULE",
+"entries": 11,
+"offered": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11
+]
+}
+]
+},
+{
+"key": "A2",
+"name": "The Code on Social Security, 2020",
+"title": "The Code on Social Security, 2020",
+"act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+"plan_act": "Payment of Gratuity Act, 1972",
+"sections": "1 2 3 5 6 7 8 9 20 23 24 26 34 36 40 49 52 53 54 55 56 59 62 67 68 69 73 74 75 76 77 78 79 81 82 83 84 85 86 87 88 91 99 100 123 125 131 139 140 141 153 155 157 164",
+"schedules": [
+{
+"title": "Fifth Schedule",
+"entries": 0,
+"offered": []
+},
+{
+"title": "First Schedule",
+"entries": 0,
+"offered": []
+},
+{
+"title": "Fourth Schedule",
+"entries": 0,
+"offered": []
+},
+{
+"title": "Second Schedule",
+"entries": 0,
+"offered": []
+},
+{
+"title": "Seventh Schedule",
+"entries": 9,
+"offered": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9
+]
+},
+{
+"title": "Sixth Schedule",
+"entries": 0,
+"offered": []
+},
+{
+"title": "Third Schedule",
+"entries": 0,
+"offered": []
+}
+]
+},
+{
+"key": "A3",
+"name": "Indian Contract Act, 1872",
+"title": "The Indian Contract Act, 1872",
+"act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+"plan_act": "Indian Contract Act, 1872",
+"sections": "5 15 16 17 23 24 25 27 28 29 30 34 35 38 53 54 55 56 57 59 73 74 75 139 145 146 153 154 161 162 163 165 170 180 186 187 188 199 200 201 202 203 205 206 208 209 210 221 222 224 234 235 236",
+"schedules": [
+{
+"title": "SCHEDULE",
+"entries": 0,
+"offered": []
+}
+]
+}
+]
+}

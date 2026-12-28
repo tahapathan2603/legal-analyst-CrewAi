@@ -16,12 +16,10 @@ from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 
-from src.legislation.store import ActStore, StoredSchedule, StoreUnavailable
-from src.schemas.discovery import ScheduleNotice
+from src.legislation.store import StoredSchedule
 from src.schemas.research_plan import ResearchPlan
-from src.schemas.retrieval import LookupOutcome, QueuedLookup
 from src.schemas.statute import StatuteRetrievalResult
-from src.tasks.provision_discovery import _words, act_question_words
+from src.tasks.search_words import _words, act_question_words
 from src.tools.india_code import STANDARD_LIMITATIONS
 
 MIN_ENTRIES = 3
@@ -135,39 +133,6 @@ def plan_words(plan: ResearchPlan, act_name: str) -> list[str]:
         w for words in act_question_words(plan, act_name).values() for w in words]
 
 
-def schedule_evidence(plan: ResearchPlan, acts: dict[str, tuple[str, str]], store: ActStore,
-                      first_position: int) -> tuple[list[LookupOutcome], list[ScheduleNotice]]:
-    """`acts`: act_id -> (the plan's name for the Act, its official title). Returns the
-    entries to show, as lookups, and for every Schedule what was done with it."""
-    outcomes: list[LookupOutcome] = []
-    notices: list[ScheduleNotice] = []
-    for act_id, (name, title) in acts.items():
-        try:
-            stored = store.schedules(act_id)
-        except StoreUnavailable as error:
-            notices.append(ScheduleNotice(act_name=title, act_id=act_id, title="Schedules", source_url="",
-                                          outcome="unavailable", note=str(error)))
-            continue
-        for schedule in stored.schedules:
-            if is_repealed(schedule.text):
-                continue
-            split = split_schedule(schedule.text) if schedule.text else None
-            picked = pick_entries(split, plan_words(plan, name)) if split else []
-            notices.append(ScheduleNotice(
-                act_name=title, act_id=act_id, title=schedule.title, source_url=schedule.pdf_url or schedule.source_url,
-                outcome="shown" if picked else "none_matched" if split else "not_read",
-                entry_word=split.word if split else "", entries=len(split.entries) if split else 0,
-                shown=[e.number for e in picked]))
-            for entry in picked:
-                label = f"{_label(schedule)}, {split.word} {entry.number}"
-                outcomes.append(LookupOutcome(
-                    lookup=QueuedLookup(position=first_position + len(outcomes), act_name=name, section=label,
-                                        origin="schedule_match", act_id=act_id,
-                                        priority="shares words with the query and the plan's questions"),
-                    result=_result(name, title, act_id, label, schedule, split, entry, stored.retrieved_at, stored.stale)))
-    return outcomes, notices
-
-
 def _label(schedule: StoredSchedule) -> str:
     return re.sub(r"^The\s+", "", schedule.title.title())  # "THE SCHEDULE" -> "Schedule"
 
@@ -182,6 +147,6 @@ def _result(name, title, act_id, label, schedule, split, entry, retrieved_at, st
     return StatuteRetrievalResult(
         requested_act=name, requested_section=label, retrieval_status="retrieved", source_identified=True,
         message=f"Read from the text India Code holds for this Schedule ({len(split.entries)} entries).",
-        source_type="schedule", selected_by="schedule_match", act_name=title, act_id=act_id, section_number=label, section_title="; ".join(about),
+        source_type="schedule", act_name=title, act_id=act_id, section_number=label, section_title="; ".join(about),
         text=entry.text, footnotes=entry.footnotes, jurisdiction="CENTRAL", source_institution="India Code",
         source_url=schedule.source_url, web_url=schedule.pdf_url, retrieved_at=retrieved_at, limitations=limits)

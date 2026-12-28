@@ -9,7 +9,7 @@ from openai.lib._pydantic import to_strict_json_schema
 from src.schemas.research_findings import ResearchFindings
 from src.schemas.research_plan import KeyFacts, ResearchPlan
 from src.tasks.fact_check import ALWAYS_ASKED, EVENT, QUESTIONS, RELATIONSHIP, ClarificationRequest, decide_facts, telling_words
-from tests.test_flow_discovery import make_flow
+from tests.acts import make_flow
 from tests.test_legal_research_flow import tasks_called
 from tests.test_legal_researcher import final, findings_dict, s74_plan  # noqa: F401
 
@@ -26,19 +26,19 @@ def vague_plan(s74_plan) -> ResearchPlan:  # noqa: F811
 
 
 def test_insufficient_facts_stop_before_any_research(vague_plan):
-    flow, llm, tool = make_flow([vague_plan])
+    flow, llm = make_flow([vague_plan])
     result = flow.kickoff(inputs={"query": VAGUE})
     assert isinstance(result, ClarificationRequest)
     assert result.questions == ASKED
     state = flow.state
-    assert (state.status, state.findings, state.retrieval, state.discovery) == ("needs_clarification", None, None, None)
+    assert (state.status, state.findings, state.retrieval) == ("needs_clarification", None, None)
     assert state.clarification == result and state.failure is None
-    assert tasks_called(llm) == ["legal_query_analysis"] and tool.current_usage_count == 0
+    assert tasks_called(llm) == ["legal_query_analysis"] and llm.pick_prompts == []
 
 
 def test_added_facts_reach_the_analyst_and_the_run_continues(s74_plan):  # noqa: F811
     plan = s74_plan.model_copy(update={"key_facts": KeyFacts(relationship="A supplier", event="broke a written contract", topic=None)})
-    flow, llm, tool = make_flow([plan, final(findings_dict())])
+    flow, llm = make_flow([plan, final(findings_dict())])
     result = flow.kickoff(inputs={"query": VAGUE, "clarifications": "A supplier broke a written contract naming Rs 50,000."})
     assert isinstance(result, ResearchFindings) and flow.state.status == "completed"
     assert "A supplier broke a written contract naming Rs 50,000." in llm.prompts[0]
@@ -47,7 +47,7 @@ def test_added_facts_reach_the_analyst_and_the_run_continues(s74_plan):  # noqa:
 
 
 def test_the_user_can_go_ahead_anyway_and_the_report_says_so(vague_plan):
-    flow, llm, tool = make_flow([vague_plan, final(findings_dict())])
+    flow, llm = make_flow([vague_plan, final(findings_dict())])
     result = flow.kickoff(inputs={"query": VAGUE, "proceed_without_clarification": True})
     assert isinstance(result, ResearchFindings)
     assert any("not enough to tell which law applies" in l for l in result.limitations)
@@ -56,7 +56,7 @@ def test_the_user_can_go_ahead_anyway_and_the_report_says_so(vague_plan):
 
 def test_enough_facts_go_ahead_with_the_gaps_reported(s74_plan):  # noqa: F811
     plan = s74_plan.model_copy(update={"information_gaps": ["Whether a sum was named."]})
-    flow, llm, tool = make_flow([plan, final(findings_dict())])
+    flow, llm = make_flow([plan, final(findings_dict())])
     result = flow.kickoff(inputs={"query": s74_plan.original_query})
     assert flow.state.status == "completed"
     assert any("Whether a sum was named." in l for l in result.limitations)

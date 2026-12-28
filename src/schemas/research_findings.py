@@ -94,9 +94,8 @@ class ProvisionReport(BaseModel):
     section_title: str | None = Field(description="Copied from the retrieved material; null if none.")
 
 
-# Where a provision came from. Decided by code from the plan and discovery results.
-ProvisionOrigin = Literal["user_explicit", "analyst_suggestion", "india_code_discovery", "section_picker", "schedule_match", "plan_lead",
-                          "other"]
+# Where a provision came from. Decided by code from the user's words and the sections chosen.
+ProvisionOrigin = Literal["user_explicit", "section_picker", "word_match", "plan_lead", "other"]
 # How much of a provision's text the researcher was shown. Decided by code.
 EvidenceCoverage = Literal["complete", "partial", "not_retrieved", "not_attempted"]
 
@@ -108,9 +107,6 @@ class ProvisionResult(ProvisionReport):
     from_plan: bool = Field(description="True if this was one of the plan's provision leads (set by code).")
     origin: ProvisionOrigin | None = Field(
         default=None, description="Where the section came from (set by code); plan_lead is an Act-only lead."
-    )
-    discovery_rank: int | None = Field(
-        default=None, description="India Code's rank, for a discovered provision (set by code)."
     )
     note: str = Field(default="", description="What happened to the lookup, e.g. why it was not made (set by code).")
     # Evidence coverage, set by code from what Task 2 was actually shown, so a

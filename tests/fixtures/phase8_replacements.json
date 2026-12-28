@@ -1,0 +1,50 @@
+{
+ "q04": [
+  {
+   "old_act": "Industrial Disputes Act, 1947",
+   "new_act": "The Industrial Relations Code, 2020",
+   "new_act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+   "repeal_section": "104",
+   "source_url": "https://indiacode.gov.in/server/api/core/items/bcfa0bfe-5934-4d69-a0b2-41027c666f51"
+  },
+  {
+   "old_act": "Payment of Gratuity Act, 1972",
+   "new_act": "The Code on Social Security, 2020",
+   "new_act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+   "repeal_section": "164",
+   "source_url": "https://indiacode.gov.in/server/api/core/items/523e52f6-e9ac-4f66-b175-487b2dac9894"
+  }
+ ],
+ "q09": [
+  {
+   "old_act": "Indian Penal Code, 1860",
+   "new_act": "The Bharatiya Nyaya Sanhita, 2023",
+   "new_act_id": "AC_CEN_5_23_00048_2023-45_1719292564123",
+   "repeal_section": "358",
+   "source_url": "https://indiacode.gov.in/server/api/core/items/c20a35b0-afe4-4e83-9795-e7c2f2ef9f69"
+  }
+ ],
+ "q10": [
+  {
+   "old_act": "Industrial Disputes Act, 1947",
+   "new_act": "The Industrial Relations Code, 2020",
+   "new_act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+   "repeal_section": "104",
+   "source_url": "https://indiacode.gov.in/server/api/core/items/bcfa0bfe-5934-4d69-a0b2-41027c666f51"
+  },
+  {
+   "old_act": "Payment of Gratuity Act, 1972",
+   "new_act": "The Code on Social Security, 2020",
+   "new_act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+   "repeal_section": "164",
+   "source_url": "https://indiacode.gov.in/server/api/core/items/523e52f6-e9ac-4f66-b175-487b2dac9894"
+  },
+  {
+   "old_act": "Employees' Provident Funds and Miscellaneous Provisions Act, 1952",
+   "new_act": "The Code on Social Security, 2020",
+   "new_act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+   "repeal_section": "164",
+   "source_url": "https://indiacode.gov.in/server/api/core/items/523e52f6-e9ac-4f66-b175-487b2dac9894"
+  }
+ ]
+}

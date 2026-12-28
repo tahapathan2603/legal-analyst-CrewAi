@@ -103,10 +103,6 @@ class SectionStructure:
     reliable: bool  # False: numbering not understood; the text is one block
     note: str = ""
 
-    @property
-    def operative_blocks(self) -> list[Block]:
-        return [b for b in self.blocks if b.operative]
-
 
 def _roman_value(token: str) -> int | None:
     if not _ROMAN.match(token):

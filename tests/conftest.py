@@ -41,7 +41,7 @@ def no_saved_answers(monkeypatch, tmp_path):
 @pytest.fixture(autouse=True)
 def offline(monkeypatch):
     """A test that tries to look up a host fails, even if the code under test copes
-    with the error (discovery does, so a forgotten mock would otherwise go unnoticed)."""
+    with the error (choosing sections does, so a forgotten mock would otherwise go unnoticed)."""
     asked: list[str] = []
 
     def refuse(host, *args, **kwargs):
@@ -51,3 +51,29 @@ def offline(monkeypatch):
     monkeypatch.setattr(socket, "getaddrinfo", refuse)
     yield
     assert asked == [], f"this test tried to reach {sorted(set(asked))}"
+
+
+@pytest.fixture
+def rera_plan(plan_data):
+    """RERA without a section number, and Indian Contract Act s. 74, both named by the user."""
+    from src.schemas.research_plan import ResearchPlan
+    from tests.acts import ICA, cites, lead
+
+    plan_data["original_query"] = (
+        "A builder in Pune has delayed possession of my flat. Can I claim a refund with interest "
+        "under the Real Estate (Regulation and Development) Act, 2016?" + cites(ICA, "74")
+    )
+    plan_data["provision_leads"] = [lead(), lead(ICA, "74", reason="Compensation for breach.")]
+    plan_data["research_questions"][0]["question"] = (
+        "Does the Real Estate (Regulation and Development) Act, 2016 let an allottee claim a refund "
+        "with interest when possession is delayed?"
+    )
+    return ResearchPlan.model_validate(plan_data)
+
+
+@pytest.fixture
+def ica73_plan(rera_plan):
+    """The same with s. 73 instead: the section a live model once skipped."""
+    from tests.acts import ICA, lead, with_leads
+
+    return with_leads(rera_plan, [lead(), lead(ICA, "73", reason="Damages for breach of the sale agreement.")])

@@ -237,3 +237,36 @@
 - `flows_sharing_one_tool_keep_separate_lookup_counts`
 - `lookup_limit_still_applies_within_a_run`
 - `spent_limit_does_not_carry_into_the_next_run`
+
+# Removed when the folder was cleaned up
+
+The same evening, with the single-section lookup and its CrewAI tool. 23 test functions, of which 8 have a successor. The other 15 tested only that lookup. They can be read at commit `11d9776`.
+
+## test_statute_retrieval.py
+
+- `section_formats_accepted` → `a_section_number_is_read_however_it_is_written`
+- `invalid_input_rejected_without_any_request` → `what_is_not_a_section_number_or_an_act_is_refused`
+- `successful_retrieval_of_section_74` → `the_offline_acts_are_the_recorded_text`
+- `source_url_and_metadata_preserved` → `the_offline_acts_are_the_recorded_text`
+- `non_json_response_is_malformed` → `an_answer_in_another_shape_is_an_error`
+- `unexpected_json_structure_is_malformed` → `an_answer_in_another_shape_is_an_error`
+- `html_to_text` → `html_becomes_plain_text`
+- `subsection_request_returns_whole_section_with_limitation`
+- `act_name_without_year_matches_with_limitation`
+- `act_not_found`
+- `wrong_year_is_not_silently_matched`
+- `section_not_found`
+- `duplicate_section_records_are_ambiguous`
+- `http_error_reported_as_source_unavailable`
+- `network_errors_reported_as_source_unavailable`
+- `section_record_without_text_is_malformed`
+- `section_record_without_id_is_malformed`
+- `tool_run_returns_typed_result`
+- `tool_output_for_agent_is_json`
+- `tool_rejects_blank_arguments_before_running`
+- `only_successful_retrievals_are_cached`
+- `start_run_clears_results_and_usage`
+
+## test_legislation.py
+
+- `find_act_ignores_amending_acts_too` → `an_amending_act_is_not_listed_as_an_act`

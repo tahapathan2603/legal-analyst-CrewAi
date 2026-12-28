@@ -13,7 +13,6 @@ from src.schemas.research_plan import KeyFacts, ResearchPlan
 from src.tasks.legal_research import TEXT_BUDGET_CHARS, build_retrieved_material, missing_leads, recorded_evidence
 from src.tasks.section_picker import SectionPicks
 from src.tasks.source_notes import source_notes
-from src.tools.india_code import retrieve_statute
 from tests.acts import (
     ACTS,
     ICA,
@@ -36,7 +35,6 @@ from tests.acts import (
     with_leads,
 )
 from tests.helpers import scripted_answer as answer
-from tests.test_statute_retrieval import mock_client
 
 
 def order(run) -> list[tuple]:
@@ -69,8 +67,8 @@ def problems_in(data: dict, plan, run) -> list[str]:
 def test_the_offline_acts_are_the_recorded_text():
     [s73, s74] = ACTS[ICA_ID]
     assert (s73.number, s73.text, s73.source_url, s73.title) == ("73", ICA_S73["text"], S73_URL, ICA_S73["section_title"])
-    one = retrieve_statute(ICA, "74", client=mock_client())  # the single-section tool reads the same text
-    assert (s74.text, s74.source_url, s74.footnotes) == (one.text, one.source_url, one.footnotes) and s74.source_url == S74_URL
+    assert s74.source_url == S74_URL and s74.text.startswith("^1[When a contract has been broken") and "(g) A borrows Rs. 100" in s74.text
+    assert "<" not in s74.text and len(s74.footnotes) == 4 and s74.footnotes[0].startswith("^1. Subs. by Act 6 of 1899")
     assert {"11", "13", "17", "18", "19"} <= {s.number for s in ACTS[RERA_ID]}
 
 

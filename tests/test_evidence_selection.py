@@ -13,12 +13,12 @@ from pathlib import Path
 import pytest
 
 from src.agents.legal_researcher import create_legal_researcher
+from src.guardrails.absence_claims import absence_claims
 from src.guardrails.research_findings import (
     contradiction,
     RecordedLookup,
     find_evidence_problems,
     lookup_key,
-    unqualified_absence_claim,
 )
 from src.schemas.research_findings import ResearchFindings, ResearchFindingsDraft
 from src.schemas.research_plan import ResearchPlan
@@ -444,12 +444,12 @@ def test_statements_about_retrieval_and_missing_evidence_are_not_absence_claims(
                  "The prescribed rate is set by rules, which were not retrieved.",
                  "Needs case law; no judgment retrieval tool is available.",
                  "Compensation is not payable for remote or indirect loss."):
-        assert unqualified_absence_claim(text) is None, text
+        assert absence_claims(text) == [], text
     for text in ("The retrieved provisions do not contain any clause on refund.",
                  "No retrieved provision addresses the statutory interest rate.",
                  "Section 18 is silent on the time limit.",
                  "The interest rate is not stated in the retrieved provision."):
-        assert unqualified_absence_claim(text) is not None, text
+        assert absence_claims(text) != [], text
 
 
 def test_reporting_two_sections_that_point_different_ways_is_legitimate_analysis(plan_data):

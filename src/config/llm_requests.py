@@ -41,7 +41,7 @@ MAX_AGE = timedelta(days=30)  # a provider can change a model without changing i
 # and then 6,322 for the same request, 20 seconds apart. A refusal costs no tokens, so we do not
 # wait for the worst case. On the saved runs, 500 waits as long in total as being refused did, with
 # half the refusals; 3,300 avoids nearly all of them but waits half as long again
-# (evaluation_runs/phase10_requests/replay_spacing.py).
+# (evaluation_runs/phase10_requests/REPORT.md).
 CHARS_PER_TOKEN = 4.3
 EXTRA_TOKENS = 500
 

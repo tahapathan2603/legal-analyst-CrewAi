@@ -1,6 +1,6 @@
 """Score saved research runs against the expected answers in evaluation/cases/. Offline, no LLM.
 
-    .venv/bin/python -m evaluation.score evaluation_runs/phase8_ten_query evaluation_runs/phase9_live
+    .venv/bin/python -m evaluation.score evaluation_runs/phase10_ten_query
     .venv/bin/python -m evaluation.score <folder> --save report.md
 
 Reads every qNN/attemptN/state.json (and run.json, if there) below each folder.

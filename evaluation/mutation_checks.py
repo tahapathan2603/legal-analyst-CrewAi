@@ -2,7 +2,7 @@
 
 For each mutation: copy the project's code to a temporary folder, switch one check
 off there, run the test suite, and expect at least one failure.
-    .venv/bin/python evaluation_runs/phase9/mutation_checks.py
+    .venv/bin/python evaluation/mutation_checks.py
 """
 import os
 import shutil
@@ -12,7 +12,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 F, R, E = "src/guardrails/research_findings.py", "src/guardrails/findings_review.py", "src/config/llm_errors.py"
 S = "src/legislation/schedules.py"
 N, I = "src/tasks/source_notes.py", "src/tools/india_code_index.py"
@@ -53,7 +53,7 @@ MUTATIONS = {
     "analyst's form sent twice": ("src/tasks/query_analysis.py", "        response_model=ResearchPlan,\n", ""),
     "the word null taken as a section": ("src/schemas/research_plan.py", 'in ("", "null", "none", "n/a")', 'in ()'),
     "sections of the wrong Act counted": ("evaluation/score.py", "return _act(act), section.upper()", "return '', section.upper()"),
-    "amending Act taken for the Act it amends": ("src/tools/india_code.py", 'if _meta(i, "dc.identifier.collection") == "ACT"]', "]"),
+    "amending Act taken for the Act it amends": ("src/legislation/registry.py", 'if kind == "ACT" and title and act_id:', "if title and act_id:"),
     "incomplete list from India Code accepted": ("src/tools/india_code.py", "if len(items) != total:", "if False:"),
     "close name matched": ("src/legislation/resolver.py", 'status="name_not_matched", candidates', 'status="matched" if close else "name_not_matched", act=titles[close[0]] if close else None, candidates'),
     "gap in a Schedule's numbering accepted": (S, 'elif re.match(r"\\d{1,3}\\. [A-Z]", line):', "elif False:"),

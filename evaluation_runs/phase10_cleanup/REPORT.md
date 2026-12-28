@@ -43,14 +43,30 @@ Every removed test is listed in [REMOVED_TESTS.md](REMOVED_TESTS.md): 191 test f
 
 Flow tests now run on India Code's recorded text of two Acts, read by the real store code (`tests/acts.py`). Runs saved in Phase 8 are still replayed; the sections the old search found are treated as chosen.
 
-Switched-off checks (`evaluation_runs/phase9/mutation_checks.py`): five were removed with their code, about replacements, wrong titles, unmatched Acts, weak hits and errors while choosing. Six were added, about the new fallback and about what may be reported as read.
+Switched-off checks (now `evaluation/mutation_checks.py`): five were removed with their code, about replacements, wrong titles, unmatched Acts, weak hits and errors while choosing. Six were added, about the new fallback and about what may be reported as read.
 
 ## Limits
 
 - The tests hold a floor under the model's saved choices (20 of 24). The fallback's 14 of 24 is not held by a test, because it needs the full text of the Acts. `python -m evaluation.compare_pickers` measures it.
 - The needed sections are provisional: no qualified person has reviewed them.
-- These old scripts import removed code and run only at commit `b534549`: `phase8_ten_query/coverage/probe.py`, `phase8_stage3/discovery_compare.py`, `phase9/queue_replay.py`, and the two `verify_report.py` in `phase8_stage2_controlled` and `phase8_stage3`.
+- The scripts and raw records of Phase 8 and 9 were deleted afterwards. They are in the history at commit `11d9776`; the scripts that import removed code run only at `b534549`.
+
+## Afterwards: cleaning up the folder
+
+The same evening, everything the project no longer uses was deleted. The requests to the model are identical before and after for 17 saved cases.
+
+| | Before | After |
+|---|---|---|
+| Files in the repository | 366 | 238 |
+| `evaluation_runs/` | 24 MB | 3 MB |
+| Lines in `src/` | 5,684 | 5,441 |
+| Tests, all passing | 508 | 487 |
+| Safety checks that the tests notice when switched off | 74 of 74 | 74 of 74 |
+
+- **Records:** all of Phase 8 and 9, and the raw data of the earlier Phase 10 runs. The Phase 10 reports stayed.
+- **Code:** the first CrewAI tool (`StatuteRetrievalTool`) with its single-section lookup, two demos, an early check of the analyst, and a function that only tests called.
+- **Moved:** `evaluation/run_live.py` runs one query live, and `evaluation/mutation_checks.py` switches the safety checks off one at a time.
 
 ## Next
 
-The ten queries live, with a full daily allowance. That also has to show whether the q03 fix works.
+Done the same evening for eight of the ten queries: [the live results](../phase10_ten_query/REPORT.md). The q03 fix was not enough.

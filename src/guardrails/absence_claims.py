@@ -77,20 +77,6 @@ def _sentences(text: str) -> list[str]:
     return [s for s in re.split(r"(?<=[.;])\s+(?=[A-Za-z(])", text or "") if s.strip()]
 
 
-def unqualified_absence_claim(text: str) -> str | None:
-    """The claim, if `text` says a provision lacks something without acknowledging
-    that only part of the provision was shown. A sentence about a failed or
-    missing retrieval is not such a claim."""
-    if not text or ABSENCE_QUALIFIER.search(text):
-        return None
-    for sentence in re.split(r"(?<=[.;])\s+", text):
-        m = ABSENCE_CLAIM.search(sentence)
-        if m is not None and not RETRIEVAL_STATEMENT.search(sentence):
-            start = max(0, m.start() - 40)
-            return sentence[start: m.end() + 40].strip()
-    return None
-
-
 class AbsenceClaim(NamedTuple):
     sentence: str
     missing: tuple[tuple[str, ...], ...]  # what is said to be missing: groups of words, each group one thing

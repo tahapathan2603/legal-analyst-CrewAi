@@ -1,5 +1,7 @@
 # Phase 10.5: findings that keep their conditions
 
+The raw records of these runs were removed in the clean-up of 28 December 2026. They are in the repository's history at commit `11d9776`.
+
 28 December 2026. Groq directly, `openai/gpt-oss-120b`. **Provisional:** read by Claude, not by a lawyer.
 
 ## What changed

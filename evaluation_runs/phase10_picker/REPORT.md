@@ -48,7 +48,7 @@ The 12 text lines are now shared over all Acts of a question, and word endings n
 | Nine original cases, useful of picked | | 47 | 49 of 69 |
 | Eight new cases, found (`held_out_hints2`) | 22 | 22 | 22 |
 
-**This did not solve q03.** In a live run of the whole Flow (`evaluation_runs/phase10_reasoning/q03/attempt2`) 2 of 4 needed sections were found, against 1 before. Consumer Protection Act s.39 and Sale of Goods Act s.59 are still missed, so the report still says that replacement and refund are not covered by the passages. One more section in one run is within normal variation.
+**This did not solve q03.** In a live run of the whole Flow (28 December, second q03 run in `evaluation_runs/phase10_reasoning/REPORT.md`) 2 of 4 needed sections were found, against 1 before. Consumer Protection Act s.39 and Sale of Goods Act s.59 are still missed, so the report still says that replacement and refund are not covered by the passages. One more section in one run is within normal variation.
 
 ### Why q03 missed them
 

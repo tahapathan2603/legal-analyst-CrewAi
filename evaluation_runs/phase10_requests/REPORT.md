@@ -29,7 +29,7 @@ Plan and findings of the two runs are identical.
 
 ## How long to wait
 
-A refusal costs no tokens, but after three on one step the run fails. `replay_spacing.py` replays the 14 requests of the saved Phase 10 runs that followed another one:
+A refusal costs no tokens, but after three on one step the run fails. A script replayed the 14 requests of the saved Phase 10 runs that followed another one (script and records are in the history at commit `11d9776`):
 
 | | Refusals | Refused twice | Waiting |
 |---|---|---|---|

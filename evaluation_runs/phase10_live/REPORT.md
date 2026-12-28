@@ -1,5 +1,7 @@
 # Phase 10.3: live run of the whole Flow
 
+The raw records of these runs were removed in the clean-up of 28 December 2026. They are in the repository's history at commit `11d9776`.
+
 26 December 2026, Q05 (time limit to recover a loan). OpenRouter with Groq as the only host, `openai/gpt-oss-120b`. One run.
 
 | | Before 10.2 | After 10.2 | With the section picker |

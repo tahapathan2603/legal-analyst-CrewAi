@@ -2,7 +2,7 @@
 
 26 to 28 December 2026. Covers steps 10.1 to 10.7.
 
-**Status: all the building is done. One thing is left: running all ten test queries live.** Until then, the new design is proven live on four of the ten queries only (Q03, Q05, Q08, Q09), and Q03 still had a gap in its last live run.
+**Status when this was written: all the building was done, and the ten test queries still had to be run live.** Eight of them were run the same evening, and the Q03 fix was not enough: [live results](../evaluation_runs/phase10_ten_query/REPORT.md). Everything below describes the state before that run.
 
 **What the numbers rest on.** To score the program, somebody has to say which sections of law each query needs. Claude drafted those lists. No qualified person has reviewed them, and no lawyer has reviewed the findings.
 
@@ -233,7 +233,7 @@ The times mostly show how long Groq made the run wait, not how fast the program 
 
 | Step | Commit | Report |
 |---|---|---|
-| 10.1 and 10.2 | `34e3a6d` | [Baseline scores](../evaluation/baseline.md), [live runs](../evaluation_runs/phase9_live/REPORT.md) |
+| 10.1 and 10.2 | `34e3a6d` | Removed in the clean-up; in the history at commit `11d9776` (`evaluation/baseline.md`, `evaluation_runs/phase9_live/REPORT.md`) |
 | 10.3 | `197f6e3`, `03904b9`; provider choice `98ac154` | [Section picker](../evaluation_runs/phase10_picker/REPORT.md), [live runs](../evaluation_runs/phase10_live/REPORT.md) |
 | 10.4 | `2745eb3`, `e528513`, `87988fb` | [Fact check](../evaluation_runs/phase10_facts/REPORT.md) |
 | 10.5 | `f9ff134` | [Conditions](../evaluation_runs/phase10_reasoning/REPORT.md) |

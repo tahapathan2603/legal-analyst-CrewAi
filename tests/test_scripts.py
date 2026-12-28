@@ -11,7 +11,7 @@ import scripts.run_legal_researcher as steps_script
 from src.config.llm_requests import mode
 from tests.acts import RERA, FakeIndex, Store, rera_findings
 from tests.helpers import scripted_answer
-from tests.test_legal_researcher import ScriptedLLM, s74_plan  # noqa: F401
+from tests.test_legal_researcher import ScriptedLLM, s74_plan  # noqa: F401  (vague_plan needs s74_plan)
 from tests.test_missing_facts import VAGUE, vague_plan  # noqa: F401
 
 SCRIPTS = [flow_script, steps_script]

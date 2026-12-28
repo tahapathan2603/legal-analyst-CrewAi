@@ -76,8 +76,8 @@ class ProvisionReport(BaseModel):
     (ProvisionResult), so the model cannot misreport where a lead came from
     or why it was or was not looked up."""
 
-    act_name: str = Field(description="Act name exactly as passed to statute_retrieval.")
-    section: str = Field(description="Section number exactly as passed to statute_retrieval.")
+    act_name: str = Field(description="Act name exactly as it was looked up.")
+    section: str = Field(description="Section number exactly as it was looked up.")
     retrieval_status: ProvisionStatus = Field(
         description="Copied from the retrieved material, or 'not_attempted' if it was not looked up."
     )

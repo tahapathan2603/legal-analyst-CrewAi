@@ -21,10 +21,8 @@ from src.schemas.research_plan import ResearchPlan
 from src.schemas.statute import StatuteRetrievalResult
 from src.tasks.legal_research import create_findings_task, research_inputs_from_plan, run_legal_research
 from src.tasks.section_picker import QuestionPicks, SectionPicks
-from src.tools.india_code import retrieve_statute
-from tests.acts import ICA, S74_EXCERPT, S74_URL, Store, read_sections
+from tests.acts import ACTS, ICA, ICA_ID, S74_EXCERPT, S74_URL, Store, read_sections
 from tests.helpers import scripted_answer
-from tests.test_statute_retrieval import EMPTY_SEARCH, mock_client
 
 
 # --- Fixtures and helpers ----------------------------------------------------
@@ -55,12 +53,13 @@ def with_lead_section(plan: ResearchPlan, section: str) -> ResearchPlan:
 
 
 def fake_fetch(act: str, section: str) -> StatuteRetrievalResult:
-    """A recorded lookup result, from mocked India Code."""
-    if section == "74":
-        return retrieve_statute(act, section, client=mock_client())
-    if section == "9999":
-        return retrieve_statute(act, section, client=mock_client(section=EMPTY_SEARCH))
-    return retrieve_statute(act, section, client=mock_client(status=503))
+    """What a lookup gave: s. 74 with its recorded text, s. 9999 does not exist, India Code was down for any other."""
+    asked = {"requested_act": act, "requested_section": section, "source_identified": section in ("74", "9999"), "message": ""}
+    if section != "74":
+        return StatuteRetrievalResult(**asked, retrieval_status="section_not_found" if section == "9999" else "source_unavailable")
+    s74 = next(s for s in ACTS[ICA_ID] if s.number == "74")
+    return StatuteRetrievalResult(**asked, retrieval_status="retrieved", act_name=f"The {ICA}", section_number="74", section_title=s74.title,
+                                  text=s74.text, footnotes=s74.footnotes, source_url=s74.source_url)
 
 
 def provision(section="74", status="retrieved", url=S74_URL, title="Compensation for breach of contract where penalty stipulated for.",

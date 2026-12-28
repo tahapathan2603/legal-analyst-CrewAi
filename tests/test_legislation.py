@@ -10,6 +10,7 @@ from pathlib import Path
 
 import httpx
 import pytest
+from pydantic import ValidationError
 
 from src.guardrails.findings_review import passage_index
 from src.guardrails.research_findings import find_evidence_problems
@@ -19,10 +20,11 @@ from src.legislation.schedules import is_repealed, pick_entries, split_schedule
 from src.legislation.store import ActStore, StoredSchedule, StoreUnavailable
 from src.schemas.research_plan import ResearchPlan
 from src.schemas.retrieval import ActReplacement
+from src.schemas.statute import StatuteRetrievalInput
 from src.tasks.legal_research import recorded_evidence, render_evidence
 from src.tasks.search_words import _words
 from src.tasks.source_notes import source_notes
-from src.tools.india_code import _LookupFailed, find_act, search_all
+from src.tools.india_code import _LookupFailed, html_to_text, search_all
 from tests.acts import Store, make_flow, rera_findings
 from tests.helpers import scripted_answer
 
@@ -104,11 +106,22 @@ def test_an_amending_act_never_leads_to_the_act_it_amends():
     assert found.status == "name_not_matched" and "only as an amendment" in found.note
 
 
-def test_find_act_ignores_amending_acts_too():
-    answers = client(lambda r: page([record(1, "ACT_AMENDMENT", "Finance Act, 2008", act_id="AC_UTI")]))
-    with pytest.raises(_LookupFailed) as failed:
-        find_act(answers, "Finance Act, 2008")
-    assert failed.value.status == "act_not_found"
+def test_an_amending_act_is_not_listed_as_an_act():
+    built = build_registry(client(lambda r: page([record(1, "ACT_AMENDMENT", "Finance Act, 2008", act_id="AC_UTI")])))
+    assert built.acts == [] and [a.title for a in built.amending] == ["Finance Act, 2008"]
+
+
+@pytest.mark.parametrize("section, base, sub", [
+    ("74", "74", None), ("Section 74", "74", None), ("s. 74", "74", None), ("18(1)", "18", "(1)"), ("25f", "25F", None), ("2(oo)", "2", "(oo)")])
+def test_a_section_number_is_read_however_it_is_written(section, base, sub):
+    request = StatuteRetrievalInput(act_name="A", section=section)
+    assert (request.section_base, request.subsection) == (base, sub)
+
+
+@pytest.mark.parametrize("act, section", [("   ", "74"), ("A", ""), ("A", "seventy four"), ("A", "74; DROP"), ("x" * 201, "74")])
+def test_what_is_not_a_section_number_or_an_act_is_refused(act, section):
+    with pytest.raises(ValidationError):
+        StatuteRetrievalInput(act_name=act, section=section)
 
 
 def test_the_plan_gets_the_official_name_only_where_it_differs():
@@ -148,6 +161,17 @@ def test_every_page_is_read_in_a_fixed_order():
 def test_an_incomplete_answer_is_an_error():
     with pytest.raises(_LookupFailed, match="says there are 2 records but gave 1"):
         search_all(client(lambda r: page([record(1, "ACT", "A")], total=2)), "q")
+
+
+@pytest.mark.parametrize("answer", [httpx.Response(200, text="<html>maintenance</html>"), httpx.Response(200, json={"unexpected": True})])
+def test_an_answer_in_another_shape_is_an_error(answer):
+    with pytest.raises(_LookupFailed, match="unexpected structure"):
+        search_all(client(lambda r: answer), "q")
+
+
+def test_html_becomes_plain_text():
+    html = '<span style="x"></span><sup>1</sup>[First &amp; line.<br/><hr/> <i>Explanation</i>.-- Two.]'
+    assert html_to_text(html) == "^1[First & line.\nExplanation.-- Two.]"
 
 
 # --- The store --------------------------------------------------------------------------

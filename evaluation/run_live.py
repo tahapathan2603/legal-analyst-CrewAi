@@ -1,20 +1,21 @@
-"""Phase 9 live validation: observe ONE live Flow run, nothing injected, so every real check runs. Records; changes no behaviour.
-Usage: run_query.py q01 [FOLDER]  -> saves FOLDER/q01/attemptN/ (default: beside this file; never overwrites). Exit 1 if the flow did not complete.
+"""LIVE: run ONE query of evaluation/cases/ through the whole Flow and record it. Nothing is injected and no behaviour is changed.
+Usage: .venv/bin/python evaluation/run_live.py q01 FOLDER  -> saves FOLDER/q01/attemptN/, never overwrites. Exit 1 if the flow did not complete.
+What CrewAI prints is saved (console.log) only if the run failed.
 Request headers are never recorded; API keys and Groq organisation ids are redacted before writing."""
-import os, sys, time, json, contextlib, datetime, hashlib, io, re
+import os, sys, time, json, contextlib, datetime, hashlib, io
 os.environ.update(CREWAI_DISABLE_TELEMETRY="true", OTEL_SDK_DISABLED="true", CREWAI_TRACING_ENABLED="false")
 os.environ.setdefault("LLM_CACHE", "off")  # a live test must not be a replay
 from pathlib import Path
-HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 import httpx
 import src.tasks.legal_research as lr
 from src.config.llm_errors import redact
 from src.config.settings import get_settings
 from src.flows.legal_research_flow import LegalResearchFlow
 
-item = next(q for q in json.loads((ROOT / "evaluation_runs/phase8_ten_query/queries.json").read_text()) if q["id"] == sys.argv[1])
+item = {k: v for k, v in json.loads((ROOT / "evaluation/cases" / f"{sys.argv[1]}.json").read_text()).items() if k in ("id", "category", "query")}
 n = 1
-SAVE = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else HERE
+SAVE = Path(sys.argv[2]).resolve()
 MODEL_HOST = httpx.URL(get_settings().base_url).host  # the "groq" fields below hold whichever provider is configured
 while (SAVE / item["id"] / f"attempt{n}").exists(): n += 1
 OUT = SAVE / item["id"] / f"attempt{n}"; OUT.mkdir(parents=True)
@@ -63,7 +64,7 @@ clean = redact
 def save(name, text): (OUT / name).write_text(clean(text))
 save("state.json", flow.state.model_dump_json(indent=1))
 save("http.json", json.dumps(http, indent=1, ensure_ascii=False))
-save("console.log", log.getvalue())
+if error: save("console.log", log.getvalue())
 groq = [e for e in http if e["host"] == MODEL_HOST]; ic = [e for e in http if "indiacode" in e["host"]]
 def usage(e): return (e["response_body"].get("usage") or {}) if isinstance(e.get("response_body"), dict) else {}
 summary = {**item, "attempt": n, "provider": get_settings().provider, "started": started, "source_sha256": fingerprint, "status": flow.state.status, "error": error,

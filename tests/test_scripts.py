@@ -8,6 +8,7 @@ import pytest
 
 import scripts.run_legal_research_flow as flow_script
 import scripts.run_legal_researcher as steps_script
+from src.config.llm_requests import mode
 from tests.test_flow_discovery import RERA_IC, happy_replies, india_code, offline_discover, rera_plan  # noqa: F401
 from tests.test_india_code_index import FakeIndex
 from tests.test_legal_research_flow import FlowLLM
@@ -72,3 +73,10 @@ def test_a_failed_request_prints_a_report_not_a_traceback(script, run):
                                     response=httpx.Response(429, request=request), body=None)
     code, out, _ = run(script, [refuse], "A builder is late.")
     assert code == 1 and "FAILED" in out and "org_abc123" not in out
+
+
+@pytest.mark.parametrize("script", SCRIPTS)
+def test_fresh_asks_the_model_again(script, run, vague_plan):  # noqa: F811
+    assert mode() == "off"  # as the tests set it
+    _, out, _ = run(script, [vague_plan], VAGUE, "--fresh")
+    assert mode() == "fresh" and "MORE FACTS NEEDED" in out

@@ -10,6 +10,8 @@ os.environ["CREWAI_DISABLE_TELEMETRY"] = "true"  # read when crewai is imported,
 
 import pytest
 
+from src.config.llm_requests import Pace
+
 FIXTURES = Path(__file__).parent / "fixtures"
 
 
@@ -26,6 +28,14 @@ def waits(monkeypatch) -> list[float]:
     asked: list[float] = []
     monkeypatch.setattr("src.config.llm_errors.sleep", asked.append)
     return asked
+
+
+@pytest.fixture(autouse=True)
+def no_saved_answers(monkeypatch, tmp_path):
+    """Tests neither read nor write the real saved answers, and start without a known pace."""
+    monkeypatch.setenv("LLM_CACHE", "off")
+    monkeypatch.setattr("src.config.llm_requests.ANSWERS_DIR", tmp_path / "model_answers")
+    monkeypatch.setattr("src.config.llm_requests.pace", Pace())
 
 
 @pytest.fixture(autouse=True)

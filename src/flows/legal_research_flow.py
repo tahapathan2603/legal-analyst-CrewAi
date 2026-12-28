@@ -52,7 +52,7 @@ from pydantic import Field
 
 from src.agents.legal_researcher import create_legal_researcher
 from src.agents.query_analyst import create_query_analyst
-from src.config.llm_errors import EXPLANATIONS, RETRYABLE, LLMCallBudget, LLMFailure, LLMStopped, redact
+from src.config.llm_errors import EXPLANATIONS, RETRYABLE, LLMCallBudget, LLMFailure, LLMStopped, explain, redact
 from src.schemas.diagnostics import FindingsAttempt, SectionCheck
 from src.schemas.discovery import PlanDiscovery
 from src.schemas.failure import FailureReport
@@ -150,7 +150,7 @@ class LegalResearchFlow(Flow[LegalResearchState]):
             failure = LLMFailure(cause.kind, None, None, redact(str(cause)))
         else:  # not a model request: a missing input or a defect in this program
             failure = LLMFailure("other", None, None, redact(str(cause or message))[:600])
-        explanation = (EXPLANATIONS[failure.kind] if failure.kind != "other" or isinstance(cause, LLMStopped)
+        explanation = (explain(failure) if failure.kind != "other" or isinstance(cause, LLMStopped)
                        else "The step stopped because of an error in the program or its input.")
         return FailureReport(
             kind=failure.kind, step=step, explanation=explanation, original_error=failure.message,

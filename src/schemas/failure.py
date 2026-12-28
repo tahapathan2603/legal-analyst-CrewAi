@@ -24,10 +24,13 @@ FailureKind = Literal[
 
 
 class CallRecord(BaseModel):
-    """One request sent to the model, successful or not."""
+    """One request to the model, successful or not."""
 
     step: str
-    outcome: Literal["ok"] | FailureKind
+    # "repeated": answered, but CrewAI asked again by itself (an empty answer, or one its guardrail refused)
+    outcome: Literal["ok", "repeated"] | FailureKind
+    reused: bool = Field(default=False, description="Not sent: the saved answer to an identical request was used.")
+    spaced_seconds: float = Field(default=0, description="Wait before sending, to stay within the per-minute allowance.")
     status_code: int | None = None
     waited_seconds: float = Field(default=0, description="Wait before the next try, if there was one.")
     error: str | None = None

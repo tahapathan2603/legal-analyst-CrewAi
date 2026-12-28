@@ -11,6 +11,7 @@ import argparse
 import contextlib
 import io
 import json
+import os
 import time
 from pathlib import Path
 
@@ -76,6 +77,7 @@ def main() -> None:
     parser.add_argument("--only", help="comma-separated case ids")
     args = parser.parse_args()
     if args.ask:
+        os.environ.setdefault("LLM_CACHE", "off")  # a live test must not be a replay
         run = RUNS / args.ask
         run.mkdir(parents=True, exist_ok=True)
         todo = {k: q for k, (q, _) in queries().items()

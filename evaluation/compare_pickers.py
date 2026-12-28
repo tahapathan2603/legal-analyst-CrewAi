@@ -12,6 +12,7 @@ the held-out runs ending in "titles" showed the model titles only.
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 from typing import NamedTuple
@@ -167,6 +168,7 @@ def main() -> None:
             print(case_id, sum(len(m["content"]) for m in picker_messages(item.plan, item.contents)), "chars", item.record.offered, item.record.unread_acts)
         return
     if args.ask:
+        os.environ.setdefault("LLM_CACHE", "off")  # a live test must not be a replay
         ask(RUNS / args.ask, {k: (v.plan, v.contents) for k, v in items.items()})
     for run in sorted(p for p in RUNS.iterdir() if p.is_dir() and any((p / f"{k}.json").exists() for k in items)):
         print(compare(run, items, args.cap))

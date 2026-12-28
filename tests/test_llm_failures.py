@@ -187,12 +187,12 @@ def test_the_real_client_stops_cleanly(groq, s74_plan, status, message, kind, re
 
 @pytest.mark.parametrize("answers,sent,outcome", [
     (["PLAN"], 1, "ok"),
-    (["", "PLAN"], 3, "ok"),               # q08 in Phase 10.4: three sent, one recorded
+    (["", "PLAN"], 3, "ok"),               # q08 in Phase 10.4: three sent, only one was recorded then
     ([""], 4, "other"),
     (['{"cut": "off'], 1, "invalid_output"),  # not asked again
 ])
-def test_an_empty_answer_costs_requests_we_do_not_record(groq, monkeypatch, s74_plan, answers, sent, outcome):  # noqa: F811
-    """Not wanted, but known: CrewAI repeats empty answers inside one task run."""
+def test_crewais_repeats_of_an_empty_answer_are_recorded(groq, monkeypatch, s74_plan, answers, sent, outcome):  # noqa: F811
+    """It repeats them inside one task run, without telling us. The door sees every one (Phase 10.6)."""
     from src.agents.query_analyst import create_query_analyst
     from src.tasks.query_analysis import create_query_analysis_task
 
@@ -211,7 +211,7 @@ def test_an_empty_answer_costs_requests_we_do_not_record(groq, monkeypatch, s74_
         calls.run("analyse_query", task.execute_sync)
     except LLMStopped:
         pass
-    assert (groq.requests, [c.outcome for c in calls.calls]) == (sent, [outcome])
+    assert (groq.requests, [c.outcome for c in calls.calls]) == (sent, ["repeated"] * (sent - 1) + [outcome])
 
 
 # --- What the Flow reports ---------------------------------------------------------------------

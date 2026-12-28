@@ -10,12 +10,13 @@ Run from the project root:
     .venv/bin/python -m scripts.run_legal_researcher "your legal question"
     .venv/bin/python -m scripts.run_legal_researcher --plan plan.json      # skip the analyst
 Options: --facts TEXT, --proceed-anyway, --save-plan FILE, --save-findings FILE,
-         --no-discovery, --verbose
+         --no-discovery, --fresh (do not use saved answers), --verbose
 Exit code: 0 findings, 1 failed, 2 more facts needed.
 Offline tests: tests/test_legal_researcher.py, tests/test_retrieval_queue.py.
 """
 
 import argparse
+import os
 from pathlib import Path
 
 from src.agents.legal_researcher import create_legal_researcher
@@ -175,8 +176,11 @@ def main() -> int:
     parser.add_argument("--save-plan", type=Path)
     parser.add_argument("--save-findings", type=Path)
     parser.add_argument("--no-discovery", action="store_true", help="Look up only the plan's own sections")
+    parser.add_argument("--fresh", action="store_true", help="Ask the model again instead of using a saved answer")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
+    if args.fresh:
+        os.environ["LLM_CACHE"] = "fresh"
     if args.plan and args.facts:
         parser.error("--facts changes the query, so it needs a new plan: leave out --plan")
     calls = LLMCallBudget()  # one limit on requests and waiting for the whole run
@@ -184,7 +188,7 @@ def main() -> int:
         return research(args, calls)
     except (LLMStopped, FindingsRejectedError) as error:
         print(f"\n  FAILED: {redact(str(error))}")
-        print(f"  model requests made: {len(calls.calls)}")
+        print(f"  model requests made: {calls.sent}")
         return 1
 
 
@@ -227,7 +231,7 @@ def research(args: argparse.Namespace, calls: LLMCallBudget) -> int:
     researcher = create_legal_researcher(verbose=args.verbose)
     run = run_legal_research(researcher, plan, discovery=discovery, retrieval=retrieval, tool=tool,
                              calls=calls, limitations=fact_limitations(plan))
-    print(f"  answers: {', '.join(a.outcome for a in run.diagnostics)}; model requests: {len(calls.calls)}; "
+    print(f"  answers: {', '.join(a.outcome for a in run.diagnostics)}; model requests: {calls.sent}, saved answers used: {calls.reused}; "
           f"statutory text budget {run.text_budget} characters")
     show_findings(run.findings)
     if args.save_findings:

@@ -2,6 +2,7 @@
 
 from crewai import LLM
 
+from src.config.llm_requests import ModelClient
 from src.config.settings import get_settings
 
 
@@ -33,7 +34,7 @@ def get_llm(
     settings = get_settings()
     if settings.extra_body:
         extra["extra_body"] = settings.extra_body
-    return LLM(
+    llm = LLM(
         model=settings.model,
         provider="openai",
         api_key=settings.api_key,
@@ -44,3 +45,9 @@ def get_llm(
         max_retries=0,  # all retries are made, limited and recorded in src/config/llm_errors.py
         **extra,
     )
+    # Every request leaves through ModelClient, which counts, spaces and reuses them
+    # (src/config/llm_requests.py). CrewAI's own setting for this, client_params, would hand the
+    # same client to its async side too, which refuses it. We only make sync calls. _client is
+    # CrewAI's private name: tests/test_llm_requests.py fails if a later version renames it.
+    llm._client = llm._client.with_options(http_client=ModelClient())
+    return llm

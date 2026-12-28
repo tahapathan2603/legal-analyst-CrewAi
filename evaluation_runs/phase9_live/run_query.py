@@ -3,6 +3,7 @@ Usage: run_query.py q01 [FOLDER]  -> saves FOLDER/q01/attemptN/ (default: beside
 Request headers are never recorded; API keys and Groq organisation ids are redacted before writing."""
 import os, sys, time, json, contextlib, datetime, hashlib, io, re
 os.environ.update(CREWAI_DISABLE_TELEMETRY="true", OTEL_SDK_DISABLED="true", CREWAI_TRACING_ENABLED="false")
+os.environ.setdefault("LLM_CACHE", "off")  # a live test must not be a replay
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.path.insert(0, str(ROOT))
 import httpx

@@ -4,6 +4,7 @@ For each mutation: copy the project's code to a temporary folder, switch one che
 off there, run the test suite, and expect at least one failure.
     .venv/bin/python evaluation_runs/phase9/mutation_checks.py
 """
+import os
 import shutil
 import subprocess
 import sys
@@ -17,8 +18,19 @@ S = "src/legislation/schedules.py"
 Q, I = "src/tasks/retrieval_queue.py", "src/tools/india_code_index.py"
 P, L = "src/tasks/section_picker.py", "src/flows/legal_research_flow.py"
 K, C = "src/tasks/fact_check.py", "src/guardrails/conditions.py"
+D = "src/config/llm_requests.py"
 MUTATIONS = {
     "nothing changed (must pass)": (F, "", ""),
+    "requests leave by another door": ("src/config/llm.py", "llm._client = llm._client.with_options(http_client=ModelClient())", "pass"),
+    "saved answer used for a changed prompt": (D, 'url.encode() + b"\\n" + content', "url.encode()"),
+    "cut-off answer saved": (D, 'choice["finish_reason"] == "stop" and', ""),
+    "answer saved although the step failed": (E, "self._answers[key] = body  # saved only if the whole step works", "save_answers({key: body})"),
+    "old answers never expire": (D, "if recent and usable", "if usable"),
+    "request stored with the answer": (D, "run.answered(key, body)", "run.answered(key, body | {'request': request.content.decode()})"),
+    "hidden repeats not counted": (E, "for _ in range(self._sent - 1)]", "for _ in range(0)]"),
+    "limit not checked inside a step": (E, "if self.sent + self._sent >= self.max_calls:", "if False:"),
+    "no spacing": (D, "if (seconds := pace.wait_for(len(request.content))) > 0:", "if (seconds := 0) > 0:"),
+    "spacing without a limit": (E, "if self.waited + seconds <= self.max_wait:", "if True:"),
     "unknown passage id accepted": (R, "if unknown := [i for i in ids if i not in index]:", "ids = [i for i in ids if i in index] or list(index)[:1]\n    if unknown := []:"),
     "finding without a passage accepted": (R, "    if not ids:\n", "    ids = ids or list(index)[:1]\n    if not ids:\n"),
     "quotes not compared with the source": (F, "if not any(excerpt in _normalise(run) for run in cited.runs):", "if False:"),
@@ -70,6 +82,8 @@ MUTATIONS = {
     "vague words taken for facts": (K, "if w not in _VAGUE and", "if"),
     "made-up topic accepted": (K, "if topic := _topic(facts.topic, query):", "if topic := telling_words(facts.topic, query):"),
     "who it is about taken for what happened": (K, "if len({*relationship, *event}) < 2:", "if False:"),
+    "text lines shared out Act by Act": (P, "for rank, s in enumerate(rank_sections(sections, words)[:most])]", "for a in contents for rank, s in enumerate(rank_sections(a.offered, words)[:most])]"),
+    "word forms not matched": (P, "return list(dict.fromkeys(s if len(s) >= 5 else w for s, w in zip(short, words)))", "return list(words)"),
     "one condition mentioned, all taken as mentioned": (C, "if not any(mentions(s, c, text) for s in (said, *nearby)) and", "if not any(mentions(s, d, text) for s in (said, *nearby) for d in condition_clauses(text)) and"),
     "words of the rule counted for its proviso": (C, "words = [w for w in words if w not in rest] or words", "pass"),
     "time limit not looked for": (C, "    if _BEFORE_EXPIRY.match(clause):", "    if False:"),
@@ -90,6 +104,10 @@ def check(name: str) -> tuple[bool, str]:
             if (ROOT / part).exists():
                 shutil.copy(ROOT / part, folder)
         source = Path(folder, file).read_text()
+        try:
+            compile(source.replace(old, new) if old else source, file, "exec")
+        except SyntaxError as error:  # the tests would "notice" a file that cannot be read
+            return False, f"BROKEN   {name}: the changed code is not valid Python: {error}"
         if old and source.count(old) != 1:
             return False, f"BROKEN   {name}: the code to change was found {source.count(old)} times"
         Path(folder, file).write_text(source.replace(old, new) if old else source)
@@ -111,7 +129,7 @@ def check(name: str) -> tuple[bool, str]:
 
 
 if __name__ == "__main__":
-    with ThreadPoolExecutor(5) as pool:
+    with ThreadPoolExecutor(max(2, (os.cpu_count() or 4) - 2)) as pool:  # two cores stay free
         results = list(pool.map(check, MUTATIONS))
     print("\n".join(line for _, line in results))
     print(f"\n{sum(g for g, _ in results)} of {len(results)} as expected")

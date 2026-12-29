@@ -100,8 +100,7 @@ def test_the_models_conditions_are_shown_and_count_as_said(saved):
     statement = "The allottee may claim a refund with interest."
     bare = build(saved, statement=statement, conditions=[])
     full = build(saved, statement=statement, conditions=["interest at the rate as may be prescribed", " none "])
-    assert "left_to_rules" in codes(bare.notes) and "left_to_rules" not in codes(full.notes)
-    assert full.conditions == ["interest at the rate as may be prescribed"]
+    assert bare.conditions == [] and full.conditions == ["interest at the rate as may be prescribed"]
 
 
 def test_a_made_up_condition_is_flagged(saved):
@@ -124,6 +123,12 @@ def notes_for(statement, text, **more):
 def test_one_passage_cannot_show_what_the_law_lacks(statement, flagged):
     text = "19. For money payable for money lent. Three years. When the loan is made."
     assert ("absence_beyond_passages" in notes_for(statement, text)) is flagged
+
+
+def test_a_condition_the_model_lists_counts_as_mentioned():
+    text = "The buyer may reject the goods within thirty days of delivery."
+    assert "condition_not_mentioned" in notes_for("The buyer may reject the goods.", text)
+    assert "condition_not_mentioned" not in notes_for("The buyer may reject the goods.", text, conditions=["within thirty days of delivery"])
 
 
 def test_one_crore_is_1_crore_and_formulas_are_dropped(saved):

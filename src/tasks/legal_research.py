@@ -46,12 +46,13 @@ from src.guardrails.research_findings import (
 from src.schemas.diagnostics import EvidenceRef, FindingsAttempt
 from src.schemas.research_findings import ProvisionReport, ResearcherAnswer, ResearchFindings
 from src.schemas.research_plan import ResearchPlan
-from src.schemas.retrieval import RetrievalRun
+from src.schemas.retrieval import ActReplacement, RetrievalRun
 from src.schemas.statute import StatuteRetrievalResult
 from src.tasks.evidence_selection import (  # noqa: F401  (allocate_text_budget, cut_text re-exported)
     SelectedEvidence,
     allocate_text_budget,
     cut_text,
+    definition_terms,
     prepare_evidence,
 )
 from src.tasks.search_words import _words, act_question_words, act_terms
@@ -107,12 +108,17 @@ def shown_results(
     used: dict[LookupKey, StatuteRetrievalResult] = {}
     for r in results:
         used.setdefault(lookup_key(r.requested_act, r.requested_section), r)
+    asked = " ".join([plan.original_query, *(q.question for q in plan.research_questions)])
     retrieved = [key for key, r in used.items() if r.retrieval_status == "retrieved" and r.text]
 
     def scope(r: StatuteRetrievalResult) -> tuple[list[str], dict[str, list[str]]]:
         """The words that decide which parts matter: of the questions the section was
         picked for, or else of the Act's part of the plan (under the plan's name for it,
-        if this Act replaced the one the plan named)."""
+        if this Act replaced the one the plan named). Of a list of definitions, the terms to show."""
+        same_act = "\n".join(o.text or "" for o in used.values() if o.act_id == r.act_id and o is not r)
+        if terms := definition_terms(r.text or "", asked, same_act):
+            return terms, {q.question_id: list(dict.fromkeys(_words(q.question, set()))) for q in plan.research_questions
+                           if q.question_id in r.for_questions}
         if r.for_questions:
             by_question = {q.question_id: list(dict.fromkeys(_words(q.question, set())))
                            for q in plan.research_questions if q.question_id in r.for_questions}
@@ -173,7 +179,8 @@ def missing_leads(retrieval: RetrievalRun) -> list[MissingLead]:
         MissingLead(act, "none given", why) for act, why in retrieval.picker.unread_acts.items()]
 
 
-def render_evidence(evidence: Sequence[RecordedLookup], missing: Sequence[MissingLead] = ()) -> str:
+def render_evidence(evidence: Sequence[RecordedLookup], missing: Sequence[MissingLead] = (),
+                    replacements: Sequence[ActReplacement] = ()) -> str:
     """The retrieved text for the prompt: numbered passages, and what is not there."""
     blocks, failed = [], []
     for lookup in evidence:
@@ -193,6 +200,9 @@ def render_evidence(evidence: Sequence[RecordedLookup], missing: Sequence[Missin
         blocks.append("\n".join([header, *lines]))
     absent = failed + [f"- {m.act_name}" + ("" if m.section == "none given" else f", s. {m.section}") for m in missing]
     parts = ["RETRIEVED TEXT:", "\n\n".join(blocks) or "(none)"]
+    if replacements:
+        parts = ["REPEALED ACTS (where a question names the old Act, look at the newer one):",
+                 *(f"- {r.old_act}: named as repealed by {r.new_act}, s. {r.repeal_section}" for r in replacements), "", *parts]
     if absent:
         parts += ["", "NOT RETRIEVED (you know nothing about what these say):", *dict.fromkeys(absent)]
     return "\n".join(parts)
@@ -200,7 +210,9 @@ def render_evidence(evidence: Sequence[RecordedLookup], missing: Sequence[Missin
 
 def build_retrieved_material(plan: ResearchPlan, retrieval: RetrievalRun, text_budget: int = TEXT_BUDGET_CHARS) -> str:
     """The prompt's evidence block."""
-    return render_evidence(recorded_evidence(plan, retrieval.results, text_budget), missing_leads(retrieval))
+    found = retrieval.picker.replacements
+    searched = [r for r in found if sum(o.old_act == r.old_act for o in found) == 1]  # of several, none was searched
+    return render_evidence(recorded_evidence(plan, retrieval.results, text_budget), missing_leads(retrieval), searched)
 
 
 # --- Task 2: findings --------------------------------------------------------------

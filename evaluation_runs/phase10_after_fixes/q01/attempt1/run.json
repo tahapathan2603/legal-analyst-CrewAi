@@ -1,0 +1,190 @@
+{
+ "id": "q01",
+ "category": "CONTRACT BREACH",
+ "query": "A contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach. Separately, a homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.",
+ "attempt": 1,
+ "provider": "groq",
+ "started": "2026-12-29T17:07:22.391866",
+ "source_sha256": "10d6fa9e86f3f4b312ae27fdc146cefc2d99b4c2d81c057e70d7993cc4e9d98b",
+ "status": "completed",
+ "error": null,
+ "total_seconds": 111.81,
+ "india_code_requests": 0,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 4.42,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "70",
+    "x-ratelimit-remaining-tokens": "2627",
+    "x-ratelimit-reset-requests": "7h12m0s",
+    "x-ratelimit-reset-tokens": "40.297s"
+   },
+   "prompt_tokens": 2042,
+   "completion_tokens": 3068,
+   "total_tokens": 5110
+  },
+  {
+   "stage": "analysing",
+   "status": 429,
+   "seconds": 0.12,
+   "error": null,
+   "retry_after": "13",
+   "rate_headers": {
+    "retry-after": "13",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "70",
+    "x-ratelimit-remaining-tokens": "5194",
+    "x-ratelimit-reset-requests": "7h12m0s",
+    "x-ratelimit-reset-tokens": "21.045s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 4.76,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "69",
+    "x-ratelimit-remaining-tokens": "1708",
+    "x-ratelimit-reset-requests": "7h26m24s",
+    "x-ratelimit-reset-tokens": "47.19s"
+   },
+   "prompt_tokens": 2042,
+   "completion_tokens": 2932,
+   "total_tokens": 4974
+  },
+  {
+   "stage": "choosing",
+   "status": 200,
+   "seconds": 1.2,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "68",
+    "x-ratelimit-remaining-tokens": "1490",
+    "x-ratelimit-reset-requests": "7h40m48s",
+    "x-ratelimit-reset-tokens": "48.824s"
+   },
+   "prompt_tokens": 5010,
+   "completion_tokens": 635,
+   "total_tokens": 5645
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.16,
+   "error": null,
+   "retry_after": "17",
+   "rate_headers": {
+    "retry-after": "17",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "68",
+    "x-ratelimit-remaining-tokens": "5756",
+    "x-ratelimit-reset-requests": "7h40m48s",
+    "x-ratelimit-reset-tokens": "16.83s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 4.32,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "67",
+    "x-ratelimit-remaining-tokens": "828",
+    "x-ratelimit-reset-requests": "7h55m12s",
+    "x-ratelimit-reset-tokens": "53.79s"
+   },
+   "prompt_tokens": 3835,
+   "completion_tokens": 2748,
+   "total_tokens": 6583
+  }
+ ],
+ "calls_by_app": [
+  {
+   "step": "analyse_query",
+   "outcome": "repeated",
+   "reused": false,
+   "spaced_seconds": 0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "analyse_query",
+   "outcome": "rate_limited",
+   "reused": false,
+   "spaced_seconds": 12.9,
+   "status_code": 429,
+   "waited_seconds": 14.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 2806, Requested 6834. Please try again in 12.299999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "analyse_query",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "pick_sections",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 28.6,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "research_plan",
+   "outcome": "rate_limited",
+   "reused": false,
+   "spaced_seconds": 22.2,
+   "status_code": 429,
+   "waited_seconds": 18.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 2244, Requested 7927. Please try again in 16.282499999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "research_plan",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  }
+ ],
+ "waited_seconds": 95.65246424548225,
+ "guardrail_checks": [
+  {
+   "at": 111.77,
+   "passed": true,
+   "feedback": null
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "id": "q08",
+ "category": "LEGAL PROCEDURE",
+ "query": "How can a consumer file a complaint before the appropriate consumer commission, and what options are available if the decision is unfavourable?",
+ "attempt": 1,
+ "provider": "groq",
+ "started": "2026-12-29T17:02:29.876512",
+ "source_sha256": "10d6fa9e86f3f4b312ae27fdc146cefc2d99b4c2d81c057e70d7993cc4e9d98b",
+ "status": "completed",
+ "error": null,
+ "total_seconds": 68.23,
+ "india_code_requests": 1,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 3.35,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "80",
+    "x-ratelimit-remaining-tokens": "2654",
+    "x-ratelimit-reset-requests": "4h48m0s",
+    "x-ratelimit-reset-tokens": "40.095s"
+   },
+   "prompt_tokens": 2015,
+   "completion_tokens": 2241,
+   "total_tokens": 4256
+  },
+  {
+   "stage": "choosing",
+   "status": 200,
+   "seconds": 1.07,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "79",
+    "x-ratelimit-remaining-tokens": "635",
+    "x-ratelimit-reset-requests": "5h2m24s",
+    "x-ratelimit-reset-tokens": "55.237s"
+   },
+   "prompt_tokens": 2306,
+   "completion_tokens": 519,
+   "total_tokens": 2825
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.18,
+   "error": null,
+   "retry_after": "12",
+   "rate_headers": {
+    "retry-after": "12",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "79",
+    "x-ratelimit-remaining-tokens": "5673",
+    "x-ratelimit-reset-requests": "5h2m24s",
+    "x-ratelimit-reset-tokens": "17.452s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 400,
+   "seconds": 3.78,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "78",
+    "x-ratelimit-remaining-tokens": "3157",
+    "x-ratelimit-reset-requests": "5h16m48s",
+    "x-ratelimit-reset-tokens": "36.322s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 4.71,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "77",
+    "x-ratelimit-remaining-tokens": "782",
+    "x-ratelimit-reset-requests": "5h31m12s",
+    "x-ratelimit-reset-tokens": "54.135s"
+   },
+   "prompt_tokens": 3912,
+   "completion_tokens": 3337,
+   "total_tokens": 7249
+  }
+ ],
+ "calls_by_app": [
+  {
+   "step": "analyse_query",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "pick_sections",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 1.4,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "research_plan",
+   "outcome": "rate_limited",
+   "reused": false,
+   "spaced_seconds": 29.3,
+   "status_code": 429,
+   "waited_seconds": 13.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 2327, Requested 7261. Please try again in 11.91s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "research_plan",
+   "outcome": "invalid_output",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": 400,
+   "waited_seconds": 0,
+   "error": "Error code: 400 - {'error': {'message': \"Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '' does not validate with /type: expected object, but got array\", 'type': 'invalid_request_error', 'code': 'json_validate_failed', 'failed_generation': '[\\n{\"question_results\":[{\"question_id\":\"Q1\",\"status\":\"partially_answered\",\"gap_type\":\"not_in_text_shown\",\"gap\":\"The statutory steps and required documents for filing a complaint are not provided in the retrieved passages.\",\"findings\":[{\"statement\":\"A consumer may fil"
+  },
+  {
+   "step": "research_plan",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 10.1,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  }
+ ],
+ "waited_seconds": 53.80048873225075,
+ "guardrail_checks": [
+  {
+   "at": 68.19,
+   "passed": true,
+   "feedback": null
+  }
+ ]
+}

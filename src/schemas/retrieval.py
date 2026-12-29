@@ -14,7 +14,7 @@ from src.schemas.statute import StatuteRetrievalResult
 LookupOrigin = Literal[
     "user_explicit",   # the user's query cites this section (checked by code): always read
     "section_picker",  # the model chose it from the Act's contents list
-    "word_match",      # code chose it by shared words, because the model could not
+    "word_match",      # code chose it by shared words: the model could not choose, or passed it over
 ]
 
 # How each origin is explained, wherever it is shown (findings, diagnostics).
@@ -75,7 +75,7 @@ class SkippedLookup(BaseModel):
 class RetrievalQueue(BaseModel):
     lookups: list[QueuedLookup] = Field(default_factory=list)
     skipped: list[SkippedLookup] = Field(default_factory=list)
-    max_lookups: int = Field(ge=0)
+    max_lookups: int = Field(ge=0, description="Of the sections named and picked. A few more may be added by words.")
 
 
 class LookupOutcome(BaseModel):
@@ -97,6 +97,8 @@ class PickerRecord(BaseModel):
     offered: dict[str, int] = Field(default_factory=dict, description="Act -> sections and Schedule entries listed.")
     shortened: dict[str, int] = Field(default_factory=dict, description="Acts too long to list whole -> sections they have.")
     picked: list[PickedSection] = Field(default_factory=list, description="In reading order, before the limit is applied.")
+    added: list[PickedSection] = Field(default_factory=list, description="Read besides the model's choice, because "
+                                       "they share the most words with the questions.")
     not_on_the_list: list[str] = Field(default_factory=list, description="Ids the model made up. Dropped.")
     unread_acts: dict[str, str] = Field(default_factory=dict, description="Act of the plan -> why it was not offered.")
     replacements: list[ActReplacement] = Field(default_factory=list)

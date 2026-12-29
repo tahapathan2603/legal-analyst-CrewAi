@@ -47,6 +47,7 @@ def test_an_act_and_an_unknown_section_get_their_own_origin(rera_plan):
     assert origins["none given"] == ("plan_lead", True) and origins["61"] == ("other", False)
 
 
+@pytest.mark.usefixtures("nothing_added")
 def test_the_flow_explains_every_origin_correctly_despite_the_model(rera_plan):
     """Phase 8: the model wrote "India Code search found it" for the user's own s. 73."""
     plan = with_leads(rera_plan, [lead(), lead(ICA, "73"), lead(ICA, "74", origin="analyst_suggestion")])

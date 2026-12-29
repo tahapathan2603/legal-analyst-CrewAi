@@ -16,13 +16,19 @@ from src.schemas.research_plan import ResearchPlan
 from src.schemas.retrieval import ActReplacement
 from src.tasks.legal_research import build_retrieved_material, missing_leads, recorded_evidence
 from src.tasks.section_picker import (
+    ADDED_FROM,
     HINT_CHARS,
+    MAX_ADDED,
     MAX_HINTS,
+    MAX_LISTS_CHARS,
     MAX_PICKED,
+    SHORTEST_LIST,
     SectionPicks,
     _word_stems,
     accept_picks,
     ask_picker,
+    best_by_words,
+    create_picker_llm,
     choose_sections,
     load_contents,
     picked_retrieval,
@@ -181,6 +187,7 @@ def test_the_neighbours_of_the_best_matches_stay_in_a_short_list():
 # --- What is accepted -------------------------------------------------------------------
 
 
+@pytest.mark.usefixtures("nothing_added")
 def test_an_id_that_is_not_on_the_list_is_dropped_and_recorded(ready):
     plan, _, contents, record = ready
     run = read(plan, contents, record, picks(Q1=(["A1-18", "A1-99", "A7-1", "A1", "18", "A1-20"], []), Q99=(["A1-19"], [])))
@@ -197,6 +204,7 @@ def test_core_sections_come_before_supporting_ones_and_questions_take_turns(read
     assert got.picked[0].question_ids == [first, second] and got.picked[-1].level == "supporting"
 
 
+@pytest.mark.usefixtures("nothing_added")
 def test_the_section_the_user_named_is_always_read_first(ready):
     plan, _, contents, record = ready
     run = read(plan, contents, record, picks(Q1=(["A1-18"], [])))
@@ -212,6 +220,7 @@ def test_a_named_section_the_act_does_not_have_is_reported_not_replaced(ready):
     assert run.outcomes[0].result.retrieval_status == "section_not_found" and run.outcomes[0].result.text is None
 
 
+@pytest.mark.usefixtures("nothing_added")
 def test_what_goes_over_the_limit_is_named(ready):
     plan, _, contents, record = ready
     run = read(plan, contents, record, picks(Q1=(["A1-18", "A1-19", "A1-17"], [])), most=2)
@@ -221,9 +230,134 @@ def test_what_goes_over_the_limit_is_named(ready):
     assert 5 <= MAX_PICKED <= 10
 
 
+# --- What code adds to the model's choice -----------------------------------------------------
+
+
+@pytest.fixture
+def asked(ready):
+    """Four questions. Section 19 of RERA fits them all fairly; its title does not say so."""
+    plan, resolved, *_ = ready
+    questions = [plan.research_questions[0].model_copy(update={"question_id": f"Q{n}", "question": q, "priority": "high"}) for n, q in enumerate((
+        "Can the buyer claim a refund?", "Is interest paid on the refund?", "Is the refund paid with interest?", "Who may claim a refund with interest?"), start=1)]
+    return plan.model_copy(update={"research_questions": questions}), resolved
+
+
+def test_a_section_the_model_passed_over_is_added_if_the_words_fit(asked):
+    """Q07 live: the model never chose sections 18 and 19, the refund itself."""
+    plan, resolved = asked
+    run = choose(plan, resolved, Store(), picks(Q1=(["A1-17"], [])))
+    assert sections_of(run)[:3] == [("user_explicit", "74"), ("section_picker", "17"), ("word_match", "19")]
+    added = run.outcomes[2].result
+    assert added.for_questions == ["Q1", "Q2", "Q3", "Q4"] and added.selected_by == "word_match"
+    assert [p.section for p in run.picker.picked] == ["17"] and run.picker.added[0].section == "19"  # who chose what stays apart
+    assert run.picker.chosen_by == "model" and not run.picker.problem
+
+
+def test_what_is_added_takes_no_place_from_the_models_choice(asked):
+    """In saved answers, giving two of the ten places to words lost the notice rule of Q04."""
+    plan, resolved = asked
+    many = [section(str(n), f"Title {n}") for n in range(1, 13)] + [
+        section(str(n), "Money", "The buyer may claim a refund with interest.") for n in range(40, 45)]
+    reply = picks(**{q.question_id: ([f"A1-{3 * n + i}" for i in (1, 2, 3)], []) for n, q in enumerate(plan.research_questions)})
+    run = choose(plan, resolved, Store({RERA_ID: many, ICA_ID: ICA_SECTIONS}), reply)
+    origins = [o for o, _ in sections_of(run)]
+    assert origins == ["user_explicit"] + ["section_picker"] * (MAX_PICKED - 1) + ["word_match"] * MAX_ADDED
+
+
+def test_a_pick_over_the_limit_comes_back_as_the_models_own(asked):
+    plan, resolved = asked
+    contents, record = load_contents(plan, resolved, Store())
+    run = read(plan, contents, record, picks(Q1=(["A1-17", "A1-19"], [])), most=2)
+    assert ("section_picker", "19") in sections_of(run) and "19" not in [k.section for k in run.queue.skipped]
+
+
+def test_only_the_few_best_matches_can_be_added(asked):
+    plan, resolved = asked
+    pairs = ("refund", "possession", "penalty", "agent")  # every question has its own ten sections
+    questions = [q.model_copy(update={"question": f"What about the {w}?"}) for q, w in zip(plan.research_questions, pairs)]
+    contents, _ = load_contents(plan, resolved, Store({RERA_ID: [
+        section(str(10 * i + n), "Money", f"On the {w}. " * (n + 1)) for i, w in enumerate(pairs) for n in range(10)], ICA_ID: ICA_SECTIONS}))
+    plan = plan.model_copy(update={"research_questions": questions})
+    best = best_by_words(plan, contents)
+    assert len(best) == ADDED_FROM and best == best_by_words(plan, contents)
+
+
+def test_a_section_that_fits_several_questions_comes_first(asked):
+    plan, resolved = asked
+    base = plan.research_questions[0]
+    plan = plan.model_copy(update={"research_questions": [
+        base.model_copy(update={"question_id": f"Q{n}", "question": f"Is there a remedy for {w}?"})
+        for n, w in enumerate(("delay", "defects", "eviction"), start=1)]})
+    contents, _ = load_contents(plan, resolved, Store({ICA_ID: [], RERA_ID: [
+        section("1", "Eviction", "Eviction, eviction. " * 5),  # the best for the last question only
+        section("2", "Delay", "Delay. " * 5), section("3", "Defects", "Defects. " * 5),
+        section("4", "General", "In case of delay, of defects or of eviction the person may apply. ")]}))
+    best = best_by_words(plan, contents)
+    assert best[0].section == "4" and best[0].question_ids == ["Q1", "Q2", "Q3"]
+
+
+def test_nothing_is_added_when_the_model_did_not_choose(asked):
+    plan, resolved = asked
+    assert choose(plan, resolved, Store(), "not json").picker.added == []
+    assert choose(plan, resolved, Store(), picks()).picker.added == []
+
+
+# --- An Act that replaced another ------------------------------------------------------------
+
+
+def replaced(*new_acts):
+    return [ActReplacement(old_act="Old Homes Act, 1950", new_act=n, new_act_id=i, repeal_section="92", source_url="https://item/92") for n, i in new_acts]
+
+
+def test_both_models_are_told_which_act_replaced_the_old_one(ready):
+    """Q10 live: the report said that the old Act's definition was missing, with the new Act in front of it."""
+    plan = ready[0]
+    resolved = [ResolvedAct(requested="Old Homes Act, 1950", status="name_not_matched")]
+    contents, record = load_contents(plan, resolved, Store(), lambda name: replaced((RERA, RERA_ID)))
+    assert "(it repealed: Old Homes Act, 1950)" in contents[0].listing().splitlines()[0]
+    prompt = build_retrieved_material(plan, read(plan, contents, record, picks(Q1=(["A1-18"], []))))
+    assert f"- Old Homes Act, 1950: named as repealed by {RERA}, s. 92" in prompt
+
+
+def test_two_possible_replacements_are_not_given_as_the_answer(ready):
+    plan = ready[0]
+    resolved = [ResolvedAct(requested="Old Homes Act, 1950", status="name_not_matched")]
+    contents, record = load_contents(plan, resolved, Store(), lambda name: replaced((RERA, RERA_ID), (ICA, ICA_ID)))
+    assert contents == [] and "REPEALED" not in build_retrieved_material(plan, read(plan, contents, record, picks()))
+
+
+# --- The size of the request ----------------------------------------------------------------
+
+
+def test_the_longest_lists_are_cut_until_the_request_fits(asked, monkeypatch):
+    """Q02, Q04 and Q10 live: Groq refused the request every time, so the model chose nothing."""
+    plan, resolved = asked
+    acts = {RERA_ID: [section(str(n), f"Title {n} of a section") for n in range(1, 200)] + [
+        section("200", "Money", "The buyer may claim a refund with interest.")], ICA_ID: ICA_SECTIONS}
+    whole, record = load_contents(plan, resolved, Store(acts))
+    assert not whole[0].shortened and record.shortened == {}
+    monkeypatch.setattr("src.tasks.section_picker.MAX_LISTS_CHARS", 6500)
+    contents, record = load_contents(plan, resolved, Store(acts))
+    assert sum(len(m["content"]) for m in picker_messages(plan, contents)) <= 6500
+    assert "200" in {s.number for s in contents[0].offered} and len(contents[1].offered) == 3
+    assert list(record.shortened.values()) == [200] and list(record.offered.values())[0] == len(contents[0].offered)
+    monkeypatch.setattr("src.tasks.section_picker.MAX_LISTS_CHARS", 10)  # cannot fit: every Act keeps a few, and it ends
+    assert [len(a.offered) for a in load_contents(plan, resolved, Store(acts))[0]] == [SHORTEST_LIST, 3]
+
+
+def test_the_reserve_leaves_room_for_the_largest_request(monkeypatch):
+    """Groq adds up to our reserve to the prompt and refuses more than 8,000 tokens."""
+    asked_for = {}
+    monkeypatch.setattr("src.tasks.section_picker.get_llm", lambda **k: asked_for.update(k))
+    create_picker_llm()
+    longest = max(json.loads(p.read_text())["completion_tokens"] for p in RUNS.rglob("*.json"))
+    assert 1.5 * longest < asked_for["max_completion_tokens"] and MAX_LISTS_CHARS / 3.8 + asked_for["max_completion_tokens"] <= 8000
+
+
 # --- The texts, and what the report says ----------------------------------------------------
 
 
+@pytest.mark.usefixtures("nothing_added")
 def test_the_text_is_the_acts_own_and_passes_the_evidence_checks(ready):
     from src.guardrails.findings_review import passage_index, review_answer
     from src.guardrails.research_findings import attach_provenance
@@ -299,6 +433,7 @@ def old_act(rera_plan):
     return plan, [ResolvedAct(requested=OLD, status="name_not_matched", note="not matched")]
 
 
+@pytest.mark.usefixtures("nothing_added")
 def test_one_replacement_is_read_but_the_old_section_number_is_not_used_in_it(old_act):
     plan, resolved = old_act
     contents, record = load_contents(plan, resolved, Store(), replaced_by(RERA))
@@ -337,6 +472,7 @@ def test_an_act_is_offered_once_however_often_the_plan_names_it(old_act, ready):
     assert [a.act_id for a in contents] == [RERA_ID, ICA_ID] and contents[0].plan_act == RERA
 
 
+@pytest.mark.usefixtures("nothing_added")
 def test_a_named_subsection_is_its_section_and_is_read_once(rera_plan):
     plan, resolved = resolve_plan_acts(recorded_acts.with_leads(rera_plan, [lead(section="18(1)")]), saved_registry())
     contents, record = load_contents(plan, resolved, Store())
@@ -348,6 +484,7 @@ def test_a_named_subsection_is_its_section_and_is_read_once(rera_plan):
 # --- Schedules ---------------------------------------------------------------------------------
 
 
+@pytest.mark.usefixtures("nothing_added")
 def test_schedule_entries_can_be_chosen_and_the_rest_is_reported(ready):
     plan, resolved, *_ = ready
     schedule = StoredSchedule(title="THE SCHEDULE", text="1. Refund of money. Three years.\n2. Pears.\n3. Plums.",
@@ -423,8 +560,12 @@ def test_the_same_words_give_the_same_choice(ready):
 def test_held_out_cases_do_not_repeat_the_ten_queries():
     held_out = json.loads(HELD_OUT.read_text())
     known = {a.act for c in load_cases().values() for a in c.acts}
-    assert len({c["id"] for c in held_out}) == len(held_out) == 8
-    assert all(a["core"] and a["act"] not in known - {"Transfer of Property Act, 1882"} for c in held_out for a in c["acts"])
+    needed = {(a.act, s) for c in load_cases().values() for a in c.acts for s in a.core}
+    assert len({c["id"] for c in held_out}) == len(held_out) == 14
+    one, several = [c for c in held_out if c["id"][0] == "h"], [c for c in held_out if c["id"][0] == "m"]
+    assert all(a["core"] and a["act"] not in known - {"Transfer of Property Act, 1882"} for c in one for a in c["acts"])
+    for c in several:  # some Acts are shared with the ten queries, the sections needed are not
+        assert len(c["acts"]) >= 2 and not needed & {(a["act"], s) for a in c["acts"] for s in a["core"]}
 
 
 def test_saved_replies_hold_no_secrets():

@@ -83,6 +83,7 @@ def test_corrections_are_capped():
     assert items[-1].startswith("(and ")
 
 
+@pytest.mark.usefixtures("nothing_added")
 def test_oversized_request_is_fitted_before_sending(rera_plan, monkeypatch):
     """If the estimate is over the limit, the statutory text gets a smaller share before
     anything is sent, and what is left out is named."""

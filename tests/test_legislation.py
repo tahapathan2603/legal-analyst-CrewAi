@@ -370,6 +370,7 @@ def test_q05_is_shown_the_article_on_money_lent(loan, model_answers, how):
     assert "has 137 articles. Only article" in note and how in note and "Another may fit the facts better: https://pdf" in note
 
 
+@pytest.mark.usefixtures("nothing_added")
 def test_a_finding_from_a_schedule_passes_the_checks_and_a_changed_period_does_not(loan):
     from src.guardrails.findings_review import review_answer
     from src.guardrails.research_findings import attach_provenance
@@ -416,6 +417,7 @@ def test_an_act_with_five_unread_schedules_gets_one_note(loan):
     assert "SCHEDULE 0" in note and "SCHEDULE 4" in note
 
 
+@pytest.mark.usefixtures("nothing_added")
 def test_an_old_copy_of_a_schedule_says_so(loan):
     [article] = choose(loan, schedule(), stale=True).results
     assert "copy saved on 01 December 2026" in article.limitations[0]

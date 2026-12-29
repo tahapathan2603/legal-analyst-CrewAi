@@ -1,0 +1,163 @@
+{
+ "id": "q06",
+ "category": "SPECIFIC PERFORMANCE",
+ "query": "A seller signed an agreement to sell land, accepted an advance payment, and subsequently refused to complete the transaction. Can the buyer seek specific performance or compensation?",
+ "attempt": 1,
+ "provider": "groq",
+ "started": "2026-12-29T17:10:00.434986",
+ "source_sha256": "10d6fa9e86f3f4b312ae27fdc146cefc2d99b4c2d81c057e70d7993cc4e9d98b",
+ "status": "completed",
+ "error": null,
+ "total_seconds": 52.18,
+ "india_code_requests": 0,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 3.26,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "66",
+    "x-ratelimit-remaining-tokens": "2643",
+    "x-ratelimit-reset-requests": "8h9m36s",
+    "x-ratelimit-reset-tokens": "40.177s"
+   },
+   "prompt_tokens": 2020,
+   "completion_tokens": 2130,
+   "total_tokens": 4150
+  },
+  {
+   "stage": "choosing",
+   "status": 200,
+   "seconds": 1.11,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "65",
+    "x-ratelimit-remaining-tokens": "2169",
+    "x-ratelimit-reset-requests": "8h23m59.999s",
+    "x-ratelimit-reset-tokens": "43.732s"
+   },
+   "prompt_tokens": 3091,
+   "completion_tokens": 490,
+   "total_tokens": 3581
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.26,
+   "error": null,
+   "retry_after": "12",
+   "rate_headers": {
+    "retry-after": "12",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "65",
+    "x-ratelimit-remaining-tokens": "5704",
+    "x-ratelimit-reset-requests": "8h23m59.999s",
+    "x-ratelimit-reset-tokens": "17.22s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.12,
+   "error": null,
+   "retry_after": "5",
+   "rate_headers": {
+    "retry-after": "5",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "65",
+    "x-ratelimit-remaining-tokens": "7463",
+    "x-ratelimit-reset-requests": "8h23m59.999s",
+    "x-ratelimit-reset-tokens": "4.027s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 2.88,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "64",
+    "x-ratelimit-remaining-tokens": "789",
+    "x-ratelimit-reset-requests": "8h38m24s",
+    "x-ratelimit-reset-tokens": "54.082s"
+   },
+   "prompt_tokens": 3907,
+   "completion_tokens": 1722,
+   "total_tokens": 5629
+  }
+ ],
+ "calls_by_app": [
+  {
+   "step": "analyse_query",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "pick_sections",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 6.9,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "research_plan",
+   "outcome": "rate_limited",
+   "reused": false,
+   "spaced_seconds": 17.6,
+   "status_code": 429,
+   "waited_seconds": 13.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 2296, Requested 7211. Please try again in 11.302499999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "research_plan",
+   "outcome": "rate_limited",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": 429,
+   "waited_seconds": 6.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 537, Requested 7999. Please try again in 4.02s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "research_plan",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  }
+ ],
+ "waited_seconds": 43.54677001482919,
+ "guardrail_checks": [
+  {
+   "at": 52.15,
+   "passed": true,
+   "feedback": null
+  }
+ ]
+}

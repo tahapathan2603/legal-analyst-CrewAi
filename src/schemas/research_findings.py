@@ -171,7 +171,8 @@ class Finding(BaseModel):
         )
     )
     further_passages: list[QuotedPassage] = Field(
-        default_factory=list, description="Other passages cited for the same statement (inserted by code).")
+        default_factory=list, description="Other passages cited for the same statement (inserted by code), and the opening words "
+        "a cited clause hangs on (added by code; their ids are not in evidence_ids).")
     evidence_ids: list[str] = Field(default_factory=list)
     source_part: str = Field(default="", description="Which part of the section is quoted (set by code).")
     source_url: str | None = Field(default=None, description="Set by code from the retrieval record.")

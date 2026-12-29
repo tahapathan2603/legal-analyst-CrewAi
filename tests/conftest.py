@@ -77,3 +77,10 @@ def ica73_plan(rera_plan):
     from tests.acts import ICA, lead, with_leads
 
     return with_leads(rera_plan, [lead(), lead(ICA, "73", reason="Damages for breach of the sale agreement.")])
+
+
+@pytest.fixture
+def nothing_added(monkeypatch):
+    """Only the sections named and picked are read, for tests about something else than the
+    sections code adds by shared words (those: tests/test_section_picker.py)."""
+    monkeypatch.setattr("src.tasks.section_picker.MAX_ADDED", 0)

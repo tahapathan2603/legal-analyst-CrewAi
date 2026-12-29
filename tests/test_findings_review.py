@@ -5,6 +5,7 @@ tests/fixtures/phase8/ holds the ten evaluation queries: plan, retrieval and eve
 
 import json
 from pathlib import Path
+from types import SimpleNamespace as N
 
 import pytest
 
@@ -12,17 +13,21 @@ from src.guardrails.absence_claims import absence_claims
 from src.guardrails.findings_review import (
     INTERPRETATION_LIMIT,
     NOT_THE_LAWS_SILENCE,
+    _with_opening_words,
     passage_index,
     report_outcome,
+    reasoning_notes,
     review_answer,
 )
 from src.guardrails.research_findings import contradiction, find_evidence_problems, lookup_key, quote_problem
 from src.schemas.research_findings import ResearcherAnswer
 from src.schemas.research_plan import ResearchPlan
+from src.schemas.retrieval import RetrievalRun
 from src.tasks.legal_research import TEXT_BUDGET_CHARS, missing_leads, provision_reports, recorded_evidence
 from tests.acts import saved_retrieval
 from tests.helpers import to_answer
 
+ROOT = Path(__file__).resolve().parents[1]
 PHASE8 = Path(__file__).parent / "fixtures" / "phase8"
 
 
@@ -234,6 +239,11 @@ def notes_on(saved, statement, passage_text):
     return codes(finding.notes)
 
 
+def bare_notes(statement, text, **more):
+    lookup = N(result=N(requested_section="19"), text_complete=True, omitted=(), passages=())
+    return codes(reasoning_notes(statement, [(lookup, N(text=text, evidence_id="E1", part=""))], **more))
+
+
 def test_a_number_the_passage_does_not_have_is_flagged(q01):
     refund = "entitled to claim the refund"
     assert "number_not_in_passage" in notes_on(q01, "The refund must be paid within forty-five days under section 19(4) as prescribed.", refund)
@@ -244,7 +254,77 @@ def test_a_number_the_passage_does_not_have_is_flagged(q01):
 def test_details_left_to_rules_are_flagged(q01):
     refund = "entitled to claim the refund"
     assert "left_to_rules" in notes_on(q01, "The allottee may claim a refund with interest.", refund)
-    assert "left_to_rules" not in notes_on(q01, "The allottee may claim a refund with interest at the prescribed rate.", refund)
+    # Also if the finding says so: "at the prescribed rate" does not tell the reader the rate (Q02, live).
+    assert "left_to_rules" in notes_on(q01, "The allottee may claim a refund with interest at the prescribed rate.", refund)
+
+
+def test_a_cited_clause_brings_the_words_it_hangs_on():
+    """Q07, live: the seller's charge on the property, quoted from "(b) where the ownership has passed",
+    was read as the buyer's right. The sub-section opens "The seller is entitled"."""
+    state = json.loads((ROOT / "evaluation_runs/phase10_ten_query/q07/attempt1/state.json").read_text())
+    plan, run = ResearchPlan.model_validate(state["plan"]), RetrievalRun.model_validate(state["retrieval"])
+    evidence = recorded_evidence(plan, run.results, state["findings_diagnostics"][-1]["text_budget"])
+    index = passage_index(evidence)
+    clause = next(i for i, (l, p) in index.items() if p.part == "clause (b) of sub-section (4)")
+    opening = next(p for _, p in index.values() if p.text == "(4) The seller is entitled--")
+
+    def finding(ids):
+        answer = answer_for(plan, Q3=("answered", [("There is a charge on the property.", ids)], "none", None))
+        review = review_answer(ResearcherAnswer.model_validate(answer), plan, evidence, provision_reports(evidence, missing_leads(run)))
+        assert find_evidence_problems(review.draft, plan, evidence) == []  # exact text, like every quote
+        return question(review, "Q3").findings[0]
+
+    alone = finding([clause])
+    assert [(p.part, p.text) for p in alone.further_passages] == [("opening words of sub-section (4)", "(4) The seller is entitled--")]
+    assert alone.source_part == "clause (b) of sub-section (4)" and alone.evidence_ids == [clause]  # what the model cited
+    assert [p.evidence_id for p in finding([clause, opening.evidence_id]).further_passages] == [opening.evidence_id]  # not twice
+
+
+def test_the_opening_words_are_checked_too_when_findings_share_a_clause():
+    """Findings on the same passage are checked again, with each other in view."""
+    state = json.loads((ROOT / "evaluation_runs/phase10_ten_query/q07/attempt1/state.json").read_text())
+    plan, run = ResearchPlan.model_validate(state["plan"]), RetrievalRun.model_validate(state["retrieval"])
+    evidence = [l._replace(passages=tuple(
+        p._replace(text="(4) Within ninety days the seller is entitled--") if p.text == "(4) The seller is entitled--" else p for p in l.passages))
+        for l in recorded_evidence(plan, run.results, state["findings_diagnostics"][-1]["text_budget"])]
+    clause = next(i for i, (_, p) in passage_index(evidence).items() if p.part == "clause (b) of sub-section (4)")
+    answer = answer_for(plan, Q3=("answered", [("The seller has 90 days.", [clause]), ("There is a charge.", [clause])], "none", None))
+    review = review_answer(ResearcherAnswer.model_validate(answer), plan, evidence, provision_reports(evidence, missing_leads(run)))
+    assert "number_not_in_passage" not in codes(question(review, "Q3").findings[0].notes)
+
+
+def test_the_opening_words_count_when_a_clause_is_checked():
+    lookup = N(passages=(opening := N(part="opening words of sub-section (1)", text="(1) Subject to payment of the fee, the owner may--"),
+                         clause := N(part="clause (a) of sub-section (1)", text="(a) enter the land;"),
+                         other := N(part="opening words of sub-section (2)", text="(2) The tenant may--"),
+                         whole := N(part="sub-section (3)", text="(3) Nothing else.")))
+    assert _with_opening_words([(lookup, clause)]) == [(lookup, clause), (lookup, opening)]
+    assert _with_opening_words([(lookup, whole)]) == [(lookup, whole)] and other.text  # no clause, nothing to add
+
+
+@pytest.mark.parametrize("statement, text, flagged", [
+    ("The buyer may treat the contract as void and claim a refund.", "the contract becomes voidable at the option of the promisee", True),  # Q07
+    ("A dismissed person can obtain reinstatement or compensation.", "reinstatement or such other relief as it thinks fit", True),  # Q04
+    ("The allottee may claim a refund.", "shall be liable on demand to return the amount received by him", False),  # RERA s. 18
+    ("The buyer may claim a refund.", "to return to the complainant the price", False),
+    ("Damages are measured by the loss.", "In estimating the loss or damage arising from a breach", False),  # Contract Act s. 73
+    ("Interest is payable on the amount.", "with such simple interest as may be prescribed", False),
+    ("The best interest of the child decides.", "the welfare of the minor shall be the paramount consideration", False),
+    ("Specific performance may be ordered.", "the contract may be specifically enforced", False),
+])
+def test_a_remedy_the_passage_does_not_name_is_flagged(statement, text, flagged):
+    assert ("remedy_not_in_passage" in bare_notes(statement, text)) is flagged
+
+
+@pytest.mark.parametrize("statement, text, flagged", [
+    ("An employee may apply to the Tribunal.", "a worker who is dismissed may make an application", True),  # Q04
+    ("An employee may apply to the Tribunal.", "any workman may make an application", True),
+    ("A worker may apply to the Tribunal.", "a worker who is dismissed may make an application", False),
+    ("An employee may claim gratuity.", "Gratuity shall be payable to an employee", False),
+    ("An employee is a worker here.", "\"worker\" includes an employee dismissed", False),
+])
+def test_employee_where_the_act_says_worker_is_flagged(statement, text, flagged):
+    assert ("worker_not_employee" in bare_notes(statement, text)) is flagged
 
 
 def test_a_dropped_condition_is_flagged():

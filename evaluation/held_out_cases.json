@@ -343,5 +343,323 @@
   ],
   "must_say": [],
   "must_not_say": []
+ },
+ {
+  "id": "m01",
+  "category": "HELD OUT, SEVERAL ACTS",
+  "query": "I let my shop to a man for three years on a paper we both signed but never registered. He has stopped paying and will not move out. Can I rely on that paper and how do I get him out?",
+  "review_status": "provisional",
+  "reviewed_by": null,
+  "fact_decision": "proceed",
+  "questions": [
+   "Is a three year lease valid if it was signed but never registered?",
+   "Can an unregistered lease be shown to a court as evidence?",
+   "How and with what notice can the owner end the tenancy when rent is not paid?"
+  ],
+  "acts": [
+   {
+    "act": "Transfer of Property Act, 1882",
+    "expected": true,
+    "core": [
+     "106",
+     "107",
+     "111"
+    ],
+    "acceptable": [
+     "105",
+     "108",
+     "109",
+     "112",
+     "113",
+     "114",
+     "114A",
+     "116"
+    ]
+   },
+   {
+    "act": "Registration Act, 1908",
+    "expected": true,
+    "core": [
+     "17",
+     "49"
+    ],
+    "acceptable": [
+     "18",
+     "23",
+     "25",
+     "47",
+     "48",
+     "50"
+    ]
+   }
+  ],
+  "must_say": [],
+  "must_not_say": []
+ },
+ {
+  "id": "m02",
+  "category": "HELD OUT, SEVERAL ACTS",
+  "query": "My business partner has been putting the firm's customers' payments into his own account. Our partnership deed says any fight goes to an arbitrator. Can I still go to court, and can I get the money back?",
+  "review_status": "provisional",
+  "reviewed_by": null,
+  "fact_decision": "proceed",
+  "questions": [
+   "Must a partner hand over money made from the firm's business for himself?",
+   "Can one partner have the firm closed because of the other's misconduct?",
+   "Does an arbitration clause stop a partner from going to court?",
+   "Can a court protect the money before the arbitrator decides?"
+  ],
+  "acts": [
+   {
+    "act": "Indian Partnership Act, 1932",
+    "expected": true,
+    "core": [
+     "16",
+     "44"
+    ],
+    "acceptable": [
+     "9",
+     "10",
+     "12",
+     "13",
+     "46",
+     "48",
+     "69"
+    ]
+   },
+   {
+    "act": "Arbitration and Conciliation Act, 1996",
+    "expected": true,
+    "core": [
+     "8",
+     "9"
+    ],
+    "acceptable": [
+     "5",
+     "7",
+     "11",
+     "16",
+     "17",
+     "21"
+    ]
+   }
+  ],
+  "must_say": [],
+  "must_not_say": []
+ },
+ {
+  "id": "m03",
+  "category": "HELD OUT, SEVERAL ACTS",
+  "query": "I bought a plot from a boy of 17. His uncle signed for him. The family now says the sale does not count. Have I lost the land and my money?",
+  "review_status": "provisional",
+  "reviewed_by": null,
+  "fact_decision": "proceed",
+  "questions": [
+   "Can a person under 18 make a binding contract?",
+   "Who may sell land that belongs to a Hindu child, and is a court's permission needed?",
+   "Must money or benefits be given back when a contract turns out to be void?"
+  ],
+  "acts": [
+   {
+    "act": "Indian Contract Act, 1872",
+    "expected": true,
+    "core": [
+     "11",
+     "65"
+    ],
+    "acceptable": [
+     "2",
+     "10",
+     "64",
+     "68",
+     "70"
+    ]
+   },
+   {
+    "act": "Hindu Minority and Guardianship Act, 1956",
+    "expected": true,
+    "core": [
+     "8",
+     "11"
+    ],
+    "acceptable": [
+     "4",
+     "6",
+     "7",
+     "9",
+     "12",
+     "13"
+    ]
+   },
+   {
+    "act": "Transfer of Property Act, 1882",
+    "expected": true,
+    "core": [],
+    "acceptable": [
+     "7",
+     "41",
+     "43",
+     "54"
+    ]
+   }
+  ],
+  "must_say": [],
+  "must_not_say": []
+ },
+ {
+  "id": "m04",
+  "category": "HELD OUT, SEVERAL ACTS",
+  "query": "My father, a Hindu, died without a will. My brother lives in the house and says my sister and I get nothing. It is too small to divide. What can we do?",
+  "review_status": "provisional",
+  "reviewed_by": null,
+  "fact_decision": "proceed",
+  "questions": [
+   "Who inherits the property of a Hindu man who left no will, and in what shares?",
+   "Do daughters get the same share as sons?",
+   "What can a court do if a house cannot sensibly be divided between the heirs?"
+  ],
+  "acts": [
+   {
+    "act": "Hindu Succession Act, 1956",
+    "expected": true,
+    "core": [
+     "8",
+     "10"
+    ],
+    "acceptable": [
+     "6",
+     "9",
+     "12",
+     "15",
+     "19",
+     "22"
+    ]
+   },
+   {
+    "act": "Partition Act, 1893",
+    "expected": true,
+    "core": [
+     "2",
+     "3"
+    ],
+    "acceptable": [
+     "4",
+     "6",
+     "7",
+     "8"
+    ]
+   }
+  ],
+  "must_say": [],
+  "must_not_say": []
+ },
+ {
+  "id": "m05",
+  "category": "HELD OUT, SEVERAL ACTS",
+  "query": "I stood guarantee for my cousin's business loan and gave my flat as security. He stopped paying and the bank has sent me a notice that it will take the flat. Does the bank have to go after him first, and what can I do?",
+  "review_status": "provisional",
+  "reviewed_by": null,
+  "fact_decision": "proceed",
+  "questions": [
+   "How far is a guarantor liable, and must the lender first pursue the borrower?",
+   "What rights does a guarantor who pays have against the borrower?",
+   "What steps must a bank follow before taking a mortgaged flat without a court?",
+   "Where and by when can the owner challenge the bank's action?"
+  ],
+  "acts": [
+   {
+    "act": "Indian Contract Act, 1872",
+    "expected": true,
+    "core": [
+     "128",
+     "140"
+    ],
+    "acceptable": [
+     "126",
+     "133",
+     "134",
+     "135",
+     "137",
+     "139",
+     "141",
+     "145"
+    ]
+   },
+   {
+    "act": "Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act, 2002",
+    "expected": true,
+    "core": [
+     "13",
+     "17"
+    ],
+    "acceptable": [
+     "2",
+     "14",
+     "18",
+     "19",
+     "34"
+    ]
+   }
+  ],
+  "must_say": [],
+  "must_not_say": []
+ },
+ {
+  "id": "m06",
+  "category": "HELD OUT, SEVERAL ACTS",
+  "query": "My husband hits me and has told me to leave the house, which is in his mother's name. I have no income. We are Hindus. Can I stay in the house and get money from him?",
+  "review_status": "provisional",
+  "reviewed_by": null,
+  "fact_decision": "proceed",
+  "questions": [
+   "Can a woman stay in a home that belongs to her husband's family, and what orders can protect that?",
+   "How does a woman ask a court for protection from violence at home?",
+   "What money can a wife get from her husband for living costs?"
+  ],
+  "acts": [
+   {
+    "act": "Protection of Women from Domestic Violence Act, 2005",
+    "expected": true,
+    "core": [
+     "12",
+     "17",
+     "19",
+     "20"
+    ],
+    "acceptable": [
+     "2",
+     "3",
+     "18",
+     "21",
+     "22",
+     "23",
+     "26",
+     "31"
+    ]
+   },
+   {
+    "act": "Hindu Adoptions and Maintenance Act, 1956",
+    "expected": true,
+    "core": [
+     "18"
+    ],
+    "acceptable": [
+     "19",
+     "23"
+    ]
+   },
+   {
+    "act": "Hindu Marriage Act, 1955",
+    "expected": true,
+    "core": [],
+    "acceptable": [
+     "13",
+     "24",
+     "25"
+    ]
+   }
+  ],
+  "must_say": [],
+  "must_not_say": []
  }
 ]

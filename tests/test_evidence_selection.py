@@ -29,6 +29,7 @@ from src.tasks.evidence_selection import (
     allocate_evidence_budget,
     allocate_text_budget,
     cut_text,
+    definition_terms,
     prepare_evidence,
     relevant_chars,
     select_evidence,
@@ -233,7 +234,54 @@ def test_opening_words_of_a_definitions_style_section_are_always_included():
     chosen = select_evidence(text, ["refund"], limit=160)
     assert chosen.shown_text.startswith("In this Act, unless the context otherwise requires")
     assert "(i) \"refund\"" in chosen.shown_text and "(c) \"ccc\"" not in chosen.shown_text
-    assert "clause (c)" in chosen.omitted and "the opening and closing words of the operative text" in chosen.included
+    assert chosen.omitted == ["8 other definitions"] and 'the definition of "refund"' in chosen.included
+
+
+def _definitions(*terms: str) -> str:
+    return "In this Code, unless the context otherwise requires,—\n" + "\n".join(
+        f'({chr(97 + i)}) "{t}" means the first thing;\n(i) with a part; and\n(ii) another part' for i, t in enumerate(terms))
+
+
+def test_a_list_of_definitions_is_split_by_term_and_covers_the_text_exactly():
+    text = _definitions("appropriate Government", "employee", "employer", "wages", "worker") + "\n(2) Other words have the meaning in that Act."
+    structure = parse_section(text)
+    assert [b.term for b in structure.blocks] == ["", "appropriate Government", "employee", "employer", "wages", "worker", ""]
+    assert "\n".join(b.text for b in structure.blocks) == text
+    assert structure.blocks[5].text.endswith("(ii) another part") and structure.blocks[-1].label == "sub-section (2)"
+    assert not any(b.kind == "definition" for b in parse_section(_definitions("a one", "b two", "c three", "d four")).blocks)  # short: shown whole
+
+
+def test_quoted_words_later_in_a_section_are_not_a_list_of_definitions():
+    items = "\n".join(f'({c}) "bank {c}" as defined in that Act;' for c in "abcdef")
+    explained = "Every such agreement is void.\nException 1.—This does not apply to a bank.\nExplanation.—In this Exception,—\n" + items
+    examples = "The effect is as follows.\nIllustrations\n" + "\n".join(f'({c}) "Pay {c}{c}."' for c in "abcdef")
+    for text in (explained, examples):
+        assert not any(b.kind == "definition" for b in parse_section(text).blocks), text
+
+
+def test_which_definitions_matter_is_decided_by_the_questions_first():
+    text = _definitions("dispute", "employer", "retrenchment", "wages", "worker", "settlement")
+    asked = "Is a workman entitled to notice before retrenchment under the Industrial Dispute Act? Can the workman go to court?"
+    assert definition_terms(text, asked, "The employer shall pay wages. The employer shall give notice.") == ["worker", "retrenchment", "employer"]
+    assert definition_terms(text, "What is a lease?", "") == []
+    assert definition_terms("(1) An ordinary section.\n(2) About a worker.", asked, "") == []
+
+
+def test_spare_room_is_not_filled_with_definitions_nobody_asked_about():
+    text = _definitions("dispute", "employer", "retrenchment", "wages", "worker", "settlement")
+    chosen = select_evidence(text, ["worker"], limit=len(text) - 50)
+    assert 'the definition of "worker"' in chosen.included and chosen.omitted == ["5 other definitions"]
+    assert '"wages"' not in chosen.rendered and "[not shown: other definitions]" in chosen.rendered
+
+
+def test_the_wanted_definition_fits_even_when_many_sections_share_the_room():
+    others = [("The buyer may ask for a refund. " * 60, ["refund"], None)] * 11
+    filler = [f"other thing {i}" for i in range(20)]
+    text = _definitions(*filler) + '\n(z) "worker" means ' + "any person employed for hire or reward " * 40
+    shown = prepare_evidence([(text, ["worker"], None), *others], budget=8000)
+    assert "for hire or reward " in shown[0].shown_text and 'the definition of "worker"' in shown[0].included
+    assert "other thing" not in shown[0].shown_text and shown[0].omitted == ["20 other definitions"]
+    assert sum(e.shown_chars for e in shown) <= 8000 and all(e.shown_chars for e in shown)
 
 
 def test_illustrations_come_after_the_operative_text_and_in_order():
@@ -521,6 +569,7 @@ def test_the_new_request_still_fits_the_token_limit(stage3):
     assert estimate_request_tokens(task, agent) <= PROMPT_TOKEN_LIMIT
 
 
+@pytest.mark.usefixtures("nothing_added")
 def test_the_flow_records_coverage_in_findings_and_diagnostics(rera_plan, monkeypatch):
     from tests.acts import make_flow, rera_findings
     from tests.helpers import scripted_answer

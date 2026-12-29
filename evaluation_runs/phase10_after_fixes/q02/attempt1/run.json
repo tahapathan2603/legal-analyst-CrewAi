@@ -1,0 +1,191 @@
+{
+ "id": "q02",
+ "category": "RERA",
+ "query": "A homebuyer paid for an apartment, but the developer has delayed possession beyond the promised date. What statutory remedies may be available, including refund and interest?",
+ "attempt": 1,
+ "provider": "groq",
+ "started": "2026-12-29T16:48:50.601855",
+ "source_sha256": "10d6fa9e86f3f4b312ae27fdc146cefc2d99b4c2d81c057e70d7993cc4e9d98b",
+ "status": "completed",
+ "error": null,
+ "total_seconds": 63.95,
+ "india_code_requests": 0,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 4.22,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "98",
+    "x-ratelimit-remaining-tokens": "5692",
+    "x-ratelimit-reset-requests": "28m48s",
+    "x-ratelimit-reset-tokens": "17.31s"
+   },
+   "prompt_tokens": 2020,
+   "completion_tokens": 2802,
+   "total_tokens": 4822
+  },
+  {
+   "stage": "choosing",
+   "status": 429,
+   "seconds": 0.25,
+   "error": null,
+   "retry_after": "14",
+   "rate_headers": {
+    "retry-after": "14",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "98",
+    "x-ratelimit-remaining-tokens": "4017",
+    "x-ratelimit-reset-requests": "28m48s",
+    "x-ratelimit-reset-tokens": "29.872s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "choosing",
+   "status": 429,
+   "seconds": 0.19,
+   "error": null,
+   "retry_after": "8",
+   "rate_headers": {
+    "retry-after": "8",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "98",
+    "x-ratelimit-remaining-tokens": "6047",
+    "x-ratelimit-reset-requests": "28m48s",
+    "x-ratelimit-reset-tokens": "14.647s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "choosing",
+   "status": 200,
+   "seconds": 1.28,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "97",
+    "x-ratelimit-remaining-tokens": "1433",
+    "x-ratelimit-reset-requests": "43m12s",
+    "x-ratelimit-reset-tokens": "49.252s"
+   },
+   "prompt_tokens": 5529,
+   "completion_tokens": 507,
+   "total_tokens": 6036
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.13,
+   "error": null,
+   "retry_after": "2",
+   "rate_headers": {
+    "retry-after": "2",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "97",
+    "x-ratelimit-remaining-tokens": "4523",
+    "x-ratelimit-reset-requests": "43m12s",
+    "x-ratelimit-reset-tokens": "26.077s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 3.76,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "96",
+    "x-ratelimit-remaining-tokens": "212",
+    "x-ratelimit-reset-requests": "57m36s",
+    "x-ratelimit-reset-tokens": "58.41s"
+   },
+   "prompt_tokens": 4028,
+   "completion_tokens": 2525,
+   "total_tokens": 6553
+  }
+ ],
+ "calls_by_app": [
+  {
+   "step": "analyse_query",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "pick_sections",
+   "outcome": "rate_limited",
+   "reused": false,
+   "spaced_seconds": 1.8,
+   "status_code": 429,
+   "waited_seconds": 15.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3983, Requested 5817. Please try again in 13.5s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "pick_sections",
+   "outcome": "rate_limited",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": 429,
+   "waited_seconds": 9.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 1953, Requested 7029. Please try again in 7.365s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "pick_sections",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "research_plan",
+   "outcome": "rate_limited",
+   "reused": false,
+   "spaced_seconds": 23.2,
+   "status_code": 429,
+   "waited_seconds": 3.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3477, Requested 4722. Please try again in 1.4925s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "research_plan",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  }
+ ],
+ "waited_seconds": 52.04190606296111,
+ "guardrail_checks": [
+  {
+   "at": 63.92,
+   "passed": true,
+   "feedback": null
+  }
+ ]
+}

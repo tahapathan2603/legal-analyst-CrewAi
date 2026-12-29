@@ -3,6 +3,7 @@
   load_contents     code   the plan's Acts, whole, from the store
   ask_picker        LLM    one request: which titles matter for which question?
   picks_by_words    code   instead, if the model cannot answer: the sections sharing most words
+  best_by_words     code   besides the model's choice: up to two sections it passed over
   picked_retrieval  code   the chosen texts, as the retrieval run the later steps expect
 
 The model sees section numbers and titles, with one line of text for a few of them, and answers with ids from the
@@ -51,8 +52,18 @@ SHORT_LIST = 40  # measured: every needed section of the Contract Act ranks 4th 
 NEIGHBOURS_OF = 10
 SCHEDULE_LIST = 25
 ENTRY_CHARS = 110
+# Groq counts a request as its prompt plus the length of a recent answer, capped at this reserve, and
+# refuses more than 8,000. With 3,000 it refused three of seven live queries: 5,047 + 3,000 = 8,047.
+# The longest answer of 57 was 828 tokens (evaluation_runs/phase10_ten_query/REPORT.md).
+ANSWER_RESERVE = 1500
+MAX_LISTS_CHARS = 24_000  # (8,000 - ANSWER_RESERVE) x 3.8 characters per token (3.89 was the lowest measured)
+SHORTEST_LIST = 10  # sections an Act keeps, however long the request
 MAX_PICKED = 10  # goes with TEXT_BUDGET_CHARS: more sections need more room (evaluation_runs/phase10_picker/REPORT.md)
 WORD_PICKS = 4  # sections per question when code has to choose
+# Sections added to the model's own choice. It sees titles, and "Findings of District Commission" does not say
+# that the section gives a refund. They come on top: in place of its last picks, they cost needed ones.
+MAX_ADDED = 2
+ADDED_FROM = 12  # only from the best few, so that nothing is added just to fill the places
 MAX_HINTS = 12  # sections shown with a line of their text, over all Acts
 HINT_CHARS = 170
 _PRIORITY = {"high": 0, "medium": 1, "low": 2}
@@ -86,10 +97,12 @@ class ActContents:
     entries: list[tuple[str, int, int, str]] = field(default_factory=list)  # (id, schedule, entry number, text)
     split: dict[int, SplitSchedule] = field(default_factory=dict)
     hints: dict[str, str] = field(default_factory=dict)  # section number -> a line of its text
+    repeals: list[str] = field(default_factory=list)  # Acts of the plan that this one replaced
 
     def listing(self) -> str:
         some = f" (only {len(self.offered)} of its {len(self.stored.sections)} sections are listed)" if self.shortened else ""
-        lines = [f"{self.key}: {self.title.strip().rstrip('.')}{some}"]
+        old = f" (it repealed: {'; '.join(self.repeals)})" if self.repeals else ""
+        lines = [f"{self.key}: {self.title.strip().rstrip('.')}{old}{some}"]
         lines += [f"{self.key}-{s.number} {s.title.rstrip('.')}" + (f' | "{self.hints[s.number]}"' if s.number in self.hints else "")
                   for s in self.offered]
         if self.entries:
@@ -138,6 +151,20 @@ def _best_line(section: StoredSection, words: Sequence[str]) -> str:
     return best if len(best) <= HINT_CHARS else best[:HINT_CHARS].rsplit(" ", 1)[0] + " ..."
 
 
+def shorten_lists(plan: ResearchPlan, contents: Sequence[ActContents], words: Sequence[str]) -> None:
+    """Until the request fits, the longest list loses its worst matches. A request that is too
+    large is refused every time, and then the model chooses nothing at all."""
+    def size() -> int:
+        return sum(len(m["content"]) for m in picker_messages(plan, contents)) + MAX_HINTS * (HINT_CHARS + 10)
+
+    while size() > MAX_LISTS_CHARS:
+        longest = max((a for a in contents if len(a.offered) > SHORTEST_LIST), key=lambda a: len(a.listing()), default=None)
+        if longest is None:
+            return
+        best = {id(s) for s in rank_sections(longest.offered, words)[:max(SHORTEST_LIST, len(longest.offered) * 3 // 4)]}
+        longest.offered, longest.shortened = [s for s in longest.offered if id(s) in best], True
+
+
 def add_hints(plan: ResearchPlan, contents: Sequence[ActContents], most: int = MAX_HINTS) -> None:
     """Show a line of text for the sections whose words fit a question best. Titles such
     as "Rights and duties of allottees" do not say that the section gives a refund.
@@ -171,6 +198,7 @@ def load_contents(plan: ResearchPlan, resolved: Sequence[ResolvedAct], store: Ac
     replaced only if exactly one Act says it repealed it."""
     record = PickerRecord()
     wanted: dict[str, tuple[str, str, str]] = {}  # act_id -> (name, title, the plan's name)
+    repeals: dict[str, list[str]] = {}  # act_id -> Acts of the plan it replaced
     for r in resolved:
         if r.act is not None:
             wanted.setdefault(r.act.act_id, (official_name(r), r.act.title, official_name(r)))
@@ -184,6 +212,7 @@ def load_contents(plan: ResearchPlan, resolved: Sequence[ResolvedAct], store: Ac
         record.replacements += found
         if len(found) == 1:
             wanted.setdefault(found[0].new_act_id, (found[0].new_act, found[0].new_act, r.requested))
+            repeals.setdefault(found[0].new_act_id, []).append(r.requested)
         else:
             record.unread_acts[r.requested] = (
                 r.note if r.status == "ambiguous"
@@ -200,7 +229,8 @@ def load_contents(plan: ResearchPlan, resolved: Sequence[ResolvedAct], store: Ac
         shortened = sum(len(s.number) + len(s.title) + 4 for s in offered) > MAX_CONTENTS_CHARS
         if shortened:
             offered = shortlist(offered, words)
-        act = ActContents(f"A{len(contents) + 1}", name, title, act_id, plan_act, stored, offered, shortened)
+        act = ActContents(f"A{len(contents) + 1}", name, title, act_id, plan_act, stored, offered, shortened,
+                          repeals=repeals.get(act_id, []))
         try:
             act.schedules = store.schedules(act_id)
         except StoreUnavailable:
@@ -213,9 +243,11 @@ def load_contents(plan: ResearchPlan, resolved: Sequence[ResolvedAct], store: Ac
             few = split.entries if len(split.entries) <= SCHEDULE_LIST else pick_entries(split, plan_words(plan, plan_act), SCHEDULE_LIST)
             act.entries += [(f"{act.key}-S{k}-{e.number}", k, e.number, e.text.split(". ", 1)[-1]) for e in sorted(few, key=lambda e: e.number)]
         contents.append(act)
-        record.offered[title] = len(act.offered) + len(act.entries)
-        if shortened:
-            record.shortened[title] = len(stored.sections)
+    shorten_lists(plan, contents, words)
+    for act in contents:
+        record.offered[act.title] = len(act.offered) + len(act.entries)
+        if act.shortened:
+            record.shortened[act.title] = len(act.stored.sections)
     add_hints(plan, contents)
     return contents, record
 
@@ -245,7 +277,7 @@ def picker_messages(plan: ResearchPlan, contents: Sequence[ActContents]) -> list
 
 
 def create_picker_llm() -> BaseLLM:
-    return get_llm(temperature=0, max_completion_tokens=3000, reasoning_effort="low")
+    return get_llm(temperature=0, max_completion_tokens=ANSWER_RESERVE, reasoning_effort="low")
 
 
 def ask_picker(llm: BaseLLM, plan: ResearchPlan, contents: Sequence[ActContents], calls: LLMCallBudget) -> SectionPicks:
@@ -308,6 +340,24 @@ def picks_by_words(plan: ResearchPlan, contents: Sequence[ActContents]) -> Secti
     return SectionPicks(picks=picks)
 
 
+def best_by_words(plan: ResearchPlan, contents: Sequence[ActContents]) -> list[PickedSection]:
+    """The sections whose words fit the questions best, all questions together: one that is a fair
+    match for four of them comes before one that is the best match for a single one."""
+    act_of = {id(s): act for act in contents for s in act.offered}
+    sections = [s for act in contents for s in act.offered]
+    points: dict[int, float] = {}
+    questions: dict[int, list[str]] = {}
+    for q in plan.research_questions:
+        if words := _word_stems(_words(q.question, set())):
+            for rank, s in enumerate(rank_sections(sections, words)[:25]):
+                points[id(s)] = points.get(id(s), 0) + 1 / (rank + 5)
+                if rank < 10:
+                    questions.setdefault(id(s), []).append(q.question_id)
+    best = sorted((s for s in sections if id(s) in questions), key=lambda s: -points[id(s)])[:ADDED_FROM]
+    return [PickedSection(pick_id=f"{act_of[id(s)].key}-{s.number}", act_name=act_of[id(s)].name, section=s.number,
+                          question_ids=questions[id(s)], level="supporting") for s in best]
+
+
 def section_result(act: ActContents, section: StoredSection, **more) -> StatuteRetrievalResult:
     limits = []
     if act.stored.stale:
@@ -347,7 +397,8 @@ def schedule_notices(contents: Sequence[ActContents], shown: Sequence[str], chos
 def picked_retrieval(plan: ResearchPlan, contents: Sequence[ActContents], record: PickerRecord,
                      most: int = MAX_PICKED) -> RetrievalRun:
     """The sections the user named, then the picked ones, with their texts: `most` in all,
-    but never fewer than the user named."""
+    but never fewer than the user named. If the model picked, up to MAX_ADDED more that
+    share the most words with the questions."""
     by_key = {a.key: a for a in contents}
     by_name = {lookup_key(a.plan_act, None)[0]: a for a in contents} | {lookup_key(a.name, None)[0]: a for a in contents}
     outcomes: list[LookupOutcome] = []
@@ -400,6 +451,21 @@ def picked_retrieval(plan: ResearchPlan, contents: Sequence[ActContents], record
         else:
             section = next(s for s in act.stored.sections if s.number == p.section)
             add(act, p.section, origin, section_result(act, section, **more), why)
+    added: list[PickedSection] = []
+    for p in best_by_words(plan, contents) if record.picked and record.chosen_by == "model" else []:
+        act = by_key[p.pick_id.split("-")[0]]
+        if len(added) == MAX_ADDED or (act.act_id, p.section) in seen:
+            continue
+        # The model may have picked it too, but over the limit: then it is the model's choice.
+        by_model = picked.get((act.act_id, p.section))
+        skipped = [k for k in skipped if (k.act_name, k.section) != (p.act_name, p.section)]
+        by = "section_picker" if by_model else "word_match"
+        p = by_model or p
+        section = next(s for s in act.stored.sections if s.number == p.section)
+        add(act, p.section, by, section_result(act, section, selected_by=by, for_questions=p.question_ids, plan_act=act.plan_act),
+            f"shares many words with {', '.join(p.question_ids)}")
+        added.append(p)
+    record = record.model_copy(update={"added": added})
     return RetrievalRun(queue=RetrievalQueue(lookups=[o.lookup for o in outcomes], skipped=skipped, max_lookups=most),
                         outcomes=outcomes, schedules=schedule_notices(contents, [p.pick_id for p in record.picked if (
                             by_key[p.pick_id.split("-")[0]].act_id, p.section) in seen], record.chosen_by), picker=record)

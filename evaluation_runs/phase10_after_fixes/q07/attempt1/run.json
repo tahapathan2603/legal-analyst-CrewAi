@@ -1,0 +1,191 @@
+{
+ "id": "q07",
+ "category": "MULTIPLE LEGAL ISSUES",
+ "query": "A property developer delayed possession, demanded additional charges not mentioned in the agreement, and is refusing to refund the buyer. What legal issues and potential remedies should be investigated?",
+ "attempt": 1,
+ "provider": "groq",
+ "started": "2026-12-29T16:54:59.148969",
+ "source_sha256": "10d6fa9e86f3f4b312ae27fdc146cefc2d99b4c2d81c057e70d7993cc4e9d98b",
+ "status": "completed",
+ "error": null,
+ "total_seconds": 104.22,
+ "india_code_requests": 0,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 6.15,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "89",
+    "x-ratelimit-remaining-tokens": "3250",
+    "x-ratelimit-reset-requests": "2h38m24s",
+    "x-ratelimit-reset-tokens": "35.625s"
+   },
+   "prompt_tokens": 2022,
+   "completion_tokens": 4092,
+   "total_tokens": 6114
+  },
+  {
+   "stage": "choosing",
+   "status": 429,
+   "seconds": 0.13,
+   "error": null,
+   "retry_after": "2",
+   "rate_headers": {
+    "retry-after": "2",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "89",
+    "x-ratelimit-remaining-tokens": "6868",
+    "x-ratelimit-reset-requests": "2h38m24s",
+    "x-ratelimit-reset-tokens": "8.489s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "choosing",
+   "status": 200,
+   "seconds": 1.65,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "88",
+    "x-ratelimit-remaining-tokens": "160",
+    "x-ratelimit-reset-requests": "2h52m48s",
+    "x-ratelimit-reset-tokens": "58.8s"
+   },
+   "prompt_tokens": 5618,
+   "completion_tokens": 919,
+   "total_tokens": 6537
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.17,
+   "error": null,
+   "retry_after": "17",
+   "rate_headers": {
+    "retry-after": "17",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "88",
+    "x-ratelimit-remaining-tokens": "5352",
+    "x-ratelimit-reset-requests": "2h52m48s",
+    "x-ratelimit-reset-tokens": "19.86s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 413,
+   "seconds": 0.16,
+   "error": null,
+   "retry_after": "3",
+   "rate_headers": {
+    "retry-after": "3",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "88",
+    "x-ratelimit-remaining-tokens": "7779",
+    "x-ratelimit-reset-requests": "2h52m48s",
+    "x-ratelimit-reset-tokens": "1.657s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 5.18,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "87",
+    "x-ratelimit-remaining-tokens": "1151",
+    "x-ratelimit-reset-requests": "3h7m12s",
+    "x-ratelimit-reset-tokens": "51.367s"
+   },
+   "prompt_tokens": 4047,
+   "completion_tokens": 3331,
+   "total_tokens": 7378
+  }
+ ],
+ "calls_by_app": [
+  {
+   "step": "analyse_query",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "pick_sections",
+   "outcome": "rate_limited",
+   "reused": false,
+   "spaced_seconds": 20.9,
+   "status_code": 429,
+   "waited_seconds": 3.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 1132, Requested 7118. Please try again in 1.875s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "pick_sections",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "research_plan",
+   "outcome": "rate_limited",
+   "reused": false,
+   "spaced_seconds": 32.6,
+   "status_code": 429,
+   "waited_seconds": 18.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 2648, Requested 7502. Please try again in 16.125s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "research_plan",
+   "outcome": "request_too_large",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": 413,
+   "waited_seconds": 15.0,
+   "error": "Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8139, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "research_plan",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  }
+ ],
+ "waited_seconds": 89.56826362078704,
+ "guardrail_checks": [
+  {
+   "at": 104.18,
+   "passed": true,
+   "feedback": null
+  }
+ ]
+}

@@ -28,17 +28,21 @@
 
 ## Three causes explain most of it
 
+*Corrected later the same day, after every saved answer was replayed offline. Cause 1 is now proven, cause 2 was partly wrong. What was changed since is at the end.*
+
 ### 1. Groq refused the section-choice request as too large (Q02, Q04, Q10)
 
-We reserve room for 3,000 tokens of answer. Groq adds that to the prompt, and the total came to between 8,025 and 8,113 against a limit of 8,000 a minute. Trying again cannot help, so word matching chose the sections, and the report said so.
+We reserved room for 3,000 tokens of answer. Groq adds to the prompt the length of a recent answer, but never more than that reserve. For Q02 the prompt was 5,047 tokens, and the two sizes Groq refused were 8,028 (5,047 + 2,981) and 8,047 (5,047 + 3,000), against a limit of 8,000 a minute. Trying again cannot help, so word matching chose the sections, and the report said so.
 
-The largest answer this step gave in any saved Phase 10 run was 682 tokens. **The reserve is far too large.** Reserving 1,500 would have let all three through.
+The longest answer this step ever gave was 828 tokens. **The reserve was far too large.** With 1,500, all three requests stay under the limit.
 
 **It cost Q04 and Q10 their main point.** Section 70 of the Industrial Relations Code requires one month's written notice, or pay instead, before a worker with a year's service is retrenched. It was in the list that Groq refused, and the model chose it for both queries in earlier saved answers.
 
-### 2. The limit of ten sections drops the wrong ones (Q07)
+### 2. The model does not pick the needed section (Q07, and part of Q03)
 
-The query touched five Acts, and the model named 18 sections. RERA section 18, "Return of amount and compensation", was marked only "supporting" and fell out. Section 19 was not chosen. In their place the researcher read, for example, what makes an agreement unlawful.
+The first version of this report blamed the limit of ten sections. That is the smaller part. For Q07 the limit did drop RERA section 18, which the model had marked only "supporting". But section 19 was never chosen, and over the saved answers to these queries the model finds only 59 of 72 needed sections even without any limit. It sees mostly titles, and a title often does not say what the section gives.
+
+Matching the words of the questions with the sections' full text ranks most of the missed ones high. The program did not use that when the model had answered.
 
 ### 3. The line shown for a section stops too early (Q03)
 
@@ -105,13 +109,19 @@ Stopped after one request, researched nothing, and asked who the other person is
 - **Choosing sections**, mainly when a query touches several Acts.
 - **Meaning.** Several findings in Q04 and Q07 go further than their quotes, and no check warned. Code that compares words cannot see this.
 
-## What to do next
+## What was changed since
 
-| Order | Change | Why | Can it be tested without tokens? |
-|---|---|---|---|
-| 1 | Reserve 1,500 tokens instead of 3,000 for the section choice | Three of seven runs lost the model's choice | Partly: the sizes are known. Then Q02, Q04 and Q10 again live |
-| 2 | Show more of a section when its title says little | Q03 | The text shown, yes. The model's reaction, no |
-| 3 | Look for a fairer way to fill the ten places, for example by following references: RERA 71, which the model chose for Q07, itself points to sections 18 and 19 | Q07 | Yes, on saved answers |
-| 4 | A check on who a rule is for: buyer or seller, worker or employee | Q04, Q07 | Not decided. May need a second model request |
+The results below are offline, on saved answers. **The live test on 29 December did not confirm them for section choice:** 14 of 24 needed sections were read (58%, target 85%). See [the live report](../phase10_after_fixes/REPORT.md).
 
-Changes 2 and 3 would be tuned on the same ten queries, so they also need testing on new ones.
+| Problem | Change | Offline result |
+|---|---|---|
+| Section choice refused (Q02, Q04, Q10) | Reserve of 1,500 tokens, and long lists of titles are shortened until the request fits | Largest request with its reserve: 7,649 of 8,000 tokens, over 47 saved plans |
+| Needed sections not picked (Q03, Q07) | The model's ten stay, and up to two sections that share the most words with the questions are added. The run record marks them as chosen by words | Needed sections, original queries: 64 to 71 of 78. Unseen queries: 64 to 65 of 66. Live runs: 11 to 14 of 15. These count section 70 for Q04 and Q10 |
+| Replaced Act not named to the models (Q04, Q10) | Both prompts say which Act repealed which | In the rebuilt Q10 prompt |
+| "Am I a worker?" (Q10) | Lists of definitions are split by term, and the terms the questions use are shown | The definition of "worker" is in the rebuilt Q10 prompt |
+| Seller's right shown as the buyer's (Q07) | A cited clause brings its opening words, here "The seller is entitled" | All 12 saved clause quotes that could be rebuilt |
+| Finding names a remedy its quote does not (Q01, Q04, Q07) | New warning | 4 of 162 saved findings, all rightly |
+| "Employee" where the Act says "worker" (Q04) | New warning | 1 of 162, rightly |
+| "Answered", although the detail is in rules (Q02) | The warning no longer stays away when the finding says "prescribed" | 33 of 162 findings carry it |
+
+Limits of these numbers: the two added sections were chosen as a rule on these same queries. Six new queries that touch several Acts were written before the change (`evaluation/held_out_cases.json`, m01 to m06) and have not been asked yet. The warnings compare words. They do not tell whether a statement reads the law correctly.

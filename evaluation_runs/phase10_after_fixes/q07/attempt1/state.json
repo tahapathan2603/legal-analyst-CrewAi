@@ -1,0 +1,2603 @@
+{
+ "id": "27a51373-8aa6-44e3-972e-167fdeb629dd",
+ "query": "A property developer delayed possession, demanded additional charges not mentioned in the agreement, and is refusing to refund the buyer. What legal issues and potential remedies should be investigated?",
+ "clarifications": "",
+ "proceed_without_clarification": false,
+ "facts": {
+  "enough": true,
+  "reason": "The query asks about a legal topic: possession additional charges refund.",
+  "missing": []
+ },
+ "clarification": null,
+ "plan": {
+  "original_query": "A property developer delayed possession, demanded additional charges not mentioned in the agreement, and is refusing to refund the buyer. What legal issues and potential remedies should be investigated?",
+  "jurisdiction": "Unknown",
+  "jurisdiction_basis": "unknown",
+  "jurisdiction_reason": "The query does not mention any location, currency, or statute that would identify a specific jurisdiction.",
+  "areas_of_law": [
+   "Contract law",
+   "Property law",
+   "Consumer law",
+   "Real Estate law"
+  ],
+  "facts_provided": [
+   "property developer delayed possession",
+   "demanded additional charges not mentioned in the agreement",
+   "refusing to refund the buyer"
+  ],
+  "assumptions": [
+   "Assume Indian law applies (e.g., Transfer of Property Act, 1882; Indian Contract Act, 1872; Real Estate (Regulation and Development) Act, 2016; Consumer Protection Act, 2019).",
+   "Assume there is a written sale agreement between the buyer and the developer.",
+   "Assume the buyer has paid the purchase price (or a substantial part) as per the agreement.",
+   "Assume the developer is a registered builder/developer under RERA.",
+   "Assume no prior notice of breach has been given by the buyer."
+  ],
+  "information_gaps": [
+   "Exact date of the agreement and the contractual possession deadline.",
+   "Whether the agreement contains any clause permitting extra charges or penalties.",
+   "Whether the buyer has issued a formal notice of breach and demanded refund or performance.",
+   "Whether the property is covered under RERA (state‑specific registration).",
+   "Amount and nature of the additional charges demanded by the developer.",
+   "Whether any consumer complaint or grievance has been filed by the buyer.",
+   "The specific state or union territory (for applicable RERA rules).",
+   "Whether the buyer has already paid the full consideration or only a part."
+  ],
+  "key_facts": {
+   "relationship": "property developer and buyer",
+   "event": "delayed possession, demanded additional charges not mentioned in the agreement, and is refusing to refund the buyer",
+   "topic": "possession, additional charges, refund"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Does the developer's delay in delivering possession constitute a breach of the sale agreement under applicable contract and property law?",
+    "why_it_matters": "Establishes whether the buyer can claim remedies for breach."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "Can the developer legally demand additional charges that are not stipulated in the agreement?",
+    "why_it_matters": "Determines if the extra charges are enforceable or amount to a breach/unfair practice."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "Is the buyer entitled to a refund of the purchase price (or part thereof) due to the developer's breach?",
+    "why_it_matters": "Identifies the basis for restitution or rescission."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "What remedies (specific performance, damages, interest, penalties) are available to the buyer for delayed possession and unauthorized charges?",
+    "why_it_matters": "Guides the buyer on possible legal actions and compensation."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "Do consumer protection statutes (e.g., Consumer Protection Act, 2019) apply to a property purchase from a developer?",
+    "why_it_matters": "Consumer statutes may provide additional remedies and a distinct forum."
+   },
+   {
+    "issue_id": "I6",
+    "issue": "What obligations and penalties does RERA impose on developers for delayed possession and charging extra fees?",
+    "why_it_matters": "RERA may offer specific enforcement mechanisms and penalties."
+   }
+  ],
+  "key_concepts": [
+   "delay in possession",
+   "additional charges",
+   "refund of consideration",
+   "breach of contract",
+   "specific performance",
+   "damages under Section 73/74 of the Indian Contract Act",
+   "liquidated damages",
+   "interest on delayed performance",
+   "unfair trade practice",
+   "Consumer Protection Act, 2019",
+   "Real Estate (Regulation and Development) Act, 2016 (RERA)",
+   "Transfer of Property Act, 1882",
+   "Specific Relief Act, 1963",
+   "rescission of contract",
+   "right to set‑off"
+  ],
+  "provision_leads": [
+   {
+    "act": "Transfer of Property Act, 1882",
+    "section": "108",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 108 deals with delivery of possession in a sale of immovable property."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 73 provides compensation for loss or damage caused by breach of contract."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "74",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Section 74 deals with penalty and damages where a sum is named as liquidated damages."
+   },
+   {
+    "act": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "12",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 12 outlines developer's obligations, including delivery of possession."
+   },
+   {
+    "act": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "15",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 15 specifies the time frame for possession and penalties for delay."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "2(1)(g)",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Defines \"consumer\" which may include purchasers of immovable property."
+   },
+   {
+    "act": "Consumer Protection Act, 2019",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Provides relief for deficiency in services, potentially applicable to property development."
+   },
+   {
+    "act": "Specific Relief Act, 1963",
+    "section": "10",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Section 10 deals with specific performance of contracts."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What legal principles govern delay in possession of immovable property under the Transfer of Property Act and Indian Contract Act?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Does demanding additional charges not in the agreement breach the contract or constitute an unfair trade practice under the Indian Contract Act and Consumer Protection Act?",
+    "related_issue_ids": [
+     "I2",
+     "I5"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What are the buyer's rights to rescind the contract and obtain a refund under the Indian Contract Act and Specific Relief Act?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What remedies (specific performance, damages under Sections 73/74, interest, penalty) are available for breach of a sale agreement?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "How does the Consumer Protection Act, 2019 define a consumer in property transactions and what reliefs are available?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q6",
+    "question": "What obligations and penalties does RERA impose on developers for delayed possession and charging extra fees?",
+    "related_issue_ids": [
+     "I6",
+     "I2",
+     "I1"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "regulation_or_rules",
+     "case_law",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ },
+ "resolved_acts": [
+  {
+   "requested": "Transfer of Property Act, 1882",
+   "status": "matched",
+   "act": {
+    "title": "The Transfer of Property Act, 1882",
+    "act_id": "AC_CEN_3_20_00042_188204_1523272233671"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "Indian Contract Act, 1872",
+   "status": "matched",
+   "act": {
+    "title": "The Indian Contract Act, 1872",
+    "act_id": "AC_CEN_3_20_00035_187209_1523268996428"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "Real Estate (Regulation and Development) Act, 2016",
+   "status": "matched",
+   "act": {
+    "title": "The Real Estate (Regulation and Development) Act, 2016.",
+    "act_id": "AC_CEN_17_19_00033_201616_1517807328405"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "Consumer Protection Act, 2019",
+   "status": "matched",
+   "act": {
+    "title": "The Consumer Protection Act, 2019",
+    "act_id": "AC_CEN_21_44_00007_201935_1596441164903"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "Specific Relief Act, 1963",
+   "status": "matched",
+   "act": {
+    "title": "The Specific Relief Act, 1963",
+    "act_id": "AC_CEN_3_20_00009_196347_1517807320084"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  }
+ ],
+ "retrieval": {
+  "queue": {
+   "lookups": [
+    {
+     "position": 1,
+     "act_name": "Transfer of Property Act, 1882",
+     "section": "34",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00042_188204_1523272233671",
+     "priority": "core for Q1"
+    },
+    {
+     "position": 2,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "23",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q2"
+    },
+    {
+     "position": 3,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "64",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q3"
+    },
+    {
+     "position": 4,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "10",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q4"
+    },
+    {
+     "position": 5,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "2",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "priority": "core for Q5"
+    },
+    {
+     "position": 6,
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "14",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_17_19_00033_201616_1517807328405",
+     "priority": "core for Q6"
+    },
+    {
+     "position": 7,
+     "act_name": "Transfer of Property Act, 1882",
+     "section": "55",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00042_188204_1523272233671",
+     "priority": "core for Q1"
+    },
+    {
+     "position": 8,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "25",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q2"
+    },
+    {
+     "position": 9,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "75",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q3"
+    },
+    {
+     "position": 10,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "22",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q4"
+    },
+    {
+     "position": 11,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "28",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "shares many words with Q3"
+    },
+    {
+     "position": 12,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "18",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "priority": "shares many words with Q2"
+    }
+   ],
+   "skipped": [
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "71",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "18",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "50",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "Specific Relief Act, 1963",
+     "section": "27",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "73",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "61",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "74",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "63",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "52",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "17",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "62",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "Specific Relief Act, 1963",
+     "section": "23",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "69",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    },
+    {
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "12",
+     "origin": "section_picker",
+     "reason": "chosen from the contents list, but over the limit of 10 sections"
+    }
+   ],
+   "max_lookups": 10
+  },
+  "outcomes": [
+   {
+    "lookup": {
+     "position": 1,
+     "act_name": "Transfer of Property Act, 1882",
+     "section": "34",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00042_188204_1523272233671",
+     "priority": "core for Q1"
+    },
+    "result": {
+     "requested_act": "Transfer of Property Act, 1882",
+     "requested_section": "34",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 34 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q1"
+     ],
+     "plan_act": "Transfer of Property Act, 1882",
+     "act_name": "The Transfer of Property Act, 1882",
+     "act_id": "AC_CEN_3_20_00042_188204_1523272233671",
+     "section_number": "34",
+     "section_title": "Transfer conditional on performance of act, time being specified.",
+     "text": "Where an act is to be performed by a person either as a condition to be fulfilled before an interest created on a transfer of property is enjoyed by him, or as a condition on the non-fulfillment of which the interest is to pass from him to another person, and a time is specified for the performance of the act, if such performance within the specified time is prevented by the fraud of a person who would be directly benefited by non-fulfilment of the condition, such further time shall as against him be allowed for performing the act as shall be requisite to make up for the delay caused by such fraud. But if no time is specified for the performance of the act, then, if its performance is by the fraud of a person interested in the non-fulfillment of the condition rendered impossible or indefinitely postponed, the condition shall as against him be deemed to have been fulfilled.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/6ade2b42-28b8-4fc2-b1c9-3ba3df133b5b",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:53.920476Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 2,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "23",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q2"
+    },
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "requested_section": "23",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 23 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q2"
+     ],
+     "plan_act": "Indian Contract Act, 1872",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "23",
+     "section_title": "What considerations and objects are lawful, and what not.",
+     "text": "The consideration or object of an agreement is lawful, unless—\nit is forbidden by law^1 ; or\nis of such a nature that, if permitted, it would defeat the provisions of any law; or\nis fraudulent ; or\ninvolves or implies, injury to the person or property of another; or\nthe Court regards it as immoral, or opposed to public policy.\nIn each of these cases, the consideration or object of an agreement is said to be unlawful. Every agreement of which the object or consideration is unlawful is void.\nIllustrations\n(a) A agrees to sell his house to B for 10,000 rupees. Here Bs promise to pay the sum of 10,000 rupees is the consideration for As promise to sell the house, and As promise to sell the house is the consideration for Bs promise to pay the 10,000 rupees. These are lawful considerations.\n(b) A promises to pay B 1,000 rupees at the end of six months, if C, who owes that sum to B, fails to pay it. B promises to grant time to C accordingly. Here, the promise of each party is the consideration for the promise of the other party, and they are lawful considerations.\n(c) A promises, for a certain sum paid to him by B, to make good to B the value of his ship if it is wrecked on a certain voyage. Here, As promise is the consideration for Bs payment and Bs payment is the consideration for As promise, and these are lawful considerations.\n(d) A promises to maintain Bs child, and B promises to pay A 1,000 rupees yearly for the purpose. Here, the promise of each party is the consideration for the promise of the other party. They are lawful considerations.\n(e) A, B and C enter into an agreement for the division among them of gains acquired or to be acquired, by them by fraud. The agreement is void, as its object is unlawful.\n(f) A promises to obtain for B an employment in the public service and B promises to pay 1,000 rupees to A. The agreement is void, as the consideration for it is unlawful.\n(g) A, being agent for a landed proprietor, agrees for money, without the knowledge of his principal, to obtain for B a lease of land belonging to his principal. The agreement between A and B is void. as it implies a fraud by concealment, by A, on his principal.\n(h) A promises B to drop a prosecution which he has instituted against B for robbery, and B promises to restore the value of the things taken. The agreement is void, as its object is unlawful.\n(i) As estate is sold for arrears of revenue under the provisions of an Act of the Legislature, by which the defaulter is prohibited from purchasing the estate. B, upon an understanding with A, becomes the purchaser, and agrees to convey the estate to A upon receiving from him the price which B has paid. The agreement is void, as it renders the transaction, in effect, a purchase by the defaulter, and would so defeat the object of the law.\n(j) A, who is Bs mukhtar, promises to exercise his influence, as such, with B in favour of C, and C promises to pay 1,000 rupees to A. The agreement is void, because it is immoral.\n(k) A agrees to let her daughter to hire to B for concubinage. The agreement is void, because it is immoral, though the letting may not be punishable under the Indian Penal Code (45 of 1860).",
+     "footnotes": [
+      "^1. See ss. 26, 27, 28 and 30, infra."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/4b762c4d-8dd4-4e91-8c9c-1bb6706b2712",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:51.777486Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 3,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "64",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q3"
+    },
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "requested_section": "64",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 64 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q3"
+     ],
+     "plan_act": "Indian Contract Act, 1872",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "64",
+     "section_title": "Consequences of rescission of voidable contract.",
+     "text": "When a person at whose option a contract is voidable rescinds it, the other party thereto need not perform any promise therein contained in which he is promisor. The party rescinding avoidable contract shall, if he have received any benefit thereunder from another party to such contract, restore such benefit, so far as may be, to the person from whom it was received.^1",
+     "footnotes": [
+      "^1. See s. 75, infra."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/a22a3199-4342-4fab-b66f-cca8ee4081d1",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:51.777486Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 4,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "10",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q4"
+    },
+    "result": {
+     "requested_act": "Specific Relief Act, 1963",
+     "requested_section": "10",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 10 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q4"
+     ],
+     "plan_act": "Specific Relief Act, 1963",
+     "act_name": "The Specific Relief Act, 1963",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "section_number": "10",
+     "section_title": "Cases in which specific performance of contract enforceable.",
+     "text": "^1[The specific performance of a contract shall be enforced by the court subject to the provisions contained in sub-section (2) of section 11, section 14 and section 16.]",
+     "footnotes": [
+      "^1. Subs. by Act 18 of 2018, s 3, for section 10 (w.e.f. 1-10-2018)."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/7e49946c-61e9-4b33-8306-7833a5b5b37f",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.511874Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 5,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "2",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "priority": "core for Q5"
+    },
+    "result": {
+     "requested_act": "Consumer Protection Act, 2019",
+     "requested_section": "2",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 2 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q5"
+     ],
+     "plan_act": "Consumer Protection Act, 2019",
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "2",
+     "section_title": "Definitions.",
+     "text": "In this Act, unless the context otherwise requires,---\n(1) \"advertisement\" means any audio or visual publicity, representation, endorsement or pronouncement made by means of light, sound, smoke, gas, print, electronic media, internet or website and includes any notice, circular, label, wrapper, invoice or such other documents;\n(2) \"appropriate laboratory\" means a laboratory or an organisation---\n(i) recognised by the Central Government; or\n(ii) recognised by a State Government, subject to such guidelines as may be issued by the Central Government in this behalf; or\n(iii) established by or under any law for the time being in force, which is maintained, financed or aided by the Central Government or a State Government for carrying out analysis or test of any goods with a view to determining whether such goods suffer from any defect;\n(3) \"branch office\" means ---\n(i) any office or place of work described as a branch by the establishment; or\n(ii) any establishment carrying on either the same or substantially the same activity carried on by the head office of the establishment;\n(4) \"Central Authority\" means the Central Consumer Protection Authority established under section 10;\n(5) \"complainant\" means ---\n(i) a consumer; or\n(ii) any voluntary consumer association registered under any law for the time being in force; or\n(iii) the Central Government or any State Government; or\n(iv) the Central Authority; or\n(v) one or more consumers, where there are numerous consumers having the same interest; or\n(vi) in case of death of a consumer, his legal heir or legal representative; or\n(vii) in case of a consumer being a minor, his parent or legal guardian;\n(6) \"complaint\" means any allegation in writing, made by a complainant for obtaining any relief provided by or under this Act, that ---\n(i) an unfair contract or unfair trade practice or a restrictive trade practice has been adopted by any trader or service provider;\n(ii) the goods bought by him or agreed to be bought by him suffer from one or more defects;\n(iii) the services hired or availed of or agreed to be hired or availed of by him suffer from any deficiency;\n(iv) a trader or a service provider, as the case may be, has charged for the goods or for the services mentioned in the complaint, a price in excess of the price ---\n(a) fixed by or under any law for the time being in force; or\n(b) displayed on the goods or any package containing such goods; or\n(c) displayed on the price list exhibited by him by or under any law for the time being in force; or\n(d) agreed between the parties;\n(v) the goods, which are hazardous to life and safety when used, are being offered for sale to the public--\n(a) in contravention of standards relating to safety of such goods as required to be complied with, by or under any law for the time being in force;\n(b) where the trader knows that the goods so offered are unsafe to the public;\n(vi) the services which are hazardous or likely to be hazardous to life and safety of the public when used, are being offered by a person who provides any service and who knows it to be injurious to life and safety;\n(vii) a claim for product liability action lies against the product manufacturer, product seller or product service provider, as the case may be;\n(7) \"consumer\" means any person who ---\n(i) buys any goods for a consideration which has been paid or promised or partly paid and partly promised, or under any system of deferred payment and includes any user of such goods other than the person who buys such goods for consideration paid or promised or partly paid or partly promised, or under any system of deferred payment, when such use is made with the approval of such person, but does not include a person who obtains such goods for resale or for any commercial purpose; or\n(ii) hires or avails of any service for a consideration which has been paid or promised or partly paid and partly promised, or under any system of deferred payment and includes any beneficiary of such service other than the person who hires or avails of the services for consideration paid or promised, or partly paid and partly promised, or under any system of deferred payment, when such services are availed of with the approval of the first mentioned person, but does not include a person who avails of such service for any commercial purpose.\nExplanation. --For the purposes of this clause, --\n(a) the expression \"commercial purpose\" does not include use by a person of goods bought and used by him exclusively for the purpose of earning his livelihood, by means of self-employment;\n(b) the expressions \"buys any goods\" and \"hires or avails any services\" includes offline or online transactions through electronic means or by teleshopping or direct selling or multi-level marketing;\n(8) \"consumer dispute\" means a dispute where the person against whom a complaint has been made, denies or disputes the allegations contained in the complaint;\n(9) \"consumer rights\" includes,--\n(i) the right to be protected against the marketing of goods, products or services which are hazardous to life and property;\n(ii) the right to be informed about the quality, quantity, potency, purity, standard and price of goods, products or services, as the case may be, so as to protect the consumer against unfair trade practices;\n(iii) the right to be assured, wherever possible, access to a variety of goods, products or services at competitive prices;\n(iv) the right to be heard and to be assured that consumer's interests will receive due consideration at appropriate fora;\n(v) the right to seek redressal against unfair trade practice or restrictive trade practices or unscrupulous exploitation of consumers; and\n(vi) the right to consumer awareness;\n(10) \"defect\" means any fault, imperfection or shortcoming in the quality, quantity, potency, purity or standard which is required to be maintained by or under any law for the time being in force or under any contract, express or implied or as is claimed by the trader in any manner whatsoever in relation to any goods or product and the expression \"defective\" shall be construed accordingly;\n(11) \"deficiency\" means any fault, imperfection, shortcoming or inadequacy in the quality, nature and manner of performance which is required to be maintained by or under any law for the time being in force or has been undertaken to be performed by a person in pursuance of a contract or otherwise in relation to any service and includes--\n(i) any act of negligence or omission or commission by such person which causes loss or injury to the consumer; and\n(ii) deliberate withholding of relevant information by such person to the consumer;\n(12) \"design\", in relation to a product, means the intended or known physical and material characteristics of such product and includes any intended or known formulation or content of such product and the usual result of the intended manufacturing or other process used to produce such product;\n(13) \"direct selling\" means marketing, distribution and sale of goods or provision of services through a network of sellers, other than through a permanent retail location;\n(14) \"Director-General\" means the Director-General appointed under sub-section (2) of section 15;\n(15) \"District Commission\" means a District Consumer Disputes Redressal Commission established under sub-section (1) of section 28;\n(16) \"e-commerce\" means buying or selling of goods or services including digital products over digital or electronic network;\n(17) \"electronic service provider\" means a person who provides technologies or processes to enable a product seller to engage in advertising or selling goods or services to a consumer and includes any online market place or online auction sites;\n(18) \"endorsement\", in relation to an advertisement, means--\n(i) any message, verbal statement, demonstration; or\n(ii) depiction of the name, signature, likeness or other identifiable personal characteristics of an individual; or\n(iii) depiction of the name or seal of any institution or organisation, which makes the consumer to believe that it reflects the opinion, finding or experience of the person making such endorsement;\n(19) \"establishment\" includes an advertising agency, commission agent, manufacturing, trading or any other commercial agency which carries on any business, trade or profession or any work in connection with or incidental or ancillary to any commercial activity, trade or profession, or such other class or classes of persons including public utility entities in the manner as may be prescribed;\n(20) \"express warranty\" means any material statement, affirmation of fact, promise or description relating to a product or service warranting that it conforms to such material statement, affirmation, promise or description and includes any sample or model of a product warranting that the whole of such product conforms to such sample or model;\n(21) \"goods\" means every kind of movable property and includes \"food\" as defined in clause (j) of sub-section (1) of section 3 of the Food Safety and Standards Act, 2006 (34 of 2006);\n(22) \"harm\", in relation to a product liability, includes---\n(i) damage to any property, other than the product itself;\n(ii) personal injury, illness or death;\n(iii) mental agony or emotional distress attendant to personal injury or illness or damage to property; or\n(iv) any loss of consortium or services or other loss resulting from a harm referred to in subclause (i) or sub-clause (ii) or sub-clause (iii), but shall not include any harm caused to a product itself or any damage to the property on account of breach of warranty conditions or any commercial or economic loss, including any direct, incidental or consequential loss relating thereto;\n(23) \"injury\" means any harm whatever illegally caused to any person, in body, mind or property;\n(24) \"manufacturer\" means a person who---\n(i) makes any goods or parts thereof; or\n(ii) assembles any goods or parts thereof made by others; or\n(iii) puts or causes to be put his own mark on any goods made by any other person;\n(25) \"mediation\" means the process by which a mediator mediates the consumer disputes;\n(26) \"mediator\" means a mediator referred to in section 75;\n(27) \"member\" includes the President and a member of the National Commission or a State Commission or a District Commission, as the case may be;\n(28) \"misleading advertisement\" in relation to any product or service, means an advertisement, which---\n(i) falsely describes such product or service; or\n(ii) gives a false guarantee to, or is likely to mislead the consumers as to the nature, substance, quantity or quality of such product or service; or\n(iii) conveys an express or implied representation which, if made by the manufacturer or seller or service provider thereof, would constitute an unfair trade practice; or\n(iv) deliberately conceals important information;\n(29) \"National Commission\" means the National Consumer Disputes Redressal Commission established under sub-section (1) of section 53;\n(30) \"notification\" means a notification published in the Official Gazette and the term \"notify\" shall be construed accordingly;\n(31) \"person\" includes---\n(i) an individual;\n(ii) a firm whether registered or not;\n(iii) a Hindu undivided family;\n(iv) a co-operative society;\n(v) an association of persons whether registered under the Societies Registration Act, 1860 (21 of 1860) or not;\n(vi) any corporation, company or a body of individuals whether incorporated or not;\n(vii) any artificial juridical person, not falling within any of the preceding sub-clauses;\n(32) \"prescribed\" means prescribed by rules made by the Central Government, or, as the case may be, the State Government;\n(33) \"product\" means any article or goods or substance or raw material or any extended cycle of such product, which may be in gaseous, liquid, or solid state possessing intrinsic value which is capable of delivery either as wholly assembled or as a component part and is produced for introduction to trade or commerce, but does not include human tissues, blood, blood products and organs;\n(34) \"product liability\" means the responsibility of a product manufacturer or product seller, of any product or service, to compensate for any harm caused to a consumer by such defective product manufactured or sold or by deficiency in services relating thereto;\n(35) \"product liability action\" means a complaint filed by a person before a District Commission or State Commission or National Commission, as the case may be, for claiming compensation for the harm caused to him;\n(36) \"product manufacturer\" means a person who---\n(i) makes any product or parts thereof; or\n(ii) assembles parts thereof made by others; or\n(iii) puts or causes to be put his own mark on any products made by any other person; or\n(iv) makes a product and sells, distributes, leases, installs, prepares, packages, labels, markets, repairs, maintains such product or is otherwise involved in placing such product for commercial purpose; or\n(v) designs, produces, fabricates, constructs or re-manufactures any product before its sale; or\n(vi) being a product seller of a product, is also a manufacturer of such product;\n(37) \"product seller\", in relation to a product, means a person who, in the course of business, imports, sells, distributes, leases, installs, prepares, packages, labels, markets, repairs, maintains, or otherwise is involved in placing such product for commercial purpose and includes--\n(i) a manufacturer who is also a product seller; or\n(ii) a service provider,\nbut does not include---\n(a) a seller of immovable property, unless such person is engaged in the sale of constructed house or in the construction of homes or flats;\n(b) a provider of professional services in any transaction in which, the sale or use of a product is only incidental thereto, but furnishing of opinion, skill or services being the essence of such transaction;\n(c) a person who--\n(I) acts only in a financial capacity with respect to the sale of the product;\n(II) is not a manufacturer, wholesaler, distributor, retailer, direct seller or an electronic service provider;\n(III) leases a product, without having a reasonable opportunity to inspect and discover defects in the product, under a lease arrangement in which the selection, possession, maintenance, and operation of the product are controlled by a person other than the lessor;\n(38) \"product service provider\", in relation to a product, means a person who provides any service in respect of such product;\n(39) \"regulations\" means the regulations made by the National Commission, or as the case may be, the Central Authority;\n(40) \"Regulator\" means a body or any authority established under any other law for the time being in force;\n(41) \"restrictive trade practice\" means a trade practice which tends to bring about manipulation of price or its conditions of delivery or to affect flow of supplies in the market relating to goods or services in such a manner as to impose on the consumers unjustified costs or restrictions and shall include--\n(i) delay beyond the period agreed to by a trader in supply of such goods or in providing the services which has led or is likely to lead to rise in the price;\n(ii) any trade practice which requires a consumer to buy, hire or avail of any goods or, as the case may be, services as condition precedent for buying, hiring or availing of other goods or services;\n(42) \"service\" means service of any description which is made available to potential users and includes, but not limited to, the provision of facilities in connection with banking, financing, insurance, transport, processing, supply of electrical or other energy, telecom, boarding or lodging or both, housing construction, entertainment, amusement or the purveying of news or other information, but does not include the rendering of any service free of charge or under a contract of personal service;\n(43) \"spurious goods\" means such goods which are falsely claimed to be genuine;\n(44) \"State Commission\" means a State Consumer Disputes Redressal Commission established under sub-section (1) of section 42;\n(45) \"trader\", in relation to any goods, means a person who sells or distributes any goods for sale and includes the manufacturer thereof, and where such goods are sold or distributed in package form, includes the packer thereof;\n(46) \"unfair contract\" means a contract between a manufacturer or trader or service provider on one hand, and a consumer on the other, having such terms which cause significant change in the rights of such consumer, including the following, namely:--\n(i) requiring manifestly excessive security deposits to be given by a consumer for the performance of contractual obligations; or\n(ii) imposing any penalty on the consumer, for the breach of contract thereof which is wholly disproportionate to the loss occurred due to such breach to the other party to the contract; or\n(iii) refusing to accept early repayment of debts on payment of applicable penalty; or\n(iv) entitling a party to the contract to terminate such contract unilaterally, without reasonable cause; or\n(v) permitting or has the effect of permitting one party to assign the contract to the detriment of the other party who is a consumer, without his consent; or\n(vi) imposing on the consumer any unreasonable charge, obligation or condition which puts such consumer to disadvantage;\n(47) \"unfair trade practice\" means a trade practice which, for the purpose of promoting the sale, use or supply of any goods or for the provision of any service, adopts any unfair method or unfair or deceptive practice including any of the following practices, namely:--\n(i) making any statement, whether orally or in writing or by visible representation including by means of electronic record, which--\n(a) falsely represents that the goods are of a particular standard, quality, quantity, grade, composition, style or model;\n(b) falsely represents that the services are of a particular standard, quality or grade;\n(c) falsely represents any re-built, second-hand, renovated, reconditioned or old goods as new goods;\n(d) represents that the goods or services have sponsorship, approval, performance, characteristics, accessories, uses or benefits which such goods or services do not have;\n(e) represents that the seller or the supplier has a sponsorship or approval or affiliation which such seller or supplier does not have;\n(f) makes a false or misleading representation concerning the need for, or the usefulness of, any goods or services;\n(g) gives to the public any warranty or guarantee of the performance, efficacy or length of life of a product or of any goods that is not based on an adequate or proper test thereof:\nProvided that where a defence is raised to the effect that such warranty or guarantee is based on adequate or proper test, the burden of proof of such defence shall lie on the person raising such defence;\n(h) makes to the public a representation in a form that purports to be--\n(A) a warranty or guarantee of a product or of any goods or services; or\n(B) a promise to replace, maintain or repair an article or any part thereof or to repeat or continue a service until it has achieved a specified result, if such purported warranty or guarantee or promise is materially misleading or if there is no reasonable prospect that such warranty, guarantee or promise will be carried out;\n(i) materially misleads the public concerning the price at which a product or like products or goods or services, have been or are, ordinarily sold or provided, and, for this purpose, a representation as to price shall be deemed to refer to the price at which the product or goods or services has or have been sold by sellers or provided by suppliers generally in the relevant market unless it is clearly specified to be the price at which the product has been sold or services have been provided by the person by whom or on whose behalf the representation is made;\n(j) gives false or misleading facts disparaging the goods, services or trade of another person.\nExplanation.--For the purposes of this sub-clause, a statement that is,--\n(A) expressed on an article offered or displayed for sale, or on its wrapper or container; or\n(B) expressed on anything attached to, inserted in, or accompanying, an article offered or displayed for sale, or on anything on which the article is mounted for display or sale; or\n(C) contained in or on anything that is sold, sent, delivered, transmitted or in any other manner whatsoever made available to a member of the public,\nshall be deemed to be a statement made to the public by, and only by, the person who had caused the statement to be so expressed, made or contained;\n(ii) permitting the publication of any advertisement, whether in any newspaper or otherwise, including by way of electronic record, for the sale or supply at a bargain price of goods or services that are not intended to be offered for sale or supply at the bargain price, or for a period that is, and in quantities that are, reasonable, having regard to the nature of the market in which the business is carried on, the nature and size of business, and the nature of the advertisement.\nExplanation.--For the purpose of this sub-clause, \"bargain price\" means,--\n(A) a price that is stated in any advertisement to be a bargain price, by reference to an ordinary price or otherwise; or\n(B) a price that a person who reads, hears or sees the advertisement, would reasonably understand to be a bargain price having regard to the prices at which the product advertised or like products are ordinarily sold;\n(iii) permitting--\n(a) the offering of gifts, prizes or other items with the intention of not providing them as offered or creating impression that something is being given or offered free of charge when it is fully or partly covered by the amount charged, in the transaction as a whole;\n(b) the conduct of any contest, lottery, game of chance or skill, for the purpose of promoting, directly or indirectly, the sale, use or supply of any product or any business interest, except such contest, lottery, game of chance or skill as may be prescribed;\n(c) withholding from the participants of any scheme offering gifts, prizes or other items free of charge on its closure, the information about final results of the scheme.\nExplanation.--For the purpose of this sub-clause, the participants of a scheme shall be deemed to have been informed of the final results of the scheme where such results are within a reasonable time published, prominently in the same newspaper in which the scheme was originally advertised;\n(iv) permitting the sale or supply of goods intended to be used, or are of a kind likely to be used by consumers, knowing or having reason to believe that the goods do not comply with the standards prescribed by the competent authority relating to performance, composition, contents, design, constructions, finishing or packaging as are necessary to prevent or reduce the risk of injury to the person using the goods;\n(v) permitting the hoarding or destruction of goods, or refusal to sell the goods or to make them available for sale or to provide any service, if such hoarding or destruction or refusal raises or tends to raise or is intended to raise, the cost of those or other similar goods or services;\n(vi) manufacturing of spurious goods or offering such goods for sale or adopting deceptive practices in the provision of services;\n(vii) not issuing bill or cash memo or receipt for the goods sold or services rendered in such manner as may be prescribed;\n(viii) refusing, after selling goods or rendering services, to take back or withdraw defective goods or to withdraw or discontinue deficient services and to refund the consideration thereof, if paid, within the period stipulated in the bill or cash memo or receipt or in the absence of such stipulation, within a period of thirty days;\n(ix) disclosing to other person any personal information given in confidence by the consumer unless such disclosure is made in accordance with the provisions of any law for the time being in force.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/a601b993-e93b-4355-b727-924747c0fe46",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:48.132143Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 6,
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "14",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_17_19_00033_201616_1517807328405",
+     "priority": "core for Q6"
+    },
+    "result": {
+     "requested_act": "Real Estate (Regulation and Development) Act, 2016",
+     "requested_section": "14",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 14 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q6"
+     ],
+     "plan_act": "Real Estate (Regulation and Development) Act, 2016",
+     "act_name": "The Real Estate (Regulation and Development) Act, 2016.",
+     "act_id": "AC_CEN_17_19_00033_201616_1517807328405",
+     "section_number": "14",
+     "section_title": "Adherence to sanctioned plans and project specifications by the promoter.",
+     "text": "(1) The proposed project shall be developed and completed by the promoter in accordance with the sanctioned plans, layout plans and specifications as approved by the competent authorities.\n(2) Notwithstanding anything contained in any law, contract or agreement, after the sanctioned plans, layout plans and specifications and the nature of the fixtures, fittings, amenities and common areas, of the apartment, plot or building, as the case may be, as approved by the competent authority, are disclosed or furnished to the person who agree to take one or more of the said apartment, plot or building, as the case may be, the promoter shall not make—\n(i) any additions and alterations in the sanctioned plans, layout plans and specifications and the nature of fixtures, fittings and amenities described therein in respect of the apartment, plot or building, as the case may be, which are agreed to be taken, without the previous consent of that person:\nProvided that the promoter may make such minor additions or alterations as may be required by the allottee, or such minor changes or alterations as may be necessary due to architectural and structural reasons duly recommended and verified by an authorised Architect or Engineer after proper declaration and intimation to the allottee.\nExplanation.— For the purpose of this clause, minor additions or alterations excludes structural change including an addition to the area or change in height, or the removal of part of a building, or any change to the structure, such as the construction or removal or cutting into of any wall or a part of a wall, partition, column, beam, joist, floor including a mezzanine floor or other support, or a change to or closing of any required means of access ingress or egress or a change to the fixtures or equipment, etc.\n(ii) any other alterations or additions in the sanctioned plans, layout plans and specifications of the buildings or the common areas within the project without the previous written consent of at least two-thirds of the allottees, other than the promoter, who have agreed to take apartments in such building.\nExplanation.— For the purpose of this clause, the allottee, irrespective of the number of apartments or plots, as the case may be, booked by him or booked in the name of his family, or in the case of other persons such as companies or firms or any association of individuals, etc., by whatever name called, booked in its name or booked in the name of its associated entities or related enterprises, shall be considered as one allottee only.\n(3) In case any structural defect or any other defect in workmanship, quality or provision of services or any other obligations of the promoter as per the agreement for sale relating to such development is brought to the notice of the promoter within a period of five years by the allottee from the date of handing over possession, it shall be the duty of the promoter to rectify such defects without further charge, within thirty days, and in the event of promoter's failure to rectify such defects within such time, the aggrieved allottees shall be entitled to receive appropriate compensation in the manner as provided under this Act.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/4147a3da-0e83-41a5-9048-f9a9cf704848",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:47.828065Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 7,
+     "act_name": "Transfer of Property Act, 1882",
+     "section": "55",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00042_188204_1523272233671",
+     "priority": "core for Q1"
+    },
+    "result": {
+     "requested_act": "Transfer of Property Act, 1882",
+     "requested_section": "55",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 55 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q1"
+     ],
+     "plan_act": "Transfer of Property Act, 1882",
+     "act_name": "The Transfer of Property Act, 1882",
+     "act_id": "AC_CEN_3_20_00042_188204_1523272233671",
+     "section_number": "55",
+     "section_title": "Rights and liabilities of buyer and seller.",
+     "text": "In the absence of a contract to the contrary, the buyer and the seller of immoveable property respectively are subject to the liabilities, and have the rights, mentioned in the rules next following, or such of them as are applicable to the property sold:\n(1) The seller is bound--\n(a) to disclose to the buyer any material defect in the property ^1[or in the seller's title title thereto] of which the seller is, and the buyer is not, aware, and which the buyer could not with ordinary care discover;\n(b) to produce to the buyer on his request for examination all documents of title relating to the property which are in the seller's possession or power;\n(c) to answer to the best of his information all relevant questions put to him by the buyer in respect to the property or the title thereto;\n(d) on payment or tender of the amount due in respect of the price, to execute a proper conveyance of the property when the buyer tenders it to him for execution at a proper time and place;\n(e) between the date of the contract of sale and the delivery of the property, to take as much care of the property and all documents of title relating thereto which are in his possession, as an owner of ordinary prudence would take of such property and documents;\n(f) to give, on being so required, the buyer, or such person as he directs, such possession of the property as its nature admits;\n(g) to pay all public charges and rent accrued due in respect of the property up to the date of the sale, the interest on all incumbrances on such property due on such date, and, except where the property is sold subject to incumbrances, to discharge all incumbrances on the property then existing.\n(2) The seller shall be deemed to contract with the buyer that the interest which the seller professes to transfer to the buyer subsists and that he has power to transfer the same .\nProvided that, where the sale is made by a person in a fiduciary character, he shall be deemed to contract with the buyer that the seller has done no act whereby the property is incumbered or whereby he is hindered from transferring it.\nThe benefit of the contract mentioned in this rule shall be annexed to, and shall go with, the interest of the transferee as such, and may be enforced by every person in whom that interest is for the whole or any part thereof from time to time vested.\n(3) Where the whole of the purchase-money has been paid to the seller, he is also bound to deliver to the buyer all documents of title relating to the property which are in the seller's possession or power:\nProvided that, (a) where the seller retains any part of the property comprised in such documents, he is entitled to retain them all, and, (b) where the whole of such property is sold to different buyers the buyers, of the lot of greatest value is entitled to such documents. But in case (a) the seller, and in case (b) the buyer of the lot of greatest value, is bound, upon every reasonable request by the buyer, or by any of the other buyers, as the case may be, and at the cost of the person making the request, to produce the said documents and furnish such true copies thereof or extracts therefrom as he may require; and in the meantime, the seller, or the buyer, of the lot of greatest value, as the case may be, shall keep the said documents safe, uncancelled and undefaced, unless prevented from so doing by fire or other inevitable accident.\n(4) The seller is entitled--\n(a) to the rents and profits of the property till the ownership thereof passes to the buyer;\n(b) where the ownership of the property has passed to the buyer before payment of the whole of the purchase-money, to a charge upon the property in the hands of the buyer, ^2[any transferee without consideration or any transferee, with notice of the non-payment], for the amount of the purchase-money, or any part thereof remaining unpaid, and for interest on such amount or part ^2[from the date on which possession has been delivered].\n(5) The buyer is bound--\n(a) to disclose to the seller any fact as to the nature or extent of the seller's interest in the property of which the buyer is aware, but of which he has reason to believe that the seller is not aware, and which materially increases the value of such interest;\n(b) to pay or tender, at the time and place of completing the sale, the purchase -money to the seller or such person, as he directs: provided that, where the property is sold free from incumbrances, the buyer may retain out of the purchase-money the amount of any incumbrances on the property existing at the date of the sale, and shall pay the amount so retained to the persons entitled thereto;\n(c) where the ownership of the property has passed to the buyer, to bear any loss arising from the destruction, injury or decrease in value of the property not caused by the seller;\n(d) where the ownership of the property has passed to the buyer, as between himself and the seller, to pay all public charges and rent which may become payable in respect of the property, the principal moneys due on any incumbrances subject to which the property is sold, and the interest thereon afterwards accruing due.\n(6) The buyer is entitled--\n(a) where the ownership of the property has passed to him, to the benefit of any improvement in, or increase in value of, the property, and to the rents and profits thereof;\n(b) unless he has improperly declined to accept delivery of the property, to a charge on the property, as against the seller and all persons claiming under him ^3*** to the extent of the seller's interest in the property, for the amount of any purchase-money properly paid by the buyer in anticipation of the delivery and for interest on such amount; and, when he properly declines to accept the delivery, also for the earnest (if any) and for the costs (if any) awarded to him of a suit to compel specific performance of the contract or to obtain a decree for its rescission.\nAn omission to make such disclosures as are mentioned in this section, paragraph (1), clause (a), and paragraph (5), clause (a), is fraudulent.",
+     "footnotes": [
+      "^1. Ins. by Act 20 of 1929, s. 17.",
+      "^2. Ins. by Act 20 of 1929, s. 17.",
+      "^3. The words \"with notice of the payment\" omitted by Act 20 of 1929, s. 17."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/b7db5790-dbd9-4b02-8249-ac99d4f6dc42",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:53.920476Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 8,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "25",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q2"
+    },
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "requested_section": "25",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 25 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q2"
+     ],
+     "plan_act": "Indian Contract Act, 1872",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "25",
+     "section_title": "Agreement without consideration, void, unless it is in writing and registered, or is a promise to compensate for something done, or is a promise to pay a debt barred by limitation law.",
+     "text": "An agreement made without consideration is void, unless\n(1) it is expressed in writing and registered under the law for the time being in force for the registration of ^1[documents], and is made on account of natural love and affection between parties standing in a near relation to each other ; or unless\n(2) it is a promise to compensate, wholly or in part, a person who has already voluntarily done something for the promisor, or something which the promisor was legally compellable to do; or unless;\n(3) it is a promise, made in writing and signed by the person to be charged therewith, or by his agent generally or specially authorized in that behalf, to pay wholly or in part a debt of which the creditor might have enforced payment but for the law for the limitation of suits.\nIn any of these cases, such an agreement is a contract.\nExplanation 1.Nothing in this section shall affect the validity, as between the donor and donee, of any gift actually made.\nExplanation 2.An agreement to which the consent of the promisor is freely given is not void merely because the consideration is inadequate; but the inadequacy of the consideration may be taken into account by the Court in determining the question whether the consent of the promisor was freely given.\nIllustrations\n(a) A promises, for no consideration, to give to B Rs. 1,000. This is a void agreement.\n(b) A, for natural love and affection, promises to give his son, B, Rs. 1,000. A puts his promise to B into writing and registers it. This is a contract.\n(c) A finds Bs purse and gives it to him. B promises to give A Rs. 50. This is a contract.\n(d) A supports Bs infant son. B promises to pay As expenses in so doing. This is a contract.\n(e) A owes B Rs. 1,000, but the debt is barred by the Limitation Act. A signs a written promise to pay B Rs. 500 on account of the debt. This is a contract.\n(f) A agrees to sell a horse worth Rs. 1,000 for Rs. 10. As consent to the agreement was freely given. The agreement is a contract notwithstanding the inadequacy of the consideration.\n(g) A agrees to sell a horse worth Rs. 1,000 for Rs. 10. A denies that his consent to the agreement was freely given.\nThe inadequacy of the consideration is a fact which the Court should take into account in considering whether or not As consent was freely given",
+     "footnotes": [
+      "^1. Subs. by Act 12 of 1891, s. 2 and the Second Schedule, Pt. I, for \"assurances.\""
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/bd881f5d-76ca-4b05-87ff-ffd28b47d5ab",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:51.777486Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 9,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "75",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "core for Q3"
+    },
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "requested_section": "75",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 75 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q3"
+     ],
+     "plan_act": "Indian Contract Act, 1872",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "75",
+     "section_title": "Party rightfully rescinding contract, entitled to compensation.",
+     "text": "A person who rightfully rescinds a contract is entitled to compensation for any damage which he has sustained through the non-fulfilment of the contract.\nIllustration\nA, a singer, contracts with B, the manager of a theatre, to sing at his theatre for two nights in every week during the next two months, and B engages to pay her 100 rupees for each night's performance. On the sixth night, A wilfully absents herself from the theatre, and B, in consequence, rescinds the contract. B is entitled to claim compensation for the damage which he has sustained through the non-fulfilment of the contract",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/42102e1a-177b-4f1f-b51b-831d29f5c507",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:51.777486Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 10,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "22",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "core for Q4"
+    },
+    "result": {
+     "requested_act": "Specific Relief Act, 1963",
+     "requested_section": "22",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 22 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q4"
+     ],
+     "plan_act": "Specific Relief Act, 1963",
+     "act_name": "The Specific Relief Act, 1963",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "section_number": "22",
+     "section_title": "Power to grant relief for possession, partition, refund of earnest money, etc.",
+     "text": "(1) Notwithstanding anything to the contrary contained in the Code of Civil Procedure,1908 (5 of 1908), any person suing for the specific performance of a contract for the transfer of immovable property may, in an appropriate case, ask for--\n(a) possession, or partition and separate possession, of the property in addition to such performance; or\n(b) any other relief to which he may be entitled, including the refund of any earnest money or deposit paid or ^1[made by] him, in case his claim for specific performance is refused.\n(2) No relief under clause (a) or clause (b) of sub-section (1) shall be granted by the court unless it has been specifically claimed:\nProvident that where the plaintiff has not claimed any such relief in the plaint, the court shall, at any stage of the proceeding, allow him to amend the plaint on such terms as may be just for including a claim for such relief.\n(3) The power of the court to grant relief under clause (b) of sub-section (1) shall be without prejudice to its powers to award compensation under section 21.",
+     "footnotes": [
+      "^1. Subs. by Act 52 of 1964, s. 3, and the Second Schedule, for made to (w.e.f. 29-12-1964)."
+     ],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/8e12dd85-629a-4550-abd8-3cc4fc48e1d8",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.511874Z",
+     "limitations": [
+      "^n markers show amended text; see footnotes for the amending Acts.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 11,
+     "act_name": "Specific Relief Act, 1963",
+     "section": "28",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "priority": "shares many words with Q3"
+    },
+    "result": {
+     "requested_act": "Specific Relief Act, 1963",
+     "requested_section": "28",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 28 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q3"
+     ],
+     "plan_act": "Specific Relief Act, 1963",
+     "act_name": "The Specific Relief Act, 1963",
+     "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+     "section_number": "28",
+     "section_title": "Rescission in certain circumstances of contracts for the sale or lease of immovable property, the specific performance of which has been decreed.",
+     "text": "(1) Where in any suit a decree for specific performance of a contract for the sale or lease of immovable property has been made and the purchaser or lessee does not, within the period allowed by the decree or such further period as the court may allow, pay the purchase money or other sum which the court has ordered him to pay, the vendor or lessor may apply in the same suit in which the decree is made, to have the contract rescinded and on such application the court may, by order, rescind the contract either so far as regards the party in default or altogether, as the justice of the case may require.\n(2) Where a contract is rescinded under sub-section (1), the court--\n(a) shall direct the purchaser or the lessee, if he has obtained possession of the property under the contract, to restore such possession to the vendor or lessor; and\n(b) may direct payment to the vendor or lessor of all the rents and profits which have accrued in respect of the property from the date on which possession was so obtained by the purchaser or lessee until restoration of possession to the vendor or lessor, and, if the justice of the case so requires, the refund of any sum paid by the vendee or the lessee as earnest money or deposit in connection with the contract.\n(3) If the purchase or lessee pays the purchase money or other sum which he is ordered to pay under the decree within the period referred to in sub-section (1), the court may, on application made in the same suit, award the purchaser or lessee such further relief as he may be entitled to, including in appropriate cases all or any of the following reliefs, namely:--\n(a) the execution of a proper conveyance or lease by the vendor or lessor;\n(b) the delivery of possession, or partition and separate possession, of the property on the execution of such conveyance or lease.\n(4) No separate suit in respect of any relief which may be claimed under this section shall lie at the instance of a vendor, purchaser, lessor or lessee, as the case may be.\n(5) The costs of any proceedings under this section shall be in the discretion of the court.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/a7475437-a0f7-4d24-82b7-d922332a3433",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.511874Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 12,
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "18",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "priority": "shares many words with Q2"
+    },
+    "result": {
+     "requested_act": "Consumer Protection Act, 2019",
+     "requested_section": "18",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 18 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q2"
+     ],
+     "plan_act": "Consumer Protection Act, 2019",
+     "act_name": "The Consumer Protection Act, 2019",
+     "act_id": "AC_CEN_21_44_00007_201935_1596441164903",
+     "section_number": "18",
+     "section_title": "Powers and functions of Central Authority.",
+     "text": "(1) The Central Authority shall--\n(a) protect, promote and enforce the rights of consumers as a class, and prevent violation of consumers rights under this Act;\n(b) prevent unfair trade practices and ensure that no person engages himself in unfair trade practices;\n(c) ensure that no false or misleading advertisement is made of any goods or services which contravenes the provisions of this Act or the rules or regulations made thereunder;\n(d) ensure that no person takes part in the publication of any advertisement which is false or misleading.\n(2) Without prejudice to the generality of the provisions contained in sub-section (1), the Central Authority may, for any of the purposes aforesaid,--\n(a) inquire or cause an inquiry or investigation to be made into violations of consumer rights or unfair trade practices, either suo motu or on a complaint received or on the directions from the Central Government;\n(b) file complaints before the District Commission, the State Commission or the National Commission, as the case may be, under this Act;\n(c) intervene in any proceedings before the District Commission or the State Commission or the National Commission, as the case may be, in respect of any allegation of violation of consumer rights or unfair trade practices;\n(d) review the matters relating to, and the factors inhibiting enjoyment of, consumer rights, including safeguards provided for the protection of consumers under any other law for the time being in force and recommend appropriate remedial measures for their effective implementation;\n(e) recommend adoption of international covenants and best international practices on consumer rights to ensure effective enforcement of consumer rights;\n(f) undertake and promote research in the field of consumer rights;\n(g) spread and promote awareness on consumer rights;\n(h) encourage non-Governmental organisations and other institutions working in the field of consumer rights to co-operate and work with consumer protection agencies;\n(i) mandate the use of unique and universal goods identifiers in such goods, as may be necessary, to prevent unfair trade practices and to protect consumers' interest;\n(j) issue safety notices to alert consumers against dangerous or hazardous or unsafe goods or services;\n(k) advise the Ministries and Departments of the Central and State Governments on consumer welfare measures;\n(l) issue necessary guidelines to prevent unfair trade practices and protect consumers' interest.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f037ff5f-6b86-45a1-b5d7-63882a7ec527",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:48.132143Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   }
+  ],
+  "schedules": [
+   {
+    "act_name": "The Transfer of Property Act, 1882",
+    "act_id": "AC_CEN_3_20_00042_188204_1523272233671",
+    "title": "THE SCHEDULE",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/76f92a0f-30da-4557-9e51-2612c7b1a495/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "model",
+    "note": ""
+   },
+   {
+    "act_name": "The Specific Relief Act, 1963",
+    "act_id": "AC_CEN_3_20_00009_196347_1517807320084",
+    "title": "THE SCHEDULE",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/fbb759a9-91e3-4d4a-8d1c-b5317bd3c406/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "model",
+    "note": ""
+   }
+  ],
+  "picker": {
+   "offered": {
+    "The Transfer of Property Act, 1882": 51,
+    "The Indian Contract Act, 1872": 51,
+    "The Real Estate (Regulation and Development) Act, 2016.": 92,
+    "The Consumer Protection Act, 2019": 107,
+    "The Specific Relief Act, 1963": 46
+   },
+   "shortened": {
+    "The Transfer of Property Act, 1882": 148,
+    "The Indian Contract Act, 1872": 268
+   },
+   "picked": [
+    {
+     "pick_id": "A1-34",
+     "act_name": "Transfer of Property Act, 1882",
+     "section": "34",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A2-23",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "23",
+     "question_ids": [
+      "Q2"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A2-64",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "64",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A5-10",
+     "act_name": "Specific Relief Act, 1963",
+     "section": "10",
+     "question_ids": [
+      "Q4"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A4-2",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "2",
+     "question_ids": [
+      "Q5"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-14",
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "14",
+     "question_ids": [
+      "Q6"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-55",
+     "act_name": "Transfer of Property Act, 1882",
+     "section": "55",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A2-25",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "25",
+     "question_ids": [
+      "Q2"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A2-75",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "75",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A5-22",
+     "act_name": "Specific Relief Act, 1963",
+     "section": "22",
+     "question_ids": [
+      "Q4"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A4-71",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "71",
+     "question_ids": [
+      "Q5"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-18",
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "18",
+     "question_ids": [
+      "Q6"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A2-50",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "50",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A4-18",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "18",
+     "question_ids": [
+      "Q2"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A5-27",
+     "act_name": "Specific Relief Act, 1963",
+     "section": "27",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A2-73",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "73",
+     "question_ids": [
+      "Q4",
+      "Q1"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-61",
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "61",
+     "question_ids": [
+      "Q6"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A5-28",
+     "act_name": "Specific Relief Act, 1963",
+     "section": "28",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A2-74",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "74",
+     "question_ids": [
+      "Q4"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-63",
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "63",
+     "question_ids": [
+      "Q6"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A2-52",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "52",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A2-17",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "17",
+     "question_ids": [
+      "Q2"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A2-62",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "62",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A5-23",
+     "act_name": "Specific Relief Act, 1963",
+     "section": "23",
+     "question_ids": [
+      "Q4"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A4-69",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "69",
+     "question_ids": [
+      "Q5"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A3-12",
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "12",
+     "question_ids": [
+      "Q6"
+     ],
+     "level": "supporting"
+    }
+   ],
+   "added": [
+    {
+     "pick_id": "A5-28",
+     "act_name": "Specific Relief Act, 1963",
+     "section": "28",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A4-18",
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "18",
+     "question_ids": [
+      "Q2"
+     ],
+     "level": "core"
+    }
+   ],
+   "not_on_the_list": [],
+   "unread_acts": {},
+   "replacements": [],
+   "chosen_by": "model",
+   "problem": ""
+  }
+ },
+ "findings_diagnostics": [
+  {
+   "attempt": 1,
+   "outcome": "accepted",
+   "estimated_tokens": 4473,
+   "text_budget": 8501,
+   "evidence": [
+    {
+     "act_name": "Transfer of Property Act, 1882",
+     "section": "34",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/6ade2b42-28b8-4fc2-b1c9-3ba3df133b5b",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 885,
+     "shown_chars": 611,
+     "shown_units": [],
+     "omitted_units": [
+      "the rest of the text after the first 611 characters"
+     ],
+     "selection_reason": "the section is a single block too long for its share, so the first 611 of 885 characters are shown; terms matched in the text shown: delay, property, transfer",
+     "question_ids": [
+      "Q1"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "23",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/4b762c4d-8dd4-4e91-8c9c-1bb6706b2712",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 3179,
+     "shown_chars": 494,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [
+      "Illustration (a)",
+      "Illustration (b)",
+      "Illustration (c)",
+      "Illustration (d)",
+      "Illustration (e)",
+      "Illustration (f)",
+      "Illustration (g)",
+      "Illustration (h)",
+      "Illustration (i)",
+      "Illustration (j)",
+      "Illustration (k)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text); terms matched in the text shown: agreement",
+     "question_ids": [
+      "Q2"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "64",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/a22a3199-4342-4fab-b66f-cca8ee4081d1",
+     "text_complete": true,
+     "origin": "section_picker",
+     "total_chars": 371,
+     "shown_chars": 371,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q3"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Specific Relief Act, 1963",
+     "section": "10",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/7e49946c-61e9-4b33-8306-7833a5b5b37f",
+     "text_complete": true,
+     "origin": "section_picker",
+     "total_chars": 170,
+     "shown_chars": 170,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q4"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "2",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/a601b993-e93b-4355-b727-924747c0fe46",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 24146,
+     "shown_chars": 2365,
+     "shown_units": [
+      "opening words",
+      "the definition of \"consumer\"",
+      "the definition of \"consumer rights\""
+     ],
+     "omitted_units": [
+      "45 other definitions"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the definition of \"consumer\"; the definition of \"consumer rights\"); terms matched in the text shown: consumer, unfair trade practice, consumer rights",
+     "question_ids": [
+      "Q5"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Real Estate (Regulation and Development) Act, 2016",
+     "section": "14",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/4147a3da-0e83-41a5-9048-f9a9cf704848",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 3195,
+     "shown_chars": 611,
+     "shown_units": [],
+     "omitted_units": [
+      "sub-section (1)",
+      "sub-section (2)",
+      "the rest of sub-section (3) after its first 611 characters"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-section (3)); terms matched in the text shown: obligation, possession",
+     "question_ids": [
+      "Q6"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Transfer of Property Act, 1882",
+     "section": "55",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/b7db5790-dbd9-4b02-8249-ac99d4f6dc42",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 6080,
+     "shown_chars": 545,
+     "shown_units": [
+      "opening words",
+      "clause (e) of sub-section (1)",
+      "the opening and closing words of sub-section (1)"
+     ],
+     "omitted_units": [
+      "clause (a) of sub-section (1)",
+      "clause (b) of sub-section (1)",
+      "clause (c) of sub-section (1)",
+      "clause (d) of sub-section (1)",
+      "clause (f) of sub-section (1)",
+      "clause (g) of sub-section (1)",
+      "sub-section (2)",
+      "sub-section (3)",
+      "sub-section (4)",
+      "sub-section (5)",
+      "sub-section (6)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (opening words; sub-section (1)); terms matched in the text shown: possession, property, contract",
+     "question_ids": [
+      "Q1"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "25",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/bd881f5d-76ca-4b05-87ff-ffd28b47d5ab",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 2308,
+     "shown_chars": 605,
+     "shown_units": [
+      "opening words",
+      "sub-section (1)",
+      "sub-section (2)",
+      "Illustration (a)"
+     ],
+     "omitted_units": [
+      "sub-section (3)",
+      "Illustration (b)",
+      "Illustration (c)",
+      "Illustration (d)",
+      "Illustration (e)",
+      "Illustration (f)",
+      "Illustration (g)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (opening words; Illustration (a)); terms matched in the text shown: agreement",
+     "question_ids": [
+      "Q2"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "75",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/42102e1a-177b-4f1f-b51b-831d29f5c507",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 597,
+     "shown_chars": 153,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [
+      "Illustration"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text); terms matched in the text shown: right, rescind, contract",
+     "question_ids": [
+      "Q3"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Specific Relief Act, 1963",
+     "section": "22",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/8e12dd85-629a-4550-abd8-3cc4fc48e1d8",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 1054,
+     "shown_chars": 530,
+     "shown_units": [
+      "sub-section (1)"
+     ],
+     "omitted_units": [
+      "sub-section (2)",
+      "sub-section (3)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-section (1)); terms matched in the text shown: performance",
+     "question_ids": [
+      "Q4"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Specific Relief Act, 1963",
+     "section": "28",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/a7475437-a0f7-4d24-82b7-d922332a3433",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 2103,
+     "shown_chars": 1435,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)",
+      "sub-section (4)"
+     ],
+     "omitted_units": [
+      "sub-section (3)",
+      "sub-section (5)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-sections (1), (2), (4)); terms matched in the text shown: rescind, contract, obtain, refund, relief",
+     "question_ids": [
+      "Q3"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Consumer Protection Act, 2019",
+     "section": "18",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f037ff5f-6b86-45a1-b5d7-63882a7ec527",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 2479,
+     "shown_chars": 590,
+     "shown_units": [
+      "clause (a) of sub-section (2)",
+      "clause (c) of sub-section (2)",
+      "the opening and closing words of sub-section (2)"
+     ],
+     "omitted_units": [
+      "sub-section (1)",
+      "clause (b) of sub-section (2)",
+      "clause (d) of sub-section (2)",
+      "clause (e) of sub-section (2)",
+      "clause (f) of sub-section (2)",
+      "clause (g) of sub-section (2)",
+      "clause (h) of sub-section (2)",
+      "clause (i) of sub-section (2)",
+      "clause (j) of sub-section (2)",
+      "clause (k) of sub-section (2)",
+      "clause (l) of sub-section (2)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-section (2)); terms matched in the text shown: unfair, trade, practice, consumer",
+     "question_ids": [
+      "Q2"
+     ],
+     "structure_known": true
+    }
+   ],
+   "corrections_sent": [],
+   "feedback": [],
+   "rejected_output": null,
+   "calls": [
+    {
+     "step": "research_plan",
+     "outcome": "rate_limited",
+     "reused": false,
+     "spaced_seconds": 32.6,
+     "status_code": 429,
+     "waited_seconds": 18.0,
+     "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 2648, Requested 7502. Please try again in 16.125s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+     "step": "research_plan",
+     "outcome": "request_too_large",
+     "reused": false,
+     "spaced_seconds": 0.0,
+     "status_code": 413,
+     "waited_seconds": 15.0,
+     "error": "Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8139, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+     "step": "research_plan",
+     "outcome": "ok",
+     "reused": false,
+     "spaced_seconds": 0.0,
+     "status_code": null,
+     "waited_seconds": 0.0,
+     "error": null
+    }
+   ],
+   "error": null
+  }
+ ],
+ "findings": {
+  "original_query": "A property developer delayed possession, demanded additional charges not mentioned in the agreement, and is refusing to refund the buyer. What legal issues and potential remedies should be investigated?",
+  "question_results": [
+   {
+    "question_id": "Q1",
+    "question": "What legal principles govern delay in possession of immovable property under the Transfer of Property Act and Indian Contract Act?",
+    "related_issue_ids": [
+     "I1"
+    ],
+    "status": "partially_answered",
+    "findings": [
+     {
+      "statement": "When a condition to enjoy a transferred interest is time‑specified and the performance is delayed by fraud of a beneficiary, the law permits the defrauded party additional time to perform the act.",
+      "act_name": "Transfer of Property Act, 1882",
+      "section": "34",
+      "supporting_excerpt": "Where an act is to be performed by a person either as a condition to be fulfilled before an interest created on a transfer of property is enjoyed by him, or as a condition on the non-fulfillment of which the interest is to pass from him to another person, and a time is specified for the performance of the act, if such performance within the specified time is prevented by the fraud of a person who would be directly benefited by non-fulfilment of the condition, such further time shall as against him be allowed for performing the act as shall be requisite to make up for the delay caused by such fraud. But i",
+      "further_passages": [],
+      "evidence_ids": [
+       "E1"
+      ],
+      "source_part": "the start of the section",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/6ade2b42-28b8-4fc2-b1c9-3ba3df133b5b",
+      "conditions": [
+       "time specified",
+       "delay caused by fraud"
+      ],
+      "notes": []
+     },
+     {
+      "statement": "Between the date of the contract of sale and delivery, the seller is bound to take as much care of the property and its title documents as an ordinary prudent owner would.",
+      "act_name": "Transfer of Property Act, 1882",
+      "section": "55",
+      "supporting_excerpt": "(e) between the date of the contract of sale and the delivery of the property, to take as much care of the property and all documents of title relating thereto which are in his possession, as an owner of ordinary prudence would take of such property and documents;",
+      "further_passages": [
+       {
+        "evidence_id": "E10",
+        "act_name": "Transfer of Property Act, 1882",
+        "section": "55",
+        "part": "opening words of sub-section (1)",
+        "text": "(1) The seller is bound--"
+       }
+      ],
+      "evidence_ids": [
+       "E11"
+      ],
+      "source_part": "clause (e) of sub-section (1)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/b7db5790-dbd9-4b02-8249-ac99d4f6dc42",
+      "conditions": [
+       "between date of contract and delivery",
+       "seller's duty of care"
+      ],
+      "notes": []
+     }
+    ],
+    "unanswered_reason": "The researcher did not establish an answer from the passages shown. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "not_in_text_shown",
+    "notes": [
+     {
+      "layer": "integrity",
+      "outcome": "REJECT",
+      "code": "absence_contradicted",
+      "message": "The researcher's reason was replaced, because it says a provision lacks something (\"The retrieved passages do not contain an explicit provision on delay in possession under the Indian Contract Act.\"), but a part of Consumer Protection Act, 2019, s. 2 that was not shown mentions \"delay\": \"(i) delay beyond the period agreed to by a trader in supply of such goods or in providing the services which has led or is likely to lead to rise in the price;\". Do not conclude that the provision lacks it."
+     }
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "Does demanding additional charges not in the agreement breach the contract or constitute an unfair trade practice under the Indian Contract Act and Consumer Protection Act?",
+    "related_issue_ids": [
+     "I2",
+     "I5"
+    ],
+    "status": "partially_answered",
+    "findings": [
+     {
+      "statement": "The consideration or object of an agreement must be lawful; if it is unlawful, the agreement is void.",
+      "act_name": "Indian Contract Act, 1872",
+      "section": "23",
+      "supporting_excerpt": "The consideration or object of an agreement is lawful, unless—\nit is forbidden by law^1 ; or\nis of such a nature that, if permitted, it would defeat the provisions of any law; or\nis fraudulent ; or\ninvolves or implies, injury to the person or property of another; or\nthe Court regards it as immoral, or opposed to public policy.\nIn each of these cases, the consideration or object of an agreement is said to be unlawful. Every agreement of which the object or consideration is unlawful is void.",
+      "further_passages": [],
+      "evidence_ids": [
+       "E2"
+      ],
+      "source_part": "the operative text",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/4b762c4d-8dd4-4e91-8c9c-1bb6706b2712",
+      "conditions": [
+       "consideration unlawful",
+       "agreement void"
+      ],
+      "notes": []
+     },
+     {
+      "statement": "Consumers have the right to be informed about the price of goods or services and to seek redress against unfair trade practices.",
+      "act_name": "Consumer Protection Act, 2019",
+      "section": "2",
+      "supporting_excerpt": "(9) \"consumer rights\" includes,--\n(i) the right to be protected against the marketing of goods, products or services which are hazardous to life and property;\n(ii) the right to be informed about the quality, quantity, potency, purity, standard and price of goods, products or services, as the case may be, so as to protect the consumer against unfair trade practices;\n(iii) the right to be assured, wherever possible, access to a variety of goods, products or services at competitive prices;\n(iv) the right to be heard and to be assured that consumer's interests will receive due consideration at appropriate fora;\n(v) the right to seek redressal against unfair trade practice or restrictive trade practices or unscrupulous exploitation of consumers; and\n(vi) the right to consumer awareness;",
+      "further_passages": [],
+      "evidence_ids": [
+       "E7"
+      ],
+      "source_part": "the definition of \"consumer rights\"",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/a601b993-e93b-4355-b727-924747c0fe46",
+      "conditions": [
+       "right to be informed about price",
+       "right to redress unfair trade practice"
+      ],
+      "notes": []
+     }
+    ],
+    "unanswered_reason": "The passages do not provide a specific provision labeling the demand for extra charges as an unfair trade practice under the Indian Contract Act. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "not_in_text_shown",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "absence_partly_shown",
+      "message": "This says something is missing, but part of the text was not reviewed: Indian Contract Act, 1872, s. 23: Illustrations (a)-(k); Indian Contract Act, 1872, s. 25: sub-section (3); Illustrations (b)-(g); Consumer Protection Act, 2019, s. 18: sub-section (1); clauses (b), (d)-(l) of sub-section (2)."
+     }
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "What are the buyer's rights to rescind the contract and obtain a refund under the Indian Contract Act and Specific Relief Act?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "When a party rescinds a voidable contract, they are released from performing any promise and must restore any benefit received from the other party.",
+      "act_name": "Indian Contract Act, 1872",
+      "section": "64",
+      "supporting_excerpt": "When a person at whose option a contract is voidable rescinds it, the other party thereto need not perform any promise therein contained in which he is promisor. The party rescinding avoidable contract shall, if he have received any benefit thereunder from another party to such contract, restore such benefit, so far as may be, to the person from whom it was received.^1",
+      "further_passages": [],
+      "evidence_ids": [
+       "E3"
+      ],
+      "source_part": "the operative text",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/a22a3199-4342-4fab-b66f-cca8ee4081d1",
+      "conditions": [
+       "rescission of voidable contract",
+       "restore benefit"
+      ],
+      "notes": []
+     },
+     {
+      "statement": "A person who rightfully rescinds a contract is entitled to compensation for any damage suffered due to non‑fulfilment.",
+      "act_name": "Indian Contract Act, 1872",
+      "section": "75",
+      "supporting_excerpt": "A person who rightfully rescinds a contract is entitled to compensation for any damage which he has sustained through the non-fulfilment of the contract.",
+      "further_passages": [],
+      "evidence_ids": [
+       "E16"
+      ],
+      "source_part": "the operative text",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/42102e1a-177b-4f1f-b51b-831d29f5c507",
+      "conditions": [
+       "rightful rescission",
+       "compensation for damage"
+      ],
+      "notes": []
+     },
+     {
+      "statement": "In a suit for specific performance of a contract for transfer of immovable property, the court may order refund of any earnest money or deposit paid if specific performance is refused.",
+      "act_name": "Specific Relief Act, 1963",
+      "section": "22",
+      "supporting_excerpt": "(1) Notwithstanding anything to the contrary contained in the Code of Civil Procedure,1908 (5 of 1908), any person suing for the specific performance of a contract for the transfer of immovable property may, in an appropriate case, ask for--\n(a) possession, or partition and separate possession, of the property in addition to such performance; or\n(b) any other relief to which he may be entitled, including the refund of any earnest money or deposit paid or ^1[made by] him, in case his claim for specific performance is refused.",
+      "further_passages": [],
+      "evidence_ids": [
+       "E17"
+      ],
+      "source_part": "sub-section (1)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/8e12dd85-629a-4550-abd8-3cc4fc48e1d8",
+      "conditions": [
+       "specific performance refused",
+       "refund of earnest money"
+      ],
+      "notes": []
+     },
+     {
+      "statement": "If a decree for specific performance is rescinded, the court may direct restoration of possession to the vendor and refund of earnest money or deposit.",
+      "act_name": "Specific Relief Act, 1963",
+      "section": "28",
+      "supporting_excerpt": "(2) Where a contract is rescinded under sub-section (1), the court--\n(a) shall direct the purchaser or the lessee, if he has obtained possession of the property under the contract, to restore such possession to the vendor or lessor; and\n(b) may direct payment to the vendor or lessor of all the rents and profits which have accrued in respect of the property from the date on which possession was so obtained by the purchaser or lessee until restoration of possession to the vendor or lessor, and, if the justice of the case so requires, the refund of any sum paid by the vendee or the lessee as earnest money or deposit in connection with the contract.",
+      "further_passages": [],
+      "evidence_ids": [
+       "E19"
+      ],
+      "source_part": "sub-section (2)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/a7475437-a0f7-4d24-82b7-d922332a3433",
+      "conditions": [
+       "rescission of specific performance decree",
+       "refund of earnest money"
+      ],
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "remedy_not_in_passage",
+        "message": "The statement speaks of specific performance, which the cited text does not mention."
+       }
+      ]
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "case_law_not_searched",
+      "message": "The plan expects this question to need court decisions, which were not searched."
+     }
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "What remedies (specific performance, damages under Sections 73/74, interest, penalty) are available for breach of a sale agreement?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "status": "partially_answered",
+    "findings": [
+     {
+      "statement": "Specific performance of a contract for transfer of immovable property is enforceable by the court, subject to the provisions of sections 11, 14 and 16 of the Specific Relief Act.",
+      "act_name": "Specific Relief Act, 1963",
+      "section": "10",
+      "supporting_excerpt": "^1[The specific performance of a contract shall be enforced by the court subject to the provisions contained in sub-section (2) of section 11, section 14 and section 16.]",
+      "further_passages": [],
+      "evidence_ids": [
+       "E4"
+      ],
+      "source_part": "the operative text",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/7e49946c-61e9-4b33-8306-7833a5b5b37f",
+      "conditions": [
+       "subject to sections 11,14,16"
+      ],
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "number_not_in_passage",
+        "message": "The statement uses 111416, which the cited text does not contain."
+       }
+      ]
+     },
+     {
+      "statement": "In a specific performance suit, the plaintiff may also claim possession of the property and a refund of any earnest money or deposit paid.",
+      "act_name": "Specific Relief Act, 1963",
+      "section": "22",
+      "supporting_excerpt": "(1) Notwithstanding anything to the contrary contained in the Code of Civil Procedure,1908 (5 of 1908), any person suing for the specific performance of a contract for the transfer of immovable property may, in an appropriate case, ask for--\n(a) possession, or partition and separate possession, of the property in addition to such performance; or\n(b) any other relief to which he may be entitled, including the refund of any earnest money or deposit paid or ^1[made by] him, in case his claim for specific performance is refused.",
+      "further_passages": [],
+      "evidence_ids": [
+       "E17"
+      ],
+      "source_part": "sub-section (1)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/8e12dd85-629a-4550-abd8-3cc4fc48e1d8",
+      "conditions": [
+       "specific performance suit",
+       "possession or refund of earnest money"
+      ],
+      "notes": []
+     }
+    ],
+    "unanswered_reason": "The retrieved passages do not contain provisions on damages under sections 73/74 of the Indian Contract Act, interest, or penalty for breach of a sale agreement. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "not_in_text_shown",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "absence_partly_shown",
+      "message": "This says something is missing, but part of the text was not reviewed: Specific Relief Act, 1963, s. 22: sub-sections (2), (3)."
+     }
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "How does the Consumer Protection Act, 2019 define a consumer in property transactions and what reliefs are available?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "\"Consumer\" includes any person who hires or avails of any service for consideration paid or promised, excluding persons who obtain the service for a commercial purpose.",
+      "act_name": "Consumer Protection Act, 2019",
+      "section": "2",
+      "supporting_excerpt": "(7) \"consumer\" means any person who ---\n(i) buys any goods for a consideration which has been paid or promised or partly paid and partly promised, or under any system of deferred payment and includes any user of such goods other than the person who buys such goods for consideration paid or promised or partly paid or partly promised, or under any system of deferred payment, when such use is made with the approval of such person, but does not include a person who obtains such goods for resale or for any commercial purpose; or\n(ii) hires or avails of any service for a consideration which has been paid or promised or partly paid and partly promised, or under any system of deferred payment and includes any beneficiary of such service other than the person who hires or avails of the services for consideration paid or promised, or partly paid and partly promised, or under any system of deferred payment, when such services are availed of with the approval of the first mentioned person, but does not include a person who avails of such service for any commercial purpose.\nExplanation. --For the purposes of this clause, --\n(a) the expression \"commercial purpose\" does not include use by a person of goods bought and used by him exclusively for the purpose of earning his livelihood, by means of self-employment;\n(b) the expressions \"buys any goods\" and \"hires or avails any services\" includes offline or online transactions through electronic means or by teleshopping or direct selling or multi-level marketing;",
+      "further_passages": [],
+      "evidence_ids": [
+       "E6"
+      ],
+      "source_part": "the definition of \"consumer\"",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/a601b993-e93b-4355-b727-924747c0fe46",
+      "conditions": [
+       "service availed",
+       "not for commercial purpose"
+      ],
+      "notes": []
+     },
+     {
+      "statement": "Consumer rights include the right to be informed about the quality, quantity, standard and price of goods or services and the right to seek redress against unfair trade practices.",
+      "act_name": "Consumer Protection Act, 2019",
+      "section": "2",
+      "supporting_excerpt": "(9) \"consumer rights\" includes,--\n(i) the right to be protected against the marketing of goods, products or services which are hazardous to life and property;\n(ii) the right to be informed about the quality, quantity, potency, purity, standard and price of goods, products or services, as the case may be, so as to protect the consumer against unfair trade practices;\n(iii) the right to be assured, wherever possible, access to a variety of goods, products or services at competitive prices;\n(iv) the right to be heard and to be assured that consumer's interests will receive due consideration at appropriate fora;\n(v) the right to seek redressal against unfair trade practice or restrictive trade practices or unscrupulous exploitation of consumers; and\n(vi) the right to consumer awareness;",
+      "further_passages": [],
+      "evidence_ids": [
+       "E7"
+      ],
+      "source_part": "the definition of \"consumer rights\"",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/a601b993-e93b-4355-b727-924747c0fe46",
+      "conditions": [
+       "right to be informed about price",
+       "right to seek redress"
+      ],
+      "notes": []
+     },
+     {
+      "statement": "The Central Authority may inquire into violations of consumer rights or unfair trade practices and may intervene in proceedings before consumer commissions.",
+      "act_name": "Consumer Protection Act, 2019",
+      "section": "18",
+      "supporting_excerpt": "(a) inquire or cause an inquiry or investigation to be made into violations of consumer rights or unfair trade practices, either suo motu or on a complaint received or on the directions from the Central Government;",
+      "further_passages": [
+       {
+        "evidence_id": "E23",
+        "act_name": "Consumer Protection Act, 2019",
+        "section": "18",
+        "part": "clause (c) of sub-section (2)",
+        "text": "(c) intervene in any proceedings before the District Commission or the State Commission or the National Commission, as the case may be, in respect of any allegation of violation of consumer rights or unfair trade practices;"
+       },
+       {
+        "evidence_id": "E21",
+        "act_name": "Consumer Protection Act, 2019",
+        "section": "18",
+        "part": "opening words of sub-section (2)",
+        "text": "(2) Without prejudice to the generality of the provisions contained in sub-section (1), the Central Authority may, for any of the purposes aforesaid,--"
+       }
+      ],
+      "evidence_ids": [
+       "E22",
+       "E23"
+      ],
+      "source_part": "clause (a) of sub-section (2)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/f037ff5f-6b86-45a1-b5d7-63882a7ec527",
+      "conditions": [
+       "authority may inquire",
+       "authority may intervene"
+      ],
+      "notes": []
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "case_law_not_searched",
+      "message": "The plan expects this question to need court decisions, which were not searched."
+     }
+    ]
+   },
+   {
+    "question_id": "Q6",
+    "question": "What obligations and penalties does RERA impose on developers for delayed possession and charging extra fees?",
+    "related_issue_ids": [
+     "I6",
+     "I2",
+     "I1"
+    ],
+    "status": "partially_answered",
+    "findings": [
+     {
+      "statement": "If a structural defect or other defect in workmanship is notified within five years from possession, the promoter must rectify it without charge within thirty days, and failure to do so entitles the allottee to appropriate compensation.",
+      "act_name": "Real Estate (Regulation and Development) Act, 2016",
+      "section": "14",
+      "supporting_excerpt": "(3) In case any structural defect or any other defect in workmanship, quality or provision of services or any other obligations of the promoter as per the agreement for sale relating to such development is brought to the notice of the promoter within a period of five years by the allottee from the date of handing over possession, it shall be the duty of the promoter to rectify such defects without further charge, within thirty days, and in the event of promoter's failure to rectify such defects within such time, the aggrieved allottees shall be entitled to receive appropriate compensation in the manner a",
+      "further_passages": [],
+      "evidence_ids": [
+       "E8"
+      ],
+      "source_part": "the start of sub-section (3)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/4147a3da-0e83-41a5-9048-f9a9cf704848",
+      "conditions": [
+       "defect notice within five years",
+       "rectify within thirty days",
+       "compensation if not rectified"
+      ],
+      "notes": []
+     }
+    ],
+    "unanswered_reason": "The researcher did not establish an answer from the passages shown. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "not_in_text_shown",
+    "notes": [
+     {
+      "layer": "integrity",
+      "outcome": "REJECT",
+      "code": "absence_contradicted",
+      "message": "The researcher's reason was replaced, because it says a provision lacks something (\"The passages do not provide specific obligations or penalties under RERA for delayed possession or for charging extra fees beyond the defect‑rectification provi\"), but a part of Consumer Protection Act, 2019, s. 2 that was not shown mentions \"penalties\": \"(ii) imposing any penalty on the consumer, for the breach of contract thereof which is wholly disproportionate to the loss occurred due to such breach to the ot\". Do not conclude that the provision lacks it."
+     }
+    ]
+   }
+  ],
+  "provisions": [
+   {
+    "act_name": "Transfer of Property Act, 1882",
+    "section": "34",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/6ade2b42-28b8-4fc2-b1c9-3ba3df133b5b",
+    "section_title": "Transfer conditional on performance of act, time being specified.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 34 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [],
+    "omitted_units": [
+     "the rest of the text after the first 611 characters"
+    ],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "23",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/4b762c4d-8dd4-4e91-8c9c-1bb6706b2712",
+    "section_title": "What considerations and objects are lawful, and what not.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 23 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [
+     "Illustration (a)",
+     "Illustration (b)",
+     "Illustration (c)",
+     "Illustration (d)",
+     "Illustration (e)",
+     "Illustration (f)",
+     "Illustration (g)",
+     "Illustration (h)",
+     "Illustration (i)",
+     "Illustration (j)",
+     "Illustration (k)"
+    ],
+    "footnotes": [
+     "^1. See ss. 26, 27, 28 and 30, infra."
+    ],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "64",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/a22a3199-4342-4fab-b66f-cca8ee4081d1",
+    "section_title": "Consequences of rescission of voidable contract.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 64 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [
+     "^1. See s. 75, infra."
+    ],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Specific Relief Act, 1963",
+    "section": "10",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/7e49946c-61e9-4b33-8306-7833a5b5b37f",
+    "section_title": "Cases in which specific performance of contract enforceable.",
+    "from_plan": true,
+    "origin": "section_picker",
+    "note": "Section 10 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [
+     "^1. Subs. by Act 18 of 2018, s 3, for section 10 (w.e.f. 1-10-2018)."
+    ],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "2",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/a601b993-e93b-4355-b727-924747c0fe46",
+    "section_title": "Definitions.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 2 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "opening words",
+     "the definition of \"consumer\"",
+     "the definition of \"consumer rights\""
+    ],
+    "omitted_units": [
+     "45 other definitions"
+    ],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "14",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/4147a3da-0e83-41a5-9048-f9a9cf704848",
+    "section_title": "Adherence to sanctioned plans and project specifications by the promoter.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 14 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [],
+    "omitted_units": [
+     "sub-section (1)",
+     "sub-section (2)",
+     "the rest of sub-section (3) after its first 611 characters"
+    ],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Transfer of Property Act, 1882",
+    "section": "55",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/b7db5790-dbd9-4b02-8249-ac99d4f6dc42",
+    "section_title": "Rights and liabilities of buyer and seller.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 55 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "opening words",
+     "clause (e) of sub-section (1)",
+     "the opening and closing words of sub-section (1)"
+    ],
+    "omitted_units": [
+     "clause (a) of sub-section (1)",
+     "clause (b) of sub-section (1)",
+     "clause (c) of sub-section (1)",
+     "clause (d) of sub-section (1)",
+     "clause (f) of sub-section (1)",
+     "clause (g) of sub-section (1)",
+     "sub-section (2)",
+     "sub-section (3)",
+     "sub-section (4)",
+     "sub-section (5)",
+     "sub-section (6)"
+    ],
+    "footnotes": [
+     "^1. Ins. by Act 20 of 1929, s. 17.",
+     "^2. Ins. by Act 20 of 1929, s. 17.",
+     "^3. The words \"with notice of the payment\" omitted by Act 20 of 1929, s. 17."
+    ],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "25",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/bd881f5d-76ca-4b05-87ff-ffd28b47d5ab",
+    "section_title": "Agreement without consideration, void, unless it is in writing and registered, or is a promise to compensate for something done, or is a promise to pay a debt barred by limitation law.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 25 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "opening words",
+     "sub-section (1)",
+     "sub-section (2)",
+     "Illustration (a)"
+    ],
+    "omitted_units": [
+     "sub-section (3)",
+     "Illustration (b)",
+     "Illustration (c)",
+     "Illustration (d)",
+     "Illustration (e)",
+     "Illustration (f)",
+     "Illustration (g)"
+    ],
+    "footnotes": [
+     "^1. Subs. by Act 12 of 1891, s. 2 and the Second Schedule, Pt. I, for \"assurances.\""
+    ],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "75",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/42102e1a-177b-4f1f-b51b-831d29f5c507",
+    "section_title": "Party rightfully rescinding contract, entitled to compensation.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 75 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [
+     "Illustration"
+    ],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Specific Relief Act, 1963",
+    "section": "22",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/8e12dd85-629a-4550-abd8-3cc4fc48e1d8",
+    "section_title": "Power to grant relief for possession, partition, refund of earnest money, etc.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 22 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "sub-section (1)"
+    ],
+    "omitted_units": [
+     "sub-section (2)",
+     "sub-section (3)"
+    ],
+    "footnotes": [
+     "^1. Subs. by Act 52 of 1964, s. 3, and the Second Schedule, for made to (w.e.f. 29-12-1964)."
+    ],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Specific Relief Act, 1963",
+    "section": "28",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/a7475437-a0f7-4d24-82b7-d922332a3433",
+    "section_title": "Rescission in certain circumstances of contracts for the sale or lease of immovable property, the specific performance of which has been decreed.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 28 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)",
+     "sub-section (4)"
+    ],
+    "omitted_units": [
+     "sub-section (3)",
+     "sub-section (5)"
+    ],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "18",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/f037ff5f-6b86-45a1-b5d7-63882a7ec527",
+    "section_title": "Powers and functions of Central Authority.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 18 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "clause (a) of sub-section (2)",
+     "clause (c) of sub-section (2)",
+     "the opening and closing words of sub-section (2)"
+    ],
+    "omitted_units": [
+     "sub-section (1)",
+     "clause (b) of sub-section (2)",
+     "clause (d) of sub-section (2)",
+     "clause (e) of sub-section (2)",
+     "clause (f) of sub-section (2)",
+     "clause (g) of sub-section (2)",
+     "clause (h) of sub-section (2)",
+     "clause (i) of sub-section (2)",
+     "clause (j) of sub-section (2)",
+     "clause (k) of sub-section (2)",
+     "clause (l) of sub-section (2)"
+    ],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "71",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "18",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "50",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Specific Relief Act, 1963",
+    "section": "27",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "73",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "section_picker",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "61",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "74",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "section_picker",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "63",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "52",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "17",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "62",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Specific Relief Act, 1963",
+    "section": "23",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Consumer Protection Act, 2019",
+    "section": "69",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Real Estate (Regulation and Development) Act, 2016",
+    "section": "12",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "section_picker",
+    "note": "Not looked up: chosen from the contents list, but over the limit of 10 sections.",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   }
+  ],
+  "limitations": [
+   "The statutory text comes from India Code and is not legally verified. Whether it is currently in force, and whether it applies to the user's facts, is not established.",
+   "Automatic checks confirm that every quoted passage is official text that was retrieved. They cannot confirm that a statement interprets it correctly. A lawyer should check each statement against its passage.",
+   "Facts not given that could change the answer: Exact date of the agreement and the contractual possession deadline. | Whether the agreement contains any clause permitting extra charges or penalties. | Whether the buyer has issued a formal notice of breach and demanded refund or performance. | Whether the property is covered under RERA (state‑specific registration). | Amount and nature of the additional charges demanded by the developer.",
+   "The Transfer of Property Act, 1882 has 148 sections. Only the 51 that seem closest to the question were considered. Another one may matter.",
+   "The Indian Contract Act, 1872 has 268 sections. Only the 51 that seem closest to the question were considered. Another one may matter.",
+   "The Transfer of Property Act, 1882: not read, because the layout could not be split safely into entries. It may matter: THE SCHEDULE (https://indiacode.gov.in/server/api/core/bitstreams/76f92a0f-30da-4557-9e51-2612c7b1a495/content)",
+   "The Specific Relief Act, 1963: not read, because the layout could not be split safely into entries. It may matter: THE SCHEDULE (https://indiacode.gov.in/server/api/core/bitstreams/fbb759a9-91e3-4d4a-8d1c-b5317bd3c406/content)",
+   "Only part of a section was reviewed. Not reviewed: Transfer of Property Act, 1882, s. 34: the rest of the text after the first 611 characters.",
+   "Only part of a section was reviewed. Not reviewed: Indian Contract Act, 1872, s. 23: Illustrations (a)-(k).",
+   "Only part of a section was reviewed. Not reviewed: Consumer Protection Act, 2019, s. 2: 45 other definitions.",
+   "Only part of a section was reviewed. Not reviewed: Real Estate (Regulation and Development) Act, 2016, s. 14: sub-sections (1), (2); the rest of sub-section (3) after its first 611 characters.",
+   "Only part of a section was reviewed. Not reviewed: Transfer of Property Act, 1882, s. 55: clauses (a)-(d), (f), (g) of sub-section (1); sub-sections (2)-(6).",
+   "Only part of a section was reviewed. Not reviewed: Indian Contract Act, 1872, s. 25: sub-section (3); Illustrations (b)-(g).",
+   "Only part of a section was reviewed. Not reviewed: Indian Contract Act, 1872, s. 75: Illustration.",
+   "Only part of a section was reviewed. Not reviewed: Specific Relief Act, 1963, s. 22: sub-sections (2), (3).",
+   "Only part of a section was reviewed. Not reviewed: Specific Relief Act, 1963, s. 28: sub-sections (3), (5).",
+   "Only part of a section was reviewed. Not reviewed: Consumer Protection Act, 2019, s. 18: sub-section (1); clauses (b), (d)-(l) of sub-section (2)."
+  ],
+  "outcome": "WARNING",
+  "withheld": []
+ },
+ "status": "completed",
+ "failed_step": null,
+ "error": null,
+ "failure": null,
+ "statute_lookups": 12
+}

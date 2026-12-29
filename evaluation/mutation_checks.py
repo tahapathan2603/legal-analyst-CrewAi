@@ -19,6 +19,7 @@ N, I = "src/tasks/source_notes.py", "src/tools/india_code_index.py"
 P, L = "src/tasks/section_picker.py", "src/flows/legal_research_flow.py"
 K, C = "src/tasks/fact_check.py", "src/guardrails/conditions.py"
 D = "src/config/llm_requests.py"
+T, V = "src/tasks/statute_structure.py", "src/tasks/evidence_selection.py"
 MUTATIONS = {
     "nothing changed (must pass)": (F, "", ""),
     "requests leave by another door": ("src/config/llm.py", "llm._client = llm._client.with_options(http_client=ModelClient())", "pass"),
@@ -93,6 +94,27 @@ MUTATIONS = {
     "time limit not looked for": (C, "    if _BEFORE_EXPIRY.match(clause):", "    if False:"),
     "changeable figure not flagged": (R, "if power := changeable_figure(quoted):", "if power := None:"),
     "'the law has no such rule' not flagged": (R, "if any(c.general and c.topic and _NAMES_LAW", "if any(False and _NAMES_LAW"),
+    "reserve for the section choice back at 3,000": (P, "ANSWER_RESERVE = 1500", "ANSWER_RESERVE = 3000"),
+    "section choice sent although too large": (P, "    shorten_lists(plan, contents, words)\n", ""),
+    "nothing added to the model's choice": (P, "MAX_ADDED = 2", "MAX_ADDED = 0"),
+    "sections added to a choice made by words": (P, 'if record.picked and record.chosen_by == "model" else []', "if record.picked else []"),
+    "added sections passed off as the model's": (P, 'by = "section_picker" if by_model else "word_match"', 'by = "section_picker"'),
+    "added sections not recorded": (P, 'record = record.model_copy(update={"added": added})', "pass"),
+    "added sections fit one question only": (P, "points[id(s)] = points.get(id(s), 0) + 1 / (rank + 5)", "points[id(s)] = 1 / (rank + 5)"),
+    "picker not told which Act was repealed": (P, "repeals=repeals.get(act_id, [])", "repeals=[]"),
+    "researcher not told which Act was repealed": ("src/tasks/legal_research.py", "missing_leads(retrieval), searched)", "missing_leads(retrieval))"),
+    "one of two replacements named to the researcher": ("src/tasks/legal_research.py", "if sum(o.old_act == r.old_act for o in found) == 1]", "]"),
+    "definitions cut from the start": (T, "if definitions := _definition_blocks(units):", "if definitions := None:"),
+    "examples in quotes read as definitions": (T, 'or defining[0] > 2 or units[defining[0]].kind == "illustration":', ":"),
+    "definitions nobody asked about shown": (V, 'if defined and block.kind == "definition" and not scores[i]:', "if False:"),
+    "no room kept for a definition": (V, "DEFINITION_CHARS = 2500", "DEFINITION_CHARS = 0"),
+    "Act's name taken for a term asked about": (V, 'questions = _ACT_NAME.sub(" ", questions)', "pass"),
+    "worker not found when the question says workman": (V, '_SAME_WORD = {"worker": r"work(?:er|m[ae]n)"}', "_SAME_WORD = {}"),
+    "clause quoted without its opening words": (R, 'if passage.part.startswith("clause") and clause:', "if False:"),
+    "opening words not used in the checks": (R, "reasoning_notes(f.statement, _with_opening_words([index[i] for i in f.evidence_ids]), f.conditions, nearby)", "reasoning_notes(f.statement, [index[i] for i in f.evidence_ids], f.conditions, nearby)"),
+    "remedy the passage does not name not flagged": (R, "if says.search(statement) and not gives.search(quoted)]:", "if False]:"),
+    "'employee' for 'worker' not flagged": (R, 'if (re.search(r"\\bemployees?\\b", statement, re.IGNORECASE) and', "if (False and"),
+    "detail left to rules not flagged": (R, "if _DEFERS.search(quoted):", 'if _DEFERS.search(quoted) and "prescribed" not in said:'),
     "made-up condition not flagged": (R, "if (words := telling(condition)) and not in_text.intersection(words):", "if False:"),
 }
 

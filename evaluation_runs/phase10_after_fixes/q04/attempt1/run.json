@@ -1,0 +1,135 @@
+{
+ "id": "q04",
+ "category": "EMPLOYMENT",
+ "query": "My employer terminated my employment without prior notice or an explanation. What legal rights and remedies might apply under Indian law?",
+ "attempt": 1,
+ "provider": "groq",
+ "started": "2026-12-29T16:52:40.638642",
+ "source_sha256": "10d6fa9e86f3f4b312ae27fdc146cefc2d99b4c2d81c057e70d7993cc4e9d98b",
+ "status": "completed",
+ "error": null,
+ "total_seconds": 92.46,
+ "india_code_requests": 3,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 4.28,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "92",
+    "x-ratelimit-remaining-tokens": "777",
+    "x-ratelimit-reset-requests": "1h55m12s",
+    "x-ratelimit-reset-tokens": "54.172s"
+   },
+   "prompt_tokens": 2012,
+   "completion_tokens": 2868,
+   "total_tokens": 4880
+  },
+  {
+   "stage": "choosing",
+   "status": 200,
+   "seconds": 1.63,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "91",
+    "x-ratelimit-remaining-tokens": "49",
+    "x-ratelimit-reset-requests": "2h9m36s",
+    "x-ratelimit-reset-tokens": "59.632s"
+   },
+   "prompt_tokens": 5303,
+   "completion_tokens": 894,
+   "total_tokens": 6197
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.2,
+   "error": null,
+   "retry_after": "11",
+   "rate_headers": {
+    "retry-after": "11",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "91",
+    "x-ratelimit-remaining-tokens": "5368",
+    "x-ratelimit-reset-requests": "2h9m36s",
+    "x-ratelimit-reset-tokens": "19.74s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 3.16,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "90",
+    "x-ratelimit-remaining-tokens": "256",
+    "x-ratelimit-reset-requests": "2h24m0s",
+    "x-ratelimit-reset-tokens": "58.08s"
+   },
+   "prompt_tokens": 3930,
+   "completion_tokens": 1905,
+   "total_tokens": 5835
+  }
+ ],
+ "calls_by_app": [
+  {
+   "step": "analyse_query",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "pick_sections",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 35.6,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "research_plan",
+   "outcome": "rate_limited",
+   "reused": false,
+   "spaced_seconds": 33.4,
+   "status_code": 429,
+   "waited_seconds": 12.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 2632, Requested 6732. Please try again in 10.23s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "research_plan",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  }
+ ],
+ "waited_seconds": 80.95194902615975,
+ "guardrail_checks": [
+  {
+   "at": 92.43,
+   "passed": true,
+   "feedback": null
+  }
+ ]
+}

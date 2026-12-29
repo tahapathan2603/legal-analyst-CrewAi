@@ -1,0 +1,2013 @@
+{
+ "id": "a6bbc333-3e60-416f-869f-f7a7dd65c70b",
+ "query": "My employer terminated my employment without prior notice or an explanation. What legal rights and remedies might apply under Indian law?",
+ "clarifications": "",
+ "proceed_without_clarification": false,
+ "facts": {
+  "enough": true,
+  "reason": "The query asks about a legal topic: termination employment.",
+  "missing": []
+ },
+ "clarification": null,
+ "plan": {
+  "original_query": "My employer terminated my employment without prior notice or an explanation. What legal rights and remedies might apply under Indian law?",
+  "jurisdiction": "India",
+  "jurisdiction_basis": "stated_by_user",
+  "jurisdiction_reason": "User explicitly refers to \"Indian law\" in the query.",
+  "areas_of_law": [
+   "Employment law",
+   "Labour law"
+  ],
+  "facts_provided": [
+   "My employer terminated my employment without prior notice or an explanation."
+  ],
+  "assumptions": [
+   "The employment relationship is governed by Indian labour statutes.",
+   "The employee is based in India and the employer is an Indian entity.",
+   "The employee is not a senior managerial or supervisory staff exempt from certain labour protections.",
+   "There is no written contract specifying a different notice period.",
+   "The termination was effective immediately."
+  ],
+  "information_gaps": [
+   "Length of service and date of termination.",
+   "Whether the employee is classified as a \"workman\" under the Industrial Disputes Act.",
+   "Existence of a written employment contract and its notice clause.",
+   "State in which the employment was based (relevant for State Shops & Establishments Acts).",
+   "Whether any internal grievance or disciplinary procedure was followed.",
+   "Whether the employee received any severance or final settlement.",
+   "Exact nature of the employer (private, public, factory, shop, etc.).",
+   "Whether the employee has filed any complaint with a labour authority already."
+  ],
+  "key_facts": {
+   "relationship": "my employer",
+   "event": "terminated my employment without prior notice or an explanation",
+   "topic": "termination of employment"
+  },
+  "legal_issues": [
+   {
+    "issue_id": "I1",
+    "issue": "Does Indian law require an employer to give prior notice or pay in lieu of notice before terminating an employee?",
+    "why_it_matters": "Determines whether the employer breached statutory notice requirements, forming the basis for any remedy."
+   },
+   {
+    "issue_id": "I2",
+    "issue": "What remedies (e.g., reinstatement, compensation, damages) are available to an employee terminated without notice under Indian law?",
+    "why_it_matters": "Identifies the relief the employee can seek in a labour court or tribunal."
+   },
+   {
+    "issue_id": "I3",
+    "issue": "Which statutes govern termination and notice periods for the employee (e.g., Industrial Disputes Act, Shops & Establishments Act, Contract Act)?",
+    "why_it_matters": "Ensures the correct legal framework is applied to the employee's situation."
+   },
+   {
+    "issue_id": "I4",
+    "issue": "Is the employee classified as a \"workman\" under the Industrial Disputes Act, 1947, and how does that classification affect rights on termination?",
+    "why_it_matters": "Workmen enjoy specific protections and procedural safeguards not available to other categories."
+   },
+   {
+    "issue_id": "I5",
+    "issue": "What procedural steps (e.g., notice, hearing) must an employer follow before terminating an employee under Indian labour law?",
+    "why_it_matters": "Failure to follow procedure can render the termination illegal and affect available remedies."
+   },
+   {
+    "issue_id": "I6",
+    "issue": "What are the limitation periods for filing a claim or grievance against unlawful termination in Indian labour courts or tribunals?",
+    "why_it_matters": "Ensures the employee acts within the prescribed time frame to preserve rights."
+   }
+  ],
+  "key_concepts": [
+   "notice period",
+   "termination of service",
+   "workman definition",
+   "industrial dispute",
+   "unfair dismissal",
+   "reinstatement",
+   "compensation for loss",
+   "severance pay",
+   "labour court jurisdiction",
+   "statutory limitation period"
+  ],
+  "provision_leads": [
+   {
+    "act": "Industrial Disputes Act, 1947",
+    "section": "2(oo)",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Defines \"workman\" which determines applicability of the Act's protections."
+   },
+   {
+    "act": "Industrial Disputes Act, 1947",
+    "section": "25",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Specifies conditions for termination of service of workmen, including notice and compensation."
+   },
+   {
+    "act": "Industrial Disputes Act, 1947",
+    "section": "24",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "reason": "Provides for notice period and payment in lieu of notice for termination."
+   },
+   {
+    "act": "Shops and Establishments Act (State specific)",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "State Acts often contain notice period requirements for non-factory establishments."
+   },
+   {
+    "act": "Indian Contract Act, 1872",
+    "section": "73",
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Provides for compensation for loss caused by breach of contract, relevant if employment contract is breached."
+   },
+   {
+    "act": "The Code on Wages, 2019",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "reason": "Governs payment of wages and may be relevant to final settlement after termination."
+   },
+   {
+    "act": "Payment of Gratuity Act, 1972",
+    "section": null,
+    "origin": "analyst_suggestion",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "reason": "May apply if employee has completed requisite service period and is terminated."
+   }
+  ],
+  "research_questions": [
+   {
+    "question_id": "Q1",
+    "question": "What statutory notice period or payment in lieu of notice is required under Indian law for termination of an employee?",
+    "related_issue_ids": [
+     "I1",
+     "I5"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "question": "What remedies (reinstatement, compensation, damages) are available to an employee terminated without notice under the Industrial Disputes Act and related statutes?",
+    "related_issue_ids": [
+     "I2",
+     "I5"
+    ],
+    "priority": "high",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "Which Indian statutes govern termination and notice requirements for the employee's type of employment (factory vs. shop vs. contract)?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "government_notification",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q4",
+    "question": "Does the employee qualify as a \"workman\" under Section 2(oo) of the Industrial Disputes Act, 1947, and what implications does that have?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law",
+     "secondary_commentary"
+    ]
+   },
+   {
+    "question_id": "Q5",
+    "question": "What procedural safeguards (notice, hearing, prior approval) must an employer observe before terminating a workman?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "priority": "medium",
+    "source_types": [
+     "statute",
+     "case_law"
+    ]
+   },
+   {
+    "question_id": "Q6",
+    "question": "What are the limitation periods for filing a claim for wrongful termination in Indian labour courts or tribunals?",
+    "related_issue_ids": [
+     "I6"
+    ],
+    "priority": "low",
+    "source_types": [
+     "statute",
+     "secondary_commentary"
+    ]
+   }
+  ]
+ },
+ "resolved_acts": [
+  {
+   "requested": "Industrial Disputes Act, 1947",
+   "status": "name_not_matched",
+   "act": null,
+   "replaced_by": [],
+   "candidates": [],
+   "note": "No central Act in India Code's list of 26 December 2026 was matched to this name."
+  },
+  {
+   "requested": "Shops and Establishments Act (State specific)",
+   "status": "name_not_matched",
+   "act": null,
+   "replaced_by": [],
+   "candidates": [],
+   "note": "No central Act in India Code's list of 26 December 2026 was matched to this name."
+  },
+  {
+   "requested": "Indian Contract Act, 1872",
+   "status": "matched",
+   "act": {
+    "title": "The Indian Contract Act, 1872",
+    "act_id": "AC_CEN_3_20_00035_187209_1523268996428"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "The Code on Wages, 2019",
+   "status": "matched",
+   "act": {
+    "title": "The Code on Wages, 2019",
+    "act_id": "AC_CEN_6_0_00035_201929_1608714855550"
+   },
+   "replaced_by": [],
+   "candidates": [],
+   "note": ""
+  },
+  {
+   "requested": "Payment of Gratuity Act, 1972",
+   "status": "name_not_matched",
+   "act": null,
+   "replaced_by": [],
+   "candidates": [],
+   "note": "No central Act in India Code's list of 26 December 2026 was matched to this name."
+  }
+ ],
+ "retrieval": {
+  "queue": {
+   "lookups": [
+    {
+     "position": 1,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "First Schedule, item 8",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q1"
+    },
+    {
+     "position": 2,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "50",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q2"
+    },
+    {
+     "position": 3,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "28",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q3"
+    },
+    {
+     "position": 4,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "2",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q4, Q3"
+    },
+    {
+     "position": 5,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "70",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q5, Q1"
+    },
+    {
+     "position": 6,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "71",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q2, Q5"
+    },
+    {
+     "position": 7,
+     "act_name": "The Code on Wages, 2019",
+     "section": "2",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00035_201929_1608714855550",
+     "priority": "core for Q3"
+    },
+    {
+     "position": 8,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "72",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q2"
+    },
+    {
+     "position": 9,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "75",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "supporting for Q2"
+    },
+    {
+     "position": 10,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "38",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "supporting for Q5"
+    },
+    {
+     "position": 11,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "200",
+     "origin": "word_match",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "shares many words with Q2, Q5"
+    },
+    {
+     "position": 12,
+     "act_name": "The Code on Wages, 2019",
+     "section": "20",
+     "origin": "word_match",
+     "act_id": "AC_CEN_6_0_00035_201929_1608714855550",
+     "priority": "shares many words with Q1, Q3"
+    }
+   ],
+   "skipped": [],
+   "max_lookups": 10
+  },
+  "outcomes": [
+   {
+    "lookup": {
+     "position": 1,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "First Schedule, item 8",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q1"
+    },
+    "result": {
+     "requested_act": "The Industrial Relations Code, 2020",
+     "requested_section": "First Schedule, item 8",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Read from the text India Code holds for this Schedule (11 entries).",
+     "source_type": "schedule",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q1"
+     ],
+     "plan_act": "Industrial Disputes Act, 1947",
+     "act_name": "The Industrial Relations Code, 2020",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "section_number": "First Schedule, item 8",
+     "section_title": "THE FIRST SCHEDULE [See sections 2 (zj), 30 (1), (6) and 101 (1)] MATTERS TO BE PROVIDED IN STANDING ORDERS UNDER THIS CODE",
+     "text": "8. Termination of employment, and the notice thereof to be given by employer and workers.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/0a2266a1-b029-42db-8950-5daf53584762",
+     "web_url": "https://indiacode.gov.in/server/api/core/bitstreams/1fd65e1f-614f-4573-973a-262eb7f41390/content",
+     "retrieved_at": "2026-12-26T07:28:14.887526Z",
+     "limitations": [
+      "Text taken by India Code from a PDF table: the columns run on without a break. Compare it with the official PDF.",
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 2,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "50",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q2"
+    },
+    "result": {
+     "requested_act": "The Industrial Relations Code, 2020",
+     "requested_section": "50",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 50 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q2"
+     ],
+     "plan_act": "Industrial Disputes Act, 1947",
+     "act_name": "The Industrial Relations Code, 2020",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "section_number": "50",
+     "section_title": "Powers of Tribunal and National Industrial Tribunal to give appropriate relief in case of discharge or dismissal of worker.",
+     "text": "(1) Where the application under sub-section (6) of section 53 relating to an industrial dispute involving discharge or dismissal or otherwise termination of a worker has been made to a Tribunal or has been referred to a National Industrial Tribunal for adjudication, and, in the course of adjudication proceedings, the Tribunal or National Industrial Tribunal, as the case may be, is satisfied that the order of discharge or dismissal or otherwise termination was not justified, it may, by its award, set aside the order of discharge or dismissal or termination and direct reinstatement of the worker on such terms and conditions, if any, as it thinks fit, or give such other relief to the worker including the award of any lesser punishment in lieu of discharge or dismissal or otherwise termination, as the circumstances of the case may require.\n(2) A Tribunal or National Industrial Tribunal, as the case may be, may, in the interest of justice, grant such interim relief to the worker referred to in sub-section (1) during the pendency of the industrial dispute as the circumstances of the case may require: Provided that in any proceeding under this subsection the Tribunal or National Industrial Tribunal, as the case may be, shall rely only on the materials on record and shall not take any fresh evidence in relation to the matter.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/24092f05-efee-4e30-98e7-9d5b40aeb819",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.723777Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 3,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "28",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q3"
+    },
+    "result": {
+     "requested_act": "The Industrial Relations Code, 2020",
+     "requested_section": "28",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 28 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q3"
+     ],
+     "plan_act": "Industrial Disputes Act, 1947",
+     "act_name": "The Industrial Relations Code, 2020",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "section_number": "28",
+     "section_title": "Application of this Chapter.",
+     "text": "(1) The provisions of this Chapter shall apply to every industrial establishment wherein three hundred or more than three hundred workers, are employed, or were employed on any day of the preceding twelve months.\n(2) Notwithstanding anything contained in sub-section (1), the provisions of this Chapter shall not apply to an industrial establishment in so far as the workers employed therein are persons to whom the Fundamental and Supplementary Rules, Civil Services (Classification, Control and Appeal) Rules, Civil Services (Temporary Service) Rules, Revised Leave Rules, Civil Service Regulations, Civilians in Defence Service (Classification, Control and Appeal) Rules or the Indian Railway Establishment Code or any other rules or regulations that may be notified in this behalf by the appropriate Government, apply.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/7f11d2aa-68f9-4355-828d-9fd608b803c8",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.723777Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 4,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "2",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q4, Q3"
+    },
+    "result": {
+     "requested_act": "The Industrial Relations Code, 2020",
+     "requested_section": "2",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 2 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q4",
+      "Q3"
+     ],
+     "plan_act": "Industrial Disputes Act, 1947",
+     "act_name": "The Industrial Relations Code, 2020",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "section_number": "2",
+     "section_title": "Definitions.",
+     "text": "In this Code, unless the context otherwise requires,---\n(a) \"appellate authority\" means an authority appointed by the appropriate Government to exercise such functions in such area as may be specified by that Government by notification in the Official Gazette;\n(b) \"appropriate Government\" means,---\n(i) in relation to any industrial establishment or undertaking carried on by or under the authority of the Central Government or concerning any such controlled industry as may be specified in this behalf by the Central Government or the establishment of railways including metro railways, mines, oil fields, major ports, air transport service, telecommunication, banking and insurance company or a corporation or other authority established by a Central Act or a central public sector undertaking, subsidiary companies set up by the principal undertakings or autonomous bodies owned or controlled by the Central Government including establishments of the contractors for the purposes of such establishment, corporation, other authority, public sector undertakings or any company in which not less than fifty-one per cent. of the paid-up share capital is held by the Central Government, as the case may be, the Central Government.\nExplanation.--- For the purposes of this clause, the Central Government shall continue to be the appropriate Government for central public sector undertakings even if the holding of the Central Government reduces to less than fifty per cent. equity in that public sector undertaking after the commencement of this Code;\n(ii) in relation to any other industrial establishment, including State public sector undertakings, subsidiary companies set up by the principal undertaking and autonomous bodies owned or controlled by the State Government, the State Government:\nProvided that in case of a dispute between a contractor and the contract labour employed through the contractor in any industrial establishment where such dispute first arose, the appropriate Government shall be the Central Government or the State Government, as the case may be, which has control over such industrial establishment;\n(c) \"arbitrator\" includes an umpire;\n(d) \"average pay\" means the average of the wages payable to a worker,---\n(i) in the case of monthly paid worker, in three complete calendar months;\n(ii) in the case of weekly paid worker, in four complete weeks;\n(iii) in the case of daily paid worker, in twelve full working days,\npreceding the date on which the average pay becomes payable, if the worker had worked for three complete calendar months or four complete weeks or twelve full working days, as the case may be, and where such calculation cannot be made, the average pay shall be calculated as the average of the wages payable to a worker during the period he actually worked;\n(e) \"award\" means an interim or a final determination of any industrial dispute or of any question relating thereto by any Industrial Tribunal referred to in section 44 or National Industrial Tribunal referred to in section 46 and includes an arbitration award made under section 42;\n(f) \"banking company\" means a banking company as defined in section 5 of the Banking Regulation Act, 1949 (10 of 1949) and includes the Export-Import Bank of India, the Industrial Reconstruction Bank of India, the Small Industries Development Bank of India established under section 3 of the Small Industries Development Bank of India Act, 1989 (39 of 1989), the Reserve Bank of India, the State Bank of India, a corresponding new bank constituted under section 3 of the Banking Companies (Acquisition and Transfer of Undertakings) Act, 1970 (5 of 1970), a corresponding new bank constituted under section 3 of the Banking Companies (Acquisition and Transfer of Undertakings) Act, 1980 (40 of 1980);\n(g) \"certifying officer\" means any officer appointed by the appropriate Government, by notification, to perform the functions of a certifying officer under the provisions of Chapter IV;\n(h) \"closure\" means the permanent closing down of a place of employment or part thereof;\n(i) \"conciliation officer\" means a conciliation officer appointed under section 43;\n(j) \"conciliation proceeding\" means any proceeding held by a conciliation officer under this Code;\n(k) \"controlled industry\" means any industry the control of which by the Union has been declared by any Central Act to be expedient in the public interest;\n(l) \"employee\" means any person (other than an apprentice engaged under the Apprentices Act, 1961) (52 of 1961) employed by an industrial establishment to do any skilled, semi-skilled or unskilled, manual, operational, supervisory, managerial, administrative, technical or clerical work for hire or reward, whether the terms of employment be express or implied, and also includes a person declared to be an employee by the appropriate Government, but does not include any member of the Armed Forces of the Union;\n(m) \"employer\" means a person who employs, whether directly or through any person, or on his behalf or on behalf of any person, one or more employee or worker in his establishment and where the establishment is carried on by any department of the Central Government or the State Government, the authority specified by the head of the department in this behalf or where no authority is so specified, the head of the department, and in relation to an establishment carried on by a local authority, the chief executive of that authority, and includes,---\n(i) in relation to an establishment which is a factory, the occupier of the factory as defined in clause (n) of section 2 of the Factories Act, 1948 (63 of 1948) and, where a person has been named as a manager of the factory under clause (f) of sub-section (1) of section 7 of the said Act, the person so named;\n(ii) in relation to any other establishment, the person who, or the authority which has ultimate control over the affairs of the establishment and where the said affairs are entrusted to a manager or managing director, such manager or managing director;\n(iii) contractor; and\n(iv) legal representative of a deceased employer;\n(n) \"executive\", in relation to a Trade Union, means the body by whatever name called, to which the management of the affairs of a Trade Union is entrusted;\n(o) \"fixed term employment\" means the engagement of a worker on the basis of a written contract of employment for a fixed period:\nProvided that---\n(a) his hours of work, wages, allowances and other benefits shall not be less than that of a permanent worker doing the same work or work of similar nature;\n(b) he shall be eligible for all statutory benefits available to a permanent worker proportionately according to the period of service rendered by him even if his period of employment does not extend to the qualifying period of employment required in the statute; and\n(c) he shall be eligible for gratuity if he renders service under the contract for a period of one year;\n(p) \"industry\" means any systematic activity carried on by co-operation between an employer and worker (whether such worker is employed by such employer directly or by or through any agency, including a contractor) for the production, supply or distribution of goods or services with a view to satisfy human wants or wishes (not being wants or wishes which are merely spiritual or religious in nature), whether or not,---\n(i) any capital has been invested for the purpose of carrying on such activity; or\n(ii) such activity is carried on with a motive to make any gain or profit, but does not include ---\n(i) institutions owned or managed by organisations wholly or substantially engaged in any charitable, social or philanthropic service; or\n(ii) any activity of the appropriate Government relatable to the sovereign functions of the appropriate Government including all the activities carried on by the departments of the Central Government dealing with defence research, atomic energy and space; or\n(iii) any domestic service; or\n(iv) any other activity as may be notified by the Central Government;\n(q) \"industrial dispute\" means any dispute or difference between employers and employers or between employers and workers or between workers and workers which is connected with the employment or non-employment or the terms of employment or with the conditions of labour, of any person and includes any dispute or difference between an individual worker and an employer connected with, or arising out of discharge, dismissal, retrenchment or termination of such worker;\n(r) \"industrial establishment or undertaking\" means an establishment or undertaking in which any industry is carried on:\nProvided that where several activities are carried on in an establishment or undertaking and only one or some of such activities is or are an industry or industries, then,---\n(i) if any unit of such establishment or undertaking carrying on any activity, being an industry, is severable from the other unit or units of such establishment or undertaking which is not carrying on or aiding the carrying on of any such activity, such unit shall be deemed to be a separate industrial establishment or undertaking;\n(ii) if the predominant activity or each of the predominant activities carried on in such establishment or undertaking or any unit thereof is an industry and the other activity or each of the other activities carried on in such establishment or undertaking or unit thereof is not severable from and is, for the purpose of carrying on, or aiding the carrying on of, such predominant activity or activities, the entire establishment or undertaking or, as the case may be, unit thereof shall be deemed to be an industrial establishment or undertaking;\n(s) \"insurance company\" means a company as defined in section 2 of the Insurance Act, 1938 (4 of 1938);\n(t) \"lay-off\" (with its grammatical variations and cognate expressions) means the failure, refusal or inability of an employer on account of shortage of coal, power or raw materials or the accumulation of stocks or the break-down of machinery or natural calamity or for any other connected reason, to give employment to a worker whose name is borne on the muster rolls of his industrial establishment and who has not been retrenched.\nExplanation.--- Every worker whose name is borne on the muster rolls of the industrial establishment and who presents himself for work at the establishment at the time appointed for the purpose during normal working hours on any day and is not given employment by the employer within two hours of his so presenting himself shall be deemed to have been laid-off for that day within the meaning of this clause:\nProvided that if the worker, instead of being given employment at the commencement of any shift for any day is asked to present himself for the purpose during the second half of the shift for the day and is given employment then, he shall be deemed to have been laid-off only for one-half of that day:\nProvided further that if he is not given any such employment even after so presenting himself, he shall not be deemed to have been laid-off for the second half of the shift for the day and shall be entitled to full basic wages and dearness allowance for that part of the day;\n(u) \"lock-out\" means the temporary closing of a place of employment, or the suspension of work, or the refusal by an employer to continue to employ any number of persons employed by him;\n(v) \"major port\" means a major port as defined in clause (8) of section 3 of the Indian Ports Act, 1908 (15 of 1908);\n(w) \"metro railway\" means the metro railway as defined in sub-clause (i) of clause (1) of section 2 of the Metro Railways (Operation and Maintenance) Act, 2002 (60 of 2002);\n(x) \"mine\" means a mine as defined in clause (j) of sub-section (1) of section 2 of the Mines Act, 1952 (35 of 1952);\n(y) \"National Industrial Tribunal\" means a National Industrial Tribunal constituted under section 46;\n(z) \"negotiating union or negotiating council\" means the negotiating union or negotiating council referred to in section 14;\n(za) \"notification\" means a notification published in the Official Gazette of India or the Official Gazette of a State, as the case may be, and the expression \"notify\" with its grammatical variation and cognate expressions shall be construed accordingly;\n(zb) \"office-bearer\", in relation to a Trade Union, includes any member of the executive thereof, but does not include an auditor;\n(zc) \"prescribed\" means prescribed by rules made under this Code;\n(zd) \"railway\" means the railway as defined in clause (31) of section 2 of the Railways Act, 1989 (24 of 1989);\n(ze) \"registered office\" means that office of a Trade Union which is registered under this Code as the head office thereof;\n(zf) \"registered Trade Union\" means a Trade Union registered under this Code;\n(zg) \"Registrar\" means a Registrar of Trade Unions appointed by the State Government under section 5;\n(zh) \"retrenchment\" means the termination by the employer of the service of a worker for any reason whatsoever, otherwise than as a punishment inflicted by way of disciplinary action, but does not include---\n(i) voluntary retirement of the worker; or\n(ii) retirement of the worker on reaching the age of superannuation; or\n(iii) termination of the service of the worker as a result of the non-renewal of the contract of employment between the employer and the worker concerned on its expiry or of such contract being terminated under a stipulation in that behalf contained therein; or\n(iv) termination of service of the worker as a result of completion of tenure of fixed term employment; or\n(v) termination of the service of a worker on the ground of continued ill-health;\n(zi) \"settlement\" means a settlement arrived at in the course of conciliation proceeding and includes a written agreement between the employer and worker arrived at otherwise than in the course of conciliation proceeding where such agreement has been signed by the parties thereto in such manner as may be prescribed and a copy thereof has been sent to an officer authorised in this behalf by the appropriate Government and to the conciliation officer;\n(zj) \"standing orders\" means orders relating to matters set-out in the First Schedule;\n(zk) \"strike\" means a cessation of work by a body of persons employed in any industry acting in combination, or a concerted refusal, or a refusal, under a common understanding, of any number of persons who are or have been so employed to continue to work or to accept employment and includes the concerted casual leave on a given day by fifty per cent. or more workers employed in an industry;\n(zl) \"Trade Union\" means any combination, whether temporary or permanent, formed primarily for the purpose of regulating the relations between workers and employers or between workers and workers, or between employers and employers, or for imposing restrictive conditions on the conduct of any trade or business, and includes any federation of two or more Trade Unions:\nProvided that the provisions of Chapter III of this Code shall not affect ---\n(i) any agreement between partners as to their own business; or\n(ii) any agreement between an employer and those employed by him as to such employment; or\n(iii) any agreement in consideration of the sale of the goodwill of a business or of instruction in any profession, trade or handicraft;\n(zm) \"Trade Union dispute\" means any dispute relating to Trade Union arising between two or more Trade Unions or between the members of a Trade Union inter se;\n(zn) \"Tribunal\" means an Industrial Tribunal constituted under section 44;\n(zo) \"unfair labour practice\" means any of the practices specified in the Second Schedule;\n(zp) \"unorganised sector\" shall have the same meaning as assigned to it in clause (l) of section 2 of the Unorganised Workers' Social Security Act, 2008 (33 of 2008);\n(zq) \"wages\" means all remuneration, whether by way of salary, allowances or otherwise, expressed in terms of money or capable of being so expressed which would, if the terms of employment, express or implied, were fulfilled, be payable to a person employed in respect of his employment or of work done in such employment, and includes,---\n(i) basic pay;\n(ii) dearness allowance;\n(iii) retaining allowance, if any,\nbut does not include---\n(a) any bonus payable under any law for the time being in force, which does not form part of the remuneration payable under the terms of employment;\n(b) the value of any house-accommodation, or of the supply of light, water, medical attendance or other amenity or of any service excluded from the computation of wages by a general or special order of the appropriate Government;\n(c) any contribution paid by the employer to any pension or provident fund, and the interest which may have accrued thereon;\n(d) any conveyance allowance or the value of any travelling concession;\n(e) any sum paid to the employed person to defray special expenses entailed on him by the nature of his employment;\n(f) house rent allowance;\n(g) remuneration payable under any award or settlement between the parties or order of a court or Tribunal;\n(h) any overtime allowance;\n(i) any commission payable to the employee;\n(j) any gratuity payable on the termination of employment; or\n(k) any retrenchment compensation or other retirement benefit payable to the employee or any ex gratia payment made to him on the termination of employment:\nProvided that, for calculating the wage under this clause, if any payments made by the employer to the employee under sub-clauses (a) to (i) exceeds one-half, or such other per cent. as may be notified by the Central Government, of all remuneration calculated under this clause, the amount which exceeds such one-half, or the per cent. so notified, shall be deemed to be remuneration and shall be accordingly added in wages under this clause:\nProvided further that for the purpose of equal wages to all genders and for the purpose of payment of wages the emoluments specified in sub-clauses (d), (f), (g) and (h) shall be taken for computation of wage.\nExplanation. --- Where an employee is given in lieu of the whole or part of the wages payable to him, any remuneration in kind by his employer, the value of such remuneration in kind which does not exceed fifteen per cent. of the total wages payable to him, shall be deemed to form part of the wages of such employee;\n(zr) \"worker\" means any person (except an apprentice as defined under clause (aa) of section 2 of the Apprentices Act, 1961) (52 of 1961) employed in any industry to do any manual, unskilled, skilled, technical, operational, clerical or supervisory work for hire or reward, whether the terms of employment be express or implied, and includes working journalists as defined in clause (f) of section 2 of the Working Journalists and other Newspaper Employees (Conditions of Service) and Miscellaneous Provisions Act, 195 (45 of 1955) 5 and sales promotion employees as defined in clause (d) of section 2 of the Sales Promotion Employees (Conditions of Service) Act, 1976 (11 of 1976), and for the purposes of any proceeding under this Code in relation to an industrial dispute, includes any such person who has been dismissed, discharged or retrenched or otherwise terminated in connection with, or as a consequence of, that dispute, or whose dismissal, discharge or retrenchment has led to that dispute, but does not include any such person---\n(i) who is subject to the Air Force Act, 1950 (45 of 1950), or the Army Act, 1950 (46 of 1950), or the Navy Act, 1957 (62 of 1957); or\n(ii) who is employed in the police service or as an officer or other employee of a prison; or\n(iii) who is employed mainly in a managerial or administrative capacity; or\n(iv) who is employed in a supervisory capacity drawing wages exceeding eighteen thousand rupees per month or an amount as may be notified by the Central Government from time to time:\nProvided that for the purposes of Chapter III, \"worker\"---\n(a) means all persons employed in trade or industry; and\n(b) includes the worker as defined in clause (m) of section 2 of the Unorganised Workers' Social Security Act, 2008 (33 of 2008).",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/cf835e2d-91e7-4eaa-88b7-204b299e4b18",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.723777Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 5,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "70",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q5, Q1"
+    },
+    "result": {
+     "requested_act": "The Industrial Relations Code, 2020",
+     "requested_section": "70",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 70 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q5",
+      "Q1"
+     ],
+     "plan_act": "Industrial Disputes Act, 1947",
+     "act_name": "The Industrial Relations Code, 2020",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "section_number": "70",
+     "section_title": "Conditions precedent to retrenchment of workers.",
+     "text": "No worker employed in any industry who has been in continuous service for not less than one year under an employer shall be retrenched by that employer until---\n(a) the worker has been given one month's notice in writing indicating the reasons for retrenchment and the period of notice has expired, or the worker has been paid in lieu of such notice, wages for the period of the notice;\n(b) the worker has been paid, at the time of retrenchment, compensation which shall be equivalent to fifteen days' average pay, or average pay of such days as may be notified by the appropriate Government, for every completed year of continuous service or any part thereof in excess of six months; and\n(c) notice in such manner as may be prescribed is served on the appropriate Government or such authority as may be specified by the appropriate Government by notification.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/6c1cac45-1cf0-4a1b-b01d-4f99bced04f0",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.723777Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 6,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "71",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q2, Q5"
+    },
+    "result": {
+     "requested_act": "The Industrial Relations Code, 2020",
+     "requested_section": "71",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 71 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q2",
+      "Q5"
+     ],
+     "plan_act": "Industrial Disputes Act, 1947",
+     "act_name": "The Industrial Relations Code, 2020",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "section_number": "71",
+     "section_title": "Procedure for retrenchment.",
+     "text": "Where any worker in an industrial establishment who is a citizen of India, is to be retrenched and he belongs to a particular category of workers in that establishment, then, in the absence of any agreement between the employer and the worker in this behalf, the employer shall ordinarily retrench the worker who was the last person to be employed in that category, unless for reasons to be recorded the employer retrenches any other worker.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/496b35b2-14b4-4a2e-af2a-269324d0a352",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.723777Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 7,
+     "act_name": "The Code on Wages, 2019",
+     "section": "2",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00035_201929_1608714855550",
+     "priority": "core for Q3"
+    },
+    "result": {
+     "requested_act": "The Code on Wages, 2019",
+     "requested_section": "2",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 2 from India Code, read on 28 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q3"
+     ],
+     "plan_act": "The Code on Wages, 2019",
+     "act_name": "The Code on Wages, 2019",
+     "act_id": "AC_CEN_6_0_00035_201929_1608714855550",
+     "section_number": "2",
+     "section_title": "Definitions.",
+     "text": "In this Code, unless the context otherwise requires,--\n(a) \"accounting year\" means the year commencing on the 1st day of April;\n(b) \"Advisory Board\" means the Central Advisory Board or, as the case may be, the State Advisory Board, constituted under section 42;\n(c) \"agricultural income tax law\" means any law for the time being in force relating to the levy of tax on agricultural income;\n(d) \"appropriate Government\" means, --\n(i) in relation to, an establishment carried on by or under the authority of the Central Government or the establishment of railways, mines, oil field, major ports, air transport service, telecommunication, banking and insurance company or a corporation or other authority established by a Central Act or a central public sector undertaking or subsidiary companies set up by central public sector undertakings or autonomous bodies owned or controlled by the Central Government, including establishment of contractors for the purposes of such establishment, corporation or other authority, central public sector undertakings, subsidiary companies or autonomous bodies, as the case may be, the Central Government;\n(ii) in relation to any other establishment, the State Government;\n(e) \"company\" means a company as defined in clause (20) of section 2 of the Companies Act, 2013 (18 of 2013);\n(f) \"contractor\", in relation to an establishment, means a person, who--\n(i) undertakes to produce a given result for the establishment, other than a mere supply of goods or articles of manufacture to such establishment, through contract labour; or\n(ii) supplies contract labour for any work of the establishment as mere human resource and includes a sub-contractor;\n(g) \"contract labour\" means a worker who shall be deemed to be employed in or in connection with the work of an establishment when he is hired in or in connection with such work by or through a contractor, with or without the knowledge of the principal employer and includes inter-State migrant worker but does not include a worker (other than part-time employee) who--\n(i) is regularly employed by the contractor for any activity of his establishment and his employment is governed by mutually accepted standards of the conditions of employment (including engagement on permanent basis), and\n(ii) gets periodical increment in the pay, social security coverage and other welfare benefits in accordance with the law for the time being in force in such employment;\n(h) \"co-operative society\" means a society registered or deemed to be registered under the Cooperative Societies Act, 1912 (2 of 1912), or any other law for the time being in force relating to cooperative societies in any State;\n(i) \"corporation\" means any body corporate established by or under any Central Act, or State Act, but does not include a company or a co-operative society;\n(j) \"direct tax\" means--\n(i) any tax chargeable under the--\n(A) Income-tax Act, 1961 (43 of 1961);\n(B) Companies (Profits) Surtax Act, 1964 (7 of 1964);\n(C) Agricultural income tax law; and\n(ii) any other tax which, having regard to its nature or incidence, may be declared by the Central Government, by notification, to be a direct tax for the purposes of this Code;\n(k) \"employee\" means, any person (other than an apprentice engaged under the Apprentices Act, 1961 (52 of 1961)), employed on wages by an establishment to do any skilled, semi-skilled or unskilled, manual, operational, supervisory, managerial, administrative, technical or clerical work for hire or reward, whether the terms of employment be express or implied, and also includes a person declared to be an employee by the appropriate Government, but does not include any member of the Armed Forces of the Union;\n(l) \"employer\" means a person who employs, whether directly or through any person, or on his behalf or on behalf of any person, one or more employees in his establishment and where the establishment is carried on by any department of the Central Government or the State Government, the authority specified, by the head of such department, in this behalf or where no authority, is so specified the head of the department and in relation to an establishment carried on by a local authority, the chief executive of that authority, and includes,--\n(i) in relation to an establishment which is a factory, the occupier of the factory as defined in clause (n) of section 2 of the Factories Act, 1948 (63 of 1948) and, where a person has been named as a manager of the factory under clause (f) of sub-section (1) of section 7 of the said Act, the person so named;\n(ii) in relation to any other establishment, the person who, or the authority which, has ultimate control over the affairs of the establishment and where the said affairs is entrusted to a manager or managing director, such manager or managing director;\n(iii) contractor; and\n(iv) legal representative of a deceased employer;\n(m) \"establishment\" means any place where any industry, trade, business, manufacture or occupation is carried on and includes Government establishment;\n(n) \"factory\" means a factory as defined in clause (m) of section 2 of the Factories Act, 1948 (63 of 1948);\n(o) \"Government establishment\" means any office or department of the Government or a local authority;\n(p) \"Income-tax Act\" means the Income-tax Act, 1961 (43 of 1961);\n(q) \"industrial dispute\" means,--\n(i) any dispute or difference between employers and employers, or between employers and workers or between workers and workers which is connected with the employment or nonemployment or the terms of employment or with the conditions of labour, of any person; and\n(ii) any dispute or difference between an individual worker and an employer connected with, or arising out of, discharge, dismissal, retrenchment or termination of such worker;\n(r) \"Inspector-cum-Facilitator\" means a person appointed by the appropriate Government under sub-section (1) of section 51;\n(s) \"minimum wage\" means the wage fixed under section 6;\n(t) \"notification\" means a notification published in the Gazette of India or in the Official Gazette of a State, as the case may be, and the expression \"notify\" with its grammatical variations and cognate expressions shall be construed accordingly;\n(u) \"prescribed\" means prescribed by rules made by the appropriate Government;\n(v) \"same work or work of a similar nature\" means work in respect of which the skill, effort, experience and responsibility required are the same, when performed under similar working conditions by employees and the difference if any, between the skill, effort, experience and responsibility required for employees of any gender, are not of practical importance in relation to the terms and conditions of employment;\n(w) \"State\" includes a Union territory;\n(x) \"Tribunal\" shall have the same meaning as assigned to it in clause (r) of section 2 of the Industrial Disputes Act, 1947 (14 of 1947);\n(y) \"wages\" means all remuneration whether by way of salaries, allowances or otherwise, expressed in terms of money or capable of being so expressed which would (42 of 2005), if the terms of employment, express or implied, were fulfilled, be payable to a person employed in respect of his employment or of work done in such employment, and includes, --\n(i) basic pay;\n(ii) dearness allowance; and\n(iii) retaining allowance, if any,\nbut does not include--\n(a) any bonus payable under any law for the time being in force, which does not form part of the remuneration payable under the terms of employment;\n(b) the value of any house-accommodation, or of the supply of light, water, medical attendance or other amenity or of any service excluded from the computation of wages by a general or special order of the appropriate Government;\n(c) any contribution paid by the employer to any pension or provident fund, and the interest which may have accrued thereon;\n(d) any conveyance allowance or the value of any travelling concession;\n(e) any sum paid to the employed person to defray special expenses entailed on him by the nature of his employment;\n(f) house rent allowance;\n(g) remuneration payable under any award or settlement between the parties or order of a court or Tribunal;\n(h) any overtime allowance;\n(i) any commission payable to the employee;\n(j) any gratuity payable on the termination of employment;\n(k) any retrenchment compensation or other retirement benefit payable to the employee or any ex gratia payment made to him on the termination of employment:\nProvided that, for calculating the wages under this clause, if payments made by the employer to the employee under clauses (a) to (i) exceeds one-half, or such other per cent. as may be notified by the Central Government, of the all remuneration calculated under this clause, the amount which exceeds such one-half, or the per cent. so notified, shall be deemed as remuneration and shall be accordingly added in wages under this clause:\nProvided further that for the purpose of equal wages to all genders and for the purpose of payment of wages, the emoluments specified in clauses (d), (f), (g) and (h) shall be taken for computation of wage.\nExplanation.--Where an employee is given in lieu of the whole or part of the wages payable to him, any remuneration in kind by his employer, the value of such remuneration in kind which does not exceed fifteen per cent. of the total wages payable to him, shall be deemed to form part of the wages of such employee;\n(z) \"worker\" means any person (except an apprentice as defined under clause (aa) of section 2 of the Apprentices Act, 1961 (52 of 1961)) employed in any industry to do any manual, unskilled, skilled, technical, operational, clerical or supervisory work for hire or reward, whether the terms of employment be express or implied, and includes--\n(i) working journalists as defined in clause (f) of section 2 of the Working Journalists and other Newspaper Employees (Conditions of Service) and Miscellaneous Provisions Act, 1955 (45 of 1955); and\n(ii) sales promotion employees as defined in clause (d) of section 2 of the Sales Promotion Employees (Conditions of Service) Act, 1976 (11 of 1976), and for the purposes of any proceeding under this Code in relation to an industrial dispute, includes any such person who has been dismissed, discharged or retrenched or otherwise terminated in connection with, or as a consequence of, that dispute, or whose dismissal, discharge or retrenchment has led to that dispute,\nbut does not include any such person--\n(a) who is subject to the Air Force Act, 1950 (45 of 1950), or the Army Act, 1950 (46 of 1950), or the Navy Act, 1957 (62 of 1957); or\n(b) who is employed in the police service or as an officer or other employee of a prison; or\n(c) who is employed mainly in a managerial or administrative capacity; or\n(d) who is employed in a supervisory capacity drawing wage of exceeding fifteen thousand rupees per month or an amount as may be notified by the Central Government from time to time.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/75ad5772-b19f-4808-9f07-4a529c13177e",
+     "web_url": null,
+     "retrieved_at": "2026-12-28T13:13:08.368271Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 8,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "72",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "core for Q2"
+    },
+    "result": {
+     "requested_act": "The Industrial Relations Code, 2020",
+     "requested_section": "72",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 72 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q2"
+     ],
+     "plan_act": "Industrial Disputes Act, 1947",
+     "act_name": "The Industrial Relations Code, 2020",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "section_number": "72",
+     "section_title": "Re-employment of retrenched worker.",
+     "text": "Where any worker is retrenched and the employer proposes to take into his employment any person within one year of such retrenchment, he shall, in such manner as may be prescribed, give an opportunity to the retrenched workers who are citizens of India to offer themselves for re-employment and such retrenched workers who offer themselves for reemployment shall have preference over other persons.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f4ce38c5-be75-408a-afd8-fba65d9ea9fc",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.723777Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 9,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "75",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "supporting for Q2"
+    },
+    "result": {
+     "requested_act": "The Industrial Relations Code, 2020",
+     "requested_section": "75",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 75 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q2"
+     ],
+     "plan_act": "Industrial Disputes Act, 1947",
+     "act_name": "The Industrial Relations Code, 2020",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "section_number": "75",
+     "section_title": "Compensation to workers in case of closing down of undertakings.",
+     "text": "(1) Where an establishment is closed down for any reason whatsoever, every worker who has been in continuous service for not less than one year in that undertaking immediately before such closure shall, subject to the provisions of sub-section (2), be entitled to notice and compensation in accordance with the provisions of section 70, as if the worker had been retrenched:\nProvided that where the undertaking is closed down on account of unavoidable circumstances beyond the control of the employer, the compensation to be paid to the worker under clause (b) of section 70, shall not exceed his average pay for three months.\nExplanation.---An industrial establishment which is closed down by reason merely of---\n(i) financial difficulties (including financial losses); or\n(ii) accumulation of un-disposed stocks; or\n(iii) the expiry of the period of the lease or license granted to it; or\n(iv) in case where the undertaking is engaged in mining operations, exhaustion of the minerals in the area in which operations are carried on,\nshall not be deemed to be closed down on account of unavoidable circumstances beyond the control of the employer within the meaning of the proviso to this sub-section.\n(2) Notwithstanding anything contained in sub-section (1), where an undertaking engaged in mining operations is closed down by reason merely of exhaustion of the minerals in the area in which such operations are carried on, no worker referred to in that sub-section shall be entitled to any notice or compensation in accordance with the provisions of section 70, if---\n(a) the employer provides the worker, at the place located within a radius of twenty kilometres from such undertaking engaged in mining operation is closed down, with alternative employment with effect from the date of closure at the same remuneration as he was entitled to receive, and on the same terms and conditions of service as were applicable to him, immediately before the closure;\n(b) the service of the worker has not been interrupted by such alternative employment; and (c) the employer is, under the terms of such alternative employment or otherwise, legally liable to pay to the worker, in the event of his retrenchment, compensation on the basis that his service has been continuous and has not been interrupted by such alternative employment.\n(3) For the purposes of sub-sections (1) and (2), the expressions \"minerals\" and \"mining operations\" shall have the meanings respectively assigned to them in clauses (a) and (d) of section 3 of the Mines and Minerals (Regulation and Development) Act, 1957 (67 of 1957).\n(4) Where any undertaking set up for the construction of buildings, bridges, roads, canals, dams or other construction work is closed down on account of the completion of the work within two years from the date on which the undertaking had been set up, no worker employed therein shall be entitled to any compensation under clause (b) of section 70, but if the construction work is not so completed within two years, he shall be entitled to notice and compensation under that section for every completed year of continuous service or any part thereof in excess of six months.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/197c01b8-c45e-47e6-ae59-5a940de3130a",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.723777Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 10,
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "38",
+     "origin": "section_picker",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "priority": "supporting for Q5"
+    },
+    "result": {
+     "requested_act": "The Industrial Relations Code, 2020",
+     "requested_section": "38",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 38 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "section_picker",
+     "for_questions": [
+      "Q5"
+     ],
+     "plan_act": "Industrial Disputes Act, 1947",
+     "act_name": "The Industrial Relations Code, 2020",
+     "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "section_number": "38",
+     "section_title": "Time limit for completing disciplinary proceedings and liability to pay subsistence allowance.",
+     "text": "(1) Where any worker is suspended by the employer pending investigation or inquiry into complaints or charges of misconduct against him, such investigation or inquiry, or where there is an investigation followed by an inquiry, both the investigation and inquiry shall be completed ordinarily within a period of ninety days from the date of suspension.\n(2) The standing orders certified under sub-section (8) of section 30 or modified under section 35 shall provide that where a worker is suspended as referred to in sub-section (1), the employer in relation to an industrial establishment or undertaking shall pay to such worker employed in such industrial establishment or undertaking subsistence allowance at the rates specified in sub-section (3) for the period during which such worker is placed under suspension pending investigation or inquiry into complaints or charges of misconduct against such worker.\n(3) The amount of subsistence allowance payable under sub-section (2) shall be ---\n(a) at the rate of fifty per cent. of the wages which the worker was entitled to immediately preceding the date of such suspension, for the first ninety days of suspension; and\n(b) at the rate of seventy-five per cent. of such wages for the remaining period of suspension, if the delay in the completion of disciplinary proceedings against such worker is not directly attributable to the conduct of such worker.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/631f23d8-84c2-4918-abaa-402e1830213d",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:50.723777Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 11,
+     "act_name": "Indian Contract Act, 1872",
+     "section": "200",
+     "origin": "word_match",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "priority": "shares many words with Q2, Q5"
+    },
+    "result": {
+     "requested_act": "Indian Contract Act, 1872",
+     "requested_section": "200",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 200 from India Code, read on 26 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q2",
+      "Q5"
+     ],
+     "plan_act": "Indian Contract Act, 1872",
+     "act_name": "The Indian Contract Act, 1872",
+     "act_id": "AC_CEN_3_20_00035_187209_1523268996428",
+     "section_number": "200",
+     "section_title": "Ratification of unauthorized act cannot injure third person.",
+     "text": "An act done by one person on behalf of another, without such other persons authority, which, if done with authority, would have the effect of subjecting a third person to damages, or of terminating any right or interest of a third person, cannot, by ratification, be made to have such effect.\nIllustrations\n(a) A, not being authorized thereto by B, demands, on behalf of B, the delivery of a chattel, the property of B, from C, who is in possession of it. This demand cannot be ratified by B, so as to make C liable for damages for his refusal to deliver.\n(b) A holds a lease from B, terminable on three months' notice. C, an unauthorized person, gives notice of termination to A. The notice cannot be ratified by B, so as to be binding on A.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f7ad0d18-274d-476d-b34c-6abfaff783e8",
+     "web_url": null,
+     "retrieved_at": "2026-12-26T07:30:51.777486Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   },
+   {
+    "lookup": {
+     "position": 12,
+     "act_name": "The Code on Wages, 2019",
+     "section": "20",
+     "origin": "word_match",
+     "act_id": "AC_CEN_6_0_00035_201929_1608714855550",
+     "priority": "shares many words with Q1, Q3"
+    },
+    "result": {
+     "requested_act": "The Code on Wages, 2019",
+     "requested_section": "20",
+     "retrieval_status": "retrieved",
+     "source_identified": true,
+     "verification_status": "unverified",
+     "message": "Section 20 from India Code, read on 28 December 2026.",
+     "source_type": "section",
+     "selected_by": "word_match",
+     "for_questions": [
+      "Q1",
+      "Q3"
+     ],
+     "plan_act": "The Code on Wages, 2019",
+     "act_name": "The Code on Wages, 2019",
+     "act_id": "AC_CEN_6_0_00035_201929_1608714855550",
+     "section_number": "20",
+     "section_title": "Deductions for absence from duty.",
+     "text": "(1) Deductions may be made under clause (b) of subsection (2) of section 18 only on account of the absence of an employee from the place or places where by the terms of his employment, he is required to work, such absence being for the whole or any part of the period during which he is so required to work.\n(2) The amount of such deduction shall in no case bear to the wages payable to the employed person in respect of the wage-period for which the deduction is made in a larger proportion than the period for which he was absent bears to the total period within such wage-period during which by the terms of his employment he was required to work:\nProvided that, subject to any rules made in this behalf by the appropriate Government, if ten or more employed persons acting in concert absent themselves without due notice (that is to say without giving the notice which is required under the terms of their contracts of employment) and without reasonable cause, such deduction from any such person may include such amount not exceeding his wages for eight days as may by any such terms be due to the employer in lieu of due notice.\nExplanation.-- For the purposes of this section, an employee shall be deemed to be absent from the place where he is required to work if, although present in such place, he refuses, in pursuance of a stay-in strike or for any other cause which is not reasonable in the circumstances, to carry out his work.",
+     "footnotes": [],
+     "jurisdiction": "CENTRAL",
+     "source_institution": "India Code",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/2286fcb6-f406-4e9c-903a-53759a6330f8",
+     "web_url": null,
+     "retrieved_at": "2026-12-28T13:13:08.368271Z",
+     "limitations": [
+      "Retrieved from India Code but not legally verified: not cross-checked against the Gazette or any other official copy.",
+      "India Code publishes the current consolidated text; it may lag recent amendments and does not show the version in force on a past date."
+     ]
+    }
+   }
+  ],
+  "schedules": [
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+    "title": "THE FIRST SCHEDULE",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/1fd65e1f-614f-4573-973a-262eb7f41390/content",
+    "outcome": "shown",
+    "entry_word": "item",
+    "entries": 11,
+    "shown": [
+     8
+    ],
+    "chosen_by": "model",
+    "note": ""
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+    "title": "THE SECOND SCHEDULE",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/97df5660-e83f-4169-b9b4-0905762755ce/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "model",
+    "note": ""
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+    "title": "THE THIRD SCHEDULE",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/4fd69ce4-d355-45b2-8c5c-0583b9e609ca/content",
+    "outcome": "none_matched",
+    "entry_word": "item",
+    "entries": 11,
+    "shown": [],
+    "chosen_by": "model",
+    "note": ""
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+    "title": "Fifth Schedule",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/8aa308fc-03aa-42b7-a82d-d34f33a78f36/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "model",
+    "note": ""
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+    "title": "First Schedule",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/0943f451-2890-4d48-aa3c-e668c649e7fe/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "model",
+    "note": ""
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+    "title": "Fourth Schedule",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/b511f0ea-936d-4f9e-a008-02771e9f7a64/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "model",
+    "note": ""
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+    "title": "Second Schedule",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/be23c529-b7d0-4881-84e6-ddcf992b080f/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "model",
+    "note": ""
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+    "title": "Seventh Schedule",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/67820946-0c25-4529-b418-1e22d4c2cf2d/content",
+    "outcome": "none_matched",
+    "entry_word": "item",
+    "entries": 9,
+    "shown": [],
+    "chosen_by": "model",
+    "note": ""
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+    "title": "Sixth Schedule",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/76fa8c91-2af9-4824-9451-b1a51b23ed1b/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "model",
+    "note": ""
+   },
+   {
+    "act_name": "The Code on Social Security, 2020",
+    "act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+    "title": "Third Schedule",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/f49cacf8-10f5-46b2-a59a-139e6a716b9d/content",
+    "outcome": "not_read",
+    "entry_word": "",
+    "entries": 0,
+    "shown": [],
+    "chosen_by": "model",
+    "note": ""
+   }
+  ],
+  "picker": {
+   "offered": {
+    "The Industrial Relations Code, 2020": 126,
+    "The Indian Contract Act, 1872": 55,
+    "The Code on Wages, 2019": 69,
+    "The Code on Social Security, 2020": 59
+   },
+   "shortened": {
+    "The Indian Contract Act, 1872": 268,
+    "The Code on Social Security, 2020": 164
+   },
+   "picked": [
+    {
+     "pick_id": "A1-S1-8",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "First Schedule, item 8",
+     "question_ids": [
+      "Q1"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-50",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "50",
+     "question_ids": [
+      "Q2"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-28",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "28",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-2",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "2",
+     "question_ids": [
+      "Q4",
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-70",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "70",
+     "question_ids": [
+      "Q5",
+      "Q1"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-71",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "71",
+     "question_ids": [
+      "Q2",
+      "Q5"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A3-2",
+     "act_name": "The Code on Wages, 2019",
+     "section": "2",
+     "question_ids": [
+      "Q3"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-72",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "72",
+     "question_ids": [
+      "Q2"
+     ],
+     "level": "core"
+    },
+    {
+     "pick_id": "A1-75",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "75",
+     "question_ids": [
+      "Q2"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A1-38",
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "38",
+     "question_ids": [
+      "Q5"
+     ],
+     "level": "supporting"
+    }
+   ],
+   "added": [
+    {
+     "pick_id": "A2-200",
+     "act_name": "Indian Contract Act, 1872",
+     "section": "200",
+     "question_ids": [
+      "Q2",
+      "Q5"
+     ],
+     "level": "supporting"
+    },
+    {
+     "pick_id": "A3-20",
+     "act_name": "The Code on Wages, 2019",
+     "section": "20",
+     "question_ids": [
+      "Q1",
+      "Q3"
+     ],
+     "level": "supporting"
+    }
+   ],
+   "not_on_the_list": [],
+   "unread_acts": {
+    "Shops and Establishments Act (State specific)": "no central Act on India Code was matched to this name. This does not show that the Act does not exist or is not in force."
+   },
+   "replacements": [
+    {
+     "old_act": "Industrial Disputes Act, 1947",
+     "new_act": "The Industrial Relations Code, 2020",
+     "new_act_id": "AC_CEN_6_0_00038_2020-35_1764741523513",
+     "repeal_section": "104",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/bcfa0bfe-5934-4d69-a0b2-41027c666f51"
+    },
+    {
+     "old_act": "Payment of Gratuity Act, 1972",
+     "new_act": "The Code on Social Security, 2020",
+     "new_act_id": "AC_CEN_6_0_00036_202036_1623221080799",
+     "repeal_section": "164",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/523e52f6-e9ac-4f66-b175-487b2dac9894"
+    }
+   ],
+   "chosen_by": "model",
+   "problem": ""
+  }
+ },
+ "findings_diagnostics": [
+  {
+   "attempt": 1,
+   "outcome": "accepted",
+   "estimated_tokens": 4478,
+   "text_budget": 9395,
+   "evidence": [
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "First Schedule, item 8",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/0a2266a1-b029-42db-8950-5daf53584762",
+     "text_complete": true,
+     "origin": "section_picker",
+     "total_chars": 89,
+     "shown_chars": 89,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q1"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "50",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/24092f05-efee-4e30-98e7-9d5b40aeb819",
+     "text_complete": true,
+     "origin": "section_picker",
+     "total_chars": 1339,
+     "shown_chars": 1339,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [
+      "Q2"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "28",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/7f11d2aa-68f9-4355-828d-9fd608b803c8",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 822,
+     "shown_chars": 212,
+     "shown_units": [
+      "sub-section (1)"
+     ],
+     "omitted_units": [
+      "sub-section (2)"
+     ],
+     "selection_reason": "no part matched the plan's terms; shown from the start",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "2",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/cf835e2d-91e7-4eaa-88b7-204b299e4b18",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 20153,
+     "shown_chars": 2345,
+     "shown_units": [
+      "opening words",
+      "the definition of \"employee\"",
+      "the definition of \"worker\""
+     ],
+     "omitted_units": [
+      "42 other definitions"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the definition of \"employee\"; the definition of \"worker\"); terms matched in the text shown: employee, worker",
+     "question_ids": [
+      "Q3",
+      "Q4"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "70",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/6c1cac45-1cf0-4a1b-b01d-4f99bced04f0",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 860,
+     "shown_chars": 386,
+     "shown_units": [
+      "clause (a)",
+      "the opening and closing words of the operative text"
+     ],
+     "omitted_units": [
+      "clause (b)",
+      "clause (c)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text); terms matched in the text shown: notice, period, lieu, employer",
+     "question_ids": [
+      "Q1",
+      "Q5"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "71",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/496b35b2-14b4-4a2e-af2a-269324d0a352",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 441,
+     "shown_chars": 435,
+     "shown_units": [],
+     "omitted_units": [
+      "the rest of the text after the first 435 characters"
+     ],
+     "selection_reason": "the section is a single block too long for its share, so the first 435 of 441 characters are shown; terms matched in the text shown: industrial, employer",
+     "question_ids": [
+      "Q2",
+      "Q5"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Code on Wages, 2019",
+     "section": "2",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/75ad5772-b19f-4808-9f07-4a529c13177e",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 10968,
+     "shown_chars": 1749,
+     "shown_units": [
+      "opening words",
+      "the definition of \"employee\"",
+      "the definition of \"employer\""
+     ],
+     "omitted_units": [
+      "24 other definitions"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the definition of \"employee\"; the definition of \"employer\"); terms matched in the text shown: employee, employer",
+     "question_ids": [
+      "Q3"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "72",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f4ce38c5-be75-408a-afd8-fba65d9ea9fc",
+     "text_complete": true,
+     "origin": "section_picker",
+     "total_chars": 398,
+     "shown_chars": 398,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [],
+     "selection_reason": "the whole section fits",
+     "question_ids": [],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "75",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/197c01b8-c45e-47e6-ae59-5a940de3130a",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 3174,
+     "shown_chars": 436,
+     "shown_units": [],
+     "omitted_units": [
+      "sub-section (1)",
+      "sub-section (2)",
+      "sub-section (3)",
+      "the rest of sub-section (4) after its first 436 characters"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-section (4)); terms matched in the text shown: compensation",
+     "question_ids": [
+      "Q2"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Industrial Relations Code, 2020",
+     "section": "38",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/631f23d8-84c2-4918-abaa-402e1830213d",
+     "text_complete": false,
+     "origin": "section_picker",
+     "total_chars": 1406,
+     "shown_chars": 911,
+     "shown_units": [
+      "sub-section (1)",
+      "sub-section (2)"
+     ],
+     "omitted_units": [
+      "sub-section (3)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-sections (1), (2)); terms matched in the text shown: employer",
+     "question_ids": [
+      "Q5"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "Indian Contract Act, 1872",
+     "section": "200",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/f7ad0d18-274d-476d-b34c-6abfaff783e8",
+     "text_complete": false,
+     "origin": "word_match",
+     "total_chars": 742,
+     "shown_chars": 292,
+     "shown_units": [
+      "the operative text"
+     ],
+     "omitted_units": [
+      "Illustration (a)",
+      "Illustration (b)"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (the operative text); terms matched in the text shown: damage, terminat, terminating",
+     "question_ids": [
+      "Q2",
+      "Q5"
+     ],
+     "structure_known": true
+    },
+    {
+     "act_name": "The Code on Wages, 2019",
+     "section": "20",
+     "retrieval_status": "retrieved",
+     "source_url": "https://indiacode.gov.in/server/api/core/items/2286fcb6-f406-4e9c-903a-53759a6330f8",
+     "text_complete": false,
+     "origin": "word_match",
+     "total_chars": 1441,
+     "shown_chars": 803,
+     "shown_units": [],
+     "omitted_units": [
+      "sub-section (1)",
+      "the rest of sub-section (2) after its first 803 characters"
+     ],
+     "selection_reason": "parts matching the plan's terms were chosen first (sub-section (2)); terms matched in the text shown: notice, period, requir, employment, contract",
+     "question_ids": [
+      "Q1",
+      "Q3"
+     ],
+     "structure_known": true
+    }
+   ],
+   "corrections_sent": [],
+   "feedback": [],
+   "rejected_output": null,
+   "calls": [
+    {
+     "step": "research_plan",
+     "outcome": "rate_limited",
+     "reused": false,
+     "spaced_seconds": 33.4,
+     "status_code": 429,
+     "waited_seconds": 12.0,
+     "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 2632, Requested 6732. Please try again in 10.23s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+     "step": "research_plan",
+     "outcome": "ok",
+     "reused": false,
+     "spaced_seconds": 0.0,
+     "status_code": null,
+     "waited_seconds": 0.0,
+     "error": null
+    }
+   ],
+   "error": null
+  }
+ ],
+ "findings": {
+  "original_query": "My employer terminated my employment without prior notice or an explanation. What legal rights and remedies might apply under Indian law?",
+  "question_results": [
+   {
+    "question_id": "Q1",
+    "question": "What statutory notice period or payment in lieu of notice is required under Indian law for termination of an employee?",
+    "related_issue_ids": [
+     "I1",
+     "I5"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "A worker who has been in continuous service for at least one year must be given one month's written notice indicating the reasons for retrenchment, or be paid wages in lieu of that notice.",
+      "act_name": "The Industrial Relations Code, 2020",
+      "section": "70",
+      "supporting_excerpt": "(a) the worker has been given one month's notice in writing indicating the reasons for retrenchment and the period of notice has expired, or the worker has been paid in lieu of such notice, wages for the period of the notice;",
+      "further_passages": [],
+      "evidence_ids": [
+       "E9"
+      ],
+      "source_part": "clause (a)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/6c1cac45-1cf0-4a1b-b01d-4f99bced04f0",
+      "conditions": [
+       "worker has continuous service of not less than one year (E8)",
+       "notice must be in writing and indicate reasons (E9)",
+       "or payment of wages for the notice period in lieu (E9)"
+      ],
+      "notes": []
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": []
+   },
+   {
+    "question_id": "Q2",
+    "question": "What remedies (reinstatement, compensation, damages) are available to an employee terminated without notice under the Industrial Disputes Act and related statutes?",
+    "related_issue_ids": [
+     "I2",
+     "I5"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "If a tribunal is satisfied that a dismissal or termination was not justified, it may set aside the order and direct reinstatement of the worker, or grant any other relief including compensation.",
+      "act_name": "The Industrial Relations Code, 2020",
+      "section": "50",
+      "supporting_excerpt": "(1) Where the application under sub-section (6) of section 53 relating to an industrial dispute involving discharge or dismissal or otherwise termination of a worker has been made to a Tribunal or has been referred to a National Industrial Tribunal for adjudication, and, in the course of adjudication proceedings, the Tribunal or National Industrial Tribunal, as the case may be, is satisfied that the order of discharge or dismissal or otherwise termination was not justified, it may, by its award, set aside the order of discharge or dismissal or termination and direct reinstatement of the worker on such terms and conditions, if any, as it thinks fit, or give such other relief to the worker including the award of any lesser punishment in lieu of discharge or dismissal or otherwise termination, as the circumstances of the case may require.",
+      "further_passages": [],
+      "evidence_ids": [
+       "E2"
+      ],
+      "source_part": "sub-section (1)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/24092f05-efee-4e30-98e7-9d5b40aeb819",
+      "conditions": [
+       "application under section 53(6) relating to discharge or dismissal has been made (E2)",
+       "tribunal is satisfied the order was not justified (E2)"
+      ],
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "remedy_not_in_passage",
+        "message": "The statement speaks of compensation, which the cited text does not mention."
+       }
+      ]
+     },
+     {
+      "statement": "During the pendency of the dispute, the tribunal may grant interim relief to the worker, relying only on the material on record.",
+      "act_name": "The Industrial Relations Code, 2020",
+      "section": "50",
+      "supporting_excerpt": "(2) A Tribunal or National Industrial Tribunal, as the case may be, may, in the interest of justice, grant such interim relief to the worker referred to in sub-section (1) during the pendency of the industrial dispute as the circumstances of the case may require: Provided that in any proceeding under this subsection the Tribunal or National Industrial Tribunal, as the case may be, shall rely only on the materials on record and shall not take any fresh evidence in relation to the matter.",
+      "further_passages": [],
+      "evidence_ids": [
+       "E3"
+      ],
+      "source_part": "sub-section (2)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/24092f05-efee-4e30-98e7-9d5b40aeb819",
+      "conditions": [
+       "interim relief is in the interest of justice (E3)",
+       "tribunal may rely only on materials on record and cannot take fresh evidence (E3)"
+      ],
+      "notes": []
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "case_law_not_searched",
+      "message": "The plan expects this question to need court decisions, which were not searched."
+     }
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "question": "Which Indian statutes govern termination and notice requirements for the employee's type of employment (factory vs. shop vs. contract)?",
+    "related_issue_ids": [
+     "I3"
+    ],
+    "status": "partially_answered",
+    "findings": [
+     {
+      "statement": "The Industrial Relations Code, 2020 applies to every industrial establishment employing three hundred or more workers.",
+      "act_name": "The Industrial Relations Code, 2020",
+      "section": "28",
+      "supporting_excerpt": "(1) The provisions of this Chapter shall apply to every industrial establishment wherein three hundred or more than three hundred workers, are employed, or were employed on any day of the preceding twelve months.",
+      "further_passages": [],
+      "evidence_ids": [
+       "E4"
+      ],
+      "source_part": "sub-section (1)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/7f11d2aa-68f9-4355-828d-9fd608b803c8",
+      "conditions": [
+       "establishment employs 300 or more workers (E4)"
+      ],
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "number_not_in_passage",
+        "message": "The statement uses 300, which the cited text does not contain."
+       }
+      ]
+     },
+     {
+      "statement": "The Code defines \"employee\" and \"worker\" and includes persons employed in factories, with the factory occupier treated as the employer.",
+      "act_name": "The Industrial Relations Code, 2020",
+      "section": "2",
+      "supporting_excerpt": "(l) \"employee\" means any person (other than an apprentice engaged under the Apprentices Act, 1961) (52 of 1961) employed by an industrial establishment to do any skilled, semi-skilled or unskilled, manual, operational, supervisory, managerial, administrative, technical or clerical work for hire or reward, whether the terms of employment be express or implied, and also includes a person declared to be an employee by the appropriate Government, but does not include any member of the Armed Forces of the Union;",
+      "further_passages": [
+       {
+        "evidence_id": "E7",
+        "act_name": "The Industrial Relations Code, 2020",
+        "section": "2",
+        "part": "the definition of \"worker\"",
+        "text": "(zr) \"worker\" means any person (except an apprentice as defined under clause (aa) of section 2 of the Apprentices Act, 1961) (52 of 1961) employed in any industry to do any manual, unskilled, skilled, technical, operational, clerical or supervisory work for hire or reward, whether the terms of employment be express or implied, and includes working journalists as defined in clause (f) of section 2 of the Working Journalists and other Newspaper Employees (Conditions of Service) and Miscellaneous Provisions Act, 195 (45 of 1955) 5 and sales promotion employees as defined in clause (d) of section 2 of the Sales Promotion Employees (Conditions of Service) Act, 1976 (11 of 1976), and for the purposes of any proceeding under this Code in relation to an industrial dispute, includes any such person who has been dismissed, discharged or retrenched or otherwise terminated in connection with, or as a consequence of, that dispute, or whose dismissal, discharge or retrenchment has led to that dispute, but does not include any such person---\n(i) who is subject to the Air Force Act, 1950 (45 of 1950), or the Army Act, 1950 (46 of 1950), or the Navy Act, 1957 (62 of 1957); or\n(ii) who is employed in the police service or as an officer or other employee of a prison; or\n(iii) who is employed mainly in a managerial or administrative capacity; or\n(iv) who is employed in a supervisory capacity drawing wages exceeding eighteen thousand rupees per month or an amount as may be notified by the Central Government from time to time:\nProvided that for the purposes of Chapter III, \"worker\"---\n(a) means all persons employed in trade or industry; and\n(b) includes the worker as defined in clause (m) of section 2 of the Unorganised Workers' Social Security Act, 2008 (33 of 2008)."
+       },
+       {
+        "evidence_id": "E13",
+        "act_name": "The Code on Wages, 2019",
+        "section": "2",
+        "part": "the definition of \"employer\"",
+        "text": "(l) \"employer\" means a person who employs, whether directly or through any person, or on his behalf or on behalf of any person, one or more employees in his establishment and where the establishment is carried on by any department of the Central Government or the State Government, the authority specified, by the head of such department, in this behalf or where no authority, is so specified the head of the department and in relation to an establishment carried on by a local authority, the chief executive of that authority, and includes,--\n(i) in relation to an establishment which is a factory, the occupier of the factory as defined in clause (n) of section 2 of the Factories Act, 1948 (63 of 1948) and, where a person has been named as a manager of the factory under clause (f) of sub-section (1) of section 7 of the said Act, the person so named;\n(ii) in relation to any other establishment, the person who, or the authority which, has ultimate control over the affairs of the establishment and where the said affairs is entrusted to a manager or managing director, such manager or managing director;\n(iii) contractor; and\n(iv) legal representative of a deceased employer;"
+       }
+      ],
+      "evidence_ids": [
+       "E6",
+       "E7",
+       "E13"
+      ],
+      "source_part": "the definition of \"employee\"",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/cf835e2d-91e7-4eaa-88b7-204b299e4b18",
+      "conditions": [
+       "definition of employee excludes apprentices and armed forces (E6)",
+       "definition of worker excludes certain categories and includes factory workers (E7)",
+       "employer includes factory occupier as per Factories Act (E13)"
+      ],
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "left_to_rules",
+        "message": "The cited text leaves a detail to rules or a notification, which were not retrieved."
+       },
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "condition_not_mentioned",
+        "message": "The cited text has a condition that the finding does not mention: \"subject to the Air Force Act\"."
+       },
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "condition_not_mentioned",
+        "message": "The cited text has a condition that the finding does not mention: \"Provided that for the purposes of Chapter III, \"worker\"---\"."
+       }
+      ]
+     },
+     {
+      "statement": "The Code on Wages, 2019 also defines \"employee\" for wage matters.",
+      "act_name": "The Code on Wages, 2019",
+      "section": "2",
+      "supporting_excerpt": "(k) \"employee\" means, any person (other than an apprentice engaged under the Apprentices Act, 1961 (52 of 1961)), employed on wages by an establishment to do any skilled, semi-skilled or unskilled, manual, operational, supervisory, managerial, administrative, technical or clerical work for hire or reward, whether the terms of employment be express or implied, and also includes a person declared to be an employee by the appropriate Government, but does not include any member of the Armed Forces of the Union;",
+      "further_passages": [],
+      "evidence_ids": [
+       "E12"
+      ],
+      "source_part": "the definition of \"employee\"",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/75ad5772-b19f-4808-9f07-4a529c13177e",
+      "conditions": [
+       "definition applies to persons employed on wages (E12)"
+      ],
+      "notes": [
+       {
+        "layer": "reasoning",
+        "outcome": "WARNING",
+        "code": "number_not_in_passage",
+        "message": "The statement uses 2019, which the cited text does not contain."
+       }
+      ]
+     }
+    ],
+    "unanswered_reason": "Specific statutes governing termination in shops, establishments under State Shops and Establishments Acts, and contract workers are not retrieved. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "not_in_text_shown",
+    "notes": []
+   },
+   {
+    "question_id": "Q4",
+    "question": "Does the employee qualify as a \"workman\" under Section 2(oo) of the Industrial Disputes Act, 1947, and what implications does that have?",
+    "related_issue_ids": [
+     "I4"
+    ],
+    "status": "unanswered",
+    "findings": [],
+    "unanswered_reason": "The definition of \"workman\" under Section 2(oo) of the Industrial Disputes Act and its implications are not present in the retrieved passages. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "not_in_text_shown",
+    "notes": []
+   },
+   {
+    "question_id": "Q5",
+    "question": "What procedural safeguards (notice, hearing, prior approval) must an employer observe before terminating a workman?",
+    "related_issue_ids": [
+     "I5"
+    ],
+    "status": "answered",
+    "findings": [
+     {
+      "statement": "Before retrenching a worker, the employer must give one month's written notice indicating reasons, or pay wages in lieu of that notice.",
+      "act_name": "The Industrial Relations Code, 2020",
+      "section": "70",
+      "supporting_excerpt": "(a) the worker has been given one month's notice in writing indicating the reasons for retrenchment and the period of notice has expired, or the worker has been paid in lieu of such notice, wages for the period of the notice;",
+      "further_passages": [],
+      "evidence_ids": [
+       "E9"
+      ],
+      "source_part": "clause (a)",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/6c1cac45-1cf0-4a1b-b01d-4f99bced04f0",
+      "conditions": [
+       "worker has continuous service of at least one year (E8)",
+       "notice must be in writing and specify reasons (E9)",
+       "or payment of wages for the notice period (E9)"
+      ],
+      "notes": []
+     },
+     {
+      "statement": "Retraining may not be effected unless the worker has received the notice or payment in lieu as required.",
+      "act_name": "The Industrial Relations Code, 2020",
+      "section": "70",
+      "supporting_excerpt": "No worker employed in any industry who has been in continuous service for not less than one year under an employer shall be retrenched by that employer until---",
+      "further_passages": [],
+      "evidence_ids": [
+       "E8"
+      ],
+      "source_part": "opening words of the operative text",
+      "source_url": "https://indiacode.gov.in/server/api/core/items/6c1cac45-1cf0-4a1b-b01d-4f99bced04f0",
+      "conditions": [
+       "worker employed continuously for not less than one year (E8)"
+      ],
+      "notes": []
+     }
+    ],
+    "unanswered_reason": null,
+    "gap_type": "none",
+    "notes": [
+     {
+      "layer": "reasoning",
+      "outcome": "WARNING",
+      "code": "case_law_not_searched",
+      "message": "The plan expects this question to need court decisions, which were not searched."
+     }
+    ]
+   },
+   {
+    "question_id": "Q6",
+    "question": "What are the limitation periods for filing a claim for wrongful termination in Indian labour courts or tribunals?",
+    "related_issue_ids": [
+     "I6"
+    ],
+    "status": "unanswered",
+    "findings": [],
+    "unanswered_reason": "The limitation periods for filing wrongful termination claims in labour courts or tribunals are not provided in the retrieved passages. This describes the text reviewed only. It does not mean that no such right or rule exists.",
+    "gap_type": "not_in_text_shown",
+    "notes": []
+   }
+  ],
+  "provisions": [
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "First Schedule, item 8",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/0a2266a1-b029-42db-8950-5daf53584762",
+    "section_title": "THE FIRST SCHEDULE [See sections 2 (zj), 30 (1), (6) and 101 (1)] MATTERS TO BE PROVIDED IN STANDING ORDERS UNDER THIS CODE",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Read from the text India Code holds for this Schedule (11 entries).",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "50",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/24092f05-efee-4e30-98e7-9d5b40aeb819",
+    "section_title": "Powers of Tribunal and National Industrial Tribunal to give appropriate relief in case of discharge or dismissal of worker.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 50 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "28",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/7f11d2aa-68f9-4355-828d-9fd608b803c8",
+    "section_title": "Application of this Chapter.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 28 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "sub-section (1)"
+    ],
+    "omitted_units": [
+     "sub-section (2)"
+    ],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "2",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/cf835e2d-91e7-4eaa-88b7-204b299e4b18",
+    "section_title": "Definitions.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 2 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "opening words",
+     "the definition of \"employee\"",
+     "the definition of \"worker\""
+    ],
+    "omitted_units": [
+     "42 other definitions"
+    ],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "70",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/6c1cac45-1cf0-4a1b-b01d-4f99bced04f0",
+    "section_title": "Conditions precedent to retrenchment of workers.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 70 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "clause (a)",
+     "the opening and closing words of the operative text"
+    ],
+    "omitted_units": [
+     "clause (b)",
+     "clause (c)"
+    ],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "71",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/496b35b2-14b4-4a2e-af2a-269324d0a352",
+    "section_title": "Procedure for retrenchment.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 71 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [],
+    "omitted_units": [
+     "the rest of the text after the first 435 characters"
+    ],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "The Code on Wages, 2019",
+    "section": "2",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/75ad5772-b19f-4808-9f07-4a529c13177e",
+    "section_title": "Definitions.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 2 from India Code, read on 28 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "opening words",
+     "the definition of \"employee\"",
+     "the definition of \"employer\""
+    ],
+    "omitted_units": [
+     "24 other definitions"
+    ],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "72",
+    "retrieval_status": "retrieved",
+    "text_complete": true,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/f4ce38c5-be75-408a-afd8-fba65d9ea9fc",
+    "section_title": "Re-employment of retrenched worker.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 72 from India Code, read on 26 December 2026.",
+    "coverage": "complete",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "75",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/197c01b8-c45e-47e6-ae59-5a940de3130a",
+    "section_title": "Compensation to workers in case of closing down of undertakings.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 75 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [],
+    "omitted_units": [
+     "sub-section (1)",
+     "sub-section (2)",
+     "sub-section (3)",
+     "the rest of sub-section (4) after its first 436 characters"
+    ],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "The Industrial Relations Code, 2020",
+    "section": "38",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/631f23d8-84c2-4918-abaa-402e1830213d",
+    "section_title": "Time limit for completing disciplinary proceedings and liability to pay subsistence allowance.",
+    "from_plan": false,
+    "origin": "section_picker",
+    "note": "Section 38 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "sub-section (1)",
+     "sub-section (2)"
+    ],
+    "omitted_units": [
+     "sub-section (3)"
+    ],
+    "footnotes": [],
+    "provenance": "Chosen by the model from the Act's own list of sections."
+   },
+   {
+    "act_name": "Indian Contract Act, 1872",
+    "section": "200",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/f7ad0d18-274d-476d-b34c-6abfaff783e8",
+    "section_title": "Ratification of unauthorized act cannot injure third person.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 200 from India Code, read on 26 December 2026.",
+    "coverage": "partial",
+    "shown_units": [
+     "the operative text"
+    ],
+    "omitted_units": [
+     "Illustration (a)",
+     "Illustration (b)"
+    ],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "The Code on Wages, 2019",
+    "section": "20",
+    "retrieval_status": "retrieved",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": "https://indiacode.gov.in/server/api/core/items/2286fcb6-f406-4e9c-903a-53759a6330f8",
+    "section_title": "Deductions for absence from duty.",
+    "from_plan": false,
+    "origin": "word_match",
+    "note": "Section 20 from India Code, read on 28 December 2026.",
+    "coverage": "partial",
+    "shown_units": [],
+    "omitted_units": [
+     "sub-section (1)",
+     "the rest of sub-section (2) after its first 803 characters"
+    ],
+    "footnotes": [],
+    "provenance": "Taken from the Act's own list of sections because it shares words with the question."
+   },
+   {
+    "act_name": "Shops and Establishments Act (State specific)",
+    "section": "none given",
+    "retrieval_status": "not_attempted",
+    "text_complete": false,
+    "verification_status": "unverified",
+    "source_url": null,
+    "section_title": null,
+    "from_plan": true,
+    "origin": "plan_lead",
+    "note": "Not looked up: no central Act on India Code was matched to this name. This does not show that the Act does not exist or is not in force..",
+    "coverage": "not_attempted",
+    "shown_units": [],
+    "omitted_units": [],
+    "footnotes": [],
+    "provenance": "An Act named in the research plan without a section number."
+   }
+  ],
+  "limitations": [
+   "The statutory text comes from India Code and is not legally verified. Whether it is currently in force, and whether it applies to the user's facts, is not established.",
+   "Automatic checks confirm that every quoted passage is official text that was retrieved. They cannot confirm that a statement interprets it correctly. A lawyer should check each statement against its passage.",
+   "Facts not given that could change the answer: Length of service and date of termination. | Whether the employee is classified as a \"workman\" under the Industrial Disputes Act. | Existence of a written employment contract and its notice clause. | State in which the employment was based (relevant for State Shops & Establishments Acts). | Whether any internal grievance or disciplinary procedure was followed.",
+   "Industrial Disputes Act, 1947 was not matched to a central Act on India Code. It is named as repealed by The Industrial Relations Code, 2020, s. 104 (https://indiacode.gov.in/server/api/core/items/bcfa0bfe-5934-4d69-a0b2-41027c666f51). The newer Act was searched instead. The old Act may still govern events before the change; that was not checked.",
+   "Payment of Gratuity Act, 1972 was not matched to a central Act on India Code. It is named as repealed by The Code on Social Security, 2020, s. 164 (https://indiacode.gov.in/server/api/core/items/523e52f6-e9ac-4f66-b175-487b2dac9894). The newer Act was searched instead. The old Act may still govern events before the change; that was not checked.",
+   "Shops and Establishments Act (State specific) was not read: no central Act on India Code was matched to this name. This does not show that the Act does not exist or is not in force.",
+   "The Indian Contract Act, 1872 has 268 sections. Only the 55 that seem closest to the question were considered. Another one may matter.",
+   "The Code on Social Security, 2020 has 164 sections. Only the 59 that seem closest to the question were considered. Another one may matter.",
+   "No section was chosen from the list of sections of: The Code on Social Security, 2020.",
+   "The Industrial Relations Code, 2020: THE FIRST SCHEDULE has 11 items. Only item 8 was shown, chosen by the model. Another may fit the facts better: https://indiacode.gov.in/server/api/core/bitstreams/1fd65e1f-614f-4573-973a-262eb7f41390/content",
+   "The Industrial Relations Code, 2020: THE THIRD SCHEDULE has 11 items. None was chosen as relevant, so none was shown. It may still matter: https://indiacode.gov.in/server/api/core/bitstreams/4fd69ce4-d355-45b2-8c5c-0583b9e609ca/content",
+   "The Code on Social Security, 2020: Seventh Schedule has 9 items. None was chosen as relevant, so none was shown. It may still matter: https://indiacode.gov.in/server/api/core/bitstreams/67820946-0c25-4529-b418-1e22d4c2cf2d/content",
+   "The Industrial Relations Code, 2020: not read, because the layout could not be split safely into entries. It may matter: THE SECOND SCHEDULE (https://indiacode.gov.in/server/api/core/bitstreams/97df5660-e83f-4169-b9b4-0905762755ce/content)",
+   "The Code on Social Security, 2020: not read, because the layout could not be split safely into entries. It may matter: Fifth Schedule (https://indiacode.gov.in/server/api/core/bitstreams/8aa308fc-03aa-42b7-a82d-d34f33a78f36/content); First Schedule (https://indiacode.gov.in/server/api/core/bitstreams/0943f451-2890-4d48-aa3c-e668c649e7fe/content); Fourth Schedule (https://indiacode.gov.in/server/api/core/bitstreams/b511f0ea-936d-4f9e-a008-02771e9f7a64/content); Second Schedule (https://indiacode.gov.in/server/api/core/bitstreams/be23c529-b7d0-4881-84e6-ddcf992b080f/content); Sixth Schedule (https://indiacode.gov.in/server/api/core/bitstreams/76fa8c91-2af9-4824-9451-b1a51b23ed1b/content); Third Schedule (https://indiacode.gov.in/server/api/core/bitstreams/f49cacf8-10f5-46b2-a59a-139e6a716b9d/content)",
+   "Only part of a section was reviewed. Not reviewed: The Industrial Relations Code, 2020, s. 28: sub-section (2).",
+   "Only part of a section was reviewed. Not reviewed: The Industrial Relations Code, 2020, s. 2: 42 other definitions.",
+   "Only part of a section was reviewed. Not reviewed: The Industrial Relations Code, 2020, s. 70: clauses (b), (c).",
+   "Only part of a section was reviewed. Not reviewed: The Industrial Relations Code, 2020, s. 71: the rest of the text after the first 435 characters.",
+   "Only part of a section was reviewed. Not reviewed: The Code on Wages, 2019, s. 2: 24 other definitions.",
+   "Only part of a section was reviewed. Not reviewed: The Industrial Relations Code, 2020, s. 75: sub-sections (1)-(3); the rest of sub-section (4) after its first 436 characters.",
+   "Only part of a section was reviewed. Not reviewed: The Industrial Relations Code, 2020, s. 38: sub-section (3).",
+   "Only part of a section was reviewed. Not reviewed: Indian Contract Act, 1872, s. 200: Illustrations (a), (b).",
+   "Only part of a section was reviewed. Not reviewed: The Code on Wages, 2019, s. 20: sub-section (1); the rest of sub-section (2) after its first 803 characters."
+  ],
+  "outcome": "WARNING",
+  "withheld": []
+ },
+ "status": "completed",
+ "failed_step": null,
+ "error": null,
+ "failure": null,
+ "statute_lookups": 11
+}

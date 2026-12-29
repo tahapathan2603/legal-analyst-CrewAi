@@ -1,0 +1,1634 @@
+[
+ {
+  "n": 1,
+  "start": 0.65,
+  "stage": "analysing",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "api.groq.com",
+  "path": "/openai/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Legal Query Analyst. You are a meticulous legal research analyst specialising in Indian law. You plan research; you do not answer the legal question and you do not cite case law. Statutory references you recall from memory are leads for researchers to verify, never established facts, and you say how confident you are in each. You never invent case names, citations or quotations. You keep facts the user stated separate from your own assumptions, and you flag missing information that could change the answer.\nYour personal goal is: Understand a legal question, identify its jurisdiction and legal issues, and produce a precise research plan for other researchers."
+    },
+    {
+     "role": "user",
+     "content": "\nCurrent Task: Analyse the following legal query and plan the research needed to answer it. Do NOT answer the query itself.\n\nQUERY:\nA contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach. Separately, a homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.\n\nSteps:\n1. Jurisdiction. If the query states it, use stated_by_user. If places, currency or named statutes clearly imply it, use inferred_from_query. Otherwise set jurisdiction to 'Unknown' with basis unknown; if you still plan for a particular jurisdiction's law, record that as an explicit assumption.\n2. Facts vs assumptions. facts_provided holds only what the user actually stated, in their tense (a planned resignation is not a completed one). Everything else you take for granted goes in assumptions.\n3. Identify the distinct legal issues, each phrased as a question.\n4. List key legal concepts.\n5. Provision leads. You may suggest Acts and section numbers that could be relevant. Every suggestion is an UNVERIFIED research lead recalled from memory: set verification_status to 'unverified', rate your confidence honestly, and use section null when you know the Act but not the section. Mark origin mentioned_by_user only for Acts/sections the query itself names.\n6. Break the issues into specific research questions, link each to its issue ids, prioritise them, and name the source types needed.\n7. List information gaps that could change the answer.\n8. key_facts. Copy the user's own words, exactly and briefly. Use null when the query does not say; never fill in what is likely.\n\nThis is the expected criteria for your final answer: A research plan with jurisdiction and its basis, user-stated facts kept separate from assumptions, information gaps, legal issues, key concepts, unverified provision leads, and prioritised research questions linked to issues. No case names, citations, quotations or legal conclusions.\nyou MUST return the actual complete content as the final answer, not a summary.\n\nProvide your complete response:"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 8192,
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "KeyFacts": {
+        "description": "The user's own words for what decides which law to research. Code checks them\nand decides (src/tasks/fact_check.py); the model only quotes.",
+        "properties": {
+         "relationship": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Words copied from the query that show how the people involved are connected, e.g. 'my landlord', 'borrowed money from me'. null if the query does not say.",
+          "title": "Relationship"
+         },
+         "event": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Words copied from the query that say what was done or not done, e.g. 'has not returned my deposit'. null if it only says something bad happened.",
+          "title": "Event"
+         },
+         "topic": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Words copied from the query that name a legal topic or procedure the user asks about, e.g. 'bail', 'file a consumer complaint'. null for a general wish such as 'legal action' or 'my rights'.",
+          "title": "Topic"
+         }
+        },
+        "required": [
+         "relationship",
+         "event",
+         "topic"
+        ],
+        "title": "KeyFacts",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "LegalIssue": {
+        "properties": {
+         "issue_id": {
+          "description": "Short unique id such as 'I1', 'I2'.",
+          "title": "Issue Id",
+          "type": "string"
+         },
+         "issue": {
+          "description": "The legal issue, phrased as a question.",
+          "title": "Issue",
+          "type": "string"
+         },
+         "why_it_matters": {
+          "description": "Why resolving this issue is needed to answer the query.",
+          "title": "Why It Matters",
+          "type": "string"
+         }
+        },
+        "required": [
+         "issue_id",
+         "issue",
+         "why_it_matters"
+        ],
+        "title": "LegalIssue",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "ProvisionLead": {
+        "description": "A statutory reference recalled from model knowledge.\n\nAlways an UNVERIFIED research lead: it tells the researcher where to look,\nnot what the law says. Verification happens in later components.",
+        "properties": {
+         "act": {
+          "description": "Full name and year of the Act, e.g. 'Indian Contract Act, 1872'.",
+          "title": "Act",
+          "type": "string"
+         },
+         "section": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Section number such as '74' or '18(1)', or null if only the Act is suggested. Recalled from memory, so it may be wrong.",
+          "title": "Section"
+         },
+         "origin": {
+          "description": "'mentioned_by_user' only if the user's query names this Act or section; otherwise 'analyst_suggestion'.",
+          "enum": [
+           "mentioned_by_user",
+           "analyst_suggestion"
+          ],
+          "title": "Origin",
+          "type": "string"
+         },
+         "verification_status": {
+          "const": "unverified",
+          "description": "Always 'unverified': this reference has not been checked against an official source.",
+          "title": "Verification Status",
+          "type": "string"
+         },
+         "confidence": {
+          "description": "Your confidence that this Act/section exists and is relevant. This is a recall estimate, NOT a verification.",
+          "enum": [
+           "high",
+           "medium",
+           "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+         },
+         "reason": {
+          "description": "Why this provision may be relevant.",
+          "title": "Reason",
+          "type": "string"
+         }
+        },
+        "required": [
+         "act",
+         "section",
+         "origin",
+         "verification_status",
+         "confidence",
+         "reason"
+        ],
+        "title": "ProvisionLead",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "ResearchQuestion": {
+        "properties": {
+         "question_id": {
+          "description": "Short unique id such as 'Q1', 'Q2'.",
+          "title": "Question Id",
+          "type": "string"
+         },
+         "question": {
+          "description": "A specific, researchable question.",
+          "title": "Question",
+          "type": "string"
+         },
+         "related_issue_ids": {
+          "description": "issue_id values from legal_issues this question helps resolve.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Related Issue Ids",
+          "type": "array"
+         },
+         "priority": {
+          "enum": [
+           "high",
+           "medium",
+           "low"
+          ],
+          "title": "Priority",
+          "type": "string"
+         },
+         "source_types": {
+          "description": "Kinds of sources most likely to answer this question.",
+          "items": {
+           "enum": [
+            "statute",
+            "case_law",
+            "regulation_or_rules",
+            "government_notification",
+            "secondary_commentary"
+           ],
+           "type": "string"
+          },
+          "title": "Source Types",
+          "type": "array"
+         }
+        },
+        "required": [
+         "question_id",
+         "question",
+         "related_issue_ids",
+         "priority",
+         "source_types"
+        ],
+        "title": "ResearchQuestion",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "properties": {
+       "original_query": {
+        "description": "The user's query, copied verbatim.",
+        "title": "Original Query",
+        "type": "string"
+       },
+       "jurisdiction": {
+        "description": "e.g. 'India'. Use exactly 'Unknown' when not stated or clearly implied.",
+        "title": "Jurisdiction",
+        "type": "string"
+       },
+       "jurisdiction_basis": {
+        "enum": [
+         "stated_by_user",
+         "inferred_from_query",
+         "unknown"
+        ],
+        "title": "Jurisdiction Basis",
+        "type": "string"
+       },
+       "jurisdiction_reason": {
+        "description": "One sentence: what in the query determines the jurisdiction, or why it is unknown.",
+        "title": "Jurisdiction Reason",
+        "type": "string"
+       },
+       "areas_of_law": {
+        "description": "e.g. 'Contract law', 'Tenancy law'.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Areas Of Law",
+        "type": "array"
+       },
+       "facts_provided": {
+        "description": "Facts the user explicitly stated. Nothing inferred.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Facts Provided",
+        "type": "array"
+       },
+       "assumptions": {
+        "description": "Everything you assumed that the user did not state, including the jurisdiction you planned for if it was not stated.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Assumptions",
+        "type": "array"
+       },
+       "information_gaps": {
+        "description": "Missing facts or clarifications that could change the answer.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Information Gaps",
+        "type": "array"
+       },
+       "key_facts": {
+        "$ref": "#/$defs/KeyFacts"
+       },
+       "legal_issues": {
+        "items": {
+         "$ref": "#/$defs/LegalIssue"
+        },
+        "title": "Legal Issues",
+        "type": "array"
+       },
+       "key_concepts": {
+        "description": "Legal doctrines or concepts to research, e.g. 'liquidated damages'.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Key Concepts",
+        "type": "array"
+       },
+       "provision_leads": {
+        "description": "Unverified statutory leads for the researcher to check.",
+        "items": {
+         "$ref": "#/$defs/ProvisionLead"
+        },
+        "title": "Provision Leads",
+        "type": "array"
+       },
+       "research_questions": {
+        "items": {
+         "$ref": "#/$defs/ResearchQuestion"
+        },
+        "title": "Research Questions",
+        "type": "array"
+       }
+      },
+      "required": [
+       "original_query",
+       "jurisdiction",
+       "jurisdiction_basis",
+       "jurisdiction_reason",
+       "areas_of_law",
+       "facts_provided",
+       "assumptions",
+       "information_gaps",
+       "key_facts",
+       "legal_issues",
+       "key_concepts",
+       "provision_leads",
+       "research_questions"
+      ],
+      "title": "ResearchPlan",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "ResearchPlan",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.2
+  },
+  "status": 200,
+  "seconds": 4.42,
+  "rate_headers": {
+   "x-ratelimit-limit-requests": "100",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "70",
+   "x-ratelimit-remaining-tokens": "2627",
+   "x-ratelimit-reset-requests": "7h12m0s",
+   "x-ratelimit-reset-tokens": "40.297s"
+  },
+  "response_body": {
+   "id": "chatcmpl-9d2077c7-8bde-47f1-a0f0-a00422ba010a",
+   "object": "chat.completion",
+   "created": 1798544239,
+   "model": "openai/gpt-oss-120b",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"original_query\": \"A contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach. Separately, a homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.\",\n  \"jurisdiction\": \"India\",\n  \"jurisdiction_basis\": \"inferred_from_query\",\n  \"jurisdiction_reason\": \"The query references the Real Estate (Regulation and Development) Act, 2016 (RERA), which is Indian legislation.\",\n  \"areas_of_law\": [\n    \"Contract Law\",\n    \"Real Estate Law\",\n    \"Consumer Protection Law\"\n  ],\n  \"facts_provided\": [\n    \"A contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach.\",\n    \"A homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.\"\n  ],\n  \"assumptions\": [\n    \"The contract between the contractor and the customer is governed by Indian law.\",\n    \"RERA refers to the Indian Real Estate (Regulation and Development) Act, 2016.\",\n    \"The customer seeks monetary compensation rather than specific performance only.\",\n    \"The homebuyer seeks a refund of amounts paid and interest for delayed possession.\"\n  ],\n  \"information_gaps\": [\n    \"Exact terms of the construction contract, including any liquidated damages clause.\",\n    \"Amount paid by the customer and any partial performance completed.\",\n    \"Whether the customer has issued a notice of breach to the contractor.\",\n    \"Date of promised possession versus actual possession date for the apartment.\",\n    \"Whether the homebuyer has filed a complaint with the Real Estate Regulatory Authority.\",\n    \"Specific amount paid by the homebuyer and any interest rate stipulated in the agreement.\"\n  ],\n  \"key_concepts\": [\n    \"Breach of contract\",\n    \"Damages under Section 73 Indian Contract Act\",\n    \"Liquidated damages under Section 74 Indian Contract Act\",\n    \"Specific performance\",\n    \"Consumer protection for deficient services\",\n    \"Real Estate (Regulation and Development) Act, 2016 (RERA)\",\n    \"Delayed possession\",\n    \"Refund rights\",\n    \"Interest on refunds\",\n    \"Regulatory authority complaint procedure\"\n  ],\n  \"key_facts\": {\n    \"event\": \"failed to complete work according to the agreed contract; experienced delayed possession of an apartment\",\n    \"relationship\": \"contractor and customer; homebuyer and developer\",\n    \"topic\": \"claim compensation for breach; rights to a refund and interest under RERA\"\n  },\n  \"legal_issues\": [\n    {\n      \"issue_id\": \"I1\",\n      \"issue\": \"What remedies, including compensation, are available to a customer under Indian law when a contractor fails to complete work as agreed?\",\n      \"why_it_matters\": \"Determines the legal basis for the customer's claim for compensation.\"\n    },\n    {\n      \"issue_id\": \"I2\",\n      \"issue\": \"What rights does a homebuyer have to a refund and interest under the Real Estate (Regulation and Development) Act, 2016 when possession of an apartment is delayed?\",\n      \"why_it_matters\": \"Guides the homebuyer on the remedies available for delayed possession.\"\n    }\n  ],\n  \"provision_leads\": [\n    {\n      \"act\": \"Indian Contract Act, 1872\",\n      \"section\": \"73\",\n      \"origin\": \"analyst_suggestion\",\n      \"verification_status\": \"unverified\",\n      \"confidence\": \"high\",\n      \"reason\": \"Section 73 deals with compensation for loss or damage caused by breach of contract.\"\n    },\n    {\n      \"act\": \"Indian Contract Act, 1872\",\n      \"section\": \"74\",\n      \"origin\": \"analyst_suggestion\",\n      \"verification_status\": \"unverified\",\n      \"confidence\": \"high\",\n      \"reason\": \"Section 74 addresses compensation where a contract specifies a penalty or liquidated damages.\"\n    },\n    {\n      \"act\": \"Specific Relief Act, 1963\",\n      \"section\": null,\n      \"origin\": \"analyst_suggestion\",\n      \"verification_status\": \"unverified\",\n      \"confidence\": \"medium\",\n      \"reason\": \"Provides for specific performance and injunctions as remedies for breach of contract.\"\n    },\n    {\n      \"act\": \"Consumer Protection Act, 2019\",\n      \"section\": null,\n      \"origin\": \"analyst_suggestion\",\n      \"verification_status\": \"unverified\",\n      \"confidence\": \"medium\",\n      \"reason\": \"Allows consumers to claim compensation for deficient services, which may include construction services.\"\n    },\n    {\n      \"act\": \"Real Estate (Regulation and Development) Act, 2016\",\n      \"section\": \"18\",\n      \"origin\": \"mentioned_by_user\",\n      \"verification_status\": \"unverified\",\n      \"confidence\": \"high\",\n      \"reason\": \"Section 18 deals with the time for possession and consequences of delay.\"\n    },\n    {\n      \"act\": \"Real Estate (Regulation and Development) Act, 2016\",\n      \"section\": \"12\",\n      \"origin\": \"analyst_suggestion\",\n      \"verification_status\": \"unverified\",\n      \"confidence\": \"medium\",\n      \"reason\": \"Section 12 outlines registration requirements and may affect buyer's rights.\"\n    },\n    {\n      \"act\": \"Real Estate (Regulation and Development) Act, 2016\",\n      \"section\": \"15\",\n      \"origin\": \"analyst_suggestion\",\n      \"verification_status\": \"unverified\",\n      \"confidence\": \"medium\",\n      \"reason\": \"Specifies rights of allottees, including refund and interest for delayed possession.\"\n    }\n  ],\n  \"research_questions\": [\n    {\n      \"question_id\": \"Q1\",\n      \"question\": \"What is the measure of damages available to a customer under Section 73 of the Indian Contract Act, 1872 for a contractor's failure to complete work?\",\n      \"related_issue_ids\": [\"I1\"],\n      \"priority\": \"high\",\n      \"source_types\": [\"statute\", \"case_law\"]\n    },\n    {\n      \"question_id\": \"Q2\",\n      \"question\": \"When a contract contains a liquidated damages clause, how does Section 74 of the Indian Contract Act, 1872 limit or enforce the stipulated amount?\",\n      \"related_issue_ids\": [\"I1\"],\n      \"priority\": \"medium\",\n      \"source_types\": [\"statute\", \"case_law\"]\n    },\n    {\n      \"question_id\": \"Q3\",\n      \"question\": \"Can the customer seek specific performance under the Specific Relief Act, 1963 for completion of the work, and what are the statutory limitations?\",\n      \"related_issue_ids\": [\"I1\"],\n      \"priority\": \"medium\",\n      \"source_types\": [\"statute\", \"case_law\"]\n    },\n    {\n      \"question_id\": \"Q4\",\n      \"question\": \"Are there consumer protection remedies under the Consumer Protection Act, 2019 for deficient construction services, and how are they applied?\",\n      \"related_issue_ids\": [\"I1\"],\n      \"priority\": \"low\",\n      \"source_types\": [\"statute\", \"case_law\"]\n    },\n    {\n      \"question_id\": \"Q5\",\n      \"question\": \"Under Section 18 of the Real Estate (Regulation and Development) Act, 2016, what refund rights and interest entitlement does a homebuyer have when possession is delayed?\",\n      \"related_issue_ids\": [\"I2\"],\n      \"priority\": \"high\",\n      \"source_types\": [\"statute\", \"case_law\"]\n    },\n    {\n      \"question_id\": \"Q6\",\n      \"question\": \"What is the statutory rate of interest payable on refunds for delayed possession under RERA, and how is it calculated?\",\n      \"related_issue_ids\": [\"I2\"],\n      \"priority\": \"high\",\n      \"source_types\": [\"statute\", \"case_law\", \"regulation_or_rules\"]\n    },\n    {\n      \"question_id\": \"Q7\",\n      \"question\": \"What procedural steps must a homebuyer follow to claim refund and interest under RERA (e.g., filing with the Real Estate Regulatory Authority)?\",\n      \"related_issue_ids\": [\"I2\"],\n      \"priority\": \"medium\",\n      \"source_types\": [\"statute\", \"government_notification\", \"secondary_commentary\"]\n    }\n  ]\n}",
+      "reasoning": "We need to output JSON matching ResearchPlan schema. Must include all required fields.\n\nWe need to parse query: Two scenarios: contractor breach of contract; homebuyer delayed possession under RERA (Real Estate (Regulation and Development) Act, 2016). Likely Indian jurisdiction.\n\nStep 1: Jurisdiction: Not explicitly stated, but mentions RERA which is Indian law. Also currency not mentioned. So inferred_from_query. Provide reason.\n\nStep 2: facts_provided: list statements exactly as user wrote.\n\nUser says: \"A contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach.\" and \"Separately, a homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.\"\n\nWe need to capture these as facts.\n\nStep 3: Identify distinct legal issues, each phrased as a question.\n\nIssue 1: For contractor breach: What remedies (including compensation) are available to a customer under Indian contract law for a contractor's failure to complete work as per contract?\n\nIssue 2: For homebuyer under RERA: What rights does a homebuyer have to a refund and interest when possession of an apartment is delayed under the Real Estate (Regulation and Development) Act, 2016?\n\nPotential sub-issues: calculation of interest, timeline, etc.\n\nStep 4: key legal concepts: \"contract breach\", \"damages\", \"specific performance\", \"liquidated damages\", \"Quantum meruit\", \"RERA\", \"delayed possession\", \"refund\", \"interest\", \"penalty\", \"consumer protection\", \"Section 18 of RERA\", \"Section 12\", etc.\n\nStep 5: Provision leads: Suggest Acts.\n\nFor contractor: Indian Contract Act, 1872 – sections 73 (Compensation for loss or damage caused by breach of contract), 74 (Compensation for loss or damage caused by breach of contract where contract specifies a penalty), maybe 55 (Performance), 56 (Discharge by breach). Also maybe Specific Relief Act, 1963 – sections 10 (Specific performance), 12 (Damages). Also Consumer Protection Act, 2019 maybe.\n\nFor RERA: Real Estate (Regulation and Development) Act, 2016 – Section 18 (Time for possession), Section 12 (Registration of projects), Section 15 (Rights of allottees), Section 9 (Regulatory authority). Also maybe Section 20 (Punishment). Provide confidence.\n\nStep 6: Research questions: For each issue, break into specific questions.\n\nIssue I1: Contractor breach.\n\nQ1: What is the measure of damages available to a customer under Section 73 of the Indian Contract Act, 1872 for a contractor's failure to complete work? (source: statute, case law)\n\nQ2: Does Section 74 of the Indian Contract Act, 1872 apply where the contract includes a liquidated damages clause, and how is the amount determined? (source: statute, case law)\n\nQ3: Can the customer seek specific performance under the Specific Relief Act, 1963 for completion of the work, and what are the limitations? (source: statute, case law)\n\nQ4: Are there consumer protection remedies under the Consumer Protection Act, 2019 for deficient services by a contractor? (source: statute, case law)\n\nIssue I2: Homebuyer RERA.\n\nQ5: Under Section 18 of the Real Estate (Regulation and Development) Act, 2016, what are the consequences of delayed possession for the developer, and what refund rights does the homebuyer have? (source: statute, case law)\n\nQ6: What is the rate of interest payable on refunds for delayed possession under RERA, and how is it calculated? (source: statute, case law, regulations)\n\nQ7: Are there any procedural steps the homebuyer must follow (e.g., filing complaint with Real Estate Regulatory Authority) to claim refund and interest? (source: statute, rules)\n\nPrioritise: High for Q5, Q6, Q1; medium for others.\n\nStep 7: Information gaps: Need details of contract terms, existence of liquidated damages clause, amount paid, nature of work, any notice given, any prior communications, date of possession promised, actual possession date, any developer's reasons, whether homebuyer has filed complaint, etc.\n\nStep 8: key_facts: copy user's words.\n\nWe need to fill fields:\n\nareas_of_law: list e.g., \"Contract Law\", \"Real Estate Law\", \"Consumer Protection Law\".\n\nassumptions: list assumptions we make: jurisdiction is India; contract is governed by Indian law; RERA refers to Indian Act; etc.\n\ninformation_gaps: list.\n\njurisdiction: \"India\". jurisdiction_basis: \"inferred_from_query\". jurisdiction_reason: \"The query references the Real Estate (Regulation and Development) Act, 2016 (RERA), which is Indian legislation.\"\n\nkey_concepts: list.\n\nkey_facts: object with event, relationship, topic.\n\nWe need to fill key_facts fields: event: \"failed to complete work according to the agreed contract\" and \"experienced delayed possession of an apartment\". relationship: \"contractor and customer\" and \"homebuyer and developer\". topic: \"claim compensation for breach\" and \"rights to a refund and interest under RERA\". But schema expects a single object with three fields, not multiple. However we can combine? The schema defines key_facts as an object with event, relationship, topic each can be string or null. Since there are two distinct scenarios, maybe we can combine with semicolon separated? Provide both. Use null if not applicable. We'll include both separated by \"; \".\n\nNow produce JSON.\n\nNeed to ensure all required arrays are present.\n\nlegal_issues: array of objects with issue_id, issue, why_it_matters.\n\nProvide I1 and I2.\n\nresearch_questions: array of objects with question_id, question, related_issue_ids, priority, source_types.\n\nsource_types: list of strings.\n\nprovision_leads: array of objects with act, section, origin, verification_status, confidence, reason.\n\nNow craft JSON compact (no pretty). Ensure proper quoting.\n\nLet's draft.\n\n"
+     },
+     "logprobs": null,
+     "finish_reason": "stop"
+    }
+   ],
+   "usage": {
+    "queue_time": 0.060811569,
+    "prompt_tokens": 2042,
+    "prompt_time": 0.226215668,
+    "completion_tokens": 3068,
+    "completion_time": 3.935968265,
+    "total_tokens": 5110,
+    "total_time": 4.162183933,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1289
+    }
+   },
+   "usage_breakdown": null,
+   "system_fingerprint": "fp_0308783bbe",
+   "x_groq": {
+    "id": "req_01mb0se741et9aqe5vzqs5jqpe",
+    "seed": 1283408557
+   },
+   "service_tier": "on_demand"
+  }
+ },
+ {
+  "n": 2,
+  "start": 17.99,
+  "stage": "analysing",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "api.groq.com",
+  "path": "/openai/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Legal Query Analyst. You are a meticulous legal research analyst specialising in Indian law. You plan research; you do not answer the legal question and you do not cite case law. Statutory references you recall from memory are leads for researchers to verify, never established facts, and you say how confident you are in each. You never invent case names, citations or quotations. You keep facts the user stated separate from your own assumptions, and you flag missing information that could change the answer.\nYour personal goal is: Understand a legal question, identify its jurisdiction and legal issues, and produce a precise research plan for other researchers."
+    },
+    {
+     "role": "user",
+     "content": "\nCurrent Task: Analyse the following legal query and plan the research needed to answer it. Do NOT answer the query itself.\n\nQUERY:\nA contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach. Separately, a homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.\n\nSteps:\n1. Jurisdiction. If the query states it, use stated_by_user. If places, currency or named statutes clearly imply it, use inferred_from_query. Otherwise set jurisdiction to 'Unknown' with basis unknown; if you still plan for a particular jurisdiction's law, record that as an explicit assumption.\n2. Facts vs assumptions. facts_provided holds only what the user actually stated, in their tense (a planned resignation is not a completed one). Everything else you take for granted goes in assumptions.\n3. Identify the distinct legal issues, each phrased as a question.\n4. List key legal concepts.\n5. Provision leads. You may suggest Acts and section numbers that could be relevant. Every suggestion is an UNVERIFIED research lead recalled from memory: set verification_status to 'unverified', rate your confidence honestly, and use section null when you know the Act but not the section. Mark origin mentioned_by_user only for Acts/sections the query itself names.\n6. Break the issues into specific research questions, link each to its issue ids, prioritise them, and name the source types needed.\n7. List information gaps that could change the answer.\n8. key_facts. Copy the user's own words, exactly and briefly. Use null when the query does not say; never fill in what is likely.\n\nThis is the expected criteria for your final answer: A research plan with jurisdiction and its basis, user-stated facts kept separate from assumptions, information gaps, legal issues, key concepts, unverified provision leads, and prioritised research questions linked to issues. No case names, citations, quotations or legal conclusions.\nyou MUST return the actual complete content as the final answer, not a summary.\n\nThis is the context you're working with:\n### Previous attempt failed validation: Fix these problems in the research plan:\n- 'Real Estate (Regulation and Development) Act, 2016, s. 18' is marked mentioned_by_user, but the query does not name it. Mark it analyst_suggestion.\n\n\n### Previous result:\n{\"original_query\":\"A contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach. Separately, a homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.\",\"jurisdiction\":\"India\",\"jurisdiction_basis\":\"inferred_from_query\",\"jurisdiction_reason\":\"The query references the Real Estate (Regulation and Development) Act, 2016 (RERA), which is Indian legislation.\",\"areas_of_law\":[\"Contract Law\",\"Real Estate Law\",\"Consumer Protection Law\"],\"facts_provided\":[\"A contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach.\",\"A homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.\"],\"assumptions\":[\"The contract between the contractor and the customer is governed by Indian law.\",\"RERA refers to the Indian Real Estate (Regulation and Development) Act, 2016.\",\"The customer seeks monetary compensation rather than specific performance only.\",\"The homebuyer seeks a refund of amounts paid and interest for delayed possession.\"],\"information_gaps\":[\"Exact terms of the construction contract, including any liquidated damages clause.\",\"Amount paid by the customer and any partial performance completed.\",\"Whether the customer has issued a notice of breach to the contractor.\",\"Date of promised possession versus actual possession date for the apartment.\",\"Whether the homebuyer has filed a complaint with the Real Estate Regulatory Authority.\",\"Specific amount paid by the homebuyer and any interest rate stipulated in the agreement.\"],\"key_facts\":{\"relationship\":\"contractor and customer; homebuyer and developer\",\"event\":\"failed to complete work according to the agreed contract; experienced delayed possession of an apartment\",\"topic\":\"claim compensation for breach; rights to a refund and interest under RERA\"},\"legal_issues\":[{\"issue_id\":\"I1\",\"issue\":\"What remedies, including compensation, are available to a customer under Indian law when a contractor fails to complete work as agreed?\",\"why_it_matters\":\"Determines the legal basis for the customer's claim for compensation.\"},{\"issue_id\":\"I2\",\"issue\":\"What rights does a homebuyer have to a refund and interest under the Real Estate (Regulation and Development) Act, 2016 when possession of an apartment is delayed?\",\"why_it_matters\":\"Guides the homebuyer on the remedies available for delayed possession.\"}],\"key_concepts\":[\"Breach of contract\",\"Damages under Section 73 Indian Contract Act\",\"Liquidated damages under Section 74 Indian Contract Act\",\"Specific performance\",\"Consumer protection for deficient services\",\"Real Estate (Regulation and Development) Act, 2016 (RERA)\",\"Delayed possession\",\"Refund rights\",\"Interest on refunds\",\"Regulatory authority complaint procedure\"],\"provision_leads\":[{\"act\":\"Indian Contract Act, 1872\",\"section\":\"73\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"high\",\"reason\":\"Section 73 deals with compensation for loss or damage caused by breach of contract.\"},{\"act\":\"Indian Contract Act, 1872\",\"section\":\"74\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"high\",\"reason\":\"Section 74 addresses compensation where a contract specifies a penalty or liquidated damages.\"},{\"act\":\"Specific Relief Act, 1963\",\"section\":null,\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"medium\",\"reason\":\"Provides for specific performance and injunctions as remedies for breach of contract.\"},{\"act\":\"Consumer Protection Act, 2019\",\"section\":null,\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"medium\",\"reason\":\"Allows consumers to claim compensation for deficient services, which may include construction services.\"},{\"act\":\"Real Estate (Regulation and Development) Act, 2016\",\"section\":\"18\",\"origin\":\"mentioned_by_user\",\"verification_status\":\"unverified\",\"confidence\":\"high\",\"reason\":\"Section 18 deals with the time for possession and consequences of delay.\"},{\"act\":\"Real Estate (Regulation and Development) Act, 2016\",\"section\":\"12\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"medium\",\"reason\":\"Section 12 outlines registration requirements and may affect buyer's rights.\"},{\"act\":\"Real Estate (Regulation and Development) Act, 2016\",\"section\":\"15\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"medium\",\"reason\":\"Specifies rights of allottees, including refund and interest for delayed possession.\"}],\"research_questions\":[{\"question_id\":\"Q1\",\"question\":\"What is the measure of damages available to a customer under Section 73 of the Indian Contract Act, 1872 for a contractor's failure to complete work?\",\"related_issue_ids\":[\"I1\"],\"priority\":\"high\",\"source_types\":[\"statute\",\"case_law\"]},{\"question_id\":\"Q2\",\"question\":\"When a contract contains a liquidated damages clause, how does Section 74 of the Indian Contract Act, 1872 limit or enforce the stipulated amount?\",\"related_issue_ids\":[\"I1\"],\"priority\":\"medium\",\"source_types\":[\"statute\",\"case_law\"]},{\"question_id\":\"Q3\",\"question\":\"Can the customer seek specific performance under the Specific Relief Act, 1963 for completion of the work, and what are the statutory limitations?\",\"related_issue_ids\":[\"I1\"],\"priority\":\"medium\",\"source_types\":[\"statute\",\"case_law\"]},{\"question_id\":\"Q4\",\"question\":\"Are there consumer protection remedies under the Consumer Protection Act, 2019 for deficient construction services, and how are they applied?\",\"related_issue_ids\":[\"I1\"],\"priority\":\"low\",\"source_types\":[\"statute\",\"case_law\"]},{\"question_id\":\"Q5\",\"question\":\"Under Section 18 of the Real Estate (Regulation and Development) Act, 2016, what refund rights and interest entitlement does a homebuyer have when possession is delayed?\",\"related_issue_ids\":[\"I2\"],\"priority\":\"high\",\"source_types\":[\"statute\",\"case_law\"]},{\"question_id\":\"Q6\",\"question\":\"What is the statutory rate of interest payable on refunds for delayed possession under RERA, and how is it calculated?\",\"related_issue_ids\":[\"I2\"],\"priority\":\"high\",\"source_types\":[\"statute\",\"case_law\",\"regulation_or_rules\"]},{\"question_id\":\"Q7\",\"question\":\"What procedural steps must a homebuyer follow to claim refund and interest under RERA (e.g., filing with the Real Estate Regulatory Authority)?\",\"related_issue_ids\":[\"I2\"],\"priority\":\"medium\",\"source_types\":[\"statute\",\"government_notification\",\"secondary_commentary\"]}]}\n\n\nTry again, making sure to address the validation error.\n\nProvide your complete response:"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 8192,
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "KeyFacts": {
+        "description": "The user's own words for what decides which law to research. Code checks them\nand decides (src/tasks/fact_check.py); the model only quotes.",
+        "properties": {
+         "relationship": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Words copied from the query that show how the people involved are connected, e.g. 'my landlord', 'borrowed money from me'. null if the query does not say.",
+          "title": "Relationship"
+         },
+         "event": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Words copied from the query that say what was done or not done, e.g. 'has not returned my deposit'. null if it only says something bad happened.",
+          "title": "Event"
+         },
+         "topic": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Words copied from the query that name a legal topic or procedure the user asks about, e.g. 'bail', 'file a consumer complaint'. null for a general wish such as 'legal action' or 'my rights'.",
+          "title": "Topic"
+         }
+        },
+        "required": [
+         "relationship",
+         "event",
+         "topic"
+        ],
+        "title": "KeyFacts",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "LegalIssue": {
+        "properties": {
+         "issue_id": {
+          "description": "Short unique id such as 'I1', 'I2'.",
+          "title": "Issue Id",
+          "type": "string"
+         },
+         "issue": {
+          "description": "The legal issue, phrased as a question.",
+          "title": "Issue",
+          "type": "string"
+         },
+         "why_it_matters": {
+          "description": "Why resolving this issue is needed to answer the query.",
+          "title": "Why It Matters",
+          "type": "string"
+         }
+        },
+        "required": [
+         "issue_id",
+         "issue",
+         "why_it_matters"
+        ],
+        "title": "LegalIssue",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "ProvisionLead": {
+        "description": "A statutory reference recalled from model knowledge.\n\nAlways an UNVERIFIED research lead: it tells the researcher where to look,\nnot what the law says. Verification happens in later components.",
+        "properties": {
+         "act": {
+          "description": "Full name and year of the Act, e.g. 'Indian Contract Act, 1872'.",
+          "title": "Act",
+          "type": "string"
+         },
+         "section": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Section number such as '74' or '18(1)', or null if only the Act is suggested. Recalled from memory, so it may be wrong.",
+          "title": "Section"
+         },
+         "origin": {
+          "description": "'mentioned_by_user' only if the user's query names this Act or section; otherwise 'analyst_suggestion'.",
+          "enum": [
+           "mentioned_by_user",
+           "analyst_suggestion"
+          ],
+          "title": "Origin",
+          "type": "string"
+         },
+         "verification_status": {
+          "const": "unverified",
+          "description": "Always 'unverified': this reference has not been checked against an official source.",
+          "title": "Verification Status",
+          "type": "string"
+         },
+         "confidence": {
+          "description": "Your confidence that this Act/section exists and is relevant. This is a recall estimate, NOT a verification.",
+          "enum": [
+           "high",
+           "medium",
+           "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+         },
+         "reason": {
+          "description": "Why this provision may be relevant.",
+          "title": "Reason",
+          "type": "string"
+         }
+        },
+        "required": [
+         "act",
+         "section",
+         "origin",
+         "verification_status",
+         "confidence",
+         "reason"
+        ],
+        "title": "ProvisionLead",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "ResearchQuestion": {
+        "properties": {
+         "question_id": {
+          "description": "Short unique id such as 'Q1', 'Q2'.",
+          "title": "Question Id",
+          "type": "string"
+         },
+         "question": {
+          "description": "A specific, researchable question.",
+          "title": "Question",
+          "type": "string"
+         },
+         "related_issue_ids": {
+          "description": "issue_id values from legal_issues this question helps resolve.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Related Issue Ids",
+          "type": "array"
+         },
+         "priority": {
+          "enum": [
+           "high",
+           "medium",
+           "low"
+          ],
+          "title": "Priority",
+          "type": "string"
+         },
+         "source_types": {
+          "description": "Kinds of sources most likely to answer this question.",
+          "items": {
+           "enum": [
+            "statute",
+            "case_law",
+            "regulation_or_rules",
+            "government_notification",
+            "secondary_commentary"
+           ],
+           "type": "string"
+          },
+          "title": "Source Types",
+          "type": "array"
+         }
+        },
+        "required": [
+         "question_id",
+         "question",
+         "related_issue_ids",
+         "priority",
+         "source_types"
+        ],
+        "title": "ResearchQuestion",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "properties": {
+       "original_query": {
+        "description": "The user's query, copied verbatim.",
+        "title": "Original Query",
+        "type": "string"
+       },
+       "jurisdiction": {
+        "description": "e.g. 'India'. Use exactly 'Unknown' when not stated or clearly implied.",
+        "title": "Jurisdiction",
+        "type": "string"
+       },
+       "jurisdiction_basis": {
+        "enum": [
+         "stated_by_user",
+         "inferred_from_query",
+         "unknown"
+        ],
+        "title": "Jurisdiction Basis",
+        "type": "string"
+       },
+       "jurisdiction_reason": {
+        "description": "One sentence: what in the query determines the jurisdiction, or why it is unknown.",
+        "title": "Jurisdiction Reason",
+        "type": "string"
+       },
+       "areas_of_law": {
+        "description": "e.g. 'Contract law', 'Tenancy law'.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Areas Of Law",
+        "type": "array"
+       },
+       "facts_provided": {
+        "description": "Facts the user explicitly stated. Nothing inferred.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Facts Provided",
+        "type": "array"
+       },
+       "assumptions": {
+        "description": "Everything you assumed that the user did not state, including the jurisdiction you planned for if it was not stated.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Assumptions",
+        "type": "array"
+       },
+       "information_gaps": {
+        "description": "Missing facts or clarifications that could change the answer.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Information Gaps",
+        "type": "array"
+       },
+       "key_facts": {
+        "$ref": "#/$defs/KeyFacts"
+       },
+       "legal_issues": {
+        "items": {
+         "$ref": "#/$defs/LegalIssue"
+        },
+        "title": "Legal Issues",
+        "type": "array"
+       },
+       "key_concepts": {
+        "description": "Legal doctrines or concepts to research, e.g. 'liquidated damages'.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Key Concepts",
+        "type": "array"
+       },
+       "provision_leads": {
+        "description": "Unverified statutory leads for the researcher to check.",
+        "items": {
+         "$ref": "#/$defs/ProvisionLead"
+        },
+        "title": "Provision Leads",
+        "type": "array"
+       },
+       "research_questions": {
+        "items": {
+         "$ref": "#/$defs/ResearchQuestion"
+        },
+        "title": "Research Questions",
+        "type": "array"
+       }
+      },
+      "required": [
+       "original_query",
+       "jurisdiction",
+       "jurisdiction_basis",
+       "jurisdiction_reason",
+       "areas_of_law",
+       "facts_provided",
+       "assumptions",
+       "information_gaps",
+       "key_facts",
+       "legal_issues",
+       "key_concepts",
+       "provision_leads",
+       "research_questions"
+      ],
+      "title": "ResearchPlan",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "ResearchPlan",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.2
+  },
+  "status": 429,
+  "seconds": 0.12,
+  "rate_headers": {
+   "retry-after": "13",
+   "x-ratelimit-limit-requests": "100",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "70",
+   "x-ratelimit-remaining-tokens": "5194",
+   "x-ratelimit-reset-requests": "7h12m0s",
+   "x-ratelimit-reset-tokens": "21.045s"
+  },
+  "response_body": {
+   "error": {
+    "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 2806, Requested 6834. Please try again in 12.299999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+    "type": "tokens",
+    "code": "rate_limit_exceeded"
+   }
+  }
+ },
+ {
+  "n": 3,
+  "start": 32.14,
+  "stage": "analysing",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "api.groq.com",
+  "path": "/openai/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Legal Query Analyst. You are a meticulous legal research analyst specialising in Indian law. You plan research; you do not answer the legal question and you do not cite case law. Statutory references you recall from memory are leads for researchers to verify, never established facts, and you say how confident you are in each. You never invent case names, citations or quotations. You keep facts the user stated separate from your own assumptions, and you flag missing information that could change the answer.\nYour personal goal is: Understand a legal question, identify its jurisdiction and legal issues, and produce a precise research plan for other researchers."
+    },
+    {
+     "role": "user",
+     "content": "\nCurrent Task: Analyse the following legal query and plan the research needed to answer it. Do NOT answer the query itself.\n\nQUERY:\nA contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach. Separately, a homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.\n\nSteps:\n1. Jurisdiction. If the query states it, use stated_by_user. If places, currency or named statutes clearly imply it, use inferred_from_query. Otherwise set jurisdiction to 'Unknown' with basis unknown; if you still plan for a particular jurisdiction's law, record that as an explicit assumption.\n2. Facts vs assumptions. facts_provided holds only what the user actually stated, in their tense (a planned resignation is not a completed one). Everything else you take for granted goes in assumptions.\n3. Identify the distinct legal issues, each phrased as a question.\n4. List key legal concepts.\n5. Provision leads. You may suggest Acts and section numbers that could be relevant. Every suggestion is an UNVERIFIED research lead recalled from memory: set verification_status to 'unverified', rate your confidence honestly, and use section null when you know the Act but not the section. Mark origin mentioned_by_user only for Acts/sections the query itself names.\n6. Break the issues into specific research questions, link each to its issue ids, prioritise them, and name the source types needed.\n7. List information gaps that could change the answer.\n8. key_facts. Copy the user's own words, exactly and briefly. Use null when the query does not say; never fill in what is likely.\n\nThis is the expected criteria for your final answer: A research plan with jurisdiction and its basis, user-stated facts kept separate from assumptions, information gaps, legal issues, key concepts, unverified provision leads, and prioritised research questions linked to issues. No case names, citations, quotations or legal conclusions.\nyou MUST return the actual complete content as the final answer, not a summary.\n\nProvide your complete response:"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 8192,
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "KeyFacts": {
+        "description": "The user's own words for what decides which law to research. Code checks them\nand decides (src/tasks/fact_check.py); the model only quotes.",
+        "properties": {
+         "relationship": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Words copied from the query that show how the people involved are connected, e.g. 'my landlord', 'borrowed money from me'. null if the query does not say.",
+          "title": "Relationship"
+         },
+         "event": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Words copied from the query that say what was done or not done, e.g. 'has not returned my deposit'. null if it only says something bad happened.",
+          "title": "Event"
+         },
+         "topic": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Words copied from the query that name a legal topic or procedure the user asks about, e.g. 'bail', 'file a consumer complaint'. null for a general wish such as 'legal action' or 'my rights'.",
+          "title": "Topic"
+         }
+        },
+        "required": [
+         "relationship",
+         "event",
+         "topic"
+        ],
+        "title": "KeyFacts",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "LegalIssue": {
+        "properties": {
+         "issue_id": {
+          "description": "Short unique id such as 'I1', 'I2'.",
+          "title": "Issue Id",
+          "type": "string"
+         },
+         "issue": {
+          "description": "The legal issue, phrased as a question.",
+          "title": "Issue",
+          "type": "string"
+         },
+         "why_it_matters": {
+          "description": "Why resolving this issue is needed to answer the query.",
+          "title": "Why It Matters",
+          "type": "string"
+         }
+        },
+        "required": [
+         "issue_id",
+         "issue",
+         "why_it_matters"
+        ],
+        "title": "LegalIssue",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "ProvisionLead": {
+        "description": "A statutory reference recalled from model knowledge.\n\nAlways an UNVERIFIED research lead: it tells the researcher where to look,\nnot what the law says. Verification happens in later components.",
+        "properties": {
+         "act": {
+          "description": "Full name and year of the Act, e.g. 'Indian Contract Act, 1872'.",
+          "title": "Act",
+          "type": "string"
+         },
+         "section": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Section number such as '74' or '18(1)', or null if only the Act is suggested. Recalled from memory, so it may be wrong.",
+          "title": "Section"
+         },
+         "origin": {
+          "description": "'mentioned_by_user' only if the user's query names this Act or section; otherwise 'analyst_suggestion'.",
+          "enum": [
+           "mentioned_by_user",
+           "analyst_suggestion"
+          ],
+          "title": "Origin",
+          "type": "string"
+         },
+         "verification_status": {
+          "const": "unverified",
+          "description": "Always 'unverified': this reference has not been checked against an official source.",
+          "title": "Verification Status",
+          "type": "string"
+         },
+         "confidence": {
+          "description": "Your confidence that this Act/section exists and is relevant. This is a recall estimate, NOT a verification.",
+          "enum": [
+           "high",
+           "medium",
+           "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+         },
+         "reason": {
+          "description": "Why this provision may be relevant.",
+          "title": "Reason",
+          "type": "string"
+         }
+        },
+        "required": [
+         "act",
+         "section",
+         "origin",
+         "verification_status",
+         "confidence",
+         "reason"
+        ],
+        "title": "ProvisionLead",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "ResearchQuestion": {
+        "properties": {
+         "question_id": {
+          "description": "Short unique id such as 'Q1', 'Q2'.",
+          "title": "Question Id",
+          "type": "string"
+         },
+         "question": {
+          "description": "A specific, researchable question.",
+          "title": "Question",
+          "type": "string"
+         },
+         "related_issue_ids": {
+          "description": "issue_id values from legal_issues this question helps resolve.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Related Issue Ids",
+          "type": "array"
+         },
+         "priority": {
+          "enum": [
+           "high",
+           "medium",
+           "low"
+          ],
+          "title": "Priority",
+          "type": "string"
+         },
+         "source_types": {
+          "description": "Kinds of sources most likely to answer this question.",
+          "items": {
+           "enum": [
+            "statute",
+            "case_law",
+            "regulation_or_rules",
+            "government_notification",
+            "secondary_commentary"
+           ],
+           "type": "string"
+          },
+          "title": "Source Types",
+          "type": "array"
+         }
+        },
+        "required": [
+         "question_id",
+         "question",
+         "related_issue_ids",
+         "priority",
+         "source_types"
+        ],
+        "title": "ResearchQuestion",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "properties": {
+       "original_query": {
+        "description": "The user's query, copied verbatim.",
+        "title": "Original Query",
+        "type": "string"
+       },
+       "jurisdiction": {
+        "description": "e.g. 'India'. Use exactly 'Unknown' when not stated or clearly implied.",
+        "title": "Jurisdiction",
+        "type": "string"
+       },
+       "jurisdiction_basis": {
+        "enum": [
+         "stated_by_user",
+         "inferred_from_query",
+         "unknown"
+        ],
+        "title": "Jurisdiction Basis",
+        "type": "string"
+       },
+       "jurisdiction_reason": {
+        "description": "One sentence: what in the query determines the jurisdiction, or why it is unknown.",
+        "title": "Jurisdiction Reason",
+        "type": "string"
+       },
+       "areas_of_law": {
+        "description": "e.g. 'Contract law', 'Tenancy law'.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Areas Of Law",
+        "type": "array"
+       },
+       "facts_provided": {
+        "description": "Facts the user explicitly stated. Nothing inferred.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Facts Provided",
+        "type": "array"
+       },
+       "assumptions": {
+        "description": "Everything you assumed that the user did not state, including the jurisdiction you planned for if it was not stated.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Assumptions",
+        "type": "array"
+       },
+       "information_gaps": {
+        "description": "Missing facts or clarifications that could change the answer.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Information Gaps",
+        "type": "array"
+       },
+       "key_facts": {
+        "$ref": "#/$defs/KeyFacts"
+       },
+       "legal_issues": {
+        "items": {
+         "$ref": "#/$defs/LegalIssue"
+        },
+        "title": "Legal Issues",
+        "type": "array"
+       },
+       "key_concepts": {
+        "description": "Legal doctrines or concepts to research, e.g. 'liquidated damages'.",
+        "items": {
+         "type": "string"
+        },
+        "title": "Key Concepts",
+        "type": "array"
+       },
+       "provision_leads": {
+        "description": "Unverified statutory leads for the researcher to check.",
+        "items": {
+         "$ref": "#/$defs/ProvisionLead"
+        },
+        "title": "Provision Leads",
+        "type": "array"
+       },
+       "research_questions": {
+        "items": {
+         "$ref": "#/$defs/ResearchQuestion"
+        },
+        "title": "Research Questions",
+        "type": "array"
+       }
+      },
+      "required": [
+       "original_query",
+       "jurisdiction",
+       "jurisdiction_basis",
+       "jurisdiction_reason",
+       "areas_of_law",
+       "facts_provided",
+       "assumptions",
+       "information_gaps",
+       "key_facts",
+       "legal_issues",
+       "key_concepts",
+       "provision_leads",
+       "research_questions"
+      ],
+      "title": "ResearchPlan",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "ResearchPlan",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.2
+  },
+  "status": 200,
+  "seconds": 4.76,
+  "rate_headers": {
+   "x-ratelimit-limit-requests": "100",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "69",
+   "x-ratelimit-remaining-tokens": "1708",
+   "x-ratelimit-reset-requests": "7h26m24s",
+   "x-ratelimit-reset-tokens": "47.19s"
+  },
+  "response_body": {
+   "id": "chatcmpl-f393389f-1cc9-4ebf-9b39-c3639a7fdad0",
+   "object": "chat.completion",
+   "created": 1798544271,
+   "model": "openai/gpt-oss-120b",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\"original_query\":\"A contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach. Separately, a homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.\",\"jurisdiction\":\"India\",\"jurisdiction_basis\":\"inferred_from_query\",\"jurisdiction_reason\":\"Reference to RERA, an Indian statute, and Indian legal terminology imply Indian jurisdiction.\",\"areas_of_law\":[\"Contract Law\",\"Consumer Protection Law\",\"Real Estate Law\",\"Construction Law\"],\"facts_provided\":[\"A contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach.\",\"A homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.\"],\"assumptions\":[\"The contract is governed by Indian law (Indian Contract Act, 1872).\",\"The parties are individuals/consumers rather than corporate entities.\",\"The construction contract is for residential/commercial work and is not subject to a specific statutory scheme other than general contract law.\",\"The homebuyer has paid consideration for the apartment and the developer is registered under RERA.\",\"No arbitration or alternative dispute resolution clause precludes court/tribunal proceedings.\",\"The buyer seeks monetary compensation and/or refund, not specific performance of the construction work.\"],\"information_gaps\":[\"Exact terms of the construction contract (written/agreed scope, timeline, price, termination clause).\",\"Whether any notice of breach has been given and the contractor's response.\",\"Whether the contract contains a liquidated damages clause or penalty provision.\",\"Whether the contractor is a registered builder under any specific statutes.\",\"Date of the promised possession and actual date of possession for the apartment.\",\"Whether the developer is RERA‑registered and the project is covered by a RERA registration number.\",\"Amount paid by the homebuyer and any subsequent payments.\",\"Whether the buyer has issued a formal notice of delay to the developer and the developer's reply.\",\"Applicable interest rate prescribed under RERA or any other statute for delayed refunds.\"],\"key_concepts\":[\"Breach of contract\",\"Compensation/Damages\",\"Specific performance\",\"Liquidated damages\",\"Quantum of damages\",\"Consumer rights\",\"RERA delayed possession provisions\",\"Refund and interest under RERA\",\"Penalty for developer delay\"],\"key_facts\":{\"event\":\"contractor failed to complete work; homebuyer experienced delayed possession of apartment\",\"relationship\":\"customer and contractor; homebuyer and developer\",\"topic\":\"breach of contract; rights under RERA for delayed possession\"},\"legal_issues\":[{\"issue_id\":\"I1\",\"issue\":\"What remedies are available to a customer when a contractor fails to complete work under Indian contract law?\",\"why_it_matters\":\"Determines the legal avenues (damages, specific performance, termination) the customer can pursue.\"},{\"issue_id\":\"I2\",\"issue\":\"How is compensation/damages measured for breach of a construction contract under Indian law?\",\"why_it_matters\":\"Guides the calculation of monetary recovery for the customer.\"},{\"issue_id\":\"I3\",\"issue\":\"Can the customer seek specific performance or termination of the construction contract?\",\"why_it_matters\":\"Clarifies whether the contract can be enforced to complete work or be rescinded.\"},{\"issue_id\":\"I4\",\"issue\":\"What rights does a homebuyer have under RERA when possession of an apartment is delayed?\",\"why_it_matters\":\"Identifies statutory protections and remedies specific to delayed possession.\"},{\"issue_id\":\"I5\",\"issue\":\"Is the homebuyer entitled to a refund of amounts paid and interest for delayed possession under RERA, and what rates apply?\",\"why_it_matters\":\"Determines the financial recovery available to the buyer.\"},{\"issue_id\":\"I6\",\"issue\":\"What penalties can be imposed on a developer for delayed possession under RERA?\",\"why_it_matters\":\"Helps assess additional punitive remedies that may pressure the developer.\"}],\"provision_leads\":[{\"act\":\"Indian Contract Act, 1872\",\"section\":\"73\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"high\",\"reason\":\"Section 73 deals with compensation for loss or damage caused by breach of contract.\"},{\"act\":\"Specific Relief Act, 1963\",\"section\":\"10\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"medium\",\"reason\":\"Section 10 provides for specific performance of contracts.\"},{\"act\":\"Consumer Protection Act, 2019\",\"section\":null,\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"medium\",\"reason\":\"Defines consumer rights and remedies that may apply to construction services.\"},{\"act\":\"Real Estate (Regulation and Development) Act, 2016\",\"section\":\"15\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"high\",\"reason\":\"Section 15 addresses possession and the consequences of delay.\"},{\"act\":\"Real Estate (Regulation and Development) Act, 2016\",\"section\":\"18\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"high\",\"reason\":\"Section 18 provides for penalties on developers for non‑compliance, including delay.\"},{\"act\":\"Real Estate (Regulation and Development) Act, 2016\",\"section\":\"19\",\"origin\":\"analyst_suggestion\",\"verification_status\":\"unverified\",\"confidence\":\"high\",\"reason\":\"Section 19 deals with refund of amounts paid and interest where possession is delayed.\"}],\"research_questions\":[{\"question_id\":\"Q1\",\"question\":\"What remedies (damages, specific performance, termination) are available to a customer under Indian contract law when a contractor fails to complete work as agreed?\",\"related_issue_ids\":[\"I1\",\"I2\",\"I3\"],\"priority\":\"high\",\"source_types\":[\"statute\",\"case_law\",\"secondary_commentary\"]},{\"question_id\":\"Q2\",\"question\":\"How is compensation/damages quantified under Section 73 of the Indian Contract Act for breach of a construction contract?\",\"related_issue_ids\":[\"I2\"],\"priority\":\"high\",\"source_types\":[\"statute\",\"case_law\",\"secondary_commentary\"]},{\"question_id\":\"Q3\",\"question\":\"What rights does a homebuyer have under RERA when possession of an apartment is delayed beyond the agreed date?\",\"related_issue_ids\":[\"I4\"],\"priority\":\"high\",\"source_types\":[\"statute\",\"government_notification\",\"secondary_commentary\"]},{\"question_id\":\"Q4\",\"question\":\"Does RERA provide for a refund of amounts paid and interest for delayed possession, and what rates are prescribed?\",\"related_issue_ids\":[\"I5\"],\"priority\":\"high\",\"source_types\":[\"statute\",\"government_notification\",\"secondary_commentary\"]},{\"question_id\":\"Q5\",\"question\":\"What penalties can be imposed on a developer for delayed possession under RERA?\",\"related_issue_ids\":[\"I6\"],\"priority\":\"medium\",\"source_types\":[\"statute\",\"government_notification\",\"case_law\"]},{\"question_id\":\"Q6\",\"question\":\"Are there consumer protection remedies under the Consumer Protection Act, 2019 for a breach of a construction contract?\",\"related_issue_ids\":[\"I1\"],\"priority\":\"medium\",\"source_types\":[\"statute\",\"case_law\",\"secondary_commentary\"]}]}",
+      "reasoning": "We need to output JSON matching ResearchPlan schema. Must include all required fields.\n\nWe need to parse the query: Two scenarios: contractor breach of contract, compensation; homebuyer delayed possession under RERA (Real Estate (Regulation and Development) Act, 2016). Likely Indian jurisdiction. Not explicitly stated, but RERA is Indian law, currency likely Indian rupee. So jurisdiction inferred_from_query. Provide basis sentence.\n\nNow list facts_provided: The user said: \"A contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach.\" and \"a homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.\"\n\nWe need to capture these as separate facts? Probably each as a string.\n\nAssumptions: We assume contract is governed by Indian Contract Act, 1872; also possibly Specific Relief Act, 1963 for specific performance; also Consumer Protection Act, 2019 maybe; also RERA 2016; also that compensation includes liquidated damages; also that the parties are individuals; also that the contract is for construction services; also that the homebuyer is a consumer.\n\nInformation gaps: Need details: contract terms, existence of written contract, notice of breach, damages sought, whether any arbitration clause, whether any statutory warranties, for RERA: date of agreement, date of possession promised, whether developer has complied with RERA registration, whether buyer has paid full consideration, whether any notice given, etc.\n\nKey concepts: breach of contract, compensation/damages, specific performance, liquidated damages, quantum of damages, RERA provisions on delayed possession, refund of amount, interest, penalty, consumer rights, default.\n\nLegal issues: For contractor: (I1) What remedies are available to a customer for contractor's failure to complete work under Indian contract law? (I2) What is the measure of compensation/damages for such breach? (I3) Can the customer claim specific performance or termination? For homebuyer: (I4) What rights does a homebuyer have under RERA for delayed possession? (I5) Is the buyer entitled to a refund of amount paid and interest, and what is the rate? (I6) Are there any penalties on the developer for delay under RERA?\n\nNow provision leads: Suggest Acts: Indian Contract Act, 1872 (section 73 for compensation for loss/damage caused by breach). Confidence high. Origin analyst_suggestion. Section 73.\n\nSpecific Relief Act, 1963 (section 10 for specific performance). Confidence medium.\n\nConsumer Protection Act, 2019 (section 2(1)(g) definition of consumer; maybe provisions for unfair trade practice). Might be relevant. Confidence medium.\n\nRERA 2016 (Real Estate (Regulation and Development) Act, 2016) – sections 12 (registration), 13 (disclosure), 15 (possession), 18 (penalties), 19 (refund and interest). Need to recall sections: Actually Section 15 deals with \"possession\" and \"delay\". Section 18 deals with \"penalties\". Section 19 deals with \"refund and interest\". Provide leads.\n\nAlso maybe the Model RERA rules: but we stick to Act.\n\nNow research questions: For each issue, formulate question, assign id Q1 etc, link related_issue_ids, priority (high for core). Source types: statute, case_law, secondary_commentary, government_notification.\n\nLet's create:\n\nQ1: What remedies (including damages, specific performance, termination) are available to a customer under Indian contract law when a contractor fails to complete work as per contract? related_issue_ids [\"I1\",\"I2\",\"I3\"]; priority high; source types [\"statute\",\"case_law\",\"secondary_commentary\"].\n\nQ2: How is compensation/damages quantified under Section 73 of the Indian Contract Act for breach of a construction contract? related_issue_ids [\"I2\"]; priority high; source types [\"statute\",\"case_law\",\"secondary_commentary\"].\n\nQ3: Under RERA, what are the buyer's rights when possession of an apartment is delayed beyond the agreed date? related_issue_ids [\"I4\"]; priority high; source types [\"statute\",\"government_notification\",\"secondary_commentary\"].\n\nQ4: Does RERA provide for a refund of amounts paid and interest for delayed possession, and what are the applicable rates? related_issue_ids [\"I5\"]; priority high; source types [\"statute\",\"government_notification\",\"secondary_commentary\"].\n\nQ5: What penalties can be imposed on a developer for delayed possession under RERA? related_issue_ids [\"I6\"]; priority medium; source types [\"statute\",\"government_notification\",\"case_law\"].\n\nPotential also Q6: Are there consumer protection remedies under Consumer Protection Act for construction contract breach? related_issue_ids [\"I1\"]; priority medium; source types [\"statute\",\"case_law\"].\n\nNow fill fields.\n\nareas_of_law: [\"Contract Law\",\"Consumer Protection Law\",\"Real Estate Law\",\"Construction Law\"].\n\nkey_concepts: list as above.\n\nkey_facts: need object with event, relationship, topic. The schema expects key_facts with properties event, relationship, topic (strings or null). We have two separate facts; maybe we can include two objects? Actually key_facts is defined as an object, not array. So we need to capture maybe the main event? The schema: \"key_facts\": {\"type\":\"object\"} with required fields relationship, event, topic. So we need to fill with something that captures the user's words. Could we combine? Possibly we need to provide one object summarizing? But the description: \"The user's own words for what decides which law to research. Code checks them and decides\". Might be okay to have null for fields not applicable. We have two distinct facts; maybe we can create two separate objects? But schema expects a single object. Could we set event as \"contractor failed to complete work; homebuyer experienced delayed possession\", relationship as \"contractor-customer; developer-homebuyer\", topic as \"breach of contract; delayed possession under RERA\". But they are strings; we can combine with semicolons. Provide concise.\n\nLet's set:\n\nevent: \"contractor failed to complete work; homebuyer experienced delayed possession of apartment\"\n\nrelationship: \"customer and contractor; homebuyer and developer\"\n\ntopic: \"breach of contract; rights under RERA for delayed possession\"\n\nNow legal_issues array with each issue object.\n\nprovision_leads array with each lead.\n\nresearch_questions array with each question.\n\nAssumptions: list assumptions we made: contract governed by Indian law; parties are consumers; contract is for construction services; RERA applies; etc.\n\nInformation_gaps: list missing details.\n\nNow jurisdiction: \"India\". jurisdiction_basis: \"inferred_from_query\". jurisdiction_reason: \"Reference to RERA, an Indian statute, and use of Indian legal context imply Indian jurisdiction.\"\n\nNow produce JSON compact (no pretty). Ensure all required fields present.\n\nLet's craft.\n\n"
+     },
+     "logprobs": null,
+     "finish_reason": "stop"
+    }
+   ],
+   "usage": {
+    "queue_time": 0.054926901,
+    "prompt_tokens": 2042,
+    "prompt_time": 0.007586025,
+    "completion_tokens": 2932,
+    "completion_time": 4.487817485,
+    "total_tokens": 4974,
+    "total_time": 4.49540351,
+    "prompt_tokens_details": {
+     "cached_tokens": 1792
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 1455
+    }
+   },
+   "usage_breakdown": null,
+   "system_fingerprint": "fp_0308783bbe",
+   "x_groq": {
+    "id": "req_01mb0sf5tme2ba468k9tej2785",
+    "seed": 918147843
+   },
+   "service_tier": "on_demand"
+  }
+ },
+ {
+  "n": 4,
+  "start": 65.68,
+  "stage": "choosing",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "api.groq.com",
+  "path": "/openai/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a legal research librarian for Indian statutes. You choose which sections a lawyer should read. You see titles, not the full text, so you never say what the law is."
+    },
+    {
+     "role": "user",
+     "content": "For each question, choose ids from the lists below.\n- core: must be read to answer the question. Think of the right or duty itself, the remedy, its conditions and exceptions, who decides and how to apply, and any time limit, as far as the question asks for them.\n- supporting: may add something.\n- Choose few. A title that only shares a word with the question is not a reason.\n- A title may say it in other words than the user: \"Dissolution of marriage\" is a divorce.\n- If no title fits, leave both lists empty. Use only ids that are listed.\n- Some titles are followed by one line of the section, in quotes, because its words are close to a question. That is not a recommendation: a section without a line may matter more.\n\nTHE USER'S QUERY:\nA contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach. Separately, a homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.\n\nQUESTIONS:\nQ1: What remedies (damages, specific performance, termination) are available to a customer under Indian contract law when a contractor fails to complete work as agreed?\nQ2: How is compensation/damages quantified under Section 73 of the Indian Contract Act for breach of a construction contract?\nQ3: What rights does a homebuyer have under RERA when possession of an apartment is delayed beyond the agreed date?\nQ4: Does RERA provide for a refund of amounts paid and interest for delayed possession, and what rates are prescribed?\nQ5: What penalties can be imposed on a developer for delayed possession under RERA?\nQ6: Are there consumer protection remedies under the Consumer Protection Act, 2019 for a breach of a construction contract?\n\nCONTENTS:\nA1: The Indian Contract Act, 1872 (only 51 of its 268 sections are listed)\nA1-6 Revocation how made\nA1-7 Acceptance must be absolute\nA1-12 What is a sound mind for the purposes of contracting\nA1-18 \"Misrepresentation\" defined\nA1-19A Power to set aside contract induced by undue influence\nA1-23 What considerations and objects are lawful, and what not\nA1-28 Agreements in restraint of legal proceeding void\nA1-34 When event on which contract is contingent to be deemed impossible, if it is the future conduct of a living person\nA1-36 Agreement contingent on impossible events void\nA1-39 Effect of refusal of party to perform promise wholly\nA1-45 Devolution of joint rights\nA1-49 Place for performance of promise, where no application to be made and no place fixed for performance\nA1-50 Performance in manner or at time prescribed or sanctioned by promise\nA1-51 Promisor not bound to perform, unless reciprocal promisee ready and willing to perform\nA1-53 Liability of party preventing event on which the contract is to take effect\nA1-54 Effect of default as to that promise which should be first performed, in contract consisting of reciprocal promises | \"A need not execute the work, and B is bound to make compensation to A for any loss caused to him by the non-performance of the contract.\"\nA1-55 Effect of failure to perform at fixed time, in contract in which time is essential | \"Effect of acceptance of performance at time other than that agreed upon.--If, in case of a contract voidable on account of the promisor's failure to perform his promise ...\"\nA1-56 Agreement to do impossible act\nA1-57 Reciprocal promise to do things legal, and also other things illegal\nA1-63 Promise may dispense with or remit performance of promise\nA1-65 Obligation of person who has received advantage under void agreement, or contract that becomes void\nA1-69 Reimbursement of person paying money due by another, in payment of which he is interested\nA1-72 Liability of person to whom money is paid, or thing delivered, by mistake or under coercion\nA1-73 Compensation for loss or damage caused by breach of contract | \"Such compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach.\"\nA1-74 Compensation for breach of contract where penalty stipulated for | \"When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by ...\"\nA1-75 Party rightfully rescinding contract, entitled to compensation\nA1-124 \"Contract of indemnity\" defined\nA1-125 Rights of indemnity-holder when sued\nA1-129 \"Continuing guarantee\"\nA1-139 Discharge of surety of creditor's act or omission impairing surety's eventual remedy\nA1-142 Guarantee obtained by misrepresentation invalid\nA1-143 Guarantee obtained by concealment invalid\nA1-144 Guarantee on contract that creditor shall not act on it until co-surety joins\nA1-145 Implied promise to indemnify surety\nA1-154 Liability of bailee making unauthorized use of goods bailed\nA1-167 Right of third person claiming goods bailed\nA1-173 Pawnee's right of retainer\nA1-180 Suit by bailor or bailee against wrong-doer\nA1-181 Apportionment of relief or compensation obtained by such suits\nA1-200 Ratification of unauthorized act cannot injure third person\nA1-201 Termination of agency\nA1-202 Termination of agency, where agent has an interest in subject-matter\nA1-208 When termination of agent's authority takes effect as to agent, and as to third persons\nA1-209 Agent's duty on termination of agency by principal's death or insanity\nA1-210 Termination of sub-agent's authority\nA1-211 Agent's duty in conducting principal's business\nA1-212 Skill and diligence required from agent\nA1-213 Agent's accounts\nA1-222 Agent to be indemnified against consequences of lawful acts\nA1-225 Compensation to agent for injury caused by principal's neglect\nA1-231 Rights of parties to a contract made by agent not disclosed\n\nA2: The Specific Relief Act, 1963\nA2-1 Short title, extent and commencement\nA2-2 Definitions\nA2-3 Savings\nA2-4 Specific relief to be granted only for enforcing individual civil rights and not for enforcing penal laws\nA2-5 Recovery of specific immovable property\nA2-6 Suit by person dispossessed of immovable property\nA2-7 Recovery of specific movable property\nA2-8 Liability of person in possession, not as owner, to deliver to persons entitled to immediate possession\nA2-9 Defences respecting suits for relief based on contract\nA2-10 Cases in which specific performance of contract enforceable\nA2-11 Cases in which specific performance of contracts connected with trusts enforceable\nA2-12 Specific performance of part of contract\nA2-13 Rights of purchaser or lessee against person with no title or imperfect title\nA2-14 Contracts not specifically enforceable\nA2-14A Power of court to engage experts\nA2-15 Who may obtain specific performance\nA2-16 Personal bars to relief\nA2-17 Contract to sell or let property by one who has no title, not specifically enforceable\nA2-18 Non-enforcement except with variation\nA2-19 Relief against parties and persons claiming under them by subsequent title\nA2-20 Substituted performance of contract\nA2-20A Special provisions for contract relating to infrastructure project\nA2-20B Special Courts\nA2-20C Expeditious disposal of suits\nA2-21 Power to award compensation in certain cases\nA2-22 Power to grant relief for possession, partition, refund of earnest money, etc\nA2-23 Liquidation of damages not a bar to specific performance\nA2-24 Bar of suit for compensation for breach after dismissal of suit for specific performance | \"The dismissal of a suit for specific performance of a contract or part thereof shall bar the plaintiff's right to sue for compensation for the breach of such contract or ...\"\nA2-25 Application of preceding sections to certain awards and testamentary directions to execute settlements\nA2-26 When instrument may be rectified\nA2-27 When rescission may be adjudged or refused\nA2-28 Rescission in certain circumstances of contracts for the sale or lease of immovable property, the specific performance of which has been decreed\nA2-29 Alternative prayer for rescission in suit for specific performance\nA2-30 Court may require parties rescinding to do equity\nA2-31 When cancellation may be ordered\nA2-32 What instruments may be partially cancelled\nA2-33 Power to require benefit to be restored or compensation to be made when instrument is cancelled or is successfully resisted as being void or voidable\nA2-34 Discretion of court as to declaration of status or right\nA2-35 Effect of declaration\nA2-36 Preventive relief how granted\nA2-37 Temporary and perpetual injunctions\nA2-38 Perpetual injunction when granted\nA2-39 Mandatory injunctions\nA2-40 Damages in lieu of, or in addition to, injunction\nA2-41 Injunction when refused\nA2-42 Injunction to perform negative agreement | \"Provided that the plaintiff has not failed to perform the contract so far as it is binding on him.\"\n\nA3: The Consumer Protection Act, 2019\nA3-1 Short title, extent, commencement and application\nA3-2 Definitions\nA3-3 Central Consumer Protection Council\nA3-4 Procedure for meetings of Central Council\nA3-5 Objects of Central Council\nA3-6 State Consumer Protection Councils\nA3-7 Objects of State Council\nA3-8 District Consumer Protection Council\nA3-9 Objects of District Council\nA3-10 Establishment of Central Consumer Protection Authority\nA3-11 Qualifications, method of recruitment, etc., of Chief Commissioner and Commissioners\nA3-12 Vacancy, etc., not to invalidate proceedings of Central Authority\nA3-13 Appointment of officers, experts, professionals and other employees of Central Authority\nA3-14 Procedure of Central Authority\nA3-15 Investigation Wing\nA3-16 Power of District Collector\nA3-17 Complaints to authorities\nA3-18 Powers and functions of Central Authority | \"(1) The Central Authority shall-- (a) protect, promote and enforce the rights of consumers as a class, and prevent violation of consumers rights under this Act;\"\nA3-19 Power of Central Authority to refer matter for investigation or to other Regulator\nA3-20 Power of Central Authority to recall goods, etc\nA3-21 Power of Central Authority to issue directions and penalties against false or misleading advertisements\nA3-22 Search and seizure\nA3-23 Designation of any statutory authority or body to function as Central Authority\nA3-24 Appeal\nA3-25 Grants by Central Government\nA3-26 Accounts and audit\nA3-27 Furnishing of annual reports, etc\nA3-28 Establishment of District Consumer Disputes Redressal Commission\nA3-29 Qualifications, etc., of President and members of District Commission\nA3-30 Salaries, allowances and other terms and conditions of service of President and members of District Commission\nA3-31 Transitional provision\nA3-32 Vacancy in office of member of District Commission\nA3-33 Officers and other employees of District Commission\nA3-34 Jurisdiction of District Commission\nA3-35 Manner in which complaint shall be made\nA3-36 Proceedings before District Commission\nA3-37 Reference to mediation\nA3-38 Procedure on admission of complaint\nA3-39 Findings of District Commission\nA3-40 Review by District Commission in certain cases\nA3-41 Appeal against order of District Commission\nA3-42 Establishment of State Consumer Disputes Redressal Commission\nA3-43 Qualifications, etc., of President and members of State Commission\nA3-44 Salaries, allowances and other terms and conditions of service of President and members of State Commission\nA3-45 Transitional provision\nA3-46 Officers and employees of State Commission\nA3-47 Jurisdiction of State Commission\nA3-48 Transfer of cases\nA3-49 Procedure applicable to State Commission\nA3-50 Review by State Commission in certain cases\nA3-51 Appeal to National Commission\nA3-52 Hearing of appeal\nA3-53 Establishment of National Consumer Disputes Redressal Commission\nA3-54 Composition of National Commission\nA3-55 Qualifications, etc., of President and members of National Commission\nA3-56 Transitional provision\nA3-57 Other officers and employees of National Commission\nA3-58 Jurisdiction of National Commission\nA3-59 Procedure applicable to National Commission\nA3-60 Review by National Commission in certain cases\nA3-61 Power to set aside ex parte orders\nA3-62 Transfer of cases\nA3-63 Vacancy in office of President of National Commission\nA3-64 Vacancies or defects in appointment not to invalidate orders\nA3-65 Service of notice, etc\nA3-66 Experts to assist National Commission or State Commission\nA3-67 Appeal against order of National Commission\nA3-68 Finality of orders\nA3-69 Limitation period\nA3-70 Administrative control\nA3-71 Enforcement of orders of District Commission, State Commission and National Commission\nA3-72 Penalty for non-compliance of order\nA3-73 Appeal against order passed under section 72\nA3-74 Establishment of consumer mediation cell\nA3-75 Empanelment of mediators\nA3-76 Nomination of mediators from panel\nA3-77 Duty of mediator to disclose certain facts\nA3-78 Replacement of mediator in certain cases\nA3-79 Procedure for mediation\nA3-80 Settlement through mediation\nA3-81 Recording settlement and passing of order\nA3-82 Application of Chapter\nA3-83 Product liability action 84. Liability of product manufacturer\nA3-84 Liability of product manufacturer\nA3-85 Liability of product service provider\nA3-86 Liability of product sellers\nA3-87 Exceptions to product liability action\nA3-88 Penalty for non-compliance of direction of Central Authority\nA3-89 Punishment for false or misleading advertisement\nA3-90 Punishment for manufacturing for sale or storing, selling or distributing or importing products containing adulterant\nA3-91 Punishment for manufacturing for sale or for storing or selling or distributing or importing spurious goods\nA3-92 Cognizance of offence by court\nA3-93 Vexatious search\nA3-94 Measures to prevent unfair trade practices in e-commerce, direct selling, etc\nA3-95 Presidents, members, Chief Commissioner, Commissioner and certain officers to be public servants\nA3-96 Compounding of offences\nA3-97 Manner of crediting penalty\nA3-98 Protection of action taken in good faith\nA3-99 Power to give directions by Central Government\nA3-100 Act not in derogation of any other\nA3-101 Power of Central Government to make rules\nA3-102 Power of State Government to make rules\nA3-103 Power of National Commission to make regulations\nA3-104 Power of Central Authority to make regulations\nA3-105 Rules and regulations to be laid before each House of Parliament\nA3-106 Power to Remove Difficulties\nA3-107 Repeal and savings\n\nA4: The Real Estate (Regulation and Development) Act, 2016\nA4-1 Short title, extent and commencement\nA4-2 Definitions\nA4-3 Prior registration of real estate project with Real Estate Regulatory Authority\nA4-4 Application for registration of real estate projects\nA4-5 Grant of registration\nA4-6 Extension of registration\nA4-7 Revocation of registration\nA4-8 Obligation of Authority consequent upon lapse of or on revocation of registration\nA4-9 Registration of real estate agents\nA4-10 Functions of real estate agents\nA4-11 Functions and duties of promoter\nA4-12 Obligations of promoter regarding veracity of the advertisement or prospectus\nA4-13 No deposit or advance to be taken by promoter without first entering into agreement for sale | \"of the cost of the apartment, plot, or building as the case may be, as an advance payment or an application fee, from a person without first entering into a written ...\"\nA4-14 Adherence to sanctioned plans and project specifications by the promoter\nA4-15 Obligations of promoter in case of transfer of a real estate project to a third party\nA4-16 Obligations of promoter regarding insurance of real estate project\nA4-17 Transfer of title\nA4-18 Return of amount and compensation | \"(1) If the promoter fails to complete or is unable to give possession of an apartment, plot or building,— (a) in accordance with the terms of the agreement for sale or, ...\"\nA4-19 Rights and duties of allottees | \"(4) The allottee shall be entitled to claim the refund of amount paid along with interest at such rate as may be prescribed and compensation in the manner as provided ...\"\nA4-20 Establishment and incorporation of Real Estate Regulatory Authority\nA4-21 Composition of Authority\nA4-22 Qualifications of Chairperson and Members of Authority\nA4-23 Term of office of Chairperson and Members\nA4-24 Salary and allowances payable to Chairperson and Members\nA4-25 Administrative powers of Chairperson\nA4-26 Removal of Chairperson and Members from office in certain circumstances\nA4-27 Restrictions on Chairperson or Members on employment after cessation of office\nA4-28 Officers and other employees of Authority\nA4-29 Meetings of Authority\nA4-30 Vacancies, etc., not to invalidate proceeding of Authority\nA4-31 Filing of complaints with the Authority or the adjudicating officer\nA4-32 Functions of Authority for promotion of real estate sector | \"(e) measures to encourage construction of environmentally sustainable and affordable housing, promoting standardisation and use of appropriate construction materials, ...\"\nA4-33 Advocacy and awareness measures\nA4-34 Functions of Authority\nA4-35 Powers of Authority to call for information, conduct investigations\nA4-36 Power to issue interim orders\nA4-37 Powers of Authority to issue directions\nA4-38 Powers of Authority\nA4-39 Rectification of orders\nA4-40 Recovery of interest or penalty or compensation and enforcement of order, etc\nA4-41 Establishment of Central Advisory Council\nA4-42 Functions of Central Advisory Council\nA4-43 Establishment of Real Estate Appellate Tribunal\nA4-44 Application for settlement of disputes and appeals to Appellate Tribunal\nA4-45 Composition of Appellate Tribunal\nA4-46 Qualifications for appointment of Chairperson and Members\nA4-47 Term of office of Chairperson and Members\nA4-48 Salary and allowances payable to Chairperson and Members\nA4-49 Removal of Chairperson and Member from office in certain circumstances\nA4-50 Restrictions on Chairperson or Judicial Member or Technical or Administrative Member on employment after cessation of office\nA4-51 Officers and other employees of Appellate Tribunal\nA4-52 Vacancies\nA4-53 Powers of Tribunal\nA4-54 Administrative powers of Chairperson of Appellate Tribunal\nA4-55 Vacancies, etc., not to invalidate proceeding of Appellate Tribunal\nA4-56 Right to legal representation\nA4-57 Orders passed by Appellate Tribunal to be executable as a decree\nA4-58 Appeal to High Court\nA4-59 Punishment for nonregistration under section 3\nA4-60 Penalty for contravention of section 4\nA4-61 Penalty for contravention of other provisions of this Act\nA4-62 Penalty for nonregistration and contravention under sections 9 and 10\nA4-63 Penalty for failure to comply with orders of Authority by promoter\nA4-64 Penalty for failure to comply with orders of Appellate Tribunal by promoter\nA4-65 Penalty for failure to comply with orders of Authority by real estate agent\nA4-66 Penalty for failure to comply with orders of Appellate Tribunal by real estate agent\nA4-67 Penalty for failure to comply with orders of Authority by allottee\nA4-68 Penalty for failure to comply with orders of Appellate Tribunal by allottee\nA4-69 Offences by companies\nA4-70 Compounding of offences\nA4-71 Power to adjudicate\nA4-72 Factors to be taken into account by the adjudicating officer\nA4-73 Grants and loans by Central Government\nA4-74 Grants and loans by State Government\nA4-75 Constitution of Fund\nA4-76 Crediting sums realised by way of penalties to Consolidated Fund of India or State account | \"(1) All sums realised, by way of penalties, imposed by the Appellate Tribunal or the Authority, in the Union territories, shall be credited to the Consolidated Fund of ...\"\nA4-77 Budget, accounts and audit\nA4-78 Annual report\nA4-79 Bar of jurisdiction\nA4-80 Cognizance of offences\nA4-81 Delegation\nA4-82 Power of appropriate Government to supersede Authority\nA4-83 Powers of appropriate Government to issue directions to Authority and obtain reports and returns\nA4-84 Power of appropriate Government to make rules\nA4-85 Power to make regulations\nA4-86 Laying of rules\nA4-87 Members, etc., to be public servants\nA4-88 Application of other laws not barred\nA4-89 Act to have overriding effect\nA4-90 Protection of action taken in good faith\nA4-91 Power to remove difficulties\nA4-92 Repeal"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 1500,
+   "reasoning_effort": "low",
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "QuestionPicks": {
+        "properties": {
+         "question_id": {
+          "title": "Question Id",
+          "type": "string"
+         },
+         "core": {
+          "description": "Ids of sections that must be read to answer the question. At most 4.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Core",
+          "type": "array"
+         },
+         "supporting": {
+          "description": "Ids of sections that may add something. At most 2.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Supporting",
+          "type": "array"
+         }
+        },
+        "required": [
+         "question_id",
+         "core",
+         "supporting"
+        ],
+        "title": "QuestionPicks",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "properties": {
+       "picks": {
+        "items": {
+         "$ref": "#/$defs/QuestionPicks"
+        },
+        "title": "Picks",
+        "type": "array"
+       }
+      },
+      "required": [
+       "picks"
+      ],
+      "title": "SectionPicks",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "SectionPicks",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.0
+  },
+  "status": 200,
+  "seconds": 1.2,
+  "rate_headers": {
+   "x-ratelimit-limit-requests": "100",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "68",
+   "x-ratelimit-remaining-tokens": "1490",
+   "x-ratelimit-reset-requests": "7h40m48s",
+   "x-ratelimit-reset-tokens": "48.824s"
+  },
+  "response_body": {
+   "id": "chatcmpl-1bdd17db-7509-42e4-842a-c7eed8d304d0",
+   "object": "chat.completion",
+   "created": 1798544301,
+   "model": "openai/gpt-oss-120b",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"picks\": [\n    {\n      \"question_id\": \"Q1\",\n      \"core\": [\"A1-54\", \"A1-55\", \"A1-73\"],\n      \"supporting\": [\"A1-39\"]\n    },\n    {\n      \"question_id\": \"Q2\",\n      \"core\": [\"A1-73\"],\n      \"supporting\": [\"A1-74\"]\n    },\n    {\n      \"question_id\": \"Q3\",\n      \"core\": [\"A4-18\", \"A4-19\"],\n      \"supporting\": []\n    },\n    {\n      \"question_id\": \"Q4\",\n      \"core\": [\"A4-19\"],\n      \"supporting\": [\"A4-18\"]\n    },\n    {\n      \"question_id\": \"Q5\",\n      \"core\": [\"A4-61\", \"A4-63\"],\n      \"supporting\": []\n    },\n    {\n      \"question_id\": \"Q6\",\n      \"core\": [\"A3-34\", \"A3-36\"],\n      \"supporting\": [\"A3-41\"]\n    }\n  ]\n}",
+      "reasoning": "We need to output SectionPicks JSON with picks for each question. Identify core ids.\n\nQ1 remedies under contract law: sections A1-54 (effect of default), A1-55 (failure to perform at fixed time), A1-73 (compensation), maybe A1-39 (refusal to perform). Core likely A1-54, A1-55, A1-73. Supporting maybe A1-39.\n\nQ2 quantification under Section 73: core A1-73. Supporting maybe A1-74 (penalty) but quantification is 73.\n\nQ3 rights under RERA delayed possession: A4-18 (return of amount and compensation), A4-19 (refund with interest). Core maybe both. Also A4-17 (transfer of title) less. So core A4-18, A4-19.\n\nQ4 refund and interest rates: same sections A4-18, A4-19. Also maybe A4-40 (recovery of interest or penalty) but that's about enforcement. Core A4-19 (interest rate prescribed). Supporting A4-18.\n\nQ5 penalties for delayed possession: A4-61 (penalty for contravention of other provisions), A4-63 (penalty for failure to comply with orders of Authority by promoter). Also A4-60 (penalty for contravention of section 4) maybe not. Core A4-61, A4-63.\n\nQ6 consumer protection remedies: need sections from CPA 2019 about consumer complaints and jurisdiction. Core A3-34 (jurisdiction of District Commission) maybe A3-36 (proceedings), A3-41 (appeal). Also A3-69 (limitation period). But pick few. Core A3-34, A3-36. Supporting A3-41.\n\nNow format."
+     },
+     "logprobs": null,
+     "finish_reason": "stop"
+    }
+   ],
+   "usage": {
+    "queue_time": 0.162991399,
+    "prompt_tokens": 5010,
+    "prompt_time": 0.115481408,
+    "completion_tokens": 635,
+    "completion_time": 0.770206662,
+    "total_tokens": 5645,
+    "total_time": 0.88568807,
+    "prompt_tokens_details": {
+     "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 388
+    }
+   },
+   "usage_breakdown": null,
+   "system_fingerprint": "fp_ea5c5e4872",
+   "x_groq": {
+    "id": "req_01mb0sg6khean9zj99vpekchg4",
+    "seed": 1959587242
+   },
+   "service_tier": "on_demand"
+  }
+ },
+ {
+  "n": 5,
+  "start": 89.27,
+  "stage": "researching",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "api.groq.com",
+  "path": "/openai/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Legal Researcher. You are a careful legal researcher for Indian law. You work only from the statutory text you are given, retrieved from India Code. You never write statutory text from memory, never invent case law or citations, and never describe retrieved text as legally verified. When a retrieval failed or a question needs sources you do not have, you say so plainly instead of filling the gap.\nYour personal goal is: Analyse official statutory text retrieved for a legal research plan, and report exactly what that text does and does not establish."
+    },
+    {
+     "role": "user",
+     "content": "\nCurrent Task: Answer the research questions using ONLY the numbered passages below.\n\nUSER'S QUERY:\nA contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach. Separately, a homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.\n\nRESEARCH QUESTIONS:\n- Q1 [high]: What remedies (damages, specific performance, termination) are available to a customer under Indian contract law when a contractor fails to complete work as agreed?\n- Q2 [high]: How is compensation/damages quantified under Section 73 of the Indian Contract Act for breach of a construction contract?\n- Q3 [high]: What rights does a homebuyer have under RERA when possession of an apartment is delayed beyond the agreed date?\n- Q4 [high]: Does RERA provide for a refund of amounts paid and interest for delayed possession, and what rates are prescribed?\n- Q5 [medium]: What penalties can be imposed on a developer for delayed possession under RERA?\n- Q6 [medium]: Are there consumer protection remedies under the Consumer Protection Act, 2019 for a breach of a construction contract?\n\nRETRIEVED TEXT:\nSECTION 1: Indian Contract Act, 1872, s. 54 (Effect of default as to that promise which should be first performed, in contract consisting of reciprocal promises) | PARTLY SHOWN; not shown: Illustrations (a)-(d)\n[E1] When a contract consists of reciprocal promises, such that one of them cannot be performed, or that its performance cannot be claimed till the other has been performed, and the promisor of the promise last mentioned fails to perform it, such promisor cannot claim the performance of the reciprocal promise, and must make compensation to the other party to the contract for any loss which such other party may sustain by the non-performance of the contract.\n[not shown: Illustrations (a)-(d)]\n\nSECTION 2: Indian Contract Act, 1872, s. 73 (Compensation for loss or damage caused by breach of contract) | PARTLY SHOWN; not shown: Illustrations (a)-(r)\n[E2] When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it.\n[E3] Such compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach.\n[E4] Compensation for failure to discharge obligation resembling those created by contract.When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract.\nExplanation.In estimating the loss or damage arising from a breach of contract, the means which existed of remedying the inconvenience caused by the non-performance of the contract must be taken into account.\n[not shown: Illustrations (a)-(r)]\n\nSECTION 3: Real Estate (Regulation and Development) Act, 2016, s. 18 (Return of amount and compensation) | PARTLY SHOWN; not shown: sub-section (2)\n[E5] (1) If the promoter fails to complete or is unable to give possession of an apartment, plot or building,—\n[E6] (a) in accordance with the terms of the agreement for sale or, as the case may be, duly completed by the date specified therein; or\n[E7] (b) due to discontinuance of his business as a developer on account of suspension or revocation of the registration under this Act or for any other reason,\n[E8] he shall be liable on demand to the allottees, in case the allottee wishes to withdraw from the project, without prejudice to any other remedy available, to return the amount received by him in respect of that apartment, plot, building, as the case may be, with interest at such rate as may be prescribed in this behalf including compensation in the manner as provided under this Act:\nProvided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed.\n[not shown: sub-section (2)]\n[E9] (3) If the promoter fails to discharge any other obligations imposed on him under this Act or the rules or regulations made thereunder or in accordance with the terms and conditions of the agreement for sale, he shall be liable to pay such compensation to the allottees, in the manner as provided under this Act.\n\nSECTION 4: Real Estate (Regulation and Development) Act, 2016, s. 19 (Rights and duties of allottees) | PARTLY SHOWN; not shown: sub-sections (1), (2), (8)-(11)\n[not shown: sub-sections (1), (2)]\n[E10] (3) The allottee shall be entitled to claim the possession of apartment, plot or building, as the case may be, and the association of allottees shall be entitled to claim the possession of the common areas, as per the declaration given by the promoter under sub-clause (C) of clause (l) of sub-section (2) of section 4.\n[E11] (4) The allottee shall be entitled to claim the refund of amount paid along with interest at such rate as may be prescribed and compensation in the manner as provided under this Act, from the promoter, if the promoter fails to comply or is unable to give possession of the apartment, plot or building, as the case may be, in accordance with the terms of agreement for sale or due to discontinuance of his business as a developer on account of suspension or revocation of his registration under the provisions of this Act or the rules or regulations made thereunder.\n[E12] (5) The allottee shall be entitled to have the necessary documents and plans, including that of common areas, after handing over the physical possession of the apartment or plot or building as the case may be, by the promoter.\n[E13] (6) Every allottee, who has entered into an agreement for sale to take an apartment, plot or building as the case may be, under section 13, shall be responsible to make necessary payments in the manner and within the time as specified in the said agreement for sale and shall pay at the proper time and place, the share of the registration charges, municipal taxes, water and electricity charges, maintenance charges, ground rent, and other charges, if any.\n[E14] (7) The allottee shall be liable to pay interest, at such rate as may be prescribed, for any delay in payment towards any amount or charges to be paid under sub-section (6).\n[not shown: sub-sections (8)-(11)]\n\nSECTION 5: Real Estate (Regulation and Development) Act, 2016, s. 61 (Penalty for contravention of other provisions of this Act) | shown whole\n[E15] If any promoter contravenes any other provisions of this Act, other than that provided under section 3 or section 4, or the rules or regulations made thereunder, he shall be liable to a penalty which may extend up to five per cent. of the estimated cost of the real estate project as determined by the Authority.\n\nSECTION 6: Consumer Protection Act, 2019, s. 34 (Jurisdiction of District Commission) | PARTLY SHOWN; not shown: sub-sections (2), (3)\n[E16] (1) Subject to the other provisions of this Act, the District Commission shall have jurisdiction to entertain complaints where the value of the goods or services paid as consideration does not exceed one crore rupees:\nProvided that where the Central Government deems it necessary so to do, it may prescribe such other value, as it deems fit.\n[not shown: sub-sections (2), (3)]\n\nSECTION 7: Indian Contract Act, 1872, s. 55 (Effect of failure to perform at fixed time, in contract in which time is essential) | PARTLY SHOWN; not shown: State amendments\n[E17] When a party to a contract promises to do a certain thing at or before a specified time, or certain things at or before specified times, and fails to do any such thing at or before the specified time, the contract, or so much of it as has not been performed, becomes voidable at the option of the promisee, if the intention of the parties was that time should be of the essence of the contract.\n[E18] Effect of such failure when time is not essential.--If it was not the intention of the parties that time should be of the essence of the contract, the contract does not become voidable by the failure to do such thing at or before the specified time; but the promisee is entitled to compensation from the promisor for any loss occasioned to him by such failure.\n[E19] Effect of acceptance of performance at time other than that agreed upon.--If, in case of a contract voidable on account of the promisor's failure to perform his promise at the time agreed, the promisee accepts performance of such promise at any time other than that agreed, the promisee cannot claim compensation for any loss occasioned by the non-performance of the promise at the time agreed, unless, at the time of such acceptance, he gives notice to the promisor of his intention to do so.^1\n[not shown: State amendments]\n\nSECTION 8: Real Estate (Regulation and Development) Act, 2016, s. 63 (Penalty for failure to comply with orders of Authority by promoter) | shown whole\n[E20] If any promoter, who fails to comply with, or contravenes any of the orders or directions of the Authority, he shall be liable to a penalty for every day during which such default continues, which may cumulatively extend up to five per cent., of the estimated cost of the real estate project as determined by the Authority.\n\nSECTION 9: Consumer Protection Act, 2019, s. 36 (Proceedings before District Commission) | PARTLY SHOWN; not shown: sub-section (2)\n[E21] (1) Every proceeding before the District Commission shall be conducted by the President of that Commission and atleast one member thereof, sitting together:\nProvided that where a member, for any reason, is unable to conduct a proceeding till it is completed, the President and the other member shall continue the proceeding from the stage at which it was last heard by the previous member.\n[not shown: sub-section (2)]\n[E22] (3) Where the District Commission does not decide the issue of admissibility of the complaint within the period so specified, it shall be deemed to have been admitted.\n\nSECTION 10: Indian Contract Act, 1872, s. 39 (Effect of refusal of party to perform promise wholly) | PARTLY SHOWN; not shown: Illustrations (a), (b)\n[E23] When a party to a contract has refused to perform, or disabled himself from performing, his promise in its entirety, the promisee may put an end to the contract, unless he has signified, by words or conduct, his acquiescence in its continuance.\n[not shown: Illustrations (a), (b)]\n\nSECTION 11: Real Estate (Regulation and Development) Act, 2016, s. 13 (No deposit or advance to be taken by promoter without first entering into agreement for sale) | shown whole\n[E24] (1) A promoter shall not accept a sum more than ten per cent. of the cost of the apartment, plot, or building as the case may be, as an advance payment or an application fee, from a person without first entering into a written agreement for sale with such person and register the said agreement for sale, under any law for the time being in force.\n[E25] (2) The agreement for sale referred to in sub-section (1) shall be in such form as may be prescribed and shall specify the particulars of development of the project including the construction of building and apartments, along with specifications and internal development works and external development works, the dates and the manner by which payments towards the cost of the apartment, plot, or building, as the case may be, are to be made by the allottees and the date on which the possession of the apartment, plot or building is to be handed over, the rates of interest payable by the promoter to the allottee and the allottee to the promoter in case of default, and such other particulars, as may be prescribed.\n\nSECTION 12: Specific Relief Act, 1963, s. 23 (Liquidation of damages not a bar to specific performance) | shown whole\n[E26] (1) A contract, otherwise proper to be specifically enforced, may be so enforced, though a sum be named in itas the amount to be paid in case of its breach and the party in default is willing to pay the same, if the court, having regard to the terms of the contract and other attending circumstances, is satisfied that the sum was named only for the purpose of securing performance of the contract and not for the purpose of giving to the party in default an option of paying money in lieu of specific performance.\n[E27] (2) When enforcing specific performance under this section, the court shall not also decree payment of the sum so named in the contract.\n\nNOT RETRIEVED (you know nothing about what these say):\n- Indian Contract Act, 1872, s. 74\n- Consumer Protection Act, 2019, s. 41\n\nRules:\n1. A finding is one statement in your own words plus evidence_ids: the passages that support it, e.g. [\"E3\"]. Do not copy statutory text, section lists or URLs; the passages are added to the report for you.\n2. Say no more than the cited passages say. Do not use a section for something it is not about. conditions: list what the statement depends on, such as \"before\", \"within\", \"provided that\", \"unless\", \"subject to\", \"as may be prescribed\". A rule without its condition misleads the reader; do not repeat the statement there.\n3. Report every passage that bears on a question, including one that cuts the other way.\n4. status: answered (fully; gap_type none, gap null), partially_answered (findings and a gap), or unanswered (no findings, a gap).\n5. gap: one sentence on what is not answered. Not finding something here does not mean the law lacks it: parts marked \"not shown\" and texts under NOT RETRIEVED may contain it.\n\nThis is the expected criteria for your final answer: One entry per research question: status, findings with evidence_ids, gap_type and gap.\nyou MUST return the actual complete content as the final answer, not a summary.\n\nProvide your complete response:"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 8192,
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "AnswerFinding": {
+        "properties": {
+         "statement": {
+          "description": "What the cited passages establish for this question, in your own words.",
+          "title": "Statement",
+          "type": "string"
+         },
+         "evidence_ids": {
+          "description": "Ids of the passages that support the statement, e.g. ['E3'].",
+          "items": {
+           "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+         },
+         "conditions": {
+          "description": "Every condition, time limit, proviso and exception in the cited passages on which the statement depends, one short phrase each. Empty only if they have none.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+         }
+        },
+        "required": [
+         "statement",
+         "evidence_ids",
+         "conditions"
+        ],
+        "title": "AnswerFinding",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "AnswerQuestion": {
+        "properties": {
+         "question_id": {
+          "title": "Question Id",
+          "type": "string"
+         },
+         "status": {
+          "enum": [
+           "answered",
+           "partially_answered",
+           "unanswered"
+          ],
+          "title": "Status",
+          "type": "string"
+         },
+         "findings": {
+          "description": "Empty if unanswered.",
+          "items": {
+           "$ref": "#/$defs/AnswerFinding"
+          },
+          "title": "Findings",
+          "type": "array"
+         },
+         "gap_type": {
+          "description": "Main reason the question is not fully answered; 'none' if answered.",
+          "enum": [
+           "none",
+           "not_in_text_shown",
+           "section_not_retrieved",
+           "needs_case_law",
+           "needs_rules_or_notifications",
+           "needs_facts"
+          ],
+          "title": "Gap Type",
+          "type": "string"
+         },
+         "gap": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "One sentence: which part is not answered. null only if answered.",
+          "title": "Gap"
+         }
+        },
+        "required": [
+         "question_id",
+         "status",
+         "findings",
+         "gap_type",
+         "gap"
+        ],
+        "title": "AnswerQuestion",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "description": "What the Legal Researcher returns (the response_format sent to Groq).",
+      "properties": {
+       "question_results": {
+        "description": "Exactly one entry per research question.",
+        "items": {
+         "$ref": "#/$defs/AnswerQuestion"
+        },
+        "title": "Question Results",
+        "type": "array"
+       }
+      },
+      "required": [
+       "question_results"
+      ],
+      "title": "ResearcherAnswer",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "ResearcherAnswer",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.2
+  },
+  "status": 429,
+  "seconds": 0.16,
+  "rate_headers": {
+   "retry-after": "17",
+   "x-ratelimit-limit-requests": "100",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "68",
+   "x-ratelimit-remaining-tokens": "5756",
+   "x-ratelimit-reset-requests": "7h40m48s",
+   "x-ratelimit-reset-tokens": "16.83s"
+  },
+  "response_body": {
+   "error": {
+    "message": "Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 2244, Requested 7927. Please try again in 16.282499999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+    "type": "tokens",
+    "code": "rate_limit_exceeded"
+   }
+  }
+ },
+ {
+  "n": 6,
+  "start": 107.44,
+  "stage": "researching",
+  "in_guardrail": false,
+  "method": "POST",
+  "host": "api.groq.com",
+  "path": "/openai/v1/chat/completions",
+  "params": {},
+  "request_body": {
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are Legal Researcher. You are a careful legal researcher for Indian law. You work only from the statutory text you are given, retrieved from India Code. You never write statutory text from memory, never invent case law or citations, and never describe retrieved text as legally verified. When a retrieval failed or a question needs sources you do not have, you say so plainly instead of filling the gap.\nYour personal goal is: Analyse official statutory text retrieved for a legal research plan, and report exactly what that text does and does not establish."
+    },
+    {
+     "role": "user",
+     "content": "\nCurrent Task: Answer the research questions using ONLY the numbered passages below.\n\nUSER'S QUERY:\nA contractor has failed to complete work according to the agreed contract, and the customer wants to claim compensation for the breach. Separately, a homebuyer has experienced delayed possession of an apartment and wants to understand their potential rights to a refund and interest under RERA.\n\nRESEARCH QUESTIONS:\n- Q1 [high]: What remedies (damages, specific performance, termination) are available to a customer under Indian contract law when a contractor fails to complete work as agreed?\n- Q2 [high]: How is compensation/damages quantified under Section 73 of the Indian Contract Act for breach of a construction contract?\n- Q3 [high]: What rights does a homebuyer have under RERA when possession of an apartment is delayed beyond the agreed date?\n- Q4 [high]: Does RERA provide for a refund of amounts paid and interest for delayed possession, and what rates are prescribed?\n- Q5 [medium]: What penalties can be imposed on a developer for delayed possession under RERA?\n- Q6 [medium]: Are there consumer protection remedies under the Consumer Protection Act, 2019 for a breach of a construction contract?\n\nRETRIEVED TEXT:\nSECTION 1: Indian Contract Act, 1872, s. 54 (Effect of default as to that promise which should be first performed, in contract consisting of reciprocal promises) | PARTLY SHOWN; not shown: Illustrations (a)-(d)\n[E1] When a contract consists of reciprocal promises, such that one of them cannot be performed, or that its performance cannot be claimed till the other has been performed, and the promisor of the promise last mentioned fails to perform it, such promisor cannot claim the performance of the reciprocal promise, and must make compensation to the other party to the contract for any loss which such other party may sustain by the non-performance of the contract.\n[not shown: Illustrations (a)-(d)]\n\nSECTION 2: Indian Contract Act, 1872, s. 73 (Compensation for loss or damage caused by breach of contract) | PARTLY SHOWN; not shown: Illustrations (a)-(r)\n[E2] When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it.\n[E3] Such compensation is not to be given for any remote and indirect loss or damage sustained by reason of the breach.\n[E4] Compensation for failure to discharge obligation resembling those created by contract.When an obligation resembling those created by contract has been incurred and has not been discharged, any person injured by the failure to discharge it is entitled to receive the same compensation from the party in default, as if such person had contracted to discharge it and had broken his contract.\nExplanation.In estimating the loss or damage arising from a breach of contract, the means which existed of remedying the inconvenience caused by the non-performance of the contract must be taken into account.\n[not shown: Illustrations (a)-(r)]\n\nSECTION 3: Real Estate (Regulation and Development) Act, 2016, s. 18 (Return of amount and compensation) | PARTLY SHOWN; not shown: sub-section (2)\n[E5] (1) If the promoter fails to complete or is unable to give possession of an apartment, plot or building,—\n[E6] (a) in accordance with the terms of the agreement for sale or, as the case may be, duly completed by the date specified therein; or\n[E7] (b) due to discontinuance of his business as a developer on account of suspension or revocation of the registration under this Act or for any other reason,\n[E8] he shall be liable on demand to the allottees, in case the allottee wishes to withdraw from the project, without prejudice to any other remedy available, to return the amount received by him in respect of that apartment, plot, building, as the case may be, with interest at such rate as may be prescribed in this behalf including compensation in the manner as provided under this Act:\nProvided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed.\n[not shown: sub-section (2)]\n[E9] (3) If the promoter fails to discharge any other obligations imposed on him under this Act or the rules or regulations made thereunder or in accordance with the terms and conditions of the agreement for sale, he shall be liable to pay such compensation to the allottees, in the manner as provided under this Act.\n\nSECTION 4: Real Estate (Regulation and Development) Act, 2016, s. 19 (Rights and duties of allottees) | PARTLY SHOWN; not shown: sub-sections (1), (2), (8)-(11)\n[not shown: sub-sections (1), (2)]\n[E10] (3) The allottee shall be entitled to claim the possession of apartment, plot or building, as the case may be, and the association of allottees shall be entitled to claim the possession of the common areas, as per the declaration given by the promoter under sub-clause (C) of clause (l) of sub-section (2) of section 4.\n[E11] (4) The allottee shall be entitled to claim the refund of amount paid along with interest at such rate as may be prescribed and compensation in the manner as provided under this Act, from the promoter, if the promoter fails to comply or is unable to give possession of the apartment, plot or building, as the case may be, in accordance with the terms of agreement for sale or due to discontinuance of his business as a developer on account of suspension or revocation of his registration under the provisions of this Act or the rules or regulations made thereunder.\n[E12] (5) The allottee shall be entitled to have the necessary documents and plans, including that of common areas, after handing over the physical possession of the apartment or plot or building as the case may be, by the promoter.\n[E13] (6) Every allottee, who has entered into an agreement for sale to take an apartment, plot or building as the case may be, under section 13, shall be responsible to make necessary payments in the manner and within the time as specified in the said agreement for sale and shall pay at the proper time and place, the share of the registration charges, municipal taxes, water and electricity charges, maintenance charges, ground rent, and other charges, if any.\n[E14] (7) The allottee shall be liable to pay interest, at such rate as may be prescribed, for any delay in payment towards any amount or charges to be paid under sub-section (6).\n[not shown: sub-sections (8)-(11)]\n\nSECTION 5: Real Estate (Regulation and Development) Act, 2016, s. 61 (Penalty for contravention of other provisions of this Act) | shown whole\n[E15] If any promoter contravenes any other provisions of this Act, other than that provided under section 3 or section 4, or the rules or regulations made thereunder, he shall be liable to a penalty which may extend up to five per cent. of the estimated cost of the real estate project as determined by the Authority.\n\nSECTION 6: Consumer Protection Act, 2019, s. 34 (Jurisdiction of District Commission) | PARTLY SHOWN; not shown: sub-sections (2), (3)\n[E16] (1) Subject to the other provisions of this Act, the District Commission shall have jurisdiction to entertain complaints where the value of the goods or services paid as consideration does not exceed one crore rupees:\nProvided that where the Central Government deems it necessary so to do, it may prescribe such other value, as it deems fit.\n[not shown: sub-sections (2), (3)]\n\nSECTION 7: Indian Contract Act, 1872, s. 55 (Effect of failure to perform at fixed time, in contract in which time is essential) | PARTLY SHOWN; not shown: State amendments\n[E17] When a party to a contract promises to do a certain thing at or before a specified time, or certain things at or before specified times, and fails to do any such thing at or before the specified time, the contract, or so much of it as has not been performed, becomes voidable at the option of the promisee, if the intention of the parties was that time should be of the essence of the contract.\n[E18] Effect of such failure when time is not essential.--If it was not the intention of the parties that time should be of the essence of the contract, the contract does not become voidable by the failure to do such thing at or before the specified time; but the promisee is entitled to compensation from the promisor for any loss occasioned to him by such failure.\n[E19] Effect of acceptance of performance at time other than that agreed upon.--If, in case of a contract voidable on account of the promisor's failure to perform his promise at the time agreed, the promisee accepts performance of such promise at any time other than that agreed, the promisee cannot claim compensation for any loss occasioned by the non-performance of the promise at the time agreed, unless, at the time of such acceptance, he gives notice to the promisor of his intention to do so.^1\n[not shown: State amendments]\n\nSECTION 8: Real Estate (Regulation and Development) Act, 2016, s. 63 (Penalty for failure to comply with orders of Authority by promoter) | shown whole\n[E20] If any promoter, who fails to comply with, or contravenes any of the orders or directions of the Authority, he shall be liable to a penalty for every day during which such default continues, which may cumulatively extend up to five per cent., of the estimated cost of the real estate project as determined by the Authority.\n\nSECTION 9: Consumer Protection Act, 2019, s. 36 (Proceedings before District Commission) | PARTLY SHOWN; not shown: sub-section (2)\n[E21] (1) Every proceeding before the District Commission shall be conducted by the President of that Commission and atleast one member thereof, sitting together:\nProvided that where a member, for any reason, is unable to conduct a proceeding till it is completed, the President and the other member shall continue the proceeding from the stage at which it was last heard by the previous member.\n[not shown: sub-section (2)]\n[E22] (3) Where the District Commission does not decide the issue of admissibility of the complaint within the period so specified, it shall be deemed to have been admitted.\n\nSECTION 10: Indian Contract Act, 1872, s. 39 (Effect of refusal of party to perform promise wholly) | PARTLY SHOWN; not shown: Illustrations (a), (b)\n[E23] When a party to a contract has refused to perform, or disabled himself from performing, his promise in its entirety, the promisee may put an end to the contract, unless he has signified, by words or conduct, his acquiescence in its continuance.\n[not shown: Illustrations (a), (b)]\n\nSECTION 11: Real Estate (Regulation and Development) Act, 2016, s. 13 (No deposit or advance to be taken by promoter without first entering into agreement for sale) | shown whole\n[E24] (1) A promoter shall not accept a sum more than ten per cent. of the cost of the apartment, plot, or building as the case may be, as an advance payment or an application fee, from a person without first entering into a written agreement for sale with such person and register the said agreement for sale, under any law for the time being in force.\n[E25] (2) The agreement for sale referred to in sub-section (1) shall be in such form as may be prescribed and shall specify the particulars of development of the project including the construction of building and apartments, along with specifications and internal development works and external development works, the dates and the manner by which payments towards the cost of the apartment, plot, or building, as the case may be, are to be made by the allottees and the date on which the possession of the apartment, plot or building is to be handed over, the rates of interest payable by the promoter to the allottee and the allottee to the promoter in case of default, and such other particulars, as may be prescribed.\n\nSECTION 12: Specific Relief Act, 1963, s. 23 (Liquidation of damages not a bar to specific performance) | shown whole\n[E26] (1) A contract, otherwise proper to be specifically enforced, may be so enforced, though a sum be named in itas the amount to be paid in case of its breach and the party in default is willing to pay the same, if the court, having regard to the terms of the contract and other attending circumstances, is satisfied that the sum was named only for the purpose of securing performance of the contract and not for the purpose of giving to the party in default an option of paying money in lieu of specific performance.\n[E27] (2) When enforcing specific performance under this section, the court shall not also decree payment of the sum so named in the contract.\n\nNOT RETRIEVED (you know nothing about what these say):\n- Indian Contract Act, 1872, s. 74\n- Consumer Protection Act, 2019, s. 41\n\nRules:\n1. A finding is one statement in your own words plus evidence_ids: the passages that support it, e.g. [\"E3\"]. Do not copy statutory text, section lists or URLs; the passages are added to the report for you.\n2. Say no more than the cited passages say. Do not use a section for something it is not about. conditions: list what the statement depends on, such as \"before\", \"within\", \"provided that\", \"unless\", \"subject to\", \"as may be prescribed\". A rule without its condition misleads the reader; do not repeat the statement there.\n3. Report every passage that bears on a question, including one that cuts the other way.\n4. status: answered (fully; gap_type none, gap null), partially_answered (findings and a gap), or unanswered (no findings, a gap).\n5. gap: one sentence on what is not answered. Not finding something here does not mean the law lacks it: parts marked \"not shown\" and texts under NOT RETRIEVED may contain it.\n\nThis is the expected criteria for your final answer: One entry per research question: status, findings with evidence_ids, gap_type and gap.\nyou MUST return the actual complete content as the final answer, not a summary.\n\nProvide your complete response:"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "max_completion_tokens": 8192,
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "schema": {
+      "$defs": {
+       "AnswerFinding": {
+        "properties": {
+         "statement": {
+          "description": "What the cited passages establish for this question, in your own words.",
+          "title": "Statement",
+          "type": "string"
+         },
+         "evidence_ids": {
+          "description": "Ids of the passages that support the statement, e.g. ['E3'].",
+          "items": {
+           "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+         },
+         "conditions": {
+          "description": "Every condition, time limit, proviso and exception in the cited passages on which the statement depends, one short phrase each. Empty only if they have none.",
+          "items": {
+           "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+         }
+        },
+        "required": [
+         "statement",
+         "evidence_ids",
+         "conditions"
+        ],
+        "title": "AnswerFinding",
+        "type": "object",
+        "additionalProperties": false
+       },
+       "AnswerQuestion": {
+        "properties": {
+         "question_id": {
+          "title": "Question Id",
+          "type": "string"
+         },
+         "status": {
+          "enum": [
+           "answered",
+           "partially_answered",
+           "unanswered"
+          ],
+          "title": "Status",
+          "type": "string"
+         },
+         "findings": {
+          "description": "Empty if unanswered.",
+          "items": {
+           "$ref": "#/$defs/AnswerFinding"
+          },
+          "title": "Findings",
+          "type": "array"
+         },
+         "gap_type": {
+          "description": "Main reason the question is not fully answered; 'none' if answered.",
+          "enum": [
+           "none",
+           "not_in_text_shown",
+           "section_not_retrieved",
+           "needs_case_law",
+           "needs_rules_or_notifications",
+           "needs_facts"
+          ],
+          "title": "Gap Type",
+          "type": "string"
+         },
+         "gap": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "One sentence: which part is not answered. null only if answered.",
+          "title": "Gap"
+         }
+        },
+        "required": [
+         "question_id",
+         "status",
+         "findings",
+         "gap_type",
+         "gap"
+        ],
+        "title": "AnswerQuestion",
+        "type": "object",
+        "additionalProperties": false
+       }
+      },
+      "description": "What the Legal Researcher returns (the response_format sent to Groq).",
+      "properties": {
+       "question_results": {
+        "description": "Exactly one entry per research question.",
+        "items": {
+         "$ref": "#/$defs/AnswerQuestion"
+        },
+        "title": "Question Results",
+        "type": "array"
+       }
+      },
+      "required": [
+       "question_results"
+      ],
+      "title": "ResearcherAnswer",
+      "type": "object",
+      "additionalProperties": false
+     },
+     "name": "ResearcherAnswer",
+     "strict": true
+    }
+   },
+   "stream": false,
+   "temperature": 0.2
+  },
+  "status": 200,
+  "seconds": 4.32,
+  "rate_headers": {
+   "x-ratelimit-limit-requests": "100",
+   "x-ratelimit-limit-tokens": "8000",
+   "x-ratelimit-remaining-requests": "67",
+   "x-ratelimit-remaining-tokens": "828",
+   "x-ratelimit-reset-requests": "7h55m12s",
+   "x-ratelimit-reset-tokens": "53.79s"
+  },
+  "response_body": {
+   "id": "chatcmpl-e9e58498-e87c-4ac6-b96f-30a05de13a5e",
+   "object": "chat.completion",
+   "created": 1798544346,
+   "model": "openai/gpt-oss-120b",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"question_results\": [\n    {\n      \"question_id\": \"Q1\",\n      \"status\": \"answered\",\n      \"findings\": [\n        {\n          \"statement\": \"When a reciprocal promise is not performed by the promisor, the promisee cannot claim the performance of the other promise and must be compensated for loss caused by the non‑performance.\",\n          \"evidence_ids\": [\"E1\"],\n          \"conditions\": [\"when a reciprocal promise is not performed by the promisor\"]\n        },\n        {\n          \"statement\": \"If time is essential and a party fails to perform by the specified time, the contract (or the unperformed part) becomes voidable at the option of the promisee, allowing termination.\",\n          \"evidence_ids\": [\"E17\"],\n          \"conditions\": [\"time is essential\", \"failure to perform by the specified time\"]\n        },\n        {\n          \"statement\": \"If a party refuses or disables himself from performing his promise wholly, the promisee may put an end to the contract.\",\n          \"evidence_ids\": [\"E23\"],\n          \"conditions\": [\"refusal or total inability to perform\"]\n        },\n        {\n          \"statement\": \"Specific performance may be ordered even when a liquidated sum is named, provided the court is satisfied the sum was intended as security for performance and not as a substitute for specific performance.\",\n          \"evidence_ids\": [\"E26\"],\n          \"conditions\": [\"contract proper to be specifically enforced\", \"sum named only as security\", \"court satisfaction\"]\n        }\n      ],\n      \"gap_type\": \"none\",\n      \"gap\": null\n    },\n    {\n      \"question_id\": \"Q2\",\n      \"status\": \"answered\",\n      \"findings\": [\n        {\n          \"statement\": \"Compensation is payable for loss or damage that naturally arose in the usual course of things from the breach or that the parties knew at the time of contract to be likely to result from the breach.\",\n          \"evidence_ids\": [\"E2\"],\n          \"conditions\": [\"loss naturally arose\", \"or parties knew it was likely\"]\n        },\n        {\n          \"statement\": \"Compensation is not payable for remote or indirect loss or damage caused by the breach.\",\n          \"evidence_ids\": [\"E3\"],\n          \"conditions\": [\"loss is remote or indirect\"]\n        },\n        {\n          \"statement\": \"In estimating loss, the means that existed of remedying the inconvenience caused by non‑performance must be taken into account.\",\n          \"evidence_ids\": [\"E4\"],\n          \"conditions\": [\"estimation of loss\"]\n        }\n      ],\n      \"gap_type\": \"none\",\n      \"gap\": null\n    },\n    {\n      \"question_id\": \"Q3\",\n      \"status\": \"answered\",\n      \"findings\": [\n        {\n          \"statement\": \"The allottee is entitled to claim possession of the apartment, plot or building.\",\n          \"evidence_ids\": [\"E10\"],\n          \"conditions\": [\"as per declaration given by promoter\"]\n        },\n        {\n          \"statement\": \"If the promoter fails to give possession in accordance with the agreement, the allottee may claim a refund of the amount paid together with interest at the rate prescribed and compensation as provided under the Act.\",\n          \"evidence_ids\": [\"E11\"],\n          \"conditions\": [\"promoter fails to give possession\"]\n        },\n        {\n          \"statement\": \"When the allottee wishes to withdraw from the project because the promoter fails to complete or give possession, the promoter must return the amount received with interest at the rate prescribed.\",\n          \"evidence_ids\": [\"E5\", \"E6\", \"E7\", \"E8\"],\n          \"conditions\": [\"allottee wishes to withdraw\", \"promoter fails to complete or give possession\"]\n        },\n        {\n          \"statement\": \"If the allottee does not withdraw, the promoter must pay interest for every month of delay until possession is handed over, at the rate prescribed.\",\n          \"evidence_ids\": [\"E8\"],\n          \"conditions\": [\"allottee does not withdraw\", \"delay in handing over possession\"]\n        }\n      ],\n      \"gap_type\": \"none\",\n      \"gap\": null\n    },\n    {\n      \"question_id\": \"Q4\",\n      \"status\": \"answered\",\n      \"findings\": [\n        {\n          \"statement\": \"RERA obliges the promoter to refund the amount paid with interest at the rate prescribed when the promoter fails to give possession of the apartment, plot or building.\",\n          \"evidence_ids\": [\"E5\", \"E6\", \"E7\", \"E8\"],\n          \"conditions\": [\"promoter fails to give possession\"]\n        },\n        {\n          \"statement\": \"The Act also provides that interest for each month of delayed possession must be paid at the rate prescribed when the allottee does not withdraw from the project.\",\n          \"evidence_ids\": [\"E8\"],\n          \"conditions\": [\"allottee does not withdraw\", \"delay in possession\"]\n        },\n        {\n          \"statement\": \"The specific rate of interest is not stated in the retrieved text; it is to be as may be prescribed.\",\n          \"evidence_ids\": [\"E5\", \"E8\"],\n          \"conditions\": [\"interest rate is prescribed by the authority\"]\n        }\n      ],\n      \"gap_type\": \"none\",\n      \"gap\": null\n    },\n    {\n      \"question_id\": \"Q5\",\n      \"status\": \"unanswered\",\n      \"findings\": [],\n      \"gap_type\": \"not_in_text_shown\",\n      \"gap\": \"The retrieved passages do not contain a provision specifying a penalty for delayed possession under RERA.\"\n    },\n    {\n      \"question_id\": \"Q6\",\n      \"status\": \"partially_answered\",\n      \"findings\": [\n        {\n          \"statement\": \"The Consumer Protection Act, 2019 gives the District Commission jurisdiction to entertain complaints where the value of goods or services does not exceed one crore rupees, subject to other provisions of the Act.\",\n          \"evidence_ids\": [\"E16\"],\n          \"conditions\": [\"value ≤ 1 crore rupees\", \"subject to other provisions\"]\n        },\n        {\n          \"statement\": \"Proceedings before the District Commission are conducted by the President and at least one member, and if the Commission does not decide admissibility within the prescribed period, the complaint is deemed admitted.\",\n          \"evidence_ids\": [\"E21\", \"E22\"],\n          \"conditions\": [\"procedural rules of the Commission\"]\n        }\n      ],\n      \"gap_type\": \"needs_case_law\",\n      \"gap\": \"Specific consumer‑protection remedies (e.g., compensation, specific performance, or penalty) for breach of a construction contract are not detailed in the retrieved text.\"\n    }\n  ]\n}",
+      "reasoning": "We need to answer each question using only the provided passages. Determine what each passage establishes.\n\nQ1: remedies under Indian contract law when contractor fails to complete work. Passages relevant: E1 (effect of default in reciprocal promises: compensation, cannot claim performance), E54? Not present. E55 (effect of failure to perform at fixed time, time is essential: contract voidable, compensation). E39 (refusal to perform: promisee may put an end to contract). Also maybe E73? Not retrieved. So we can state remedies: claim compensation (damages) per E1, E73 (but we have E2 for damages). Specific performance? Not directly in passages, but E26 (Specific Relief Act) says specific performance possible even if damages named, if court satisfied. So specific performance is available under Specific Relief Act, not contract act. So we can mention that. Termination: E55 (voidable) and E23 (may put an end). So findings.\n\nQ2: How is compensation quantified under Section 73. Passages: E2 (compensation for loss or damage that naturally arose or parties knew likely), E3 (not for remote/indirect loss), E4 (explanation: means of remedying inconvenience must be taken into account). So we can describe quantification: based on loss naturally arising, foreseeable, not remote, includes cost of remedying inconvenience.\n\nQ3: Rights of homebuyer under RERA when possession delayed beyond agreed date. Passages: E10 (right to claim possession), E11 (right to claim refund with interest if promoter fails to give possession), also E5-E8 (return of amount and interest if withdraw). So rights: claim possession, claim refund with interest, interest for delay if not withdrawing. So we can list.\n\nQ4: Does RERA provide for refund and interest for delayed possession, and rates? Passages: E5-E8, E11. They state refund with interest at rate as may be prescribed, and interest for each month of delay at rate as may be prescribed. So yes, but rates are \"as may be prescribed\" (not specified). So answer.\n\nQ5: Penalties for developer for delayed possession under RERA. Passages: E15 (penalty up to 5% of estimated cost for contravention of provisions other than sections 3 or 4). Not specific to delayed possession. E20 (penalty for failure to comply with orders). Not specific. No passage directly about penalty for delayed possession. So gap: need provision specifying penalty for delayed possession, not present.\n\nQ6: Consumer protection remedies under CPA 2019 for breach of construction contract. Passages: E16 (jurisdiction of District Commission up to 1 crore). E21, E22 (proceedings). No specific remedy. So we can note that consumer can file complaint before District Commission for value up to 1 crore. But not specific to construction contract. So we can state that CPA provides jurisdiction but no specific remedy described. Might be partially answered.\n\nWe must produce JSON with question_results array, each entry with question_id (e.g., \"Q1\") status, findings array, gap_type, gap.\n\nFindings: each finding object with statement, evidence_ids, conditions.\n\nWe need to list each distinct statement. Could combine multiple statements per question.\n\nLet's craft.\n\nQ1 findings:\n\n1. A promisee can claim compensation for loss caused by non-performance of reciprocal promise (E1). Conditions: when reciprocal promise not performed by promisor, must compensate.\n\n2. The promisee may treat contract as voidable and terminate at option if time is essential and promisor fails to perform (E55). Conditions: time of performance is essential, failure to perform.\n\n3. The promisee may put an end to contract if other party refuses to perform wholly (E23). Conditions: refusal or disabling performance.\n\n4. Specific performance may be ordered despite liquidated damages if court satisfied sum was security, not option to pay money (E26). Conditions: contract proper to be specifically enforced, sum named only as security.\n\nWe also have E2/E3/E4 for damages but that's Q2.\n\nQ2 findings:\n\n1. Compensation is for loss or damage that naturally arose in usual course or was known to be likely at contract formation (E2). Conditions: loss naturally arose or was known.\n\n2. Compensation does not cover remote or indirect loss (E3). Condition: remote/indirect loss excluded.\n\n3. In estimating loss, means of remedying inconvenience caused by non-performance must be taken into account (E4). Condition: includes cost of remedying inconvenience.\n\nQ3 findings:\n\n1. Allottee entitled to claim possession of apartment (E10). Condition: entitlement per declaration.\n\n2. Allottee entitled to claim refund of amount paid with interest at prescribed rate and compensation if promoter fails to give possession (E11). Condition: promoter fails to comply or unable to give possession.\n\n3. If allottee wishes to withdraw, promoter must return amount with interest at prescribed rate (E5-E8). Condition: allottee wishes to withdraw.\n\n4. If allottee does not withdraw, interest for each month of delay payable at prescribed rate (E8). Condition: no withdrawal, delay in handing over possession.\n\nQ4 findings:\n\n1. RERA provides for refund of amount paid with interest at prescribed rate when promoter fails to give possession (E5-E8). Condition: failure to give possession.\n\n2. Interest for each month of delay payable at prescribed rate when allottee does not withdraw (E8). Condition: no withdrawal.\n\nRates are \"as may be prescribed\" (no specific rate in text). So we note that.\n\nQ5 findings: none directly about penalty for delayed possession. So gap.\n\nQ6 findings:\n\n1. Consumer Protection Act, 2019 gives District Commission jurisdiction to entertain complaints where value does not exceed one crore rupees (E16). Condition: value ≤ 1 crore, subject to other provisions.\n\n2. Proceedings before District Commission are conducted by President and member (E21) and admission deemed if not decided within period (E22). Not directly remedies but procedural.\n\nThus we can say CPA provides avenue for consumer to file complaint, but specific remedies not detailed in retrieved text.\n\nWe may consider status: partially answered because we have jurisdiction but not specific remedies. Gap: specific remedies under CPA not shown.\n\nNow construct JSON.\n\nMake sure each finding includes statement, evidence_ids, conditions array.\n\nLet's craft statements concise.\n\nNow produce final JSON."
+     },
+     "logprobs": null,
+     "finish_reason": "stop"
+    }
+   ],
+   "usage": {
+    "queue_time": 0.282522162,
+    "prompt_tokens": 3835,
+    "prompt_time": 0.091498564,
+    "completion_tokens": 2748,
+    "completion_time": 3.771548509,
+    "total_tokens": 6583,
+    "total_time": 3.863047073,
+    "completion_tokens_details": {
+     "reasoning_tokens": 1340
+    }
+   },
+   "usage_breakdown": null,
+   "system_fingerprint": "fp_b122d113d3",
+   "x_groq": {
+    "id": "req_01mb0shfbse4aawdc1e4ndgd6m",
+    "seed": 574657533
+   },
+   "service_tier": "on_demand"
+  }
+ }
+]

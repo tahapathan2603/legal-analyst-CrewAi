@@ -1,0 +1,135 @@
+{
+ "id": "q05",
+ "category": "LIMITATION",
+ "query": "Someone borrowed money from me several years ago and has not repaid it. What limitation rules might apply to a recovery claim?",
+ "attempt": 1,
+ "provider": "groq",
+ "started": "2026-12-29T17:00:48.692083",
+ "source_sha256": "10d6fa9e86f3f4b312ae27fdc146cefc2d99b4c2d81c057e70d7993cc4e9d98b",
+ "status": "completed",
+ "error": null,
+ "total_seconds": 55.27,
+ "india_code_requests": 0,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 4.73,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "83",
+    "x-ratelimit-remaining-tokens": "1894",
+    "x-ratelimit-reset-requests": "4h4m48s",
+    "x-ratelimit-reset-tokens": "45.795s"
+   },
+   "prompt_tokens": 2014,
+   "completion_tokens": 3253,
+   "total_tokens": 5267
+  },
+  {
+   "stage": "choosing",
+   "status": 200,
+   "seconds": 1.61,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "82",
+    "x-ratelimit-remaining-tokens": "1978",
+    "x-ratelimit-reset-requests": "4h19m12s",
+    "x-ratelimit-reset-tokens": "45.165s"
+   },
+   "prompt_tokens": 2991,
+   "completion_tokens": 699,
+   "total_tokens": 3690
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.14,
+   "error": null,
+   "retry_after": "14",
+   "rate_headers": {
+    "retry-after": "14",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "82",
+    "x-ratelimit-remaining-tokens": "5543",
+    "x-ratelimit-reset-requests": "4h19m12s",
+    "x-ratelimit-reset-tokens": "18.427s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 1.97,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "81",
+    "x-ratelimit-remaining-tokens": "207",
+    "x-ratelimit-reset-requests": "4h33m36s",
+    "x-ratelimit-reset-tokens": "58.447s"
+   },
+   "prompt_tokens": 4026,
+   "completion_tokens": 1118,
+   "total_tokens": 5144
+  }
+ ],
+ "calls_by_app": [
+  {
+   "step": "analyse_query",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "pick_sections",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 11.6,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "research_plan",
+   "outcome": "rate_limited",
+   "reused": false,
+   "spaced_seconds": 19.1,
+   "status_code": 429,
+   "waited_seconds": 15.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 2457, Requested 7357. Please try again in 13.605s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "research_plan",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  }
+ ],
+ "waited_seconds": 45.65244638403213,
+ "guardrail_checks": [
+  {
+   "at": 55.25,
+   "passed": true,
+   "feedback": null
+  }
+ ]
+}

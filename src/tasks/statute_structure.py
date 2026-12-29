@@ -21,6 +21,10 @@ block. Nothing is rewritten: every block's text is a verbatim slice of the
 section text, and the slices cover it completely, so what was and was not shown
 can always be stated exactly.
 
+A list of definitions ("(zr) "worker" means ...") is one block per defined term, however it
+is numbered: lettered lists of sixty terms and lists that start again at (1A) are common, and
+cut from the start they show "appellate authority" when the question is who is a worker.
+
 If the sub-section numbering is not the plain sequence (1), (2), ... the format
 is not the one this parser knows. The section is then one block and is reported
 as having unknown structure, rather than inventing one.
@@ -43,6 +47,8 @@ _AMENDMENT_PREFIX = re.compile(
 )
 _SUBSECTION = re.compile(r"^\((\d{1,3}[A-Z]{0,2})\)")
 _LETTERS = re.compile(r"^\(([a-z]{1,3})\)")
+_DEFINITION = re.compile(r'^\((?:\d{1,3}[A-Z]{0,2}|[a-z]{1,3})\)\s*["“]([^"”]{2,80})["”]')
+MIN_DEFINITIONS = 5  # fewer are short enough to be shown whole, or part of an ordinary section
 _ITEM = re.compile(r"^\(([A-Z])\)")
 _PROVISO = re.compile(r"^Provided\s+(?:that|further|also)\b", re.IGNORECASE)
 _EXPLANATION = re.compile(r"^Explanations?\b")
@@ -68,15 +74,16 @@ class Block:
     the children (closing words, provisos, explanations)."""
 
     label: str  # how it is referred to: "sub-section (4)", "Illustration (a)", "the operative text"
-    kind: Literal["chapeau", "subsection", "body", "illustration", "state_amendments"]
+    kind: Literal["chapeau", "subsection", "body", "illustration", "state_amendments", "definition"]
     units: list[Unit] = field(default_factory=list)
     children: list["Block"] = field(default_factory=list)  # clause groups (kind "clause")
     lead: list[Unit] = field(default_factory=list)
     tail: list[Unit] = field(default_factory=list)
+    term: str = ""  # what a definition defines
 
     @property
     def operative(self) -> bool:
-        return self.kind in ("chapeau", "subsection", "body")
+        return self.kind in ("chapeau", "subsection", "body", "definition")
 
     @property
     def text(self) -> str:
@@ -221,12 +228,41 @@ def _label(unit: Unit, parent: str | None) -> str:
     return f"{base} {unit.marker}" + (f" of {parent}" if parent else "")
 
 
+def _defined_term(unit: Unit) -> str:
+    match = _DEFINITION.match(_AMENDMENT_PREFIX.sub("", unit.text, count=1))
+    return match.group(1).strip(" ,") if match and unit.kind != "state_amendment" else ""
+
+
+def _definition_blocks(units: list[Unit]) -> list[Block] | None:
+    """One block per definition, with everything up to the next one; None if this is not a list of them."""
+    defining = [i for i, u in enumerate(units) if _defined_term(u)]
+    # It starts with them. Later ones are examples ("Pay C.") or belong to an explanation.
+    if len(defining) < MIN_DEFINITIONS or defining[0] > 2 or units[defining[0]].kind == "illustration":
+        return None
+    blocks: list[Block] = []
+    for unit in units:
+        if term := _defined_term(unit):
+            blocks.append(Block(f'the definition of "{term}"', "definition", term=term))
+        elif unit.kind == "state_amendment":
+            if not blocks or blocks[-1].kind != "state_amendments":
+                blocks.append(Block("State amendments", "state_amendments"))
+        elif not blocks:
+            blocks.append(Block("opening words", "chapeau"))
+        elif unit.kind == "subsection":  # "(2) Words not defined here have the meaning ..."
+            blocks.append(Block(_label(unit, None), "subsection"))
+        blocks[-1].units.append(unit)
+        blocks[-1].lead.append(unit)
+    return blocks
+
+
 def parse_section(text: str) -> SectionStructure:
     """Blocks of a section text, in document order, covering it completely."""
     text = text or ""
     units = parse_units(text)
     if not units:
         return SectionStructure([], reliable=True, note="no text")
+    if definitions := _definition_blocks(units):
+        return SectionStructure(definitions, reliable=True)
     if not _subsection_numbers_in_order(units):
         whole = Block("the section text", "body", units=units, lead=units)
         return SectionStructure([whole], reliable=False,

@@ -75,6 +75,7 @@ def test_the_offline_acts_are_the_recorded_text():
 # --- From the choice to the report ---------------------------------------------------------
 
 
+@pytest.mark.usefixtures("nothing_added")
 def test_the_flow_reads_the_named_section_first_then_the_chosen_ones(ica73_plan):
     expected = read_sections(ica73_plan, "19", "18")
     flow, llm = make_flow([ica73_plan, answer(honest_findings(ica73_plan, expected))])
@@ -132,6 +133,7 @@ def test_an_error_while_choosing_stops_the_flow_before_the_researcher(ica73_plan
     assert [c["task"] for c in llm.calls] == ["legal_query_analysis"] and "gsk_a" not in state.model_dump_json()
 
 
+@pytest.mark.usefixtures("nothing_added")
 def test_the_flow_checks_the_real_query_not_the_models_copy(ica73_plan):
     """The model 'copies' a query citing Section 73; the user never wrote that."""
     real = "Can I claim compensation for breach, and a refund for delayed possession?"
@@ -198,6 +200,7 @@ def test_findings_cannot_claim_a_section_that_was_not_read(ica73_plan):
     assert any("s. 18: this provision was not looked up in this run" in p for p in problems)
 
 
+@pytest.mark.usefixtures("nothing_added")
 def test_the_list_of_provisions_does_not_depend_on_the_model(ica73_plan):
     data = honest_findings(ica73_plan, read_sections(ica73_plan, "18"))
     data["provisions"] = []
@@ -235,6 +238,7 @@ def test_the_researcher_sees_text_and_no_records(rera_plan):
     assert any("India Code did not answer" in n for n in source_notes(run))
 
 
+@pytest.mark.usefixtures("nothing_added")
 def test_the_text_budget_holds_for_many_sections(rera_plan):
     run = read_sections(rera_plan, "18", "19", "11", "13", "17")
     evidence = recorded_evidence(rera_plan, run.results)

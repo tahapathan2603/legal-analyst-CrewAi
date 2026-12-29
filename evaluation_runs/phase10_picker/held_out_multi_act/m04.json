@@ -1,0 +1,43 @@
+{
+ "picks": {
+  "picks": [
+   {
+    "question_id": "Q1",
+    "core": [
+     "A1-8",
+     "A1-9",
+     "A1-10"
+    ],
+    "supporting": []
+   },
+   {
+    "question_id": "Q2",
+    "core": [
+     "A1-6",
+     "A1-10"
+    ],
+    "supporting": [
+     "A1-9"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "core": [
+     "A2-2",
+     "A2-9"
+    ],
+    "supporting": [
+     "A2-4"
+    ]
+   }
+  ]
+ },
+ "prompt_tokens": 1504,
+ "completion_tokens": 431,
+ "seconds": 0.8,
+ "requests": 1,
+ "provider": "groq",
+ "outcomes": [
+  "ok"
+ ]
+}

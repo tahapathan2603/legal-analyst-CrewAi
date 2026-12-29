@@ -1,0 +1,135 @@
+{
+ "id": "q10",
+ "category": "AMBIGUOUS EMPLOYMENT CONTEXT",
+ "query": "I was removed from my job without notice. I worked for an organisation for several years, but I am unsure which employment laws apply to my position.",
+ "attempt": 1,
+ "provider": "groq",
+ "started": "2026-12-29T16:57:29.440510",
+ "source_sha256": "10d6fa9e86f3f4b312ae27fdc146cefc2d99b4c2d81c057e70d7993cc4e9d98b",
+ "status": "completed",
+ "error": null,
+ "total_seconds": 66.33,
+ "india_code_requests": 5,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 4.04,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "86",
+    "x-ratelimit-remaining-tokens": "2186",
+    "x-ratelimit-reset-requests": "3h21m36s",
+    "x-ratelimit-reset-tokens": "43.605s"
+   },
+   "prompt_tokens": 2019,
+   "completion_tokens": 2730,
+   "total_tokens": 4749
+  },
+  {
+   "stage": "choosing",
+   "status": 200,
+   "seconds": 1.82,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "85",
+    "x-ratelimit-remaining-tokens": "1597",
+    "x-ratelimit-reset-requests": "3h36m0s",
+    "x-ratelimit-reset-tokens": "48.022s"
+   },
+   "prompt_tokens": 4468,
+   "completion_tokens": 700,
+   "total_tokens": 5168
+  },
+  {
+   "stage": "researching",
+   "status": 429,
+   "seconds": 0.22,
+   "error": null,
+   "retry_after": "13",
+   "rate_headers": {
+    "retry-after": "13",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "85",
+    "x-ratelimit-remaining-tokens": "5582",
+    "x-ratelimit-reset-requests": "3h36m0s",
+    "x-ratelimit-reset-tokens": "18.135s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 3.29,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "84",
+    "x-ratelimit-remaining-tokens": "209",
+    "x-ratelimit-reset-requests": "3h50m24s",
+    "x-ratelimit-reset-tokens": "58.432s"
+   },
+   "prompt_tokens": 3935,
+   "completion_tokens": 2078,
+   "total_tokens": 6013
+  }
+ ],
+ "calls_by_app": [
+  {
+   "step": "analyse_query",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "pick_sections",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 18.5,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "research_plan",
+   "outcome": "rate_limited",
+   "reused": false,
+   "spaced_seconds": 21.8,
+   "status_code": 429,
+   "waited_seconds": 14.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 2418, Requested 7266. Please try again in 12.629999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "research_plan",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  }
+ ],
+ "waited_seconds": 54.27732998314899,
+ "guardrail_checks": [
+  {
+   "at": 66.3,
+   "passed": true,
+   "feedback": null
+  }
+ ]
+}

@@ -29,6 +29,7 @@ from src.schemas.research_plan import ResearchPlan
 from src.schemas.retrieval import ActReplacement
 from src.tasks.legal_research import TEXT_BUDGET_CHARS, shown_results
 from src.tasks.section_picker import (
+    MAX_ADDED,
     MAX_PICKED,
     ActContents,
     PickerRecord,
@@ -117,9 +118,9 @@ def ask(run: Path, questions: dict[str, tuple[ResearchPlan, list[ActContents]]])
         print(case_id, "asked", usage.prompt_tokens, usage.completion_tokens, flush=True)
 
 
-def score(item: Item, picks: SectionPicks, cap: int = MAX_PICKED) -> tuple[list[str], list[str], int, int]:
+def score(item: Item, picks: SectionPicks, cap: int = MAX_PICKED, by: str = "model") -> tuple[list[str], list[str], int, int]:
     """(needed sections read, needed sections shown to the analyst, useful sections read, sections read)"""
-    record = accept_picks(item.plan, item.contents, picks, item.record)
+    record = accept_picks(item.plan, item.contents, picks, item.record).model_copy(update={"chosen_by": by})
     results = picked_retrieval(item.plan, item.contents, record, cap).results
     found, useful, read = section_scores(item.case, [(r.act_name, r.section_number) for r in results if r.source_type == "section"])
     shown = [s.result for s in shown_results(item.plan, results, TEXT_BUDGET_CHARS).values() if s.text]
@@ -128,7 +129,7 @@ def score(item: Item, picks: SectionPicks, cap: int = MAX_PICKED) -> tuple[list[
 
 
 def compare(run: Path, items: dict[str, Item], cap: int = MAX_PICKED) -> str:
-    rows = [f"## {run.name}, at most {cap} sections", "",
+    rows = [f"## {run.name}, at most {cap} sections, and up to {MAX_ADDED} added by words", "",
             "| Case | Needed | Model found | Shown to the analyst | Model useful | Words found | Words useful | Tokens | Missed by the model |",
             "|---|---|---|---|---|---|---|---|---|"]
     totals = [0] * 8
@@ -137,7 +138,7 @@ def compare(run: Path, items: dict[str, Item], cap: int = MAX_PICKED) -> str:
             continue
         saved = json.loads((run / f"{case_id}.json").read_text())
         found, seen, useful, read = score(item, SectionPicks.model_validate(saved["picks"]), cap)
-        by_words, _, words_useful, words_read = score(item, picks_by_words(item.plan, item.contents), cap)
+        by_words, _, words_useful, words_read = score(item, picks_by_words(item.plan, item.contents), cap, "words")
         core = [f"{a.act} s.{s}" for a in item.case.acts for s in a.core]
         tokens = saved["prompt_tokens"] + saved["completion_tokens"]
         row = (len(core), len(found), len(seen), useful, read, len(by_words), words_useful, words_read)

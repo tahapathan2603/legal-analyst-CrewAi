@@ -18,6 +18,8 @@ The approach is deterministic and explainable:
      its clause groups (opening words and closing words always included, so a
      clause is never shown without its chapeau or the proviso that qualifies
      it). Nothing is shown unless it is a verbatim slice of the section text.
+     In a list of definitions only the terms that matter are shown
+     (definition_terms): those the questions use, then those the other sections use.
   4. Everything not shown is named (sub-section numbers, clause letters), so
      the researcher knows exactly what it has not seen, and the guardrail can
      hold it to that.
@@ -38,6 +40,13 @@ from src.tasks.statute_structure import Block, ClauseGroup, SectionStructure, Un
 MIN_USEFUL_CHARS = 80  # a share smaller than this cannot show a meaningful unit
 UNMATCHED_FLOOR_CHARS = 600  # first-pass share of a section that matches no term
 PASSAGE_CHARS = 700  # a longer block is offered for citation in its natural parts
+MAX_DEFINITIONS = 3  # of one Act
+# Set aside for them before the sections share the rest. In a fair share of twelve, "employee" fitted
+# and "worker", who alone has the rights of the Code, did not: worse than showing neither.
+DEFINITION_CHARS = 2500
+# The labour codes of 2019 and 2020 say "worker" where the Acts they replaced said "workman".
+_SAME_WORD = {"worker": r"work(?:er|m[ae]n)"}
+_ACT_NAME = re.compile(r"\b(?:[A-Z][\w’'-]*[ ,]+(?:(?:and|of|for|the|in|to|at)[ ]+)*)+(?:Act|Code)\b")
 _BELONGS_TO_PREVIOUS = ("proviso", "exception", "explanation", "clause", "subclause", "item")
 
 
@@ -183,6 +192,25 @@ def _score(block_text: str, terms: list[str]) -> list[str]:
     return matched_terms(block_text, terms)
 
 
+def _block_terms(block: Block, terms: list[str]) -> list[str]:
+    """A definition counts for what it defines, not for the words it is written with."""
+    return [t for t in terms if t == block.term] if block.kind == "definition" else _score(block.text, terms)
+
+
+def definition_terms(text: str, questions: str, other_sections: str) -> list[str]:
+    """The defined terms to show of a list of definitions, most wanted first: those the user's
+    query and questions use most, then those the Act's other sections use most. [] if `text`
+    is not a list of definitions. "Industrial Disputes Act" does not ask what a dispute is."""
+    terms = list(dict.fromkeys(b.term for b in parse_section(text or "").blocks if b.kind == "definition"))
+    questions = _ACT_NAME.sub(" ", questions)
+
+    def uses(term: str, where: str) -> int:
+        return len(re.findall(rf"\b(?:{_SAME_WORD.get(term.lower(), re.escape(term))})(?:s|es)?\b", where, re.IGNORECASE))
+
+    wanted = [(uses(t, questions), uses(t, other_sections), t) for t in terms]
+    return [t for q, o, t in sorted(wanted, key=lambda w: (-w[0], -w[1])) if q or o][:MAX_DEFINITIONS]
+
+
 def _select_children(block: Block, terms: list[str], limit: int) -> tuple[list[ClauseGroup], list[str]]:
     """Clause groups of a block that fit in `limit` (after its lead and tail),
     best matched first; returns (groups shown, labels not shown)."""
@@ -245,12 +273,14 @@ def select_evidence(text: str, terms: list[str], limit: int,
 
 def _select_blocks(structure: SectionStructure, terms: list[str], limit: int, evidence: SelectedEvidence) -> None:
     blocks = structure.blocks
-    scores = {i: _score(b.text, terms) for i, b in enumerate(blocks)}
+    scores = {i: _block_terms(b, terms) for i, b in enumerate(blocks)}
+    defined = any(b.kind == "definition" and scores[i] for i, b in enumerate(blocks))
     # chapeau first; then operative blocks, better matched first; then illustrations
     # and state amendments in document order (examples read in sequence, and
     # keyword matches say little about which example helps)
     order = sorted(range(len(blocks)), key=lambda i: (
-        blocks[i].kind != "chapeau", not blocks[i].operative, -len(scores[i]) if blocks[i].operative else 0, i))
+        blocks[i].kind != "chapeau", not blocks[i].operative, -len(scores[i]) if blocks[i].operative else 0,
+        terms.index(scores[i][0]) if blocks[i].kind == "definition" and scores[i] else 0, i))
     remaining = limit
     shown_whole: set[int] = set()
     shown_part: dict[int, tuple[str, list[ClauseGroup], list[str]]] = {}  # index -> (mode, groups, omitted labels)
@@ -258,6 +288,8 @@ def _select_blocks(structure: SectionStructure, terms: list[str], limit: int, ev
         if remaining < MIN_USEFUL_CHARS:
             break
         block = blocks[i]
+        if defined and block.kind == "definition" and not scores[i]:
+            continue  # sixty definitions nobody asked about would only use up the room
         size = block.chars + 1
         nothing_yet = not shown_whole and not shown_part
         if size <= remaining:
@@ -314,6 +346,12 @@ def _select_blocks(structure: SectionStructure, terms: list[str], limit: int, ev
             pending_gap.append(block.label)
             evidence.omitted.append(block.label)
     builder.gap(pending_gap)
+    if defined:  # not sixty labels
+        others = [l for l in evidence.omitted if not l.startswith("the definition of ")]
+        if hidden := len(evidence.omitted) - len(others):
+            evidence.omitted = [*others, f"{hidden} other definitions"]
+        builder.parts = [(k, re.sub(r'the definition of "[^"]*"(?:; the definition of "[^"]*")*', "other definitions", l) if k == "gap" else l, t)
+                         for k, l, t in builder.parts]
     builder.fill(evidence)
     evidence.shown_chars = len(evidence.shown_text)
     evidence.complete = not evidence.omitted
@@ -354,7 +392,7 @@ def relevant_chars(text: str, terms: list[str]) -> int:
     if not structure.reliable:
         return min(len(text), UNMATCHED_FLOOR_CHARS)
     chars = sum(b.chars + 1 for b in structure.blocks
-                if b.kind == "chapeau" or (b.operative and _score(b.text, terms)))
+                if b.kind == "chapeau" or (b.operative and _block_terms(b, terms)))
     return chars if chars else min(len(text), UNMATCHED_FLOOR_CHARS)
 
 
@@ -366,7 +404,12 @@ def prepare_evidence(sections: list[tuple[str, list[str], dict[str, list[str]] |
     texts = [s[0] or "" for s in sections]
     totals = [len(t) for t in texts]
     wanted = [relevant_chars(t, s[1]) for t, s in zip(texts, sections)]
-    limits = allocate_evidence_budget(wanted, totals, budget)
+    first = [min(w, DEFINITION_CHARS) if any(b.kind == "definition" for b in parse_section(t).blocks) else 0
+             for w, t in zip(wanted, texts)]
+    if sum(first) > budget // 2:
+        first = [f * (budget // 2) // sum(first) for f in first]
+    rest = allocate_evidence_budget([w - f for w, f in zip(wanted, first)], [t - f for t, f in zip(totals, first)], budget - sum(first))
+    limits = [f + r for f, r in zip(first, rest)]
     selected = [select_evidence(t, s[1], l, s[2]) for t, s, l in zip(texts, sections, limits)]
     for _ in range(passes - 1):
         used = [e.shown_chars for e in selected]

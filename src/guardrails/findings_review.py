@@ -7,8 +7,9 @@ The model returns statements and passage ids (ResearcherAnswer). Code does the r
                    not contradicted by a part the model was not shown.
                    Fails: the finding is WITHHELD, with the reason. The others stay.
   B. Reasoning     Signs that a statement goes further than its passages: a number or
-                   section that is not in them, a condition or a "prescribed" detail
-                   it does not mention (src/guardrails/conditions.py), a figure the
+                   section that is not in them, a remedy they do not name, "employee"
+                   where they say "worker", a condition it does not mention
+                   (src/guardrails/conditions.py), a detail left to rules, a figure the
                    government may have changed, a question that needs case law.
                    The finding is kept, with a WARNING.
   C. Completeness  Every plan question is there once, its status agrees with the
@@ -70,9 +71,26 @@ _NUMBER_WORDS = {w: str(n) for n, w in enumerate(
     "ninety": "90", "hundred": "100"}
 # Not "the prescribed period": in the Limitation Act that is the period in its own Schedule.
 _DEFERS = re.compile(r"\b(?:prescribed|notified)\b(?!\s+period)|\bspecified\s+(?:by|in)\s+(?:the\s+)?(?:rules|regulations)", re.IGNORECASE)
-_MENTIONS_RULES = re.compile(r"\bprescrib|\brules?\b|\bregulations?\b|\bnotif", re.IGNORECASE)
 # "There is no provision for X", not "compensation does not include X", which a section can say itself.
 _NAMES_LAW = re.compile(r"\b(?:provisions?|rules?|laws?|sections?|clauses?|acts?|statutes?)\b", re.IGNORECASE)
+# What a finding may say someone gets, and the words a passage that gives it would use. Seen live (Q07): "a full
+# refund", from a clause about compensation. Wide on purpose: section 18 of RERA says "return the amount".
+_REMEDIES = {what: (re.compile(rf"\b(?:{said})", re.IGNORECASE), re.compile(text, re.IGNORECASE)) for what, said, text in (
+    ("a refund", r"refund", r"refund|return|repa(?:y|id)|restor|price"),
+    ("compensation", r"compensat", r"compensat|damages|amount"),
+    ("damages", r"damages\b", r"compensat|damage"),
+    ("interest", r"interest\b(?=\s+(?:at|on|from|is|rate))|(?:with|pay|and|plus) interest\b", r"\binterest"),
+    ("a penalty", r"penalt", r"penal|\bfine|forfeit"),
+    ("a fine", r"fines?\b|fined\b", r"\bfine|penal"),
+    ("reinstatement", r"reinstat", r"reinstat"),
+    ("a replacement", r"replacement\b", r"replac"),
+    ("an injunction", r"injunct", r"injunct|restrain"),
+    ("specific performance", r"specific performance\b|specifically perform", r"specific(?:ally)?\s+(?:perform|enforce)|enforce"),
+    ("imprisonment", r"imprison", r"imprison"),
+    ("gratuity", r"gratuity\b", r"gratuity"),
+    ("a bonus", r"bonus\b", r"bonus"),
+    ("back wages", r"back[\s-]?wages\b", r"wages"),
+)}
 _EMPTY_GAP = {"", "none", "null", "n/a", "na", "-"}
 
 
@@ -168,7 +186,15 @@ def reasoning_notes(statement: str, cited: list[tuple[RecordedLookup, Passage]],
     if extra := sorted(_numbers(own_words) - in_quotes, key=int):
         notes.append(_warn("reasoning", "number_not_in_passage",
                            f"The statement uses {', '.join(extra)}, which the cited text does not contain."))
-    if _DEFERS.search(quoted) and not _MENTIONS_RULES.search(said):
+    if missing := [what for what, (says, gives) in _REMEDIES.items() if says.search(statement) and not gives.search(quoted)]:
+        notes.append(_warn("reasoning", "remedy_not_in_passage",
+                           f"The statement speaks of {' and '.join(missing)}, which the cited text does not mention."))
+    if (re.search(r"\bemployees?\b", statement, re.IGNORECASE) and re.search(r"\bwork(?:er|m[ae]n)", quoted, re.IGNORECASE)
+            and not re.search(r"\bemployees?\b", quoted, re.IGNORECASE)):
+        notes.append(_warn("reasoning", "worker_not_employee",
+                           "The cited text says \"worker\", not \"employee\". An Act's definition of \"worker\" can leave some "
+                           "employees out, for example managers. Check that it covers this person."))
+    if _DEFERS.search(quoted):  # also if the finding says "prescribed": the reader still does not know the detail
         notes.append(_warn("reasoning", "left_to_rules",
                            "The cited text leaves a detail to rules or a notification, which were not retrieved."))
     if power := changeable_figure(quoted):  # always: the finding cannot know the present figure
@@ -192,6 +218,17 @@ def reasoning_notes(statement: str, cited: list[tuple[RecordedLookup, Passage]],
 
 # --- A. Integrity, per finding ------------------------------------------------------
 
+def _with_opening_words(cited: list[tuple[RecordedLookup, Passage]]) -> list[tuple[RecordedLookup, Passage]]:
+    """The cited passages, and for each cited clause the words it hangs on. Seen live (Q07):
+    "(b) to receive ..." quoted alone, where the sub-section opens "The seller is entitled"."""
+    out = list(cited)
+    for lookup, passage in cited:
+        _, clause, whole = passage.part.partition(" of ")
+        if passage.part.startswith("clause") and clause:
+            out += [(lookup, p) for p in lookup.passages if p.part == f"opening words of {whole}" and all(p is not o for _, o in out)]
+    return out
+
+
 def _build_finding(answer: AnswerFinding, index: dict[str, tuple[RecordedLookup, Passage]],
                    ) -> tuple[Finding | None, list[str]]:
     """The finding with its passages inserted, or the reasons it is withheld."""
@@ -212,12 +249,14 @@ def _build_finding(answer: AnswerFinding, index: dict[str, tuple[RecordedLookup,
     if reasons:
         return None, reasons
     (first, passage), rest = cited[0], cited[1:]
+    quoted = _with_opening_words(cited)
+    added = quoted[len(cited):]
     return Finding(
         statement=answer.statement.strip(), act_name=first.result.requested_act, section=first.result.requested_section,
         supporting_excerpt=passage.text, source_part=passage.part, source_url=first.result.source_url, evidence_ids=ids,
         further_passages=[QuotedPassage(evidence_id=p.evidence_id, act_name=l.result.requested_act,
-                                        section=l.result.requested_section, part=p.part, text=p.text) for l, p in rest],
-        conditions=conditions, notes=reasoning_notes(answer.statement, cited, conditions),
+                                        section=l.result.requested_section, part=p.part, text=p.text) for l, p in [*rest, *added]],
+        conditions=conditions, notes=reasoning_notes(answer.statement, quoted, conditions),
     ), []
 
 
@@ -267,7 +306,7 @@ def _review_question(q: ResearchQuestion, entries: list[AnswerQuestion], index, 
     for f in findings:
         if nearby := [" ".join([o.statement, *o.conditions]) for o in findings
                       if o is not f and set(o.evidence_ids) & set(f.evidence_ids)]:
-            f.notes = reasoning_notes(f.statement, [index[i] for i in f.evidence_ids], f.conditions, nearby)
+            f.notes = reasoning_notes(f.statement, _with_opening_words([index[i] for i in f.evidence_ids]), f.conditions, nearby)
     if len(entries) > 1:
         notes.append(_warn("completeness", "duplicate_entries", "The question was answered more than once; the entries were joined."))
 

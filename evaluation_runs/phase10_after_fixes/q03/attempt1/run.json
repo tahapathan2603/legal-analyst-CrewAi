@@ -1,0 +1,135 @@
+{
+ "id": "q03",
+ "category": "CONSUMER PROTECTION",
+ "query": "I purchased a new refrigerator that stopped working shortly after delivery. The seller refuses to replace it or refund my money. What legal remedies and complaint procedures may be available?",
+ "attempt": 1,
+ "provider": "groq",
+ "started": "2026-12-29T16:50:40.342084",
+ "source_sha256": "10d6fa9e86f3f4b312ae27fdc146cefc2d99b4c2d81c057e70d7993cc4e9d98b",
+ "status": "completed",
+ "error": null,
+ "total_seconds": 74.32,
+ "india_code_requests": 0,
+ "india_code_errors": [],
+ "groq_requests": [
+  {
+   "stage": "analysing",
+   "status": 200,
+   "seconds": 3.81,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "95",
+    "x-ratelimit-remaining-tokens": "1725",
+    "x-ratelimit-reset-requests": "1h12m0s",
+    "x-ratelimit-reset-tokens": "47.062s"
+   },
+   "prompt_tokens": 2022,
+   "completion_tokens": 2499,
+   "total_tokens": 4521
+  },
+  {
+   "stage": "choosing",
+   "status": 429,
+   "seconds": 0.2,
+   "error": null,
+   "retry_after": "5",
+   "rate_headers": {
+    "retry-after": "5",
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "95",
+    "x-ratelimit-remaining-tokens": "5508",
+    "x-ratelimit-reset-requests": "1h12m0s",
+    "x-ratelimit-reset-tokens": "18.69s"
+   },
+   "prompt_tokens": null,
+   "completion_tokens": null,
+   "total_tokens": null
+  },
+  {
+   "stage": "choosing",
+   "status": 200,
+   "seconds": 1.58,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "94",
+    "x-ratelimit-remaining-tokens": "199",
+    "x-ratelimit-reset-requests": "1h26m24s",
+    "x-ratelimit-reset-tokens": "58.507s"
+   },
+   "prompt_tokens": 4636,
+   "completion_tokens": 552,
+   "total_tokens": 5188
+  },
+  {
+   "stage": "researching",
+   "status": 200,
+   "seconds": 4.92,
+   "error": null,
+   "retry_after": null,
+   "rate_headers": {
+    "x-ratelimit-limit-requests": "100",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-requests": "93",
+    "x-ratelimit-remaining-tokens": "1229",
+    "x-ratelimit-reset-requests": "1h40m48s",
+    "x-ratelimit-reset-tokens": "50.782s"
+   },
+   "prompt_tokens": 3964,
+   "completion_tokens": 3455,
+   "total_tokens": 7419
+  }
+ ],
+ "calls_by_app": [
+  {
+   "step": "analyse_query",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "pick_sections",
+   "outcome": "rate_limited",
+   "reused": false,
+   "spaced_seconds": 24.3,
+   "status_code": 429,
+   "waited_seconds": 6.0,
+   "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `[organisation removed]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 2492, Requested 6136. Please try again in 4.71s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+  },
+  {
+   "step": "pick_sections",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 0.0,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  },
+  {
+   "step": "research_plan",
+   "outcome": "ok",
+   "reused": false,
+   "spaced_seconds": 32.4,
+   "status_code": null,
+   "waited_seconds": 0,
+   "error": null
+  }
+ ],
+ "waited_seconds": 62.72675695959659,
+ "guardrail_checks": [
+  {
+   "at": 74.28,
+   "passed": true,
+   "feedback": null
+  }
+ ]
+}

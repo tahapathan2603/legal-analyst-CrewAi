@@ -19,6 +19,7 @@ N, I = "src/tasks/source_notes.py", "src/tools/india_code_index.py"
 P, L = "src/tasks/section_picker.py", "src/flows/legal_research_flow.py"
 K, C = "src/tasks/fact_check.py", "src/guardrails/conditions.py"
 D = "src/config/llm_requests.py"
+G = "src/ingestion/"
 T, V = "src/tasks/statute_structure.py", "src/tasks/evidence_selection.py"
 MUTATIONS = {
     "nothing changed (must pass)": (F, "", ""),
@@ -115,6 +116,22 @@ MUTATIONS = {
     "remedy the passage does not name not flagged": (R, "if says.search(statement) and not gives.search(quoted)]:", "if False]:"),
     "'employee' for 'worker' not flagged": (R, 'if (re.search(r"\\bemployees?\\b", statement, re.IGNORECASE) and', "if (False and"),
     "detail left to rules not flagged": (R, "if _DEFERS.search(quoted):", 'if _DEFERS.search(quoted) and "prescribed" not in said:'),
+    "scanned page passed off as read": (G + "pdf.py", 'out.record.status = "not_read"', 'out.record.status = "extracted"'),
+    "lost text not reported": (G + "pdf.py", "    if lost:\n", "    if False:\n"),
+    "one bad page stops the document": (G + "pdf.py", "    except Exception as error:  # one bad page", "    except () as error:  # one bad page"),
+    "citations taken for a footer": (G + "pdf.py", 'lambda m: f"#{int(m.group()) - number}"', 'lambda m: "#"'),
+    "raised note number joined to an amount": (G + "pdf.py", r'r"^\g<0>"', r'r"\g<0>"'),
+    "side notes read into the sentences": (G + "pdf.py", "beside = _beside(free, usual) if styled else []", "beside = []"),
+    "missing pages not noticed": (G + "quality.py", "    _page_numbers(pages, warn)\n", ""),
+    "OCR's doubts not reported": (G + "quality.py", "b.confidence < LOW_CONFIDENCE", "False"),
+    "file type taken from its name": (G + "pipeline.py", "file_type = detect_type(data)", "file_type = Path(file_name).suffix[1:]"),
+    "columns read across": (G + "layout.py", "        if cut is None:\n", "        if True:\n"),
+    "Word's automatic numbers lost": (G + "word.py", "number = self.numbers.next(p, style) if text.strip() else None\n        level", "number = None\n        level"),
+    "deleted text not kept": (G + "word.py", '                    if gone:\n', '                    if False:\n'),
+    "ZIP bomb unpacked": (G + "files.py", "> MAX_UNPACKED_BYTES:", "> 10**15:"),
+    "clause of a schedule put under the agreement": (G + "structure.py", "part, block.part_id, outline = block.block_id, None, Outline()", "part, block.part_id = block.block_id, None"),
+    "place invented for a list that starts again": (G + "numbering.py", "elif seen or value != 1:", "elif False:"),
+    "(i) always read as roman": (G + "numbering.py", 'found = [(f"{case} roman{wrap}", roman(token)), (f"{case} letter{wrap}", letters(token))]', 'found = [(f"{case} roman{wrap}", roman(token)), (f"{case} letter{wrap}", None if token == "i" else letters(token))]'),
     "made-up condition not flagged": (R, "if (words := telling(condition)) and not in_text.intersection(words):", "if False:"),
 }
 

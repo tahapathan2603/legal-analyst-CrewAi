@@ -41,9 +41,11 @@ def check(pages: Sequence[ExtractedPage], blocks: Sequence[ExtractedBlock]) -> l
         if b.confidence is not None and b.confidence < LOW_CONFIDENCE:
             warn("low_confidence", f"The OCR program was unsure about this text (score {b.confidence:.2f} of 1): \"{b.clean_text[:60]}\".",
                  page=b.page_number, ids=[b.block_id])
-    for run in _rows_with_gaps(blocks):
-        warn("possible_table", "These lines look like a table without drawn lines. They were read across, row by row, with a tab where "
-                               "there was a wide gap. Check which value belongs to which column.", page=run[0].page_number, ids=[b.block_id for b in run])
+    if runs := _rows_with_gaps(blocks):
+        where = sorted({b.page_number for run in runs for b in run if b.page_number})
+        warn("possible_table", f"Some lines look like a form, or a table without drawn lines{f' (page {_list(where)})' if where else ''}. They were read across, "
+                               "row by row, with a tab where there was a wide gap. Check which value belongs to which column.",
+             page=where[0] if len(where) == 1 else None, ids=[b.block_id for run in runs for b in run])
     return found
 
 

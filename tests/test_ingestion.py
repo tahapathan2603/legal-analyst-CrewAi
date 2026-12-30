@@ -305,7 +305,7 @@ def test_the_content_decides_the_type_not_the_name(tmp_path):
 
 def test_a_damaged_page_does_not_cost_the_others(monkeypatch):
     real = pdf._text_lines
-    monkeypatch.setattr(pdf, "_text_lines", lambda page: real(page) if page.number else 1 / 0)
+    monkeypatch.setattr(pdf, "_text_lines", lambda page, *more: real(page, *more) if page.number else 1 / 0)
     d = extract_document(samples.rent_agreement(), "x.pdf")
     assert d.status == "partial" and [p.status for p in d.pages] == ["failed", "extracted"] and "page_failed" in codes(d)
 

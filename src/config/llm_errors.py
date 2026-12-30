@@ -192,8 +192,10 @@ class LLMCallBudget:
     """The requests one run may make, and the record of those it made. Share one
     between the steps of a run, so the limits hold for the run as a whole."""
 
-    def __init__(self, max_calls: int = MAX_CALLS, max_wait: float = MAX_WAIT_SECONDS):
-        self.max_calls, self.max_wait = max_calls, max_wait
+    def __init__(self, max_calls: int = MAX_CALLS, max_wait: float = MAX_WAIT_SECONDS, count_refused: bool = True):
+        """`count_refused` False: requests refused by the per-minute limit do not use up max_calls. They cost no
+        tokens, and there is still an end to them: MAX_RETRIES_PER_CALL for each request, and max_wait."""
+        self.max_calls, self.max_wait, self.count_refused = max_calls, max_wait, count_refused
         self.waited = 0.0
         self.calls: list[CallRecord] = []
         self._new_try()
@@ -205,8 +207,8 @@ class LLMCallBudget:
         self._answers: dict[str, dict] = {}
 
     def before_request(self) -> None:
-        if self.sent + self._sent >= self.max_calls:
-            raise RequestLimitReached(f"{self.sent + self._sent} requests were made")
+        if self.used + self._sent >= self.max_calls:
+            raise RequestLimitReached(f"{self.used + self._sent} requests were made")
         self._sent += 1
 
     def answered(self, key: str, body: dict) -> None:
@@ -227,6 +229,11 @@ class LLMCallBudget:
     def sent(self) -> int:
         """Requests really sent."""
         return sum(not c.reused for c in self.calls)
+
+    @property
+    def used(self) -> int:
+        """Of max_calls."""
+        return sum(not c.reused and (self.count_refused or c.outcome != "rate_limited") for c in self.calls)
 
     @property
     def reused(self) -> int:
@@ -251,10 +258,10 @@ class LLMCallBudget:
         """Send a request, retrying as the module docstring says. `passes` marks
         exceptions that are not request failures (raised to the caller at once)."""
         for attempt in range(MAX_RETRIES_PER_CALL + 1):
-            if self.sent >= self.max_calls:
+            if self.used >= self.max_calls:
                 last = next((c.error for c in reversed(self.calls) if c.error), "no error")
                 raise self._stop(LLMFailure("limit_reached", None, None,
-                                            f"{self.sent} requests were made; last error: {last}"), None)
+                                            f"{self.used} requests were made; last error: {last}"), None)
             self._new_try()
             token = current_run.set(self)
             try:
@@ -272,7 +279,7 @@ class LLMCallBudget:
                     wait = failure.retry_after + 1.0
                 else:
                     wait = (TOO_LARGE_WAITS if failure.kind == "request_too_large" else BACKOFF_WAITS)[attempt]
-                if self.waited + wait > self.max_wait or self.sent >= self.max_calls:
+                if self.waited + wait > self.max_wait or self.used >= self.max_calls:
                     raise self._stop(failure, error)
                 record.waited_seconds = wait
                 self.waited += wait

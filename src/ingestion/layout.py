@@ -14,7 +14,8 @@ from src.ingestion.numbering import parse_marker
 from src.schemas.document import BBox
 
 COLUMN_ROWS = 4  # shorter blocks side by side are signatures or "Name: ..." pairs, which are read across
-COLUMN_FILL = 0.6  # lines of running text fill their column; labels and values do not
+COLUMN_FILL = 0.6  # lines of running text fill their column; labels and values often do not
+COLUMN_RUNS = 0.25  # share of its lines that start in the middle of a sentence
 SHORT_LINE = 0.85  # a line that ends before this share of the width was ended on purpose
 _ENDS = re.compile(r"[.;:,!?।|]['\"”’)]*$|[;,.]\s*(?:and|or)$|[-–—]$", re.IGNORECASE)
 _FULL_STOP = re.compile(r"[.:;।]['\"”’)]*$")
@@ -153,6 +154,8 @@ def split_columns(rows: Sequence[Row]) -> list[tuple[bool, list[Row]]]:
 
 
 def _is_columns(rows: Sequence[Row], cut: float) -> bool:
+    """Two columns of running text. A form is not: its labels stand on the left and their values on the right, and
+    read one side after the other nobody could tell which value belongs to "Annual Interest Rate"."""
     for side in ([l for r in rows for l in r.lines if l.box[2] <= cut], [l for r in rows for l in r.lines if l.box[2] > cut]):
         side_rows = to_rows(side)
         if len(side_rows) < COLUMN_ROWS:
@@ -160,7 +163,17 @@ def _is_columns(rows: Sequence[Row], cut: float) -> bool:
         width = max(r.box[2] for r in side_rows) - min(r.box[0] for r in side_rows)
         if width < 60 or median(sum(l.box[2] - l.box[0] for l in r.lines) for r in side_rows) < COLUMN_FILL * width:
             return False
+        if not _runs_on([r.text for r in side_rows]):
+            return False
     return True
+
+
+def _runs_on(lines: Sequence[str]) -> bool:
+    """Lines of running text start in the middle of a sentence, with a small letter. Scripts without small letters: assumed."""
+    words = [text[m.end if (m := parse_marker(text)) else 0:].lstrip() for text in map(str.strip, lines)]
+    if not any(re.search(r"[A-Za-z]{2}", w) for w in words):
+        return any(re.search(r"[^\W\d_]", w) for w in words)
+    return sum(bool(re.match(r"[a-z]", w)) for w in words) >= max(2, COLUMN_RUNS * len(words))
 
 
 def line_spacing(pages: Iterable[Sequence[Row]]) -> float:

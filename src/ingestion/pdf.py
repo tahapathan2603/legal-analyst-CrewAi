@@ -1,4 +1,4 @@
-"""PDF pages to blocks, with PyMuPDF. The only module that knows PyMuPDF.
+"""PDF pages to blocks, with PyMuPDF. Only this module and forms.py know PyMuPDF.
 
 Each page is judged on its own, because one file often holds both kinds: typed pages and
 scanned ones (a signed last page, an old deed as an annexure).
@@ -15,11 +15,13 @@ import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
+from itertools import groupby
 from statistics import median
 
 import pymupdf
 
 from src.ingestion.files import MAX_PAGES, DocumentRejected
+from src.ingestion.forms import BOX, Letter, boxed_words, is_boxes, tick_marks
 from src.ingestion.layout import Line, Paragraph, Row, line_spacing, split_columns, to_paragraphs, to_rows, union
 from src.ingestion.ocr import DPI, Ocr, OcrFailed
 from src.ingestion.structure import heading_basis
@@ -40,6 +42,9 @@ pymupdf.no_recommend_layout()  # an advertisement printed to the console
 SCAN_SHARE = 0.5  # a picture over half the page is probably the page itself
 SCAN_CHARS = 200  # with fewer letters than this over it, the text is a stamp or a page number
 PICTURE_SHARE = 0.03  # smaller pictures (logos, lines) are not listed
+PICTURE_SIZE = (50, 8)  # width and height, in points, from which a picture can hold words
+PICTURE_SCORE = 0.8  # below this, the OCR program was guessing: another script, handwriting, a logo
+MAX_PICTURES = 40  # read by OCR in one document
 MARGIN = 0.12  # headers and footers are looked for in this share of the page, top and bottom
 SMALL_PRINT = 0.92  # of the usual letter size: footnotes
 UNREADABLE_SHARE = 0.05
@@ -57,6 +62,7 @@ class _Page:
     angled: list[Line] = field(default_factory=list)  # text at an angle, such as a watermark
     tables: list[tuple[BBox, ExtractedTable]] = field(default_factory=list)
     pictures: list[BBox] = field(default_factory=list)
+    picture_words: list[list[Line]] = field(default_factory=list)  # one list for each picture with clear words
     margin: list[tuple[str, Row]] = field(default_factory=list)  # ("header" or "footer", row)
     found: Counter = field(default_factory=Counter)  # letters on the page
 
@@ -83,7 +89,8 @@ def read_pdf(data: bytes, ocr: Ocr | None) -> tuple[dict, list[ExtractedPage], l
         if document.embfile_count():
             warnings.append(ExtractionWarning(code="attached_files", message=(
                 f"The PDF carries {document.embfile_count()} attached file(s), which were not read. Upload them separately.")))
-        pages = [_read_page(document, n, ocr, warnings) for n in range(document.page_count)]
+        pictures: dict[bytes, bool] = {}  # read already -> were its words clear?
+        pages = [_read_page(document, n, ocr, warnings, pictures) for n in range(document.page_count)]
     _find_margins(pages)
     sizes = [(l.size, len(l.text)) for p in pages if p.method == "pdf_text" for l in p.lines]
     usual = _usual_size(sizes)
@@ -96,7 +103,7 @@ def read_pdf(data: bytes, ocr: Ocr | None) -> tuple[dict, list[ExtractedPage], l
 
 # --- One page ---------------------------------------------------------------------------------
 
-def _read_page(document: pymupdf.Document, index: int, ocr: Ocr | None, warnings: list[ExtractionWarning]) -> _Page:
+def _read_page(document: pymupdf.Document, index: int, ocr: Ocr | None, warnings: list[ExtractionWarning], pictures: dict[bytes, bool]) -> _Page:
     number = index + 1
 
     def warn(code: str, message: str, level: str = "warning") -> None:
@@ -107,7 +114,8 @@ def _read_page(document: pymupdf.Document, index: int, ocr: Ocr | None, warnings
         turned = _turn_upright(page)
         if turned:
             warn("page_turned", f"The text on page {number} runs sideways. It was turned by {turned} degrees to read it.", "notice")
-        lines, angled, fonts = _text_lines(page)
+        drawings = page.get_drawings()
+        lines, angled, fonts, boxed = _text_lines(page, drawings)
         record = ExtractedPage(page_number=number, status="empty", width=round(page.rect.width, 1), height=round(page.rect.height, 1),
                                turned=turned, characters=0, image_share=0)
         out = _Page(record, lines=lines, angled=angled)
@@ -115,9 +123,8 @@ def _read_page(document: pymupdf.Document, index: int, ocr: Ocr | None, warnings
         area = abs(page.rect) or 1
         out.pictures = [tuple(b) for b in boxes if not b.is_empty and abs(b) / area >= PICTURE_SHARE]
         record.image_share = round(min(1.0, sum(abs(b) for b in boxes if not b.is_empty) / area), 2)
-        drawings = page.get_drawings()
         if any(d["rect"].width > 20 or d["rect"].height > 20 for d in drawings):
-            out.tables = _tables(page)
+            out.tables = [t for t in _tables(page) if not (is_boxes(t[1].rows) and any(_overlap(b, t[0]) > 0.5 for b in boxed))]
         out.found = _letters(l.text for l in [*lines, *angled])
         chars = sum(out.found.values())
         unreadable = out.found["\ufffd"] > UNREADABLE_SHARE * max(chars, 1)
@@ -129,12 +136,11 @@ def _read_page(document: pymupdf.Document, index: int, ocr: Ocr | None, warnings
             _read_picture(page, out, ocr, unreadable, warn)
         elif chars:
             record.status = "extracted"
+            if not scan or chars < 3 * SCAN_CHARS:  # a scan with all its text behind it is not read twice
+                _read_pictures(page, out, ocr, pictures, warn)
             if scan:
                 warn("text_over_picture", f"Page {number} is a picture with text stored behind it, probably from an earlier OCR by someone else. "
                                           "That text may contain reading errors that cannot be measured.")
-            elif out.pictures:
-                warn("picture_not_read", f"Page {number} has {len(out.pictures)} picture(s), such as a stamp, seal or signature. "
-                                         "Any words in them were not read.", "notice")
         record.characters = sum(out.found.values())
         return out
     except Exception as error:  # one bad page must not cost the others
@@ -166,6 +172,41 @@ def _read_picture(page: pymupdf.Page, out: _Page, ocr: Ocr | None, unreadable: b
     warn("read_by_ocr", f"Page {number} {what} and was read by OCR. Check names, dates, amounts and clause numbers against the original.", "notice")
 
 
+def _read_pictures(page: pymupdf.Page, out: _Page, ocr: Ocr | None, known: dict[bytes, bool], warn) -> None:
+    """Pictures on a page of text: a banner, a declaration in another language, a stamp, a photo. Clear words
+    become text; for the others the reader is told that something is there. A picture that repeats counts once."""
+    number, unread, read = out.record.page_number, 0, 0
+    boxes = [(pymupdf.Rect(i["bbox"]) & page.rect, i["digest"]) for i in page.get_image_info(hashes=True)] if page.get_image_info() else []
+    for box, digest in boxes:
+        if box.is_empty or box.width < PICTURE_SIZE[0] or box.height < PICTURE_SIZE[1] or digest in known:
+            continue
+        clear: list[Line] = []
+        if ocr is not None and len(known) < MAX_PICTURES:
+            try:
+                found = ocr(page.get_pixmap(clip=box, dpi=DPI, alpha=False).tobytes("png"))
+            except OcrFailed:
+                found = []
+            scale = 72 / DPI
+            placed = [Line(l.text, tuple(round(v * scale + (box.x0, box.y0)[i % 2], 1) for i, v in enumerate(l.box)), l.size * scale,
+                           confidence=l.confidence) for l in found]
+            placed = [l for l in placed if not any(_overlap(l.box, own.box) > 0.3 for own in out.lines)]  # typed text printed over the picture
+            if found and not placed:
+                known[digest] = True
+                continue
+            clear = [l for l in placed if (l.confidence or 0) >= PICTURE_SCORE and len(re.findall(r"[^\W\d_]", l.text)) >= 3]
+        known[digest] = bool(clear)
+        if clear:
+            out.picture_words.append(clear)
+            read += 1
+        else:
+            unread += 1
+    if read:
+        warn("read_picture", f"Page {number} has {read} picture(s) with words, which were read by OCR.", "notice")
+    if unread:
+        why = "no OCR program was used" if ocr is None else "no clear words were found in them. It may be another language, handwriting, a stamp, a logo or a photo"
+        warn("picture_not_read", f"Page {number} has {unread} picture(s) that were not read: {why}.", "notice")
+
+
 def _turn_upright(page: pymupdf.Page) -> int:
     """Undo the page's own rotation, then turn it if most of its text still runs up or down."""
     if page.rotation:
@@ -182,9 +223,12 @@ def _turn_upright(page: pymupdf.Page) -> int:
     return turn
 
 
-def _text_lines(page: pymupdf.Page) -> tuple[list[Line], list[Line], set[str]]:
+def _text_lines(page: pymupdf.Page, drawings: list[dict]) -> tuple[list[Line], list[Line], set[str], list[BBox]]:
     straight, angled, fonts, seen = [], [], set(), []
-    for block in page.get_text("dict", flags=pymupdf.TEXTFLAGS_TEXT & ~pymupdf.TEXT_PRESERVE_LIGATURES)["blocks"]:
+    words, pieces = _unboxed(page, drawings)
+    straight += [Line(w.text, tuple(round(v, 1) for v in w.box), w.size) for w in words]
+    marks = tick_marks(page, drawings, words)
+    for block in pieces:
         for line in block.get("lines", []):
             spans = [s for s in line["spans"] if s["text"]]
             text = "".join(_raised(s, i > 0) for i, s in enumerate(spans))
@@ -199,8 +243,36 @@ def _text_lines(page: pymupdf.Page) -> tuple[list[Line], list[Line], set[str]]:
             if any(text == t and all(abs(a - b) < 1.5 for a, b in zip(box, other)) for t, other in seen):
                 continue
             seen.append((text, box))
+            if len(text.strip()) == 1 and any(_overlap(box, m.box) > 0.5 for m in marks):
+                continue  # the "x" in a box that is ticked with a letter: the mark says it
             (straight if abs(line["dir"][1]) < 0.05 and line["dir"][0] > 0 else angled).append(found)
-    return straight, angled, fonts
+    return straight + marks, angled, fonts, [w.box for w in words]
+
+
+def _unboxed(page: pymupdf.Page, drawings: list[dict]) -> tuple[list, list[dict]]:
+    """(words written in boxes, the other text as PyMuPDF gives it). Most pages have no boxes and are left as they are."""
+    flags = pymupdf.TEXTFLAGS_TEXT & ~pymupdf.TEXT_PRESERVE_LIGATURES
+    if not any(BOX[0] <= d["rect"].height <= BOX[1] for d in drawings):
+        return [], page.get_text("dict", flags=flags)["blocks"]
+    raw = page.get_text("rawdict", flags=flags)["blocks"]
+    letters = [Letter(c["c"], tuple(c["bbox"]), s["size"]) for b in raw for l in b.get("lines", []) for s in l["spans"] for c in s["chars"] if c["c"].strip()]
+    words = boxed_words(drawings, letters)
+    if not words:
+        return [], page.get_text("dict", flags=flags)["blocks"]
+    boxed, out = set().union(*(w.letters for w in words)), []
+    for block in raw:
+        for line in block.get("lines", []):
+            piece: list[dict] = []
+            for span in line["spans"]:
+                for inside, chars in groupby(span["chars"], key=lambda c: tuple(c["bbox"]) in boxed):
+                    chars = list(chars)
+                    if inside:  # the line is cut where a word in boxes stands in it
+                        out.append({"lines": [line | {"spans": piece}]})
+                        piece = []
+                    else:
+                        piece.append(span | {"text": "".join(c["c"] for c in chars), "bbox": union(c["bbox"] for c in chars)})
+            out.append({"lines": [line | {"spans": piece}]})
+    return words, out
 
 
 def _raised(span: dict, inside: bool) -> str:
@@ -247,6 +319,11 @@ def _find_margins(pages: list[_Page]) -> None:
                     places[key].add(number)
     needed = 2 if len(pages) <= 4 else 3
     numbered = {p.record.page_number for p, _, row, _ in candidates if _PAGE_NUMBER.match(row.text.strip())}
+    by_page = defaultdict(set)
+    for page, _, row, _ in candidates:
+        by_page[page.record.page_number].add(row.text.strip())
+    # The same number on two pages in a row is a year or a reference, not a count of pages.
+    repeated = {text for n, texts in by_page.items() for text in texts & by_page.get(n + 1, set())}
     for page, zone, row, keys in candidates:
         number = _PAGE_NUMBER.match(row.text.strip())
         if not (max(len(places[k]) for k in keys) >= needed or (number and keys[0][0] != "number" and (len(numbered) > 1 or not number.group(1).isalpha()))):
@@ -254,7 +331,7 @@ def _find_margins(pages: list[_Page]) -> None:
         page.margin.append((zone, row))
         page.lines = [l for l in page.lines if not any(l is own for own in row.lines)]
         printed = number or next((m for part in re.split(r"[\t|]", row.text) if (m := re.match(r"^page\s+(\d+)(?:\s+(?:of|/)\s*(\d+))?$", part.strip(), re.IGNORECASE))), None)
-        if printed and page.record.printed_number is None:
+        if printed and page.record.printed_number is None and not (printed.group(2) is None and number and number.group(1) in repeated):
             page.record.printed_number = printed.group(1) + (f" of {printed.group(2)}" if printed.group(2) else "")
 
 
@@ -296,6 +373,10 @@ def _page_blocks(page: _Page, usual: float, spacing: float, warnings: list[Extra
                 "The block's text has them all; check the cells against the original.")))
     for box in page.pictures:
         _place(out, block("image", "", box))
+    for words in page.picture_words:
+        p = Paragraph(to_rows(words))
+        kind = "heading" if heading_basis(p.text, len(p.rows)) else "paragraph"
+        _place(out, block(kind, p.text, tuple(round(v, 1) for v in p.box), confidence=p.confidence, basis="words in a picture").model_copy(update={"method": "ocr"}))
     for p in to_paragraphs(to_rows(beside)):
         _place(out, block("unknown", p.text, p.box, basis="small print beside the text"))
     out += [block("footnote", p.text, p.box, basis="small print below the text") for p in notes]

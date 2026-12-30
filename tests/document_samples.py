@@ -1,6 +1,7 @@
 """Made-up legal documents, built in memory. No real person, case or company."""
 
 import io
+import random
 import textwrap
 
 import docx
@@ -158,8 +159,131 @@ def two_columns() -> bytes:
     for x, word in ((72, "left"), (315, "right")):
         p.y = top
         for n in range(1, 13):
-            p.page.insert_text((x, p.y), f"This is the {word} column line {n:02d} of the text", fontsize=9)
+            p.page.insert_text((x, p.y), f"{'This is' if n % 3 == 1 else 'and so on in'} the {word} column line {n:02d} of the text", fontsize=9)
             p.y += 13
+    return p.bytes()
+
+
+def _picture_of(text: str, width: float = 516, height: float = 26, size: float = 15) -> bytes:
+    """Words as a picture: white on dark, as in the banners of printed forms."""
+    page = pymupdf.open().new_page(width=width, height=height)
+    page.draw_rect(page.rect, fill=(0.1, 0.2, 0.5))
+    page.insert_text((20, height / 2 + size / 3), text, fontsize=size, fontname="hebo", color=(1, 1, 1))
+    return page.get_pixmap(dpi=200).tobytes("png")
+
+
+def _scribble(seed: int, width: float = 200, height: float = 22) -> bytes:
+    """Strokes that look like writing and are none: a script that the OCR program does not know."""
+    page, rnd = pymupdf.open().new_page(width=width, height=height), random.Random(seed)
+    for x in range(6, int(width) - 10, 9):
+        for _ in range(3):
+            page.draw_line((x + rnd.uniform(0, 7), rnd.uniform(5, 17)), (x + rnd.uniform(0, 7), rnd.uniform(5, 17)), width=1.1)
+    return page.get_pixmap(dpi=200).tobytes("png")
+
+
+def boxed(page: pymupdf.Page, x: float, y: float, text: str) -> float:
+    """One letter per drawn box, narrower for narrow letters; a space is an empty box. The sides are thin
+    filled shapes, as form programs draw them."""
+    for letter in text:
+        left, top, wide = x, y - 10, 10.4 if letter in "iltjIJ/-" else 13.2
+        x += wide
+        for side in ((left, top, left + wide, top + 0.8), (left, top + 12.9, left + wide, top + 13.7), (left, top, left + 0.8, top + 13.7),
+                     (left + wide - 0.8, top, left + wide, top + 13.7)):
+            page.draw_rect(pymupdf.Rect(side), color=None, fill=(0, 0, 0))
+        if letter != " ":
+            page.insert_text((left + 4, y), letter, fontsize=8)
+    return x + 4
+
+
+def circle(page: pymupdf.Page, x: float, y: float, ticked: bool = False) -> None:
+    """A round field to tick: a grey disc, with a black dot in it if it is chosen."""
+    page.draw_circle((x, y - 3), 4.2, color=None, fill=(0.75, 0.75, 0.75))
+    if ticked:
+        page.draw_circle((x, y - 3), 2, color=None, fill=(0, 0, 0))
+
+
+SCHEDULE_ROWS = [("a) Borrower's Name", "Vikram Sample"), ("b) Loan Amount", "Up to and not exceeding Rs. 54000"), ("c) Loan Tenor", "24"),
+                 ("d) EMI Amount", "2790"), ("e) EMI Schedule", "As per repayment schedule"), ("f) Annual Interest Rate", "12 % per annum"),
+                 ("g) Flat Interest Rate", "11.99 % per annum"), ("h) (i) Vehicle Make", "EXAMPLE"), ("(ii) Vehicle Model", "ROADSTER 100"),
+                 ("(iii) Chassis Number", "As per Insurance Policy")]
+
+
+def loan_file() -> bytes:
+    """One file with a loan agreement, its schedule as a form, a surrender letter, a power of attorney and
+    an insurance form: what lenders have their customers sign in one go."""
+    p = Pages(header="Document ID: EX123456", size=10)
+
+    def sign() -> None:  # the stamp of an e-signature; its last line is the year alone
+        for n, line in enumerate(("eSigned by Vikram Sample", "Date: Wed May 31 10:05:24 IST", "2023")):
+            p.page.insert_text((72, 772 + 7 * n), line, fontsize=5)
+
+    p.page.insert_image(pymupdf.Rect(40, 60, 556, 86), stream=_picture_of("TWO WHEELER FINANCE BOOKLET"))
+    p.add("LOAN AGREEMENT", bold=True, size=14)
+    p.add("This Agreement is made on 31-05-2023 between Example Credit Private Limited, the Lender, and Vikram Sample, the Borrower. The details of the "
+          "Borrower and of any Guarantor are stated in the Schedule.")
+    p.add("1. PREPAYMENT", bold=True).add("The Borrower may prepay the Loan at any time against a charge of 5% of the principal outstanding.")
+    p.add("2. SECURITY", bold=True).add("The Borrower hypothecates the Vehicle to the Lender until the Loan is repaid in full.")
+    p.add("3. ENFORCEMENT", bold=True).add("If an instalment is not paid when due, the Lender may by written notice declare the whole Loan payable at once.")
+    p.add("4. DISPUTES", bold=True).add("Disputes are decided by a sole arbitrator appointed by the Lender. The courts of Pune have jurisdiction.")
+    sign()
+
+    p.new_page().page.insert_image(pymupdf.Rect(40, 60, 556, 86), stream=_picture_of("SCHEDULE CUM KEY FACT STATEMENT"))
+    p.page.insert_text((40, 116), "Effective Date", fontsize=8)
+    boxed(p.page, 190, 116, "31-05-2023")
+    y = 140
+    for label, value in SCHEDULE_ROWS:
+        if label.startswith("e)"):  # a line across both sides
+            p.page.insert_text((40, y), "The EMI is payable on the 2nd day of every month, or on the working day before it, as per the repayment schedule", fontsize=8)
+            y += 16
+        p.page.insert_text((40, y), label, fontsize=8)
+        p.page.insert_text((190, y), value, fontsize=8)
+        p.page.draw_rect(pymupdf.Rect(184, y - 11, 556, y + 5), width=0.6)
+        y += 16
+    p.page.insert_text((40, y + 16), "The Borrower has read the facts stated above and has received a copy of this Schedule on the date of the Agreement.", fontsize=8)
+    y += 50
+    for left, right in (("SIGNED AND DELIVERED", "SIGNED AND DELIVERED"), ("by the within named Guarantor", "by the within named Lender"),
+                        ("Guarantor Signature", "Lender Signature"), ("Name:", "Name: Example Credit Private Limited")):
+        p.page.insert_text((40, y), left, fontsize=8)
+        p.page.insert_text((307, y), right, fontsize=8)
+        y += 16
+    sign()
+
+    p.new_page().add("VEHICLE SURRENDER LETTER", bold=True, size=13)
+    p.add("Date:").add("To, Example Credit Private Limited")
+    p.add("I am unable to repay the outstanding loan amount and surrender the possession of the Vehicle to you at my own risk and cost.")
+    sign()
+
+    p.new_page().add("IRREVOCABLE POWER OF ATTORNEY", bold=True, size=13)
+    p.add("I hereby irrevocably appoint the Lender, acting through any of its officers, as my true and lawful attorney to do the following acts:")
+    p.add("1. To appear before the Registering Authority and have the hypothecation endorsed in the registration certificate;")
+    p.add("2. To take possession of the said Vehicle in case of default and for that purpose enter the premises where the said Vehicle is parked;")
+    p.add("3. To transfer, sell or dispose of the said Vehicle and to receive the consideration of the sale and issue proper receipts.")
+    sign()
+
+    p.new_page().add("Enrollment Form - Income Protect", bold=True, size=13)
+    page, y = p.page, 150
+    page.insert_text((40, y), "Name of Proposer:", fontsize=8)
+    boxed(page, 112, y, "VIKRAM SAMPLE")
+    page.insert_text((40, y + 25), "Loan Tenure:", fontsize=8)
+    page.insert_text((boxed(page, 95, y + 25, "24"), y + 25), "years", fontsize=8)
+    page.insert_text((40, y + 50), "Date of Birth:", fontsize=8)
+    end = boxed(page, 95, y + 50, "10/10/2001")
+    page.insert_text((end, y + 50), "One EMI Amount:", fontsize=8)
+    boxed(page, end + 70, y + 50, "2790")
+    for n, (question, options) in enumerate((("Occupation:", (("Salaried", False), ("Self Employed", True))),
+                                             ("Are you taking any medication?", (("Yes", False), ("No", False))))):
+        x, at = 40, y + 80 + 25 * n
+        page.insert_text((x, at), question, fontsize=8)
+        x += pymupdf.get_text_length(question, "helv", 8) + 10
+        for option, ticked in options:
+            circle(page, x, at, ticked)
+            page.insert_text((x + 7, at), option, fontsize=8)
+            x += pymupdf.get_text_length(option, "helv", 8) + 22
+    for n in range(2):
+        page.insert_image(pymupdf.Rect(40, 300 + 40 * n, 240, 322 + 40 * n), stream=_scribble(n))
+    p.y = 420
+    p.add("I declare that the statements above are true and complete, and that they form the basis of the insurance that is granted to me by the insurer.")
+    sign()
     return p.bytes()
 
 

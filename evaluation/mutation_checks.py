@@ -20,6 +20,7 @@ P, L = "src/tasks/section_picker.py", "src/flows/legal_research_flow.py"
 K, C = "src/tasks/fact_check.py", "src/guardrails/conditions.py"
 D = "src/config/llm_requests.py"
 G, U = "src/ingestion/", "src/understanding/"
+Q = "src/provisions/"
 Y = "src/flows/document_understanding_flow.py"
 T, V = "src/tasks/statute_structure.py", "src/tasks/evidence_selection.py"
 MUTATIONS = {
@@ -197,6 +198,23 @@ MUTATIONS = {
     "initials not recognised": (U + "sources.py", '                cited += f" {m[0]}"', "                pass"),
     "(i) always read as roman": (G + "numbering.py", 'found = [(f"{case} roman{wrap}", roman(token)), (f"{case} letter{wrap}", letters(token))]', 'found = [(f"{case} roman{wrap}", roman(token)), (f"{case} letter{wrap}", None if token == "i" else letters(token))]'),
     "made-up condition not flagged": (R, "if (words := telling(condition)) and not in_text.intersection(words):", "if False:"),
+    "lost block not noticed": ("src/schemas/provisions.py", "if lost := [b.block_id for b in document.blocks if b.text.strip() and b.block_id not in used]:", "if lost := []:"),
+    "provision with a made-up block accepted": ("src/schemas/provisions.py", "if unknown := [i for i in p.source_block_ids if i not in blocks]:", "if unknown := []:"),
+    "changed text of a provision accepted": ("src/schemas/provisions.py", 'if p.original_text != "\\n".join(b.text for b in own):', "if False:"),
+    "parent after its child accepted": ("src/schemas/provisions.py", "if other is not None and other not in seen:", "if False:"),
+    "provisions not checked against the document": (Q + "boundaries.py", "    collection.check_against(document)\n", ""),
+    "understanding of another document used": (Q + "boundaries.py", "if understanding and understanding.document_id != document.document_id:", "if False:"),
+    "demand joined to an allegation": (Q + "boundaries.py", 'elif self.profile.category == "correspondence":\n            self._start(block)', 'elif False:\n            self._start(block)'),
+    "schedule does not start a new count": (Q + "boundaries.py", "            self.schedule = self.under = self._start(block, \"schedule\", heading=block.clean_text)", "            self._start(block, \"schedule\", heading=block.clean_text)"),
+    "lost page not told in the provision": (Q + "boundaries.py", "before[-1].incomplete = True", "pass"),
+    "repeated number not marked": (Q + "boundaries.py", 'self._note(p, w.code, w.message)', "pass"),
+    "heading alone decides the subject": (Q + "categories.py", "if confirmed := [k.key for k in named if k.words.search(text)]:", "if confirmed := [k.key for k in named]:"),
+    "heading confirms itself": (Q + "categories.py", 'return text[len(heading):].lstrip(" :.-–—") if heading and text.startswith(heading) else text', "return text"),
+    "made-up category kept": (Q + "engine.py", "c for c in given if c in known", "c for c in given"),
+    "unsure answer shown as certain": (Q + "engine.py", 'basis="model", certain=answer.certain, note=note)', 'basis="model", certain=True, note=note)'),
+    "forgotten provision not asked for again": (Q + "engine.py", "if (left := [i for i in wanted if i not in found]) else []", "if (left := []) else []"),
+    "failed request not reported": (Q + "engine.py", "        self.collection.limitations.append(", "        str("),
+    "limit on requests ignored": (Q + "engine.py", "if n >= max_requests:", "if False:"),
 }
 
 

@@ -1,14 +1,18 @@
 """Phase 4 in one call: ProvisionCollection (Phase 3) + DocumentUnderstanding (Phase 2) -> ContractAnalysis.
 
-  1. passages         code    which clauses are read, each with the list that ends its sentence
-  2. read_terms       model   one plain sentence for each duty, right and prohibition
-  3. accept           code    the clause exists, its numbers and names are right, must / may / must not
-  4. compare          model   second reading: does the sentence mean what the clause says?
+  1. passages        code    which clauses are read, each with the list that ends its sentence
+  2. read            model   findings: one plain sentence each, with conditions and time limits copied from the clause
+  3. accept          code    the clause exists, numbers and names are right, copied words are copied, must / may / must not
+  4. compare         model   second reading: does the sentence mean what the clause says?
+  5. put together    code    repeats merged, party names made one, amounts and totals, clause by clause
+  6. summary         model   chooses the findings that matter most; code builds the sections (src/analysis/summary.py)
 
-A plain function and no CrewAI Flow: the steps always follow each other, so there is nothing to route.
+One agent, the Contract Analyst. A plain function and no CrewAI Flow: the steps always follow each
+other, so there is nothing to route.
 
 What a failure costs: the clauses of a request that failed are listed as not analysed, with the
-reason. A sentence that fails a check is withheld, never repaired.
+reason. A sentence that fails a check is withheld, never repaired. Without the model's choice, fixed
+rules choose for the summary.
 """
 
 import re
@@ -16,34 +20,43 @@ from collections.abc import Callable, Sequence
 
 from crewai.llms.base_llm import BaseLLM
 
-from src.agents.document_analyst import create_document_analyst
-from src.analysis.passages import LOST, Passage, batches, passages
+from src.agents.contract_analyst import create_contract_analyst
+from src.analysis.passages import LOST, Passage, batches, joined_by_order, passages
+from src.analysis.summary import summarise
+from src.analysis.values import amounts_in, calculate, frequency_of, pays, same_numbers, time_limit
 from src.config.llm_errors import LLMCallBudget, LLMStopped, explain
 from src.flows.document_understanding_flow import ENDS_THE_RUN, MAX_WAIT_PER_REQUEST
-from src.schemas.contract_analysis import ContractAnalysis, ContractTerm, TermAnswer, TermAnswers, TermKind
+from src.schemas.contract_analysis import ClauseAnswers, ContractAnalysis, ContractFinding, ExplainedTerm, FindingAnswer, FindingKind, ProvisionAnalysis
 from src.schemas.document import ExtractedDocument
 from src.schemas.provisions import ProvisionCollection
 from src.schemas.understanding import DocumentUnderstanding, WithheldItem
-from src.tasks.contract_terms import contract_terms_task
+from src.tasks.contract_analysis import read_clauses_task
 from src.tasks.document_understanding import ask
 from src.tasks.meaning_check import Claim, Place, compare
 from src.understanding.patterns import find_entities
 from src.understanding.profiles import profile_of_title
 from src.understanding.sources import Sources
 
-MAX_REQUESTS = 30  # reading and comparing together, about one a minute on the free tier
+MAX_REQUESTS = 45  # reading, comparing and choosing together, about one a minute on the free tier
+SUMMARY_CALLS = 2
 _MODAL = re.compile(r"\b(?:(?P<prohibition>(?:must|may|shall)\s+not)|(?P<right>may|need\s+not|does\s+not\s+have\s+to)|(?P<duty>must|shall))\b", re.IGNORECASE)
 _CANNOT = re.compile(r"\bcan\s*not\b", re.IGNORECASE)  # only if there is no other: "if the parties cannot agree, the dispute must be referred"
 _NOBODY = re.compile(r"\W*(?:neither|no|none|nobody)\b", re.IGNORECASE)
 _EVERYONE = re.compile(r"(?:the\s+)?((?:either|each|both|neither)\s+part(?:y|ies)|parties)\b", re.IGNORECASE)
 _STRONG = re.compile(r"\b(?:shall|must|undertakes?|agrees?\s+to|entitled|liable)\b", re.IGNORECASE)
+# Words that tie a duty or a right to something. A sentence that has lost them says too much.
+_CONDITION = re.compile(r"\b(?:if|unless|except|provided\s+(?:that|however|also|further)|subject\s+to|in\s+the\s+event|in\s+case|without\s+(?:\w+\s+){0,6}?(?:consent|approval|permission)|"
+                        r"on\s+(?:condition|failure|default|breach)|upon|when|where|after|until|only)\b", re.IGNORECASE)
+_STRONG_CONDITION = re.compile(r"\b(?:if|unless|except|provided\s+(?:that|however|also|further)|subject\s+to|in\s+the\s+event|in\s+case|without\s+(?:\w+\s+){0,6}?(?:consent|approval|permission))\b", re.IGNORECASE)
+_CONNECTIVE = re.compile(r"\s*(?:provided\s+that|if|unless|except|subject\s+to)\b", re.IGNORECASE)
+_SENTENCES = re.compile(r"(?<!Rs)(?<!No)(?<!\bsq)(?<!\bft)[.;]\s+(?=[A-Z(\[])")
 
 
-def kind_of_term(sentence: str) -> TermKind | None:
+def kind_of(sentence: str) -> FindingKind:
     """The first must, may or must not decides. "Neither party may" forbids."""
     m = _MODAL.search(sentence)
     if m is None:
-        return "prohibition" if _CANNOT.search(sentence) else None
+        return "prohibition" if _CANNOT.search(sentence) else "statement"
     return "prohibition" if _NOBODY.match(sentence) else next(k for k, v in m.groupdict().items() if v)
 
 
@@ -51,6 +64,32 @@ def says_not_twice(sentence: str) -> bool:
     """"Neither party must not be liable" says the opposite of what is meant."""
     m = _MODAL.search(sentence)
     return bool(m and m["prohibition"] and _NOBODY.match(sentence))
+
+
+def _words(text: str) -> str:
+    return " ".join(re.findall(r"[^\W_]+", text.casefold()))
+
+
+def copied(words: str, clause: str) -> bool:
+    """Do these words stand in the clause, one after the other? Dots may leave something out, and so may
+    the start of a list: "provided that (i) no defect is open; (ii) the invoice ..." is two conditions."""
+    there = f" {_words(clause)} "
+    start = _CONNECTIVE.match(words)
+    if start and f" {_words(start[0])} " in there and len(words[start.end():].split()) >= 3:
+        words = words[start.end():]
+    parts = [p for p in map(_words, re.split(r"\.{3}|\u2026|\[\.\.\.\]", words)) if p]
+    return bool(parts) and all(f" {p} " in there for p in parts)
+
+
+def lost_condition(sentence: str, clause: str) -> str | None:
+    """"if", where the sentence of the clause that this was taken from has it and this has nothing like it.
+    "The tenant must pay the rent of the whole term" from "If the tenant leaves early, it shall pay ..."."""
+    if _CONDITION.search(sentence):
+        return None
+    said = set(_words(sentence).split())
+    source = max(_SENTENCES.split(clause), key=lambda s: len(said & set(_words(s).split())))
+    m = _STRONG_CONDITION.search(source)
+    return m[0] if m else None
 
 
 def _bare(who: str) -> str:
@@ -86,18 +125,21 @@ def clause_number(numbers: list[str]) -> str | None:
 
 class Analyst:
     def __init__(self, document: ExtractedDocument, collection: ProvisionCollection, understanding: DocumentUnderstanding | None):
-        self.collection, self.sources = collection, Sources(document)
+        self.collection, self.understanding, self.sources = collection, understanding, Sources(document)
         self.provisions = {p.provision_id: p for p in collection.provisions}
         self.result = ContractAnalysis(document_id=collection.document_id, file_name=collection.file_name, document_type=collection.document_type, status="complete")
         for party in understanding.parties if understanding else []:
             for role in party.roles:
                 if party.name and role.basis == "stated":
                     self.result.parties.setdefault(role.role.capitalize(), party.name)
-        self.todo, self.result.not_analysed, self.result.nothing_found = passages(collection)
+        self.todo, self.result.not_analysed, self.result.without_content = passages(collection)
         order = [p.provision_id for p in collection.provisions]
         lost = {order[order.index(i) - 1] for i, why in self.result.not_analysed.items() if why == LOST}  # what stands before a lost item
         self.cut_short = {passage.provision_id for passage in self.todo if lost & {p.provision_id for p in passage.provisions}}
         self.passage_of = {p.provision_id: passage for passage in self.todo for p in passage.provisions}
+        self.terms: dict[str, list[ExplainedTerm]] = {}  # by passage
+        self.unclear: dict[str, str] = {}
+        self.findings: list[ContractFinding] = []
 
     # --- Reading ---
 
@@ -119,13 +161,13 @@ class Analyst:
         by_id = {p.provision_id: passage for passage in batch for p in passage.provisions}
         names = "; ".join(f"{role} = {name}" for role, name in list(self.result.parties.items())[:6])
 
-        def left_out(answer: TermAnswers) -> list[str]:
-            named = {i.strip("[] ") for i in [*answer.nothing, *(t.clause for t in answer.terms)]}
+        def left_out(answer: ClauseAnswers) -> list[str]:
+            named = {i.strip("[] ") for i in [*answer.nothing, *(f.clause for f in answer.findings)]}
             left = [p.provision_id for p in batch if not any(q.provision_id in named for q in p.provisions)]
             return [f"no entry for {', '.join(left)}"] if left else []
 
         try:
-            answer = ask(calls, "read_terms", lambda fix: contract_terms_task(agent, batch, self.result.document_type, names, fix), left_out,
+            answer = ask(calls, "read_clauses", lambda fix: read_clauses_task(agent, batch, self.result.document_type, names, fix), left_out,
                          again_if_unreadable=len(batch) == 1)
         except LLMStopped as stopped:
             if stopped.failure.kind != "invalid_output" or len(batch) == 1:
@@ -133,15 +175,21 @@ class Analyst:
             for half in (batch[:len(batch) // 2], batch[len(batch) // 2:]):  # cut off: ask for less at a time
                 self._read(calls, agent, half)
             return
-        for term in answer.terms:
-            self._accept(term, by_id)
-        nothing, used = {i.strip("[] ") for i in answer.nothing}, {t.provision_id for t in self.result.terms} | {i for w in self.result.withheld for i in w.cited_blocks}
+        for note in answer.notes:
+            if passage := by_id.get(note.clause.strip("[] ")):
+                known = [ExplainedTerm(term=w.term.strip(), meaning=w.meaning.strip()) for w in note.hard_words if copied(w.term, passage.words()) and w.meaning.strip()]
+                self.terms.setdefault(passage.provision_id, []).extend(known[:2])
+                if (note.unclear or "").strip():
+                    self.unclear[passage.provision_id] = note.unclear.strip()
+        for finding in answer.findings:
+            self._accept(finding, by_id)
+        nothing, used = {i.strip("[] ") for i in answer.nothing}, {f.provision_id for f in self.findings} | {i for w in self.result.withheld for i in w.cited_blocks}
         for passage in batch:
             ids = [p.provision_id for p in passage.provisions]
             if used.intersection(ids):
                 continue
             if nothing.intersection(ids):
-                self.result.nothing_found += ids
+                self.result.without_content += ids
             else:
                 self.result.not_analysed.update(dict.fromkeys(ids, "The model gave no answer for it."))
 
@@ -153,90 +201,167 @@ class Analyst:
     # --- Checking ---
 
     def _withhold(self, provision_id: str, sentence: str, reason: str) -> None:
-        self.result.withheld.append(WithheldItem(kind="term", text=sentence, cited_blocks=[provision_id], reason=reason))
+        self.result.withheld.append(WithheldItem(kind="finding", text=sentence, cited_blocks=[provision_id], reason=reason))
 
     def _blocks(self, provision_id: str) -> list[str]:
         """Of the clause with its list, and of what it stands under."""
         own = [i for p in self.passage_of[provision_id].provisions for i in p.source_block_ids]
         return [i for p in self.collection.path(self.passage_of[provision_id].provision_id)[:-1] if p.kind != "opening" for i in p.source_block_ids] + own
 
-    def _accept(self, answer: TermAnswer, by_id: dict[str, Passage]) -> None:
+    def _own_text(self, provision_id: str) -> str:
+        """A list item with the words that lead to it, without the other items."""
+        passage = self.passage_of[provision_id]
+        above = {p.provision_id for p in self.collection.path(provision_id)} | {passage.provision_id}
+        return " ".join([passage.above, *(" ".join(p.original_text.split()) for p in passage.provisions if p.provision_id in above)])
+
+    def _accept(self, answer: FindingAnswer, by_id: dict[str, Passage]) -> None:
         clause, sentence, who = answer.clause.strip("[] "), answer.sentence.strip(), _bare(answer.who or "") or None
         if clause not in by_id:
             return self._withhold(clause, sentence, "it names a clause that the model was not shown")
-        if who is None and (m := _EVERYONE.match(sentence)):
-            who = m[1]
-        kind = kind_of_term(sentence)
-        if kind is None:
-            return self._withhold(clause, sentence, "it does not say must, may or must not")
+        if not sentence:
+            return self._withhold(clause, sentence, "it is empty")
         if says_not_twice(sentence):
             return self._withhold(clause, sentence, "it says \"not\" twice, so it is not clear what is forbidden")
+        kind = kind_of(sentence)
+        if who is None and (m := _EVERYONE.match(sentence)):
+            who = m[1]
+        if kind == "statement":
+            who = None  # nobody has to do anything
         blocks = self._blocks(clause)
         problem = self.sources.support(sentence, blocks, blocks).problem
         if not problem and (name := self.sources.name_not_in(sentence, blocks, [*self.result.parties, *self.result.parties.values(), who or ""])):
             problem = f"the clause does not name \"{name}\""
         if problem:
             return self._withhold(clause, sentence, problem)
-        check = party_doubts(who, sentence, " ".join(self.sources.texts[i] for i in blocks)) if who else []
-        passage = by_id[clause]
-        check += [n.message for p in (passage.provisions[0], self.provisions[clause]) for n in p.notes]
+
+        passage, text = by_id[clause], " ".join(self.sources.texts[i] for i in blocks)
+        check = party_doubts(who, sentence, text) if who else []
+        check += [n.message for p in (passage.provisions[0], self.provisions[clause]) for n in p.notes if p is passage.provisions[0] or n.code != "parent_uncertain"]
         if passage.provision_id in self.cut_short:
             check.append("The list that follows it was not recognised as part of it, so this may be incomplete or wrong.")
-        found = find_entities(sentence)
-        known = next((role for role in self.result.parties if who and role.casefold() == who.casefold()), None)
-        self.result.terms.append(ContractTerm(
-            provision_id=clause, number=clause_number([p.number for p in self.collection.path(clause) if p.number and p.kind != "schedule"]),
-            party=known or (who[:1].upper() + who[1:] if who else None), kind=kind, sentence=sentence,
-            times=[f.value for f in found if f.entity_type in ("date", "duration")], amounts=[f.value for f in found if f.entity_type in ("amount", "percentage")],
-            source_block_ids=self.provisions[clause].source_block_ids, page_numbers=self.provisions[clause].page_numbers, check=list(dict.fromkeys(check))))
+        elif joined_by_order(passage):
+            check.append("The list was taken as part of this clause because it follows it. The numbers do not show it.")
+        if passage.provision_id in self.unclear:
+            check.append(f"The clause is not clear: {self.unclear[passage.provision_id]}")
+
+        def own_words(items: Sequence[str | None], what: str) -> list[str]:
+            """The parts that were to be copied. What is not in the clause is left out and said."""
+            given = [i.strip(" .,;") for i in items if i and i.strip(" .,;")]
+            check.extend(f"A {what} was given that is not in the clause's words: \"{i[:120]}\"." for i in given if not copied(i, text))
+            return [i for i in given if copied(i, text)]
+
+        conditions, exceptions = own_words(answer.conditions, "condition"), own_words(answer.exceptions, "exception")
+        if not conditions and not exceptions and (word := lost_condition(sentence, self._own_text(clause))):
+            check.append(f"The clause says \"{word}\", and no condition is given here. It may be missing.")
+        runs_from = next(iter(own_words([answer.runs_from], "start of the time limit")), None)
+        amounts = amounts_in(sentence)
+        times = [time_limit(t, runs_from) for t in own_words([answer.time], "time limit")]
+        covered = " ".join([t.text for t in times] + [a.text for a in amounts if a.amount_type == "multiple"])
+        times += [time_limit(f.value, None) for f in find_entities(sentence) if f.entity_type in ("date", "duration") and not copied(f.value, covered)]
+        for t in times:
+            if t.kind == "date":
+                t.trigger = None  # a date runs from nothing
+        towards = _bare(answer.to or "") or None
+        if towards and (kind not in ("duty", "prohibition") or _plain(towards) == _plain(who or "") or not re.search(rf"\b{re.escape(_plain(towards))}", _plain(text))):
+            towards = None
+        self.findings.append(ContractFinding(
+            finding_id=f"new{len(self.findings)}", provision_id=clause, number=clause_number([p.number for p in self.collection.path(clause) if p.number and p.kind != "schedule"]),
+            kind=kind, party=self._role(who), towards=self._role(towards), sentence=sentence, conditions=conditions, exceptions=exceptions, times=times, amounts=amounts,
+            frequency=frequency_of(sentence), pays=pays(sentence), source_block_ids=self.provisions[clause].source_block_ids,
+            page_numbers=self.provisions[clause].page_numbers, check=list(dict.fromkeys(check))))
+
+    def _role(self, who: str | None) -> str | None:
+        """The contract's word for a party, and its role if the word is its name."""
+        if who is None:
+            return None
+        known = next((role for role, name in self.result.parties.items() if _plain(who) in (_plain(role), _plain(name))), None)
+        return known or who[:1].upper() + who[1:]
 
     def claims(self) -> list[Claim]:
-        words = {"duty": "duty", "right": "right", "prohibition": "prohibition"}
         out = []
-        for t in self.result.terms:
-            passage = self.passage_of[t.provision_id]
+        for f in self.findings:
+            passage = self.passage_of[f.provision_id]
             places = tuple(Place(p.provision_id, " ".join(p.original_text.split()), passage.above if not n else "") for n, p in enumerate(passage.provisions))
-            out.append(Claim(t.sentence, f"{words[t.kind]}{f' of the {t.party}' if t.party else ''}", places))
+            out.append(Claim(f.sentence, f"{f.kind}{f' of the {f.party}' if f.party else ''}{f' owed to the {f.towards}' if f.towards else ''}", places))
         return out
 
     def compare(self, calls: LLMCallBudget, agent, progress: Callable[[str], None]) -> None:
         kept, verdicts = [], compare(agent, calls, self.claims(), self.result.document_type or "contract", progress=progress)
-        for term, verdict in zip(self.result.terms, verdicts, strict=True):
+        for finding, verdict in zip(self.findings, verdicts, strict=True):
             if verdict.result in ("different", "not_there"):
-                self._withhold(term.provision_id, term.sentence, f"compared with the clause, it does not mean the same: {verdict.reason}")
+                self._withhold(finding.provision_id, finding.sentence, f"compared with the clause, it does not mean the same: {verdict.reason}")
                 continue
-            term.meaning = "compared" if verdict.result == "same" else "not_compared"
-            kept.append(term)
-        self.result.terms = kept
+            finding.meaning = "compared" if verdict.result == "same" else "not_compared"
+            kept.append(finding)
+        self.findings = kept
         if left := [v.reason for v in verdicts if v.result == "not_compared"]:
             self.result.limitations.append(f"{len(left)} sentences were not compared with their clause: {'; '.join(dict.fromkeys(left))}.")
+
+    # --- Putting together ---
 
     def _one_name(self) -> None:
         """"Sub-lessee" and "Sub Lessee/Tenant" are the Sub Lessee, if the contract also uses that word alone."""
         names: dict[str, str] = {}
-        for t in self.result.terms:
-            if t.party and "/" not in t.party:
-                names.setdefault(_plain(t.party), t.party)
-        for t in self.result.terms:
-            if t.party:
-                t.party = names.get(_plain(t.party.split("/")[0]), t.party)
+        for party in [p for f in self.findings for p in (f.party, f.towards) if p]:
+            if "/" not in party:
+                names.setdefault(_plain(party), party)
+        for f in self.findings:
+            f.party, f.towards = (p and names.get(_plain(p.split("/")[0]), p) for p in (f.party, f.towards))
+
+    def _merge_repeats(self) -> None:
+        """A contract can say the same in two clauses. Merged only if party, kind, figures and conditions are the
+        same and nearly every word is: two duties about one subject stay two."""
+        kept: list[ContractFinding] = []
+        for f in self.findings:
+            words = set(_words(f.sentence).split())
+
+            def same(g: ContractFinding) -> bool:
+                other = set(_words(g.sentence).split())
+                return ((f.party, f.kind, f.towards) == (g.party, g.kind, g.towards) and same_numbers(f.amounts, g.amounts) and [t.value or t.text for t in f.times] == [t.value or t.text for t in g.times]
+                        and {*map(_words, f.conditions + f.exceptions)} == {*map(_words, g.conditions + g.exceptions)}
+                        and len(words & other) >= 0.9 * len(words | other) and ("not" in words) == ("not" in other))
+            if first := next(filter(same, kept), None):
+                first.also_in.append(f.provision_id)
+            else:
+                kept.append(f)
+        self.findings = kept
+
+    def put_together(self) -> None:
+        self._one_name()
+        self._merge_repeats()
+        calculate(self.findings)
+        order = {p.provision_id: n for n, p in enumerate(self.collection.provisions)}
+        self.findings.sort(key=lambda f: order[f.provision_id])
+        for n, f in enumerate(self.findings, 1):
+            f.finding_id = f"F{n:03d}"
+        self.result.findings = self.findings
+        refused = {i for w in self.result.withheld for i in w.cited_blocks if i in self.passage_of}
+        for passage in self.todo:
+            ids = {p.provision_id for p in passage.provisions}
+            own = [f for f in self.findings if ids & {f.provision_id, *f.also_in}]
+            first = passage.provisions[0]
+            if not own:
+                if ids & refused:
+                    self.result.not_analysed.update({i: "What the model said about it did not pass the checks." for i in ids if i not in self.result.not_analysed})
+                continue
+            warnings = ["A sentence about this clause was refused by the checks, so something may be missing."] if ids & refused else []
+            self.result.provisions.append(ProvisionAnalysis(
+                provision_ids=[p.provision_id for p in passage.provisions], number=clause_number([p.number for p in self.collection.path(first.provision_id) if p.number and p.kind != "schedule"]),
+                heading=next((p.heading for p in reversed(self.collection.path(first.provision_id)) if p.heading), None), categories=first.classification.categories,
+                original_text="\n".join(p.original_text for p in passage.provisions), explanation=" ".join(f.sentence for f in own),
+                terms=self.terms.get(passage.provision_id, []), finding_ids=[f.finding_id for f in own], ambiguity=self.unclear.get(passage.provision_id),
+                warnings=warnings + list(dict.fromkeys(c for f in own for c in f.check)), page_numbers=sorted({n for p in passage.provisions for n in p.page_numbers})))
 
     def finish(self) -> ContractAnalysis:
-        """A clause whose sentences were all refused is named. So is one with "shall" in which nothing was found."""
-        self._one_name()
+        """A clause with "shall" or a sum of money in which nothing was found is named."""
         r = self.result
-        with_terms = {p.provision_id for t in r.terms for p in self.passage_of[t.provision_id].provisions}
-        for w in r.withheld:
-            for p in self.passage_of[w.cited_blocks[0]].provisions if w.cited_blocks[0] in self.passage_of else ():
-                if p.provision_id not in with_terms:
-                    r.not_analysed.setdefault(p.provision_id, "What the model said about it did not pass the checks.")
-        for i in [i for i in r.nothing_found if i in self.passage_of and _STRONG.search(self.provisions[i].original_text)]:
-            r.nothing_found.remove(i)
-            r.not_analysed[i] = "The model found no duty or right in it, but its words suggest one."
+        for i in [i for i in r.without_content if i in self.passage_of and (_STRONG.search(self.provisions[i].original_text) or amounts_in(self.provisions[i].original_text))]:
+            r.without_content.remove(i)
+            r.not_analysed[i] = "The model found nothing in it, but its words suggest a duty, a right or a sum of money."
         if self.collection.status == "partial":
             r.limitations += self.collection.limitations
         missing = [i for i in r.not_analysed if self.provisions[i].attached_document is None]
-        r.status = "nothing_found" if not r.terms else "partial" if r.limitations or missing else "complete"
+        r.status = "nothing_found" if not r.findings else "partial" if r.limitations or missing else "complete"
         return r
 
 
@@ -248,15 +373,22 @@ def analyse_contract(document: ExtractedDocument, collection: ProvisionCollectio
     category = understanding.classification.category if understanding else title.category if title else "unknown"
     if category not in ("agreement", "mixed", "unknown"):
         return ContractAnalysis(document_id=collection.document_id, file_name=collection.file_name, document_type=collection.document_type, status="not_a_contract",
-                                limitations=[f"This is a {collection.document_type or category}, not a contract, so it was not read for the duties and rights of parties."])
+                                limitations=[f"This is a {collection.document_type or category}, not a contract, so it was not analysed as one."])
     analyst = Analyst(document, collection, understanding)
-    agent = create_document_analyst(llm=llm)
+    agent = create_contract_analyst(llm=llm)
     calls = LLMCallBudget(max_calls=max_requests, max_wait=max_requests * MAX_WAIT_PER_REQUEST, count_refused=False)
     analyst.read(calls, agent, progress)
     analyst.compare(calls, agent, progress)
-    return analyst.finish()
+    analyst.put_together()
+    result = analyst.finish()
+    if result.findings:
+        calls.max_calls += SUMMARY_CALLS  # whatever the reading has used up
+        calls.max_wait += SUMMARY_CALLS * MAX_WAIT_PER_REQUEST
+        progress("choosing the most important findings for the summary ...")
+        result.summary = summarise(result, understanding, calls, agent)
+    return ContractAnalysis.model_validate(result.model_dump())  # checks that every reference exists
 
 
 def expected_requests(collection: ProvisionCollection) -> int:
-    """Reading, and about as much again for comparing."""
-    return 2 * len(batches(passages(collection)[0]))
+    """Reading, a little more for comparing, and one for the summary."""
+    return round(2.3 * len(batches(passages(collection)[0]))) + 1

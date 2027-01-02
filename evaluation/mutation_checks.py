@@ -24,6 +24,7 @@ Q = "src/provisions/"
 Y = "src/flows/document_understanding_flow.py"
 T, V = "src/tasks/statute_structure.py", "src/tasks/evidence_selection.py"
 M, W, A = "src/tasks/meaning_check.py", "src/understanding/meaning.py", "src/analysis/"
+X, Z = "src/interpretation/", "src/flows/legal_interpretation_flow.py"
 MUTATIONS = {
     "nothing changed (must pass)": (F, "", ""),
     "requests leave by another door": ("src/config/llm.py", "llm._client = llm._client.with_options(http_client=ModelClient())", "pass"),
@@ -261,6 +262,28 @@ MUTATIONS = {
     "a deadline without a time limit in the summary": (A + "summary.py", "if i in known and FITS[key][1](known[i])]", "if i in known]"),
     "an empty section hides clauses without a result": (A + "summary.py", 'if missing else "")', 'if False else "")'),
     "a judgment read as a contract": (A + "engine.py", 'if category not in ("agreement", "mixed", "unknown"):', "if False:"),
+    # Phase 5
+    "an act from memory reaches the research": (X + "issues.py", "names_law = laws_named(a.question,", "names_law = [] and (a.question,"),
+    "a reason that answers the question is passed on": (X + "issues.py", "NEUTRAL_REASON if asserts_verdict(a.reason) else", ""),
+    "party names in the research query": (X + "issues.py", 'text = re.sub(rf"(?:\\bthe\\s+)?{re.escape(name)}", f"the {role}", text, flags=re.IGNORECASE)', "pass"),
+    "a clause the user asked about is not examined": (X + "issues.py", "if not any(p.provision_ids[0] in i.provision_ids for i in issues):", "if False:"),
+    "a sentence about the law without a passage": (X + "checks.py", "if needs_source and not sources:", "if False:"),
+    "a law that was not found is named": (X + "checks.py", "if laws := laws_named(text, material):", "if laws := []:"),
+    "court decisions from memory": (X + "checks.py", "if (m := _COURTS.search(text)) and", "if (m := _COURTS.search(text)) and False and"),
+    "a figure from nowhere in an interpretation": (X + "checks.py", "if numbers := sorted(numbers_in(text) - numbers_in(material, source=True)):", "if numbers := []:"),
+    "a verdict as if from a court": (X + "checks.py", "if conclusion and asserts_verdict(text):", "if False:"),
+    "a misread statement of the law stays": (X + "interpret.py", 'if verdict.result in ("different", "not_there"):', "if False:"),
+    "an analysis without a statement of the law": (X + "interpret.py", '    if kept["legal_position"]:\n', "    if True:\n"),
+    "long clauses cut without saying so": (X + "interpret.py", 'limits.append("The clause is long,', '("The clause is long,'),
+    "passages left out without saying so": (X + "interpret.py", "    if left:\n", "    if False:\n"),
+    "a source that does not exist in a finding": ("src/schemas/legal_interpretation.py", "if i not in known]:", "if False]:"),
+    "the model fills in for failed research": (Z, "            return failure.explanation if failure.kind == \"quota_exhausted\" else None\n        finding.limitations += research_limits(finding.research)",
+                                               "            return None\n        finding.limitations += research_limits(finding.research)"),
+    "what the research could not read is not passed on": (X + "interpret.py", "            out.append(limit)\n", "            pass\n"),
+    "issues beyond the limit vanish": (Z, "for i in s.issues[s.max_issues:]}", "for i in []}"),
+    "a failed start looks like an all-clear": (Z, '"not_possible" if not s.issues and s.problems else', ""),
+    "unread clauses are not mentioned": (Z, "if unread := [i for i, why in a.not_analysed.items()", "if unread := [i for i, why in {}.items()"),
+    "the report hides that courts were not searched": (Z, "limitations=limits + ALWAYS", "limitations=limits"),
 }
 
 

@@ -23,6 +23,7 @@ G, U = "src/ingestion/", "src/understanding/"
 Q = "src/provisions/"
 Y = "src/flows/document_understanding_flow.py"
 T, V = "src/tasks/statute_structure.py", "src/tasks/evidence_selection.py"
+M, W, A = "src/tasks/meaning_check.py", "src/understanding/meaning.py", "src/analysis/"
 MUTATIONS = {
     "nothing changed (must pass)": (F, "", ""),
     "requests leave by another door": ("src/config/llm.py", "llm._client = llm._client.with_options(http_client=ModelClient())", "pass"),
@@ -142,7 +143,7 @@ MUTATIONS = {
     "wrong block corrected by guessing": (U + "sources.py", "(elsewhere, True) if len(elsewhere) == 1", "(elsewhere[:1], True) if elsewhere"),
     "type accepted without evidence": (U + "assemble.py", 'if category != "unknown" and not evidence:', "if False:"),
     "title that disagrees not flagged": (U + "assemble.py", "first.category != category:\n", "False:\n"),
-    "party that is not in the document accepted": (U + "assemble.py", '                return self._withhold("party", name, a.block_ids, "this name is not in the cited blocks")', "                found = ids"),
+    "party that is not in the document accepted": (U + "assemble.py", '                return self.withhold("party", name, a.block_ids, "this name is not in the cited blocks")', "                found = ids"),
     "inferred value passed off as stated": (U + "assemble.py", 'basis = "inferred" if a.inferred else "paraphrased"', 'basis = "stated"'),
     "blank reported as a value": (U + "assemble.py", "        if _only_blanks(value):\n", "        if False:\n"),
     "opposite roles not flagged": (U + "assemble.py", "            if pair <= roles:", "            if False:"),
@@ -220,6 +221,25 @@ MUTATIONS = {
     "duty in a list takes its parent's subject": (Q + "categories.py", " and not (parent and _DUTIES.search(parent.original_text))", ""),
     "mere heading sent to the model": (Q + "engine.py", "and not self._fragment(p) and not only_heads(p, self.collection)]", "and not self._fragment(p)]"),
     "limit on requests ignored": (Q + "engine.py", "if n >= max_requests:", "if False:"),
+    "a statement that was not compared counts as right": (M, 'found.get(key, Verdict("not_compared", why))', 'found.get(key, Verdict("same"))'),
+    "an unknown verdict counts as right": (M, 'if word == "same":', 'if word not in ("different", "not_there"):'),
+    "statements after a failed comparison count as right": (M, 'out[i] = Verdict("not_compared", why)', 'out[i] = Verdict("same")'),
+    "a source too long to compare is not said": (M, '[Verdict("not_compared", "its source is too long for one request")]', '[Verdict("same")]'),
+    "a misread fact is kept": (W, 'if verdict.result in ("same", "not_compared"):\n            fact', 'if True:\n            fact'),
+    "a misread sentence stays in the summary": (W, 'if verdict.result in ("same", "not_compared"):\n            sentence', 'if True:\n            sentence'),
+    "facts that were not compared are not mentioned": (Y, "if problem := not_compared(verdicts):", "if problem := None:"),
+    "list items cut off from their sentence": (A + "passages.py", "return is_fragment(p, parent) or not", "return False and not"),
+    "lost list items filed as having nothing": (A + "passages.py", 'any(n.code == "parent_uncertain" for n in p.notes)', "False"),
+    "a clause the model skipped is not named": (A + "engine.py", 'self.result.not_analysed.update(dict.fromkeys(ids, "The model gave no answer for it."))', "pass"),
+    "a clause with shall and no duty is not named": (A + "engine.py", "if i in self.passage_of and _STRONG.search(self.provisions[i].original_text)]", "if False]"),
+    "a wrong figure in a duty accepted": (A + "engine.py", "problem = self.sources.support(sentence, blocks, blocks).problem", "problem = None"),
+    "a duty that means something else is kept": (A + "engine.py", 'if verdict.result in ("different", "not_there"):', "if False:"),
+    "a party the clause does not name is not marked": (A + "engine.py", 'doubts.append(f"The clause does not name the {who}.")', "pass"),
+    "lessor and sub lessor not kept apart": (A + "engine.py", "if re.search(alone, said) and", "if False and"),
+    "a clause the model was not shown accepted": (A + "engine.py", "if clause not in by_id:", "if clause not in by_id and False:"),
+    "not said twice accepted": (A + "engine.py", "if says_not_twice(sentence):", "if False:"),
+    "a clause that lost its list is not marked": (A + "engine.py", "if passage.provision_id in self.cut_short:", "if False:"),
+    "a judgment read as a contract": (A + "engine.py", 'if category not in ("agreement", "mixed", "unknown"):', "if False:"),
 }
 
 

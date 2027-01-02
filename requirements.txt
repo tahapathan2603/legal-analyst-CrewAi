@@ -4,3 +4,5 @@ python-dotenv==1.2.4
 httpx==0.28.1  # used directly by src/tools/india_code.py (already a CrewAI dependency)
 pymupdf==1.28.2  # PDF text and layout (src/ingestion/pdf.py). Licence: AGPL-3.0 or commercial. Not 2.x: it adds a machine-learning runtime
 python-docx==1.2.0  # Word files (src/ingestion/word.py)
+qdrant-client==1.14.3  # search by meaning (src/conversation/vectors.py); a local folder, no server needed
+fastembed==0.10.1  # runs the embedding model on this computer (src/conversation/vectors.py)

@@ -25,6 +25,7 @@ Y = "src/flows/document_understanding_flow.py"
 T, V = "src/tasks/statute_structure.py", "src/tasks/evidence_selection.py"
 M, W, A = "src/tasks/meaning_check.py", "src/understanding/meaning.py", "src/analysis/"
 X, Z = "src/interpretation/", "src/flows/legal_interpretation_flow.py"
+TALK, TALK_FLOW = "src/conversation/", "src/flows/conversation_flow.py"
 MUTATIONS = {
     "nothing changed (must pass)": (F, "", ""),
     "requests leave by another door": ("src/config/llm.py", "llm._client = llm._client.with_options(http_client=ModelClient())", "pass"),
@@ -233,6 +234,8 @@ MUTATIONS = {
     "lost list items filed as having nothing": (A + "passages.py", "            if _lost_item(p, collection):\n", "            if False:\n"),
     "a clause the model skipped is not named": (A + "engine.py", 'self.result.not_analysed.update(dict.fromkeys(ids, "The model gave no answer for it."))', "pass"),
     "a clause with shall and no duty is not named": (A + "engine.py", "if i in self.passage_of and (_STRONG.search(self.provisions[i].original_text) or", "if i in self.passage_of and (False or"),
+    "either party turned into both": (A + "engine.py", "if _BOTH_MAY.match(sentence) and", "if False and"),
+    "the lists of the summary are not explained": ("src/tasks/contract_analysis.py", '"- termination: who can end it and how, and what follows. At most 6.\\n"', '""'),
     "a price the model skipped is not named": (A + "engine.py", "or amounts_in(self.provisions[i].original_text))]", ")]"),
     "a wrong figure in a duty accepted": (A + "engine.py", "problem = self.sources.support(sentence, blocks, blocks).problem", "problem = None"),
     "a duty that means something else is kept": (A + "engine.py", 'if verdict.result in ("different", "not_there"):', "if False:"),
@@ -277,6 +280,44 @@ MUTATIONS = {
     "long clauses cut without saying so": (X + "interpret.py", 'limits.append("The clause is long,', '("The clause is long,'),
     "passages left out without saying so": (X + "interpret.py", "    if left:\n", "    if False:\n"),
     "a source that does not exist in a finding": ("src/schemas/legal_interpretation.py", "if i not in known]:", "if False]:"),
+    "a sentence of the assistant without a clause": (TALK + "answers.py", "why = \"it names nothing it rests on\" if not ids else refusal(", "why = refusal("),
+    "a figure or a law that the clause does not have": (TALK + "answers.py", "else refusal(text, [], f\"{words} {question}\", conclusion=not own_word, needs_source=False)", "else None"),
+    "a verdict of the assistant": (TALK + "answers.py", "conclusion=not own_word", "conclusion=False"),
+    "the contract's own word void": (TALK + "answers.py", "conclusion=not own_word", "conclusion=True"),
+    "an unknown id in an answer": (TALK + "answers.py", "(i := _id(g)) in known))", "(i := _id(g))))"),
+    "a law from memory in the question": (TALK + "answers.py", "question if not r.question.strip() or laws_named(r.question, said) else", "question if not r.question.strip() else"),
+    "a clause id from nowhere": (TALK + "answers.py", "if (i := _id(g)) in by_id)),", "if (i := _id(g)))),"),
+    "words that stand in the contract after all": (TALK + "answers.py", "if hits := with_word(words, clauses):", "if hits := {}:"),
+    "an unread page when nothing is found": (TALK + "answers.py", 'if document.collection.status == "partial":', "if False:"),
+    "whose duties a list shows": (TALK + "answers.py", "theirs = [f for f in findings if concerns(f)]", "theirs = findings"),
+    "clauses without a result in a list": (TALK + "answers.py", "    if own:\n", "    if False:\n"),
+    "a long history": (TALK + "answers.py", "return \"\\n\".join(reversed(_within(newest, HISTORY_TOKENS)))", "return \"\\n\".join(reversed(newest))"),
+    "evidence larger than a request": (TALK + "answers.py", "if estimated_tokens(o) <= room), None)", "if True), None)"),
+    "clauses that Phase 4 did not explain": (TALK + "clauses.py", "if p.provision_id in explained or not p.original_text.strip():", "if True:"),
+    "a section of an Act taken for a clause": (TALK + "clauses.py", "if _OF_AN_ACT.match(question[m.end():]):", "if False:"),
+    "sub-clauses of a clause": (TALK + "clauses.py", "return sorted(exact + below,", "return sorted(exact,"),
+    "the clause the user named first": (TALK + "clauses.py", "return [clauses[i] for i in head + sorted((i for i in score if i not in head), key=lambda i: -score[i])]", "return [clauses[i] for i in sorted(clauses, key=lambda i: -score.get(i, 0))]"),
+    "search in every document": (TALK + "vectors.py", '(("owner", owner), ("document_id", document_id))', '(("owner", owner),)'),
+    "search in every owner's documents": (TALK + "vectors.py", '(("owner", owner), ("document_id", document_id))', '(("document_id", document_id),)'),
+    "old vectors after a new analysis": (TALK + "vectors.py", "            self.delete(owner, document_id)\n            points", "            points"),
+    "the end of a long clause in the index": (TALK + "vectors.py", "for p in pieces(text)]", "for p in pieces(text)[:1]]"),
+    "a document of another owner": (TALK + "library.py", 'from documents where owner = ? and document_id = ?", owner, document_id)', 'from documents where (owner = ? or 1) and document_id = ?", owner, document_id)'),
+    "a conversation of another owner": (TALK + "library.py", 'from conversations where owner = ? and conversation_id = ?"', 'from conversations where (owner = ? or 1) and conversation_id = ?"'),
+    "conversations of a deleted document": (TALK + "library.py", "pragma foreign_keys = on", "pragma foreign_keys = off"),
+    "results of two documents mixed": (TALK + "assistant.py", "        document.check()\n", ""),
+    "vectors of a deleted document": (TALK + "assistant.py", "        self.index.delete(self.owner, document_id)\n", ""),
+    "the older version of a contract": (TALK + "assistant.py", "            self.remove(replaces)\n", "            pass\n"),
+    "vectors that are gone": (TALK + "assistant.py", "!= sum(len(texts_of(c)) for c in clauses):", "< 0:"),
+    "a question that met the daily limit in the history": (TALK + "assistant.py", "if not flow.state.failure:", "if True:"),
+    "law that is kept for the next question": (TALK + "assistant.py", "if flow.state.new_law:", "if False:"),
+    "the second reading of an answer": (TALK_FLOW, 'if verdict.result in ("different", "not_there"):', "if False:"),
+    "an answer from nothing": (TALK_FLOW, "if s.failure or not (s.shown or law):", "if s.failure:"),
+    "the law part that is missing": (TALK_FLOW, 'if r.about == "mixed" and not any(e.kind != "clause" for e in evidence):', "if False:"),
+    "the limits of the legal research": (TALK_FLOW, "            s.notes.append(LAW_LIMIT)\n", "            pass\n"),
+    "a clause number that does not exist": (TALK_FLOW, "        if s.unknown_numbers:\n", "        if False:\n"),
+    "the whole contract researched by accident": (TALK_FLOW, 'if r.about == "mixed" and whole and not r.law:', "if False:"),
+    "what was left out of an answer": (TALK_FLOW, "        if gone:\n", "        if False:\n"),
+    "a clause too long to read": (TALK_FLOW, "if left := [e for e in left", "if left := [e for e in []"),
     "the model fills in for failed research": (Z, "            return failure.explanation if failure.kind == \"quota_exhausted\" else None\n        finding.limitations += research_limits(finding.research)",
                                                "            return None\n        finding.limitations += research_limits(finding.research)"),
     "what the research could not read is not passed on": (X + "interpret.py", "            out.append(limit)\n", "            pass\n"),
@@ -285,6 +326,9 @@ MUTATIONS = {
     "unread clauses are not mentioned": (Z, "if unread := [i for i, why in a.not_analysed.items()", "if unread := [i for i, why in {}.items()"),
     "the report hides that courts were not searched": (Z, "limitations=limits + ALWAYS", "limitations=limits"),
 }
+
+
+TIMEOUT = 240  # seconds; all tests together take about 60 while other checks run, and a run that is cut off proves nothing
 
 
 def check(name: str) -> tuple[bool, str]:
@@ -309,14 +353,14 @@ def check(name: str) -> tuple[bool, str]:
         try:
             for tests in ([near] if old and near else []) + [[]]:
                 out = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:warnings", "-p", "no:cacheprovider", *tests],
-                                     cwd=folder, capture_output=True, text=True, timeout=60)
+                                     cwd=folder, capture_output=True, text=True, timeout=TIMEOUT)
                 passed, last = out.returncode == 0, out.stdout.strip().split("\n")[-1]
                 if out.returncode not in (0, 1):
                     return False, f"BROKEN   {name}: the tests did not run: {last}"
                 if not passed:
                     break
         except subprocess.TimeoutExpired:
-            passed, last = False, "stopped after 60 s (the freeze is back)"
+            passed, last = False, f"stopped after {TIMEOUT} s (right only for a rule against a freeze)"
     good = passed if not old else not passed
     return good, f"{'ok      ' if good else 'MISSED  '} {name}: {last}"
 
@@ -325,5 +369,6 @@ if __name__ == "__main__":
     with ThreadPoolExecutor(max(2, (os.cpu_count() or 4) - 2)) as pool:  # two cores stay free
         results = list(pool.map(check, MUTATIONS))
     print("\n".join(line for _, line in results))
+    print("\nLOOK AT THESE\n" + ("\n".join(line for good, line in results if not good or "stopped after" in line) or "none"))
     print(f"\n{sum(g for g, _ in results)} of {len(results)} as expected")
     sys.exit(not all(g for g, _ in results))

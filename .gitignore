@@ -19,3 +19,6 @@ __pycache__/
 
 # Acts downloaded from India Code (safe to delete)
 .cache/
+
+# Contracts, questions and answers of the assistant (src/conversation/library.py): private
+data/

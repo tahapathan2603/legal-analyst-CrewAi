@@ -54,6 +54,7 @@ class LegalInterpretationState(FlowState):
     analysis: ContractAnalysis | None = None
     understanding: DocumentUnderstanding | None = None
     requested: list[str] = []  # provision ids the user asked about; empty: look through all
+    given: list[ContractIssue] = []  # the user's own questions (Phase 6): researched as they are, nothing else is looked for
     max_issues: int = Field(default=MAX_ISSUES, ge=1)
     issues: list[ContractIssue] = []
     findings: list[LegalFinding] = []
@@ -74,6 +75,9 @@ class LegalInterpretationFlow(Flow[LegalInterpretationState]):
     def find_issues(self) -> None:
         s = self.state
         provisions = s.analysis.provisions
+        if s.given:
+            s.issues = [i.model_copy(update={"issue_id": f"I{n}", "requested": True}) for n, i in enumerate(s.given, 1)]
+            return
         if s.requested:
             provisions = list({p.provision_ids[0]: p for i in s.requested if (p := with_id(provisions, i))}.values())
             s.problems += [f"Clause {i} has no result in Phase 4, so it could not be examined." for i in s.requested if not with_id(provisions, i)]
@@ -177,7 +181,8 @@ class LegalInterpretationFlow(Flow[LegalInterpretationState]):
 
 def interpret_contract(analysis: ContractAnalysis, understanding: DocumentUnderstanding | None = None, requested: list[str] | None = None, max_issues: int = MAX_ISSUES,
                        llm: BaseLLM | None = None, store: ActStore | None = None, index: IndiaCodeIndex | None = None,
-                       progress: Callable[[str], None] = lambda line: None) -> LegalInterpretationReport:
-    """Everything of Phase 5. `requested`: provision ids to examine, whether or not they look remarkable."""
+                       progress: Callable[[str], None] = lambda line: None, questions: list[ContractIssue] | None = None) -> LegalInterpretationReport:
+    """Everything of Phase 5. `requested`: provision ids to examine, whether or not they look remarkable.
+    `questions`: research these and look for no others."""
     flow = LegalInterpretationFlow(llm=llm, store=store, index=index, progress=progress, suppress_flow_events=True)
-    return flow.kickoff(inputs={"analysis": analysis, "understanding": understanding, "requested": requested or [], "max_issues": max_issues})
+    return flow.kickoff(inputs={"analysis": analysis, "understanding": understanding, "requested": requested or [], "max_issues": max_issues, "given": questions or []})

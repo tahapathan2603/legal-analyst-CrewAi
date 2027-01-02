@@ -38,8 +38,8 @@ class ProvisionClassification(BaseModel):
     """What the provision is about. Not what it means, and not whether it is good or valid."""
 
     categories: list[str] = Field(default_factory=list, description="At most three. Empty: not classified. ['other']: none of the known ones fits.")
-    basis: Literal["heading", "parent", "model"] | None = Field(
-        default=None, description="'heading': its heading (or WHEREAS), confirmed by its words. 'parent': part of a provision that has this subject. 'model': the Clause Analyst.")
+    basis: Literal["heading", "parent", "children", "model"] | None = Field(
+        default=None, description="'heading': its heading (or WHEREAS), confirmed by its words. 'parent': part of a provision that has this subject. 'children': only a heading, so what the clauses below it are about. 'model': the Clause Analyst.")
     certain: bool = False
     subject: str | None = Field(default=None, description="For 'other': the subject in the model's own words.")
     note: str | None = Field(default=None, description="Why it is not classified, or not certain.")

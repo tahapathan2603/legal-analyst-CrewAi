@@ -214,6 +214,11 @@ MUTATIONS = {
     "unsure answer shown as certain": (Q + "engine.py", 'basis="model", certain=answer.certain, note=note)', 'basis="model", certain=True, note=note)'),
     "forgotten provision not asked for again": (Q + "engine.py", "if (left := [i for i in wanted if i not in found]) else []", "if (left := []) else []"),
     "failed request not reported": (Q + "engine.py", "        self.collection.limitations.append(", "        str("),
+    "powers under WHEREAS called background": (Q + "categories.py", "_OPERATIVE.search(p.original_text)", "False"),
+    "AND in capitals not seen": (Q + "categories.py", ", part, flags=re.IGNORECASE))]", ", part))]"),
+    "general subject passed on": (Q + "categories.py", "if TOO_GENERAL.intersection(parent.classification.categories):", "if False:"),
+    "duty in a list takes its parent's subject": (Q + "categories.py", " and not (parent and _DUTIES.search(parent.original_text))", ""),
+    "mere heading sent to the model": (Q + "engine.py", "and not self._fragment(p) and not only_heads(p, self.collection)]", "and not self._fragment(p)]"),
     "limit on requests ignored": (Q + "engine.py", "if n >= max_requests:", "if False:"),
 }
 

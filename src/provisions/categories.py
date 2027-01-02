@@ -10,6 +10,7 @@ Clause Analyst (src/tasks/provision_classification.py), or stays unclassified if
 """
 
 import re
+from collections import Counter
 from typing import NamedTuple
 
 from src.ingestion.numbering import parse_marker
@@ -18,6 +19,11 @@ from src.schemas.provisions import Provision, ProvisionClassification, Provision
 
 OTHER = "other"
 MAX_CATEGORIES = 3
+TOO_GENERAL = frozenset({"borrower_duties", "client_duties", "general_terms"})  # says little about the clauses below it, so they do not inherit it
+# What a recital turns into: from here on it grants or promises something, so what stands below it is no background.
+_OPERATIVE = re.compile(r"\bnow\s+know\b|\bnow,?\s+(?:therefore|this)\b|\bhereby\s+(?:\w+\s+)?(?:appoint|nominate|constitute|authori[sz]e|grant|agree)", re.IGNORECASE)
+# "The Borrower shall: (i) ... (ii) ...": each item is a duty of its own, with its own subject.
+_DUTIES = re.compile(r"\b(?:shall|must|will|may|agrees?|covenants?|undertakes?)\s*(?:that|to)?[\s:;,–—-]*$", re.IGNORECASE)
 SHORT = 8  # words: an item like "(i) basic pay;" says nothing without the sentence it belongs to
 
 SHORT_CLOSING = 30  # words: "NOW THEREFORE the parties agree as follows:" closes the recitals, a longer one has terms of its own
@@ -85,7 +91,7 @@ _LOAN = _kinds("""
     prepayment | paying early, foreclosure, its price | pre-?payments?|foreclosure|pre-?closure | pre-?pa\\w+|foreclos\\w+|pre-?clos\\w+
     charges | processing, late and other charges | (?:fees and )?charges|processing fees?|late payment | charges?|fees?
     security | collateral, hypothecation, mortgage | security|collateral|hypothecation|mortgage|pledge | secur\\w+|collateral|hypothecat\\w+|mortgag\\w+|charge|pledg\\w+
-    guarantee | guarantor and guarantee | guarant\\w+ | guarant\\w+
+    guarantee | guarantor and guarantee | (?:(?:continuing|personal|corporate) )?guarant(?:ees?|y) | guarant\\w+
     borrower_duties | promises and duties of the borrower | (?:borrower'?s? )?(?:covenants?|undertakings?|obligations?) | borrower
     recovery_and_enforcement | recovery, repossession, agents, sale of security | recovery|enforcement|repossession|(?:lender'?s? )?rights(?: of the lender)? | recover\\w*|repossess\\w*|enforce\\w*|possession|sell|sale
     information_sharing | credit bureaus, disclosure of borrower data | (?:credit information|disclosure|cibil).* | credit information|bureau|cibil|disclos\\w+
@@ -188,7 +194,7 @@ def body(p: Provision, text: str) -> str:
 
 def subjects_of_heading(heading: str, kinds: tuple[Kind, ...]) -> list[Kind]:
     """"Rent and Security Deposit" names two. A word inside a longer phrase does not count: "Notice of Rent Increase"."""
-    pieces = [piece for part in re.split(r"\s*(?:,|&|/|;|\s[-–—]\s)\s*", _plain(heading)) for piece in (part, *re.split(r"\s+and\s+", part))]
+    pieces = [piece for part in re.split(r"\s*(?:,|&|/|;|\s[-–—]\s)\s*", _plain(heading)) for piece in (part, *re.split(r"\s+and\s+", part, flags=re.IGNORECASE))]
     pieces = [re.sub(r"^(?:SCHEDULE|ANNEXURE|APPENDIX)\s+(?:[IVX]+|\d+|[A-Z])\b\W*|^(?:JUDGMENT|ORDER)\s+|^(?:and|the)\s+|\W+$", "", piece, flags=re.IGNORECASE) for piece in (_plain(heading), *pieces)]
     return [k for k in kinds if any(k.heading.fullmatch(piece) for piece in pieces if piece)][:MAX_CATEGORIES]
 
@@ -197,6 +203,8 @@ def by_code(p: Provision, collection: ProvisionCollection, kinds: tuple[Kind, ..
     """What the heading and the words show together. None: code cannot say. Call it for a parent before its children."""
     known = {k.key: k for k in kinds}
     text = body(p, collection.whole_text(p.provision_id))
+    if p.heading and _RECITAL.match(p.heading) and _OPERATIVE.search(p.original_text):
+        return None
     if p.heading and (named := subjects_of_heading(p.heading, kinds)):
         if confirmed := [k.key for k in named if k.words.search(text)]:
             return ProvisionClassification(categories=confirmed, basis="heading", certain=True)
@@ -208,18 +216,34 @@ def by_code(p: Provision, collection: ProvisionCollection, kinds: tuple[Kind, ..
     parent = collection.get(p.parent_id) if p.parent_id else None
     if p.heading or not parent or parent.classification.basis not in ("heading", "parent"):
         return None
+    if TOO_GENERAL.intersection(parent.classification.categories):
+        return None
     if shared := [c for c in parent.classification.categories if c in known and known[c].words.search(text)]:
         return ProvisionClassification(categories=shared, basis="parent", certain=parent.classification.certain)
     return None
 
 
-def is_fragment(p: Provision) -> bool:
+def only_heads(p: Provision, collection: ProvisionCollection) -> bool:
+    """"9. INSURANCE AND MAINTENANCE", with no text of its own but with clauses below it: its subject is theirs."""
+    return p.kind == "provision" and bool(p.heading) and not body(p, p.original_text) and bool(collection.children(p.provision_id))
+
+
+def from_children(p: Provision, collection: ProvisionCollection) -> ProvisionClassification | None:
+    """What at least a third of the clauses below it are about."""
+    below = [c.classification for c in collection.children(p.provision_id) if c.classification.categories]
+    counts = Counter(k for c in below for k in c.categories)
+    common = [k for k, n in counts.most_common(MAX_CATEGORIES) if 3 * n >= len(below) and k != OTHER]
+    return ProvisionClassification(categories=common, basis="children", certain=all(c.certain for c in below)) if common else None
+
+
+def is_fragment(p: Provision, parent: Provision | None = None) -> bool:
     """An item that only ends the sentence of its parent: "(i) basic pay;", "(b) who is employed in the police service". Or a short entry
     of a schedule, such as "2. One water heater"."""
     text = body(p, p.original_text)
     if p.schedule_id and p.schedule_id == p.parent_id:
         return bool(p.number) and len(text.split()) <= SHORT
-    return bool(p.parent_basis == "numbering" and p.number and p.number.startswith("(") and (len(text.split()) <= SHORT or text[:1].islower()))
+    goes_on = text[:1].islower() and not (parent and _DUTIES.search(parent.original_text))
+    return bool(p.parent_basis == "numbering" and p.number and p.number.startswith("(") and (len(text.split()) <= SHORT or goes_on))
 
 
 def from_parent(p: Provision, collection: ProvisionCollection) -> ProvisionClassification | None:

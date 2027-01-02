@@ -274,9 +274,20 @@ def test_a_notice_period_is_not_a_clause_about_letters():
 
 @pytest.mark.parametrize("heading, subjects", [
     ("Rent and Security Deposit", ["rent", "security_deposit"]), ("TERMINATION & NOTICE PERIOD", ["termination"]), ("SCHEDULE I Description of the flat", ["property"]),
-    ("Miscellaneous", []), ("Notice of Rent Increase", [])])
+    ("Miscellaneous", []), ("Notice of Rent Increase", []), ("RENT AND INSURANCE", ["rent", "insurance"])])
 def test_subjects_of_a_heading(heading, subjects):
     assert [k.key for k in subjects_of_heading(heading, kinds_for("rental_agreement", "agreement"))] == subjects
+
+
+def test_a_party_in_a_heading_is_no_subject():
+    for p in PROFILES.values():
+        for role in ("the Borrower", "the Guarantor", "the Lender", "the Tenant", "the Owner", "the Client", "the Employee"):
+            assert subjects_of_heading(f"PROMISES BY X AND {role.upper()}", kinds_for(p.key, p.category)) == [], (p.key, role)
+
+
+def test_general_subjects_are_not_passed_on():
+    r = found(pdf("LOAN AGREEMENT\n8. Undertakings\n8.1 The Borrower has paid all taxes that are due on the vehicle."))
+    assert one(r, "8. Undertakings").classification.categories == ["borrower_duties"] and one(r, "8.1").classification.categories == []
 
 
 def test_categories_belong_to_the_kind_of_document():
@@ -302,6 +313,33 @@ def test_only_what_code_cannot_decide_is_sent():
     assert (c.categories, c.basis, c.certain) == (["confidentiality", "compliance"], "model", True)
     assert one(r, "2. Painting").classification.basis == "parent"  # a short entry goes with its schedule
     assert all(p.classification.categories for p in r.provisions if p.kind in ("provision", "schedule"))
+
+
+def test_powers_do_not_become_background_because_they_stand_under_whereas():
+    """Live, the seven powers of a loan file's power of attorney were sorted so, and called certain."""
+    opening = "AGENCY AGREEMENT\nThis Agreement is made at Nashik on 4 May 2026 between Ravi Sample, residing at 7 Sample Road, the Borrower, and Example Finance Limited, which has its office at Plot 9, Example Estate, the Lender.\nWHEREAS\nthe Borrower has taken a loan from the Lender for a vehicle and has promised security for it. "
+    powers = "\n1. To take possession of the vehicle if the loan is not repaid.\n2. To sell the vehicle and to sign all the papers that are needed for the sale."
+    r = found(pdf(opening + "The Borrower does hereby irrevocably appoint the Lender as attorney to do the following:" + powers))
+    assert one(r, "1. To take").classification.categories == [] == one(r, "WHEREAS").classification.categories
+    r = found(pdf(opening + powers))
+    assert one(r, "1. To take").classification.categories == ["background"]  # recitals alone do pass it on
+
+
+def test_a_mere_heading_takes_the_subject_of_its_clauses():
+    text = ("WORKS AGREEMENT\n7. WHAT EACH SIDE PROMISES\n7.1 The Client has the right to sign this Agreement and nobody else has to agree to it.\n"
+            "7.2 The Contractor has all the licences that this kind of work needs in this city.\n7.3 The Client pays the fees of the city.")
+    warranty = {"categories": ["warranties"]}
+    r, llm = with_model(pdf(text), sorted_as({"words": "right to sign", **warranty}, {"words": "has all the licences", **warranty}, {"words": "pays the fees", "categories": ["other"]}))
+    assert "[P0002]" not in llm.prompts[0]  # it is not asked about
+    c = one(r, "7. WHAT").classification
+    assert (c.categories, c.basis, c.certain) == (["warranties"], "children", False)  # one clause was not certain
+
+
+def test_duties_in_a_list_have_subjects_of_their_own():
+    text = ("LOAN AGREEMENT\n1. The Borrower shall:\n(i) for the whole time of this Agreement insure the vehicle at its own cost and in both names;\n"
+            "2. A default, for the purpose of this Agreement, is any of these events:\n(i) any change in the business of the Borrower that the Lender has not been told of in writing;")
+    _, llm = with_model(pdf(text), sorted_as())
+    assert "\n[P0003]" in llm.prompts[0] and "\n[P0005]" not in llm.prompts[0]  # the second only ends a sentence
 
 
 def test_nothing_is_sent_when_code_was_enough(monkeypatch):
@@ -343,7 +381,7 @@ def test_a_failed_request_costs_subjects_and_not_provisions(monkeypatch):
     monkeypatch.setattr(llm_errors, "sleep", lambda seconds: None)
     r, llm = with_model(pdf(LOAN), RuntimeError("Error code: 429 - tokens per day (TPD)"))
     assert len(llm.prompts) == 1 and len(r.provisions) == 5
-    assert "daily allowance" in one(r, "2. The Borrowers").classification.note and "4 provisions were not classified" in r.limitations[-1]
+    assert "daily allowance" in one(r, "2. The Borrowers").classification.note and "1 are left" in r.limitations[-1] and "4 provisions were not classified" in r.limitations[-1]
 
 
 def test_the_number_of_requests_is_limited():
@@ -410,7 +448,7 @@ def test_the_script_sends_nothing_unless_told(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["x", str(file), "--json", str(out)])
     assert script.main() == 0
     shown = capsys.readouterr().out
-    assert "P0014 4.1" in shown and "add --classify" in shown and "can still be wrong" in shown
+    assert "P0006 2.1" in shown and "P0014" not in shown and "termination [code]  (+2 below, same)" in shown and "add --classify" in shown and "can still be wrong" in shown
     assert ProvisionCollection.model_validate_json(out.read_text()).get("P0014").number == "4.1"
 
 
@@ -431,7 +469,8 @@ def test_the_live_command_with_only_the_network_replaced(tmp_path, monkeypatch, 
     sent = json.loads(request.content)
     assert (sent["max_completion_tokens"], sent["temperature"], sent["reasoning_effort"]) == (ANSWER_RESERVE, 0, "low") and "tools" not in sent
     assert sent["response_format"]["json_schema"]["name"] == "ProvisionAnswers" and sent["response_format"]["json_schema"]["strict"] is True
-    assert "confidentiality [model]" in capsys.readouterr().out
+    shown = capsys.readouterr().out
+    assert "confidentiality" in shown and "request 1 of 1" in shown and "╭" not in shown
 
 
 def test_a_missing_file_is_no_crash(monkeypatch, capsys):

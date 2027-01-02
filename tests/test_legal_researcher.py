@@ -19,6 +19,7 @@ from src.guardrails.research_findings import RecordedLookup, find_evidence_probl
 from src.schemas.research_findings import ResearcherAnswer, ResearchFindings, ResearchFindingsDraft
 from src.schemas.research_plan import ResearchPlan
 from src.schemas.statute import StatuteRetrievalResult
+from src.tasks.meaning_check import MeaningAnswer, MeaningAnswers
 from src.tasks.legal_research import create_findings_task, research_inputs_from_plan, run_legal_research
 from src.tasks.section_picker import QuestionPicks, SectionPicks
 from tests.acts import ACTS, ICA, ICA_ID, S74_EXCERPT, S74_URL, Store, read_sections
@@ -117,12 +118,17 @@ class ScriptedLLM(BaseLLM):
 
     When it is asked to choose sections, it chooses those numbered `read` from the
     list it is shown, outside the queue of replies. read=None: its choice is a reply.
+
+    Asked whether statements mean what their source says, it says yes, also outside the queue,
+    except for those that contain a text in `differs` {text: (verdict, problem)}. differs=None: a reply.
     """
 
-    def __init__(self, replies: list[str], read=()):
+    def __init__(self, replies: list[str], read=(), differs=()):
         super().__init__(model="scripted-test-llm")
         self._read = read
         self.pick_prompts: list[str] = []
+        self._differs = differs if differs is None else dict(differs)
+        self.meaning_prompts: list[str] = []
         self._replies = list(replies)
         self.prompts: list[str] = []
         self.calls: list[dict] = []  # what CrewAI passed on each call
@@ -135,6 +141,13 @@ class ScriptedLLM(BaseLLM):
             ids = [i for n in self._read for i in re.findall(rf"^(A\d+-{n}) ", text, re.MULTILINE)]
             first = re.search(r"^(Q\d+): ", text, re.MULTILINE).group(1)
             return SectionPicks(picks=[QuestionPicks(question_id=first, core=ids, supporting=[])])
+        if response_model is MeaningAnswers and self._differs is not None:
+            self.meaning_prompts.append(text)
+            answers = []
+            for key, statement in re.findall(r"^\[(S\d+)\] (.*)$", text, re.MULTILINE):
+                verdict, problem = next((v for words, v in self._differs.items() if words in statement), ("same", None))
+                answers.append(MeaningAnswer(statement=key, source_says="...", verdict=verdict, problem=problem))
+            return MeaningAnswers(items=answers)
         self.prompts.append(text)
         self.calls.append({"task": getattr(from_task, "name", None), "tools": tools,
                            "response_model": response_model})

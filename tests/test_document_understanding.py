@@ -21,6 +21,7 @@ from src.flows.document_understanding_flow import DocumentUnderstandingError, Do
 from src.schemas.understanding import DocumentClassification, DocumentUnderstanding, Sourced
 from src.schemas.understanding_answers import ClassificationAnswer, OverviewAnswer, PartAnswer
 from src.tasks.document_understanding import OVERVIEW_TOKENS, classification_task, overview_task, part_task, request_tokens
+from src.tasks.meaning_check import MeaningAnswers
 from src.understanding.patterns import find_entities, normalised, numbers_in, spelled_number
 from src.understanding.profiles import PROFILES, find_profile, profile_of_title
 from src.understanding.reading import PART_TOKENS, SAMPLE_TOKENS, Part, choose_parts, estimated_tokens, readable_blocks, split_parts
@@ -51,6 +52,12 @@ def rent_facts(*facts, **more) -> DocumentUnderstanding:
     """The rent agreement, with these facts as the model's answer (given twice, in case it is asked again)."""
     answer = part(facts=facts, **more)
     return understood(extracted(rent_agreement()), classified("agreement", "rental agreement", "RENT AGREEMENT"), answer, answer)
+
+
+def all_the_same(prompt: str) -> str:
+    """The second reading finds nothing wrong."""
+    return json.dumps({"items": [{"statement": i, "source_says": "the same", "verdict": "same", "problem": None}
+                                 for i in re.findall(r"^\[(S\d+)\]", prompt, re.MULTILINE)]})
 
 
 def codes(u: DocumentUnderstanding) -> set[str]:
@@ -490,15 +497,17 @@ def test_what_really_goes_to_the_provider(provider, monkeypatch):  # noqa: F811
     real_send = provider.send
 
     def send(client, request, **kwargs):
-        prompt = "\n".join(m["content"] for m in json.loads(request.content)["messages"])
-        provider.text = next(answers)(prompt)
+        sent = json.loads(request.content)
+        prompt = "\n".join(m["content"] for m in sent["messages"])
+        comparing = sent["response_format"]["json_schema"]["name"] == "MeaningAnswers"
+        provider.text = all_the_same(prompt) if comparing else next(answers)(prompt)
         return real_send(client, request, **kwargs)
 
     monkeypatch.setattr(provider, "send", send)
     flow = DocumentUnderstandingFlow(suppress_flow_events=True)
     flow.kickoff(inputs={"document": extracted(make(), name)})
-    assert flow.state.understanding.withheld == [] and len(provider.asked) == 3 == flow.calls.sent
-    for request, form in zip(provider.asked, ("ClassificationAnswer", "PartAnswer", "OverviewAnswer")):
+    assert flow.state.understanding.withheld == [] and len(provider.asked) == 4 == flow.calls.sent  # the facts are all copied: nothing to compare
+    for request, form in zip(provider.asked, ("ClassificationAnswer", "PartAnswer", "OverviewAnswer", "MeaningAnswers"), strict=True):
         sent = json.loads(request.content)
         assert (sent["max_completion_tokens"], sent["temperature"], sent["reasoning_effort"]) == (ANSWER_RESERVE, 0, "low")
         assert sent["response_format"]["json_schema"]["name"] == form and sent["response_format"]["json_schema"]["strict"] is True and "tools" not in sent
@@ -509,7 +518,7 @@ def test_other_scripts_are_counted_as_larger():
     assert estimated_tokens("किरायेदार " * 100) > 2 * estimated_tokens("the tenant " * 100)
 
 
-@pytest.mark.parametrize("model", [ClassificationAnswer, PartAnswer, OverviewAnswer])
+@pytest.mark.parametrize("model", [ClassificationAnswer, PartAnswer, OverviewAnswer, MeaningAnswers])
 def test_the_response_formats_are_accepted_by_strict_providers(model):
     schema = json.dumps(to_strict_json_schema(model))
     assert '"const"' not in schema and '"oneOf"' not in schema

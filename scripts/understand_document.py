@@ -51,7 +51,7 @@ def show(u: DocumentUnderstanding) -> None:
         print(f"  {p.name or '(not named)'}{f' (also: {chr(44).join(p.other_names)})' if p.other_names else ''}: {roles} {where(p)}")
     print("\nFACTS")
     for f in u.facts:
-        extra = (f" = {f.normalised}" if f.normalised else "") + ("" if f.basis == "stated" else f" ({f.basis}{': ' + f.note if f.note else ''})")
+        extra = (f" = {f.normalised}" if f.normalised else "") + ("" if f.basis == "stated" else f" ({f.basis}{': ' + f.note if f.note else ''}{', NOT COMPARED' if f.meaning == 'not_compared' else ''})")
         print(f"  {f.field}: {f.line if f.line and len(f.value) < 40 else f.value}{extra} {where(f)}")
     print("\nNOT FOUND (which does not mean that it does not exist)")
     for m in u.missing:
@@ -65,7 +65,7 @@ def show(u: DocumentUnderstanding) -> None:
     for title, items in (("EVENTS", u.events), ("SUMMARY", u.summary.sentences), ("UNCLEAR IN THE DOCUMENT", u.uncertainties)):
         print(f"\n{title}")
         for s in items:
-            print(f"  {s.text} {where(s)}")
+            print(f"  {s.text}{' (NOT COMPARED)' if s.meaning == 'not_compared' else ''} {where(s)}")
     print("\nWARNINGS")
     for w in u.warnings:
         print(f"  {'!' if w.level == 'warning' else '-'} {w.message}")
@@ -73,7 +73,8 @@ def show(u: DocumentUnderstanding) -> None:
         print("\nWITHHELD BY THE CHECKS (not part of the result)")
         for w in u.withheld:
             print(f"  {w.kind}: {w.text[:120]} | {w.reason}")
-    print("\nThe checks compare words, numbers and names with the document. They cannot tell whether it was understood correctly.")
+    print("\nWords, numbers and names were checked by code. What the model put in its own words was compared with the document in a second "
+          "reading by the same model: that finds most misreadings, not all.")
 
 
 def main() -> int:
@@ -92,7 +93,7 @@ def main() -> int:
     parts = split_parts(document)
     reading = min(len(parts), args.max_parts)
     print(f"{len(parts)} part(s), about {sum(estimated_tokens(p.text) for p in parts):,} tokens of text; {reading} would be read, "
-          f"in about {reading + 2} requests.")
+          f"in about {reading + 2} requests, and about half as many again to compare the model's own wording with the document.")
     if args.dry_run:
         return 0
     print(f"Sending the text to {get_settings().provider} ...")

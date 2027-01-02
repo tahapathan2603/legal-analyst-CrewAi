@@ -4,8 +4,10 @@
   report_unreadable  The "unreadable" branch: says so and ends. No model request is made.
   classify         Document Analyst: what kind of document is it?
   read_parts       Document Analyst, once per part of the document: parties, facts, topics.
+  compare_facts    Document Analyst, second reading: do the reworded facts mean what their source says?
   write_overview   Document Analyst: purpose and summary from the accepted items; then code
-                   puts everything together (src/understanding/assemble.py).
+                   puts everything together (src/understanding/assemble.py). Events and summary
+                   are compared in the same way before they are accepted.
 
 What a failure costs: without a classification there is nothing to build on, so the run fails.
 A part that fails is named as not read and the others go on; so does a missing overview. A daily
@@ -26,7 +28,9 @@ from src.schemas.document import ExtractedDocument
 from src.schemas.failure import FailureReport
 from src.schemas.understanding import DocumentClassification, DocumentUnderstanding, UnderstandingWarning
 from src.tasks.document_understanding import OVERVIEW_TOKENS, ask, classification_task, overview_task, part_task
+from src.tasks.meaning_check import Claim, Verdict, batches, compare
 from src.understanding.assemble import Notes, accept_classification, accept_overview, assemble, document_at, not_analysed, possible_documents, profile_at
+from src.understanding.meaning import fact_claims, not_compared, reworded_facts, sentence_claims, sentences, settle_facts, settle_sentences
 from src.understanding.profiles import PROFILES
 from src.understanding.reading import Part, choose_parts, classification_sample, halves, split_parts
 from src.understanding.sources import Sources
@@ -37,7 +41,7 @@ MAX_WAIT_PER_REQUEST = 75.0  # seconds; the free tier has room for about one req
 SUMMARY_CALLS = 3
 ENDS_THE_RUN = frozenset({"quota_exhausted", "limit_reached"})  # the next request would fail too
 
-Status = Literal["pending", "classifying", "reading", "summarising", "completed", "failed"]
+Status = Literal["pending", "classifying", "reading", "comparing", "summarising", "completed", "failed"]
 
 
 class DocumentUnderstandingState(FlowState):
@@ -183,7 +187,27 @@ class DocumentUnderstandingFlow(Flow[DocumentUnderstandingState]):
             return
         self.notes.add_part(part, answer)
 
+    def _compare(self, claims: list[Claim]) -> list[Verdict]:
+        """Has its own room in the limits. A failure here costs no statement: it is kept and marked."""
+        most = 2 * len(batches(claims))  # each may be asked again
+        self.calls.max_calls += most
+        self.calls.max_wait += most * MAX_WAIT_PER_REQUEST
+        verdicts = compare(self.analyst, self.calls, claims, self.state.classification.document_type or "legal document of unknown type")
+        if problem := not_compared(verdicts):
+            self.state.problems.append(problem)
+        return verdicts
+
     @listen(read_parts)
+    def compare_facts(self) -> None:
+        """Before the summary, so that it does not rest on a misread fact."""
+        self.state.status = "comparing"
+        facts = reworded_facts(self.notes)
+        try:
+            settle_facts(self.notes, facts, self._compare(fact_claims(self.notes, facts)))
+        except Exception as error:
+            self._fail("compare_facts", error)
+
+    @listen(compare_facts)
     def write_overview(self) -> DocumentUnderstanding:
         self.state.status = "summarising"
         overview, limits = None, " ".join(self.state.problems)
@@ -205,6 +229,8 @@ class DocumentUnderstandingFlow(Flow[DocumentUnderstandingState]):
             answer = ask(self.calls, "write_overview",
                          lambda fix: overview_task(self.analyst, self.state.classification, material, limits, fix), unusable)
             overview = accept_overview(answer, self.notes)
+            items = sentences(overview)
+            overview = settle_sentences(self.notes, overview, items, self._compare(sentence_claims(self.notes, items)))
         except LLMStopped as stopped:
             self.state.problems.append(f"No summary could be written: {self._explain(stopped.failure)}")
         except Exception as error:

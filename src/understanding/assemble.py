@@ -194,12 +194,12 @@ class Notes:
             self._topic(item, shown)
         for item in answer.unclear:
             if reason := self._not_unclear(item, shown):
-                self._withhold("uncertainty", item.text, item.block_ids, reason)
+                self.withhold("uncertainty", item.text, item.block_ids, reason)
             elif statement := self.statement("uncertainty", item.text, item.block_ids, shown):
                 self.unclear.append(statement)
         self.read |= set(shown)
 
-    def _withhold(self, kind: str, text: str, cited: Iterable[str], reason: str) -> None:
+    def withhold(self, kind: str, text: str, cited: Iterable[str], reason: str) -> None:
         self.withheld.append(WithheldItem(kind=kind, text=text, cited_blocks=list(map(str, cited)), reason=reason))
 
     def _not_done_yet(self, what: str, block: str) -> None:
@@ -235,7 +235,7 @@ class Notes:
         if not problem and kind != "uncertainty" and (word := self.sources.name_not_in(text, support.block_ids, parties)):
             problem = f"the cited blocks do not name \"{word}\""
         if problem:
-            self._withhold(kind, text, named, problem)
+            self.withhold(kind, text, named, problem)
             return None
         if kind != "uncertainty" and (block := self.sources.told_as_done(text, support.block_ids)):
             self._not_done_yet(f"\"{text[:80]}\"", block)
@@ -255,12 +255,12 @@ class Notes:
             if not found and _same(_TITLE.sub("", name)) in self.parties:
                 return  # "found so far", repeated without a place: nothing new
             if not found:
-                return self._withhold("party", name, a.block_ids, "this name is not in the cited blocks")
+                return self.withhold("party", name, a.block_ids, "this name is not in the cited blocks")
             if corrected:
                 self._corrected(f"the party \"{name}\"", found)
             ids = found + [i for i in ids if i not in found]
         elif not ids or not roles:
-            return self._withhold("party", ", ".join(roles) or "(no name)", a.block_ids, "it has neither a name nor a role with a source")
+            return self.withhold("party", ", ".join(roles) or "(no name)", a.block_ids, "it has neither a name nor a role with a source")
         checked = [PartyRole(role=r, basis="stated" if self.sources.holding(r, ids) or self.sources.holding(f"{r}s", ids) else "inferred") for r in roles]
         key = _same(_TITLE.sub("", name)) if name else f"({roles[0]})"
         if old := self.parties.get(key):
@@ -286,7 +286,7 @@ class Notes:
         found, corrected = self.sources.locate(value, ids, shown)
         if (found and self.sources.not_ticked(value, found)) or (not found and self.sources.only_empty_boxes(value, ids)):
             self.blank.setdefault(field, []).extend(found or ids)
-            return self._withhold("fact", f"{field}: {value}", a.block_ids, "the box beside it is not ticked, or could not be read")
+            return self.withhold("fact", f"{field}: {value}", a.block_ids, "the box beside it is not ticked, or could not be read")
         if not found and len(value) <= 160 and _ABSENCE.search(value):
             self.blank.setdefault(field, []).extend(ids)  # "Guarantor (name not specified)" says what is missing, not what is there
             return
@@ -295,7 +295,7 @@ class Notes:
         if a.inferred or not (found or same):
             support = self.sources.support(value, ids or found, shown)
             if support.problem:
-                return self._withhold("fact", f"{field}: {value}", a.block_ids, support.problem)
+                return self.withhold("fact", f"{field}: {value}", a.block_ids, support.problem)
             basis = "inferred" if a.inferred else "paraphrased"
             blocks = support.block_ids
             if len(blocks) == 1 and (missing := self.sources.parties_not_in(value, blocks)):
@@ -335,9 +335,9 @@ class Notes:
         if not found and _same(_TITLE.sub("", value)) in self.parties:
             return
         if not found:
-            return self._withhold(kind or "name", value, a.block_ids, "these words are not in the cited blocks")
+            return self.withhold(kind or "name", value, a.block_ids, "these words are not in the cited blocks")
         if kind is None:
-            return self._withhold("name", value, a.block_ids, f"what kind of name this is was not said (\"{a.type}\")")
+            return self.withhold("name", value, a.block_ids, f"what kind of name this is was not said (\"{a.type}\")")
         self.add_entity(kind, value, found, "model")
 
     def add_entity(self, kind: str, value: str, blocks: Sequence[str], found_by: str, normal: str | None = None, note: str | None = None) -> None:
@@ -352,7 +352,7 @@ class Notes:
         start, end = self.sources.ids([a.from_block], shown)[:1], self.sources.ids([a.to_block], shown)[:1]
         name = a.topic.strip()
         if not name or not start or not end or shown.index(start[0]) > shown.index(end[0]):
-            return self._withhold("topic", name, [a.from_block, a.to_block], "it names no run of blocks in the document")
+            return self.withhold("topic", name, [a.from_block, a.to_block], "it names no run of blocks in the document")
         blocks = shown[shown.index(start[0]):shown.index(end[0]) + 1]
         old = self.topics.get(_same(name))
         ids = sorted({*blocks, *(old.source_block_ids if old else ())}, key=lambda i: self.sources.blocks[i].sequence)

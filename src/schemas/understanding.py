@@ -38,6 +38,10 @@ Basis = Literal[
     "paraphrased",  # said by the document in other words
     "inferred",     # a conclusion: the document does not say it itself
 ]
+Meaning = Literal[
+    "compared",      # a second reading found that it says the same as its source: fewer errors, no proof
+    "not_compared",  # the second reading could not be done
+]
 EntityType = Literal[
     "person", "organisation", "government_body", "court", "address", "property",  # found by the model
     "date", "amount", "percentage", "duration", "case_number", "registration_number", "legal_reference",  # found by code
@@ -112,6 +116,7 @@ class DocumentFact(Sourced):
     normalised: str | None = Field(default=None, description="'25000 INR', '2026-04-01', '11 months'. Worked out by code.")
     basis: Basis
     note: str | None = Field(default=None, description="For an inferred value: how it was concluded.")
+    meaning: Meaning | None = Field(default=None, description="For the model's own words. None: nothing to compare, the words are the document's.")
     line: str | None = Field(default=None, description="On a form or in a table: the row it stands in, with its label.")
     expected: bool = Field(default=False, description="One of the fields looked for in this type of document.")
 
@@ -142,6 +147,7 @@ class Statement(Sourced):
     """One sentence about the document."""
 
     text: str
+    meaning: Meaning | None = Field(default=None, description="For the model's own words. None: not one of those that are compared.")
 
 
 class DocumentPurpose(Statement):

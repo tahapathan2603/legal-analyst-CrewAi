@@ -7,8 +7,8 @@ checked that are easy to make up and harmful when wrong: numbers, names, and leg
 Two more ask whether it is the right clause: does another one fit the sentence far better
 (`better_clause`), and does the sentence name a party that the clause does not (`parties_not_in`)?
 
-These checks compare words, not meaning. A sentence that passes can still misread the document: if
-a clause names both the lender and the borrower and the model swaps them, no check here sees it.
+These checks compare words, not meaning: if a clause names both the lender and the borrower and the
+model swaps them, no check here sees it. That is what the second reading is for (src/understanding/meaning.py).
 """
 
 import re
@@ -149,9 +149,12 @@ class Sources:
         return Support(sorted(ids, key=lambda i: self.blocks[i].sequence), None, corrected)
 
     def in_context(self, block_id: str) -> str:
-        """The block with what it depends on: the clause it is numbered under, the page before that it
+        return " ".join([self.texts[block_id], *self.above(block_id)])
+
+    def above(self, block_id: str) -> list[str]:
+        """What the block depends on: the clause it is numbered under, the page before that it
         continues, and the words that open its list ("The Lender may do the following:")."""
-        block, out = self.blocks[block_id], [self.texts[block_id]]
+        block, out = self.blocks[block_id], []
         while above := self.blocks.get(block.parent_id or block.continues_id or ""):
             out.append(self.texts[above.block_id])
             block = above
@@ -160,7 +163,7 @@ class Sources:
             opening = next((b for b in reversed(before) if not b.numbering and b.text.strip()), None)
             if opening and re.search(r":\W*$|\bfollowing\b|\bto do\b|\bappoint", self.texts[opening.block_id]):
                 out.append(self.texts[opening.block_id])
-        return " ".join(out)
+        return out
 
     def better_clause(self, text: str, named: Sequence[str], shown: Sequence[str]) -> str | None:
         """The block this sentence was really taken from, if the named ones hardly share a word with it."""

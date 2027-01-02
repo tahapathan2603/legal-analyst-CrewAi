@@ -136,29 +136,30 @@ They say nothing about how well the model reads, which only the live evaluation 
 
 ## Live evaluation
 
-**Just started: one document so far, so nothing can be said yet about long or untidy real contracts.**
+**Four short documents so far. Nothing can be said yet about long or untidy real contracts.**
 2 January 2027, `openai/gpt-oss-120b` on Groq. Read by Claude against the document, not by a lawyer.
 
-| | Works and supply agreement (made up, 3 pages) |
-|---|---|
-| Statements | 11 |
-| Correct | 11 |
-| Wrong, or not in the document | 0 |
-| Missed | 2: the definition of "Works", and a price in the annexure (Rs. 700 for each square metre) |
-| Wrong clause or page | 0 |
-| Requests that failed | 0 in the final run |
-| Requests needed | 3 |
+| | Works and supply agreement (made up) | Employment letter (made up) | Strict employment agreement (made up) | Simple lease (blank form) |
+|---|---|---|---|---|
+| Statements | 11 | 5 | 11 | 11 |
+| Correct | 11 | 5, one loosely worded | 11 | 11 |
+| Wrong, or not in the document | 0 | 0 | 0 | 0 |
+| Missed | 2: the definition of "Works", a price in the annexure | 0 | 0 | 1: clause 6 on subletting. The result names it as not analysed |
+| Wrong clause or page | 0 | 0 | 0 | 0 |
+| Second reading | done | done | done | done |
 
-What this run changed:
+What these runs changed:
 
 - The missed price was not reported, and the result said "complete". Now a clause with a sum of money in
   which nothing was found is listed under `not_analysed`.
 - A condition of one list item was asked for in another. Fixed.
 - Clauses that only describe something, such as the choice of courts, were not sent to the model. Now they are.
+- Most parts of the summary came back empty, because the request did not explain them. Now it does. The summaries of
+  the first three documents were not run again yet.
+- "Both parties may end it" was written where the clause says "either party". Code now corrects that.
 
-**Still to run:** an employment letter and a strict employment agreement (both made up), a simple lease
-(a blank form), an office rent deed (real), and a long agreement for the sale of a flat (an official form).
-No real employment or service agreement was available.
+**Still to run:** an office rent deed (real), and a long agreement for the sale of a
+flat (an official form). No real employment or service agreement was available.
 
 ## Known limits
 

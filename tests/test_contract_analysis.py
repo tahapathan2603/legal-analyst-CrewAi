@@ -14,7 +14,7 @@ from src.analysis.engine import analyse_contract, clause_number, copied, kind_of
 from src.analysis.passages import PASSAGE_TOKENS, batches, passages
 from src.analysis.values import amounts_in, frequency_of, pays, time_limit
 from src.provisions.engine import identify_provisions
-from src.schemas.contract_analysis import ContractAnalysis
+from src.schemas.contract_analysis import ContractAnalysis, SummaryAnswer
 from src.tasks.contract_analysis import SUMMARY_TOKENS, choose_summary_task, read_clauses_task
 from src.tasks.document_understanding import request_tokens
 from tests.document_samples import judgment, rent_agreement
@@ -166,6 +166,14 @@ def test_one_party_written_in_several_ways_is_listed_once():
     assert [t.party for t in r.findings] == ["Sub Lessee"] * 3 + ["NBCC/MoHUA"]
 
 
+def test_either_party_is_not_turned_into_both():
+    """Seen live. "Both parties may end it" can be read as: only together."""
+    r, _ = supply((LEAVE[0], "Both parties", "Both parties may terminate this Agreement by thirty days' notice."))
+    assert (r.findings[0].party, r.findings[0].sentence) == ("Either party", LEAVE[2])
+    f, _ = one("Both parties may visit the site.", "Both parties", "Both parties may visit the site.")
+    assert f.party == "Both parties"
+
+
 def test_either_party_is_somebody():
     r, _ = supply((LEAVE[0], None, LEAVE[2]))
     assert r.findings[0].party == "Either party"
@@ -246,7 +254,7 @@ def test_a_condition_of_one_list_item_is_not_missed_in_another():
     assert "provided that" in r.findings[0].check[0]
 
 
-@pytest.mark.parametrize("words, there", [("within 15 days", True), ("within 15 days ... invoice", True), ("within 51 days", False), ("if the goods are complete", True), ("unless the goods are complete", False), ("if complete", False), ("15 days of payment", False), ("", False)])
+@pytest.mark.parametrize("words, there", [("within 15 days", True), ("15 days of receiving invoice", True), ("15 days of the receiving the invoice", True), ("within 15 days ... invoice", True), ("within 51 days", False), ("if the goods are complete", True), ("unless the goods are complete", False), ("if complete", False), ("15 days of payment", False), ("", False)])
 def test_copied_words_must_stand_in_the_clause(words, there):
     assert copied(words, "The Client shall pay within 15 days of receiving the invoice, if (i) the goods are complete.") is there
 
@@ -392,6 +400,12 @@ def test_the_summary_has_its_eight_sections_and_only_findings():
     assert r.summary.chosen_by == "model" and "[F001] Client | The Client must pay half" in llm.prompts[-1]
 
 
+def test_the_model_is_told_what_each_list_of_the_summary_is_for():
+    """Seen live: the lists were only named in the form, and the model returned all of them empty."""
+    task = choose_summary_task(create_contract_analyst(llm=ScriptedLLM([])), ["[F001] x"], "loan")
+    assert all(f"- {name}: " in task.description for name in SummaryAnswer.model_fields)
+
+
 def test_an_empty_section_says_if_clauses_have_no_result():
     r, _ = supply(PAY)
     assert re.search(r"\d+ clauses have no result, so it may stand there", sections(r)["Termination"].not_specified)
@@ -437,8 +451,9 @@ def test_every_result_leads_back_to_its_clause():
 
 def test_a_clause_with_shall_in_which_nothing_was_found_is_named():
     r, _ = supply(PAY)
-    why = [w for i, w in r.not_analysed.items()]
-    assert any("its words suggest a duty" in w for w in why) and r.status == "partial"
+    collection = identify_provisions(extracted(supply_agreement()))
+    named = {collection.get(i).number for i, why in r.not_analysed.items() if "its words suggest a duty" in why}
+    assert {"3.1", "5.1"} <= named and r.status == "partial"  # both say "shall", and have no sum of money
 
 
 def test_a_price_in_which_nothing_was_found_is_named():

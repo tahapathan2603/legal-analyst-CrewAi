@@ -43,11 +43,13 @@ _MODAL = re.compile(r"\b(?:(?P<prohibition>(?:must|may|shall)\s+not)|(?P<right>m
 _CANNOT = re.compile(r"\bcan\s*not\b", re.IGNORECASE)  # only if there is no other: "if the parties cannot agree, the dispute must be referred"
 _NOBODY = re.compile(r"\W*(?:neither|no|none|nobody)\b", re.IGNORECASE)
 _EVERYONE = re.compile(r"(?:the\s+)?((?:either|each|both|neither)\s+part(?:y|ies)|parties)\b", re.IGNORECASE)
+_BOTH_MAY = re.compile(r"(?:the\s+)?both\s+(?:the\s+)?parties\s+may\b(?!\s+not)", re.IGNORECASE)
 _STRONG = re.compile(r"\b(?:shall|must|undertakes?|agrees?\s+to|entitled|liable)\b", re.IGNORECASE)
 # Words that tie a duty or a right to something. A sentence that has lost them says too much.
 _CONDITION = re.compile(r"\b(?:if|unless|except|provided\s+(?:that|however|also|further)|subject\s+to|in\s+the\s+event|in\s+case|without\s+(?:\w+\s+){0,6}?(?:consent|approval|permission)|"
                         r"on\s+(?:condition|failure|default|breach)|upon|when|where|after|until|only)\b", re.IGNORECASE)
 _STRONG_CONDITION = re.compile(r"\b(?:if|unless|except|provided\s+(?:that|however|also|further)|subject\s+to|in\s+the\s+event|in\s+case|without\s+(?:\w+\s+){0,6}?(?:consent|approval|permission))\b", re.IGNORECASE)
+_ARTICLES = re.compile(r"\b(?:the|an?)\s+", re.IGNORECASE)
 _CONNECTIVE = re.compile(r"\s*(?:provided\s+that|if|unless|except|subject\s+to)\b", re.IGNORECASE)
 _SENTENCES = re.compile(r"(?<!Rs)(?<!No)(?<!\bsq)(?<!\bft)[.;]\s+(?=[A-Z(\[])")
 
@@ -73,6 +75,7 @@ def _words(text: str) -> str:
 def copied(words: str, clause: str) -> bool:
     """Do these words stand in the clause, one after the other? Dots may leave something out, and so may
     the start of a list: "provided that (i) no defect is open; (ii) the invoice ..." is two conditions."""
+    words, clause = (_ARTICLES.sub("", t) for t in (words, clause))  # "the date of execution" for "the date of the execution"
     there = f" {_words(clause)} "
     start = _CONNECTIVE.match(words)
     if start and f" {_words(start[0])} " in there and len(words[start.end():].split()) >= 3:
@@ -222,6 +225,8 @@ class Analyst:
             return self._withhold(clause, sentence, "it is empty")
         if says_not_twice(sentence):
             return self._withhold(clause, sentence, "it says \"not\" twice, so it is not clear what is forbidden")
+        if _BOTH_MAY.match(sentence) and re.search(r"\beither\s+party\b", by_id[clause].words(), re.IGNORECASE):
+            sentence, who = _BOTH_MAY.sub("Either party may", sentence), "Either party"  # the contract's word: each alone, not only together
         kind = kind_of(sentence)
         if who is None and (m := _EVERYONE.match(sentence)):
             who = m[1]

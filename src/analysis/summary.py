@@ -16,7 +16,7 @@ from src.tasks.document_understanding import ask
 from src.understanding.reading import estimated_tokens
 
 NO_PHASE_2 = "Not specified: Phase 2 was not run for this file (scripts.understand_document, then --understanding)."
-_ENDING = re.compile(r"\bterminat\w+|\bcancel\w*|\brevok\w+|\bend(?:s|ed)? (?:this|the) (?:agreement|lease|contract)|\bre-?enter|\brepossess\w*|\bvacate\b|\bsurrender\b|\bforfeit\w*|\bresign\w*|\bforeclos\w+", re.IGNORECASE)
+_ENDING = re.compile(r"\bterminat\w+|\bcancel\w*|\brevok\w+|\bend(?:s|ed)? (?:this|the) (?:agreement|lease|contract|employment|tenancy|service)|\bre-?enter|\brepossess\w*|\bvacate\b|\bsurrender\b|\bforfeit\w*|\bresign\w*|\bforeclos\w+", re.IGNORECASE)
 _LASTING = re.compile(r"\bterm of\b|\bcommenc\w+|\bstarts?\b|\bbegins?\b|\brenew\w*|\bexten(?:d|sion)\w*|\bexpir\w+|\beffective\b|\block-?\s?in\b|\bruns? for\b|\bin force\b|\btenure\b", re.IGNORECASE)
 _MATERIAL = frozenset({"term_and_renewal", "termination", "payment", "default_and_breach", "rent", "security_deposit", "salary_and_benefits", "interest", "repayment", "prepayment",
                        "charges", "security", "recovery_and_enforcement", "indemnity", "liability", "restrictions_on_employee", "service_bond", "confidentiality", "scope_of_work"})
